@@ -1607,6 +1607,7 @@
     <div class="counters">
       <span class="chip" id="chipHeart" title="보낸 하트" aria-label="보낸 하트">💖 <b id="cntHeart">0</b></span>
       <span class="chip" id="chipAbara" title="아바라 조공 잔 수">🧋 <b id="cntAbara">0</b><i class="sub" id="cntAbaraToday">0/5</i></span>
+      <span class="chip" id="chipOnline" title="지금 마을에 함께 있는 주민" aria-label="지금 마을에 함께 있는 주민">👥 <b id="cntOnline">1</b></span>
     </div>
   </div>
   <div class="hud-row">
@@ -1719,7 +1720,7 @@
       <button type="submit" class="submit">📌 글 남기기</button>
     </form>
     <ul class="posts" id="posts"></ul>
-    <p class="board-note">지금은 이 브라우저에만 저장돼요 · 팬 페이지 @sonyeon_taegoo</p>  </div>
+    <p class="board-note">마을 주민 모두가 실시간으로 같이 봐요 · 팬 페이지 @sonyeon_taegoo</p>  </div>
 </div>
 
 <!-- 관리인 인사 모달 -->
@@ -1864,10 +1865,12 @@
       <button type="submit" class="submit">📮 편지 넣기</button>
     </form>
     <ul class="letters" id="letters"></ul>
-    <p class="board-note">이 브라우저에 저장돼요 · 팬 페이지 @sonyeon_taegoo</p>
+    <p class="board-note">마을 주민 모두가 실시간으로 같이 봐요 · 팬 페이지 @sonyeon_taegoo</p>
   </div>
 </div>
 
+<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-database-compat.js"></script>
 <script>
 (function () {
   "use strict";
@@ -1879,6 +1882,217 @@
   const clamp = (v, a, b) => (v < a ? a : v > b ? b : v);
   const lerp = (a, b, t) => a + (b - a) * t;
   const $ = (id) => document.getElementById(id);
+
+  /* ══════════════════════════════════════════════════════════
+     0-b. ☁️ Firebase 실시간 DB (마을 공유)
+     - 무료 Spark 요금제 · Realtime Database (asia-southeast1)
+     - village/ 아래 stats · board · letters · presence 만 쓴다
+     - 연결이 안 되면 이 브라우저에만(localStorage) 조용히 대신한다
+     ══════════════════════════════════════════════════════════ */
+  const FIREBASE_CONFIG = {
+    apiKey: "AIzaSyABEuxE_ZobSrjwtlqFB0VMjLlp6jq0GGY",
+    authDomain: "taegoo-village.firebaseapp.com",
+    databaseURL: "https://taegoo-village-default-rtdb.asia-southeast1.firebasedatabase.app",
+    projectId: "taegoo-village",
+    storageBucket: "taegoo-village.firebasestorage.app",
+    messagingSenderId: "408998507312",
+    appId: "1:408998507312:web:195fe53332641c00384ef5"
+  };
+
+  const Cloud = {
+    ready: false,          // SDK 를 잡았는가
+    online: false,         // 서버와 실제로 연결됐는가
+    db: null,
+    sessionId: null,
+    presRef: null,
+    board: [],             // 서버 기준 게시판
+    letters: [],           // 서버 기준 편지
+    stats: { hearts: 0, abara: 0 },
+    others: {},            // 다른 접속자: sessionId -> { x, y, face, walking, nick, seen }
+    onBoard: null, onLetters: null, onStats: null, onPresenceChange: null,
+
+    start: function () {
+      if (this.ready) return true;
+      const self = this;
+      try {
+        if (typeof firebase === "undefined" || !firebase || !firebase.initializeApp) return false;
+        if (!firebase.apps || !firebase.apps.length) firebase.initializeApp(FIREBASE_CONFIG);
+        const db = firebase.database();
+        this.db = db;
+        this.sessionId = "u" + Date.now().toString(36) + Math.random().toString(36).slice(2, 7);
+        this.ready = true;
+
+        // 연결 상태
+        db.ref(".info/connected").on("value", function (snap) {
+          const ok = snap.val() === true;
+          const was = self.online;
+          self.online = ok;
+          if (ok && !was) self.armDisconnect();
+          if (self.onPresenceChange) self.onPresenceChange();
+        });
+
+        // 마을 게시판
+        db.ref("village/board").on("value", function (snap) {
+          self.board = self._posts(snap.val());
+          if (self.onBoard) self.onBoard();
+        });
+
+        // 빨간 우체통 편지
+        db.ref("village/letters").on("value", function (snap) {
+          self.letters = self._letters(snap.val());
+          if (self.onLetters) self.onLetters();
+        });
+
+        // 누적 하트·아바라
+        db.ref("village/stats").on("value", function (snap) {
+          const v = snap.val() || {};
+          self.stats.hearts = Math.max(0, Number(v.hearts) || 0);
+          self.stats.abara = Math.max(0, Number(v.abara) || 0);
+          if (self.onStats) self.onStats();
+        });
+
+        // 지금 접속한 주민들 (창을 닫으면 서버에서 지워진다)
+        const pres = db.ref("village/presence");
+        pres.on("child_added", function (s) { self._touch(s.key, s.val()); });
+        pres.on("child_changed", function (s) { self._touch(s.key, s.val()); });
+        pres.on("child_removed", function (s) {
+          delete self.others[s.key];
+          if (self.onPresenceChange) self.onPresenceChange();
+        });
+        return true;
+      } catch (e) {
+        this.ready = false;
+        this.online = false;
+        return false;
+      }
+    },
+
+    /* ── 접속자 ─────────────────────────────────────────── */
+    _touch: function (key, val) {
+      if (!key || key === this.sessionId) return;
+      if (!val || typeof val !== "object") return;
+      const x = Number(val.x), y = Number(val.y);
+      if (!isFinite(x) || !isFinite(y)) return;
+      const o = this.others[key] || { anim: 0 };
+      o.x = x;
+      o.y = y;
+      if (o.dx == null) { o.dx = x; o.dy = y; }
+      o.face = val.face === -1 ? -1 : 1;
+      o.walking = !!val.walking;
+      o.nick = (typeof val.nick === "string" && val.nick.trim()) ? val.nick.trim().slice(0, 14) : "엄공";
+      o.seen = Date.now();
+      const look = remoteLook(key);
+      o.top = look.top; o.skirt = look.skirt; o.hair = look.hair;
+      o.style = look.style; o.accent = look.accent;
+      this.others[key] = o;
+      if (this.onPresenceChange) this.onPresenceChange();
+    },
+    armDisconnect: function () {
+      if (!this.ready || !this.db) return;
+      try {
+        const ref = this.db.ref("village/presence/" + this.sessionId);
+        this.presRef = ref;
+        ref.onDisconnect().remove();   // 창을 닫으면 자동으로 사라짐
+      } catch (e) {}
+    },
+    publishPresence: function (p) {
+      if (!this.ready || !this.online || !p) return;
+      try {
+        if (!this.presRef) this.armDisconnect();
+        this.presRef.set({
+          x: p.x, y: p.y, face: p.face, walking: p.walking, nick: p.nick, ts: Date.now()
+        });
+      } catch (e) {}
+    },
+
+    /* ── 게시판 ─────────────────────────────────────────── */
+    _posts: function (val) {
+      if (!val || typeof val !== "object") return [];
+      const rows = [];
+      Object.keys(val).forEach(function (k) {
+        const p = val[k];
+        if (!p || typeof p !== "object") return;
+        if (typeof p.text !== "string" || !p.text) return;
+        const cobj = (p.comments && typeof p.comments === "object") ? p.comments : {};
+        const comments = Object.keys(cobj).map(function (ck) {
+          const c = cobj[ck] || {};
+          return {
+            id: c.id || ck, nick: c.nick || "", text: c.text || "",
+            ts: Number(c.ts) || null, pw: c.pw || null, parent: c.parent || null
+          };
+        }).filter(function (c) { return !!c.text; });
+        comments.sort(function (a, b) { return (a.ts || 0) - (b.ts || 0); });
+        rows.push({
+          id: p.id || k, nick: p.nick || "", text: p.text,
+          ts: Number(p.ts) || null, pw: p.pw || null, comments: comments
+        });
+      });
+      rows.sort(function (a, b) { return (b.ts || 0) - (a.ts || 0); });
+      return rows;
+    },
+    addPost: function (post) {
+      return this.db.ref("village/board/" + post.id).set({
+        id: post.id, nick: post.nick, text: post.text, ts: post.ts, pw: post.pw || null
+      });
+    },
+    removePost: function (id) {
+      return this.db.ref("village/board/" + id).remove();
+    },
+    addComment: function (postId, c) {
+      return this.db.ref("village/board/" + postId + "/comments/" + c.id).set({
+        id: c.id, nick: c.nick, text: c.text, ts: c.ts, pw: c.pw || null, parent: c.parent || null
+      });
+    },
+    removeComment: function (postId, commentId) {
+      const post = (this.board || []).filter(function (p) { return p.id === postId; })[0];
+      const kids = post ? post.comments.filter(function (c) { return c.parent === commentId; }) : [];
+      const updates = {};
+      updates["village/board/" + postId + "/comments/" + commentId] = null;
+      kids.forEach(function (k) {
+        updates["village/board/" + postId + "/comments/" + k.id] = null;
+      });
+      return this.db.ref().update(updates);
+    },
+
+    /* ── 편지 ───────────────────────────────────────────── */
+    _letters: function (val) {
+      if (!val || typeof val !== "object") return [];
+      const rows = [];
+      Object.keys(val).forEach(function (k) {
+        const l = val[k];
+        if (!l || typeof l !== "object") return;
+        if (typeof l.text !== "string" || !l.text) return;
+        rows.push({
+          id: l.id || k, nick: l.nick || "", text: l.text,
+          ts: Number(l.ts) || null, pw: l.pw || null
+        });
+      });
+      rows.sort(function (a, b) { return (b.ts || 0) - (a.ts || 0); });
+      return rows;
+    },
+    addLetter: function (l) {
+      return this.db.ref("village/letters/" + l.id).set({
+        id: l.id, nick: l.nick, text: l.text, ts: l.ts, pw: l.pw || null
+      });
+    },
+    removeLetter: function (id) {
+      return this.db.ref("village/letters/" + id).remove();
+    },
+
+    /* ── 누적 카운트: 동시에 눌러도 하나도 안 빠지게 transaction ── */
+    bump: function (kind) {
+      const self = this;
+      return new Promise(function (resolve, reject) {
+        if (!self.ready || !self.online) { reject(new Error("offline")); return; }
+        self.db.ref("village/stats/" + kind).transaction(function (cur) {
+          return (Number(cur) || 0) + 1;
+        }, function (err, committed, snap) {
+          if (err || !committed) { reject(err || new Error("not committed")); return; }
+          resolve(Number(snap && snap.val()) || 0);
+        }, false);
+      });
+    }
+  };
 
   function rr(g, x, y, w, h, r) {
     const rad = Math.min(r, Math.abs(w) / 2, Math.abs(h) / 2);
@@ -4333,6 +4547,119 @@
     g.restore();
   }
 
+  /* ══════════════════════════════════════════════════════════
+     ☁️ 실시간 동시 접속 주민 (다른 창에서 접속한 엄공들)
+     ══════════════════════════════════════════════════════════ */
+  const REMOTE_STALE_MS = 30000;   // 30초 넘게 소식이 없으면 유령 접속자로 본다
+  let onlineShown = -1;
+  let presAt = 0, presSig = "";
+
+  function remoteLook(key) {
+    const tops = ["#B9E2FF", "#FFD9A8", "#C9F0C1", "#E5D0FF", "#FFE1EC", "#BFE9E2"];
+    const skirts = ["#7FB3E8", "#F0A868", "#8FCB7C", "#B79CE8", "#F494B6", "#6FC7BC"];
+    const hairs = ["#3A2A24", "#2E2A36", "#5A3A22", "#2B2430"];
+    const styles = ["bob", "long", "twin", "pony"];
+    let h = 0;
+    const s = String(key || "");
+    for (let i = 0; i < s.length; i++) h = (h * 31 + s.charCodeAt(i)) & 0xffff;
+    return {
+      top: tops[h % tops.length],
+      skirt: skirts[h % skirts.length],
+      hair: hairs[(h >> 3) % hairs.length],
+      style: styles[(h >> 6) % styles.length],
+      accent: "#FFF3B0"
+    };
+  }
+
+  function remoteList() {
+    const now = Date.now();
+    const out = [];
+    const all = Cloud.others || {};
+    Object.keys(all).forEach(function (k) {
+      const r = all[k];
+      if (!r) return;
+      if (now - (r.seen || 0) > REMOTE_STALE_MS) return;
+      out.push(r);
+    });
+    return out;
+  }
+
+  function paintOnline(n) {
+    const count = (n == null) ? (remoteList().length + 1) : n;
+    if (onlineShown === count) return;
+    onlineShown = count;
+    const el = $("cntOnline");
+    if (el) el.textContent = String(count);
+    const chip = $("chipOnline");
+    if (chip) {
+      chip.title = "지금 마을에 " + count + "명이 함께 있어요";
+      chip.setAttribute("aria-label", chip.title);
+    }
+  }
+
+  function updateRemotes(dt) {
+    const list = remoteList();
+    const k = Math.min(1, dt * 9);
+    list.forEach(function (r) {
+      if (r.dx == null) { r.dx = r.x; r.dy = r.y; }
+      r.dx = lerp(r.dx, r.x, k);
+      r.dy = lerp(r.dy, r.y, k);
+      r.anim = (r.anim || 0) + dt * (r.walking ? 12 : 2.4);
+    });
+    paintOnline(list.length + 1);
+  }
+
+  function drawRemote(t, r) {
+    const g = ctx;
+    const x = (r.dx == null ? r.x : r.dx);
+    const y = (r.dy == null ? r.y : r.dy);
+    const walk = r.walking ? Math.sin(r.anim || 0) : 0;
+    const bob = r.walking ? Math.abs(Math.sin(r.anim || 0)) * 2 : Math.sin(t * 1.6 + x * 0.01) * 0.9;
+    shadow(g, x, y, 14, 5, 0.24);
+    g.save();
+    g.translate(x, y - bob);
+    g.scale(r.face === -1 ? -1 : 1, 1);
+    girlBody(g, {
+      walk: walk, top: r.top || "#B9E2FF", skirt: r.skirt || "#7FB3E8",
+      shoe: "#5A3E52", accent: r.accent || "#FFF3B0"
+    });
+    girlHair(g, r.style || "bob", r.hair || "#3A2A24");
+    girlFace(g, false);
+    g.restore();
+    const name = (r.nick || "엄공").slice(0, 14);
+    pill(g, "👋 " + name, x, y - 96, {
+      font: 'bold 11px Galmuri11, Pretendard, sans-serif',
+      bg: "#EAF3FF", h: 18, padX: 7
+    });
+  }
+
+  function presenceNick() {
+    try {
+      const n = window.localStorage.getItem("taegu-village.nickname");
+      if (n && n.trim()) return n.trim().slice(0, 14);
+    } catch (e) {}
+    return "엄공";
+  }
+
+  /* 내 위치를 서버에 알린다.
+     움직이는 동안에는 120ms 간격으로만(트래픽 절약), 가만히 있어도 10초에 한 번 */
+  function presenceTick() {
+    if (!Cloud.ready || !Cloud.online) return;
+    const now = Date.now();
+    const nick = presenceNick();
+    const sig = Math.round(player.x) + "," + Math.round(player.y) + "," +
+      (player.face > 0 ? 1 : -1) + "," + (player.walking ? 1 : 0) + "," + nick;
+    const moved = sig !== presSig;
+    if (!moved && now - presAt < 10000) return;
+    if (moved && now - presAt < 125) return;
+    presSig = sig;
+    presAt = now;
+    Cloud.publishPresence({
+      x: Math.round(player.x), y: Math.round(player.y),
+      face: player.face > 0 ? 1 : -1, walking: !!player.walking, nick: nick
+    });
+  }
+
   /* ── 흰 강아지 ── */
   function drawDog(t) {
     const g = ctx;
@@ -4898,6 +5225,8 @@
       residents.forEach(function (r) { moveResident(dt, r); });
       moveDog(dt);
     }
+    presenceTick();
+    updateRemotes(dt);
     updateFx(dt);
 
     // 카메라 추적
@@ -4940,6 +5269,9 @@
       list.push({ y: r.y, d: function (t) { drawResident(t, r); } });
     });
     list.push({ y: dog.y, d: drawDog });
+    remoteList().forEach(function (r) {
+      list.push({ y: (r.dy == null ? r.y : r.dy), d: function (t) { drawRemote(t, r); } });
+    });
     list.sort(function (a, b) { return a.y - b.y; });
     for (let i = 0; i < list.length; i++) list[i].d(t);
 
@@ -5391,18 +5723,34 @@
   paintCounts();
 
   function doHeart() {
-    hearts += 1;
-    writeInt("taegu-village.hearts", hearts);
-    paintCounts();
-    bumpChip(chipHeart);
-    // 내 쪽에서 이장님 쪽으로 하트가 날아간다
-    for (let i = 0; i < 6; i++) flyHeart(i * 0.08);
-    mayor.face = player.x < mayor.x ? -1 : 1;
-    setTimeout(function () {
-      const line = HEART_LINES[(Math.random() * HEART_LINES.length) | 0];
-      mayor.bubble = { text: line, t: 3.2 };
-    }, 640);
-    toast("💖 하트 " + hearts + "개째 보냈어요!");
+    const after = function () {
+      paintCounts();
+      bumpChip(chipHeart);
+      // 내 쪽에서 이장님 쪽으로 하트가 날아간다
+      for (let i = 0; i < 6; i++) flyHeart(i * 0.08);
+      mayor.face = player.x < mayor.x ? -1 : 1;
+      setTimeout(function () {
+        const line = HEART_LINES[(Math.random() * HEART_LINES.length) | 0];
+        mayor.bubble = { text: line, t: 3.2 };
+      }, 640);
+      toast("💖 하트 " + hearts + "개째 보냈어요!");
+    };
+    if (Cloud.ready && Cloud.online) {
+      // 마을 전체 누적에 하나 더한다 (동시에 눌러도 빠지지 않게)
+      Cloud.bump("hearts").then(function (total) {
+        hearts = total;
+        writeInt("taegu-village.hearts", hearts);
+        after();
+      }).catch(function () {
+        hearts += 1;
+        writeInt("taegu-village.hearts", hearts);
+        after();
+      });
+    } else {
+      hearts += 1;
+      writeInt("taegu-village.hearts", hearts);
+      after();
+    }
   }
 
   /* 그 목소리가 붙은 인사 멘트를 찾아 그 멘트 그대로 튼다 (사진·멘트도 그 멘트로 맞춰 둔다).
@@ -5431,13 +5779,27 @@
       toast("🧋 오늘 조공은 " + MAX_ABARA_PER_DAY + "잔까지예요 · 내일 또 드릴 수 있어요!");
       return;
     }
-    abara += 1;
     abaraToday += 1;
-    writeInt("taegu-village.abara", abara);
     writeInt(ABARA_DAY_COUNT_KEY, abaraToday);
     try { window.localStorage.setItem(ABARA_DAY_KEY, todayStamp()); } catch (e) {}
-    paintCounts();
-    bumpChip(chipAbara);
+    if (Cloud.ready && Cloud.online) {
+      Cloud.bump("abara").then(function (total) {
+        abara = total;
+        writeInt("taegu-village.abara", abara);
+        paintCounts();
+        bumpChip(chipAbara);
+      }).catch(function () {
+        abara += 1;
+        writeInt("taegu-village.abara", abara);
+        paintCounts();
+        bumpChip(chipAbara);
+      });
+    } else {
+      abara += 1;
+      writeInt("taegu-village.abara", abara);
+      paintCounts();
+      bumpChip(chipAbara);
+    }
     flyCup(player.x, player.y - 70, mayor.x, mayor.y - 34);
     mayor.face = player.x < mayor.x ? -1 : 1;
     /* 조공하면 이장님 목소리로 "바닐라라테 좋아합니다"가 바로 나온다.
@@ -6484,7 +6846,7 @@
     }
   ];
 
-  const BoardStore = {
+  const LocalBoard = {
     indexKey: "taegu-village.board",
     postPrefix: "taegu-village.board.post.",
     _readIndex: function () {
@@ -6524,8 +6886,8 @@
       if (!index) {
         index = SEED.map(function (s) { return s.id; });
         SEED.forEach(function (s) {
-          if (!window.localStorage.getItem(BoardStore.postPrefix + s.id)) {
-            BoardStore._writePost(JSON.parse(JSON.stringify(s)));
+          if (!window.localStorage.getItem(LocalBoard.postPrefix + s.id)) {
+            LocalBoard._writePost(JSON.parse(JSON.stringify(s)));
           }
         });
         this._writeIndex(index);
@@ -6534,12 +6896,12 @@
     },
     list: function () {
       return new Promise(function (resolve) {
-        const index = BoardStore._readIndex();
+        const index = LocalBoard._readIndex();
         if (!index) {
           resolve(SEED.map(function (s) { return JSON.parse(JSON.stringify(s)); }));
           return;
         }
-        const rows = index.map(function (id) { return BoardStore._readPost(id); })
+        const rows = index.map(function (id) { return LocalBoard._readPost(id); })
           .filter(function (p) { return p && p.text; });
         resolve(rows);
       });
@@ -6547,10 +6909,10 @@
     add: function (post) {
       return new Promise(function (resolve, reject) {
         try {
-          const index = BoardStore._ensureIndex();
+          const index = LocalBoard._ensureIndex();
           if (!Array.isArray(post.comments)) post.comments = [];
-          BoardStore._writePost(post);
-          BoardStore._writeIndex([post.id].concat(index));
+          LocalBoard._writePost(post);
+          LocalBoard._writeIndex([post.id].concat(index));
           resolve(post);
         } catch (e) { reject(e); }
       });
@@ -6558,9 +6920,9 @@
     remove: function (id) {
       return new Promise(function (resolve, reject) {
         try {
-          const index = BoardStore._ensureIndex();
-          BoardStore._writeIndex(index.filter(function (x) { return x !== id; }));
-          window.localStorage.removeItem(BoardStore.postPrefix + id);
+          const index = LocalBoard._ensureIndex();
+          LocalBoard._writeIndex(index.filter(function (x) { return x !== id; }));
+          window.localStorage.removeItem(LocalBoard.postPrefix + id);
           resolve();
         } catch (e) { reject(e); }
       });
@@ -6568,13 +6930,13 @@
     addComment: function (postId, comment) {
       return new Promise(function (resolve, reject) {
         try {
-          BoardStore._ensureIndex();
-          const post = BoardStore._readPost(postId);
+          LocalBoard._ensureIndex();
+          const post = LocalBoard._readPost(postId);
           if (!post) { reject(new Error("no post")); return; }
           if (!Array.isArray(post.comments)) post.comments = [];
           if (!comment.parent) comment.parent = null;
           post.comments.push(comment);
-          BoardStore._writePost(post);
+          LocalBoard._writePost(post);
           resolve(comment);
         } catch (e) { reject(e); }
       });
@@ -6582,16 +6944,50 @@
     removeComment: function (postId, commentId) {
       return new Promise(function (resolve, reject) {
         try {
-          const post = BoardStore._readPost(postId);
+          const post = LocalBoard._readPost(postId);
           if (!post) { reject(new Error("no post")); return; }
           const all = Array.isArray(post.comments) ? post.comments : [];
           post.comments = all.filter(function (c) {
             return c.id !== commentId && c.parent !== commentId;
           });
-          BoardStore._writePost(post);
+          LocalBoard._writePost(post);
           resolve();
         } catch (e) { reject(e); }
       });
+    }
+  };
+
+  /* 실시간 DB 가 연결돼 있으면 마을 전체가 같은 게시판을 보고,
+     연결이 끊기면 이 브라우저 저장소로 조용히 대신한다 */
+  const BoardStore = {
+    list: function () {
+      if (useCloud()) return Promise.resolve(Cloud.board.slice());
+      return LocalBoard.list();
+    },
+    add: function (post) {
+      if (useCloud()) {
+        return Cloud.addPost(post).then(function () { return post; })
+          .catch(function () { return LocalBoard.add(post); });
+      }
+      return LocalBoard.add(post);
+    },
+    remove: function (id) {
+      if (useCloud()) return Cloud.removePost(id).catch(function () { return LocalBoard.remove(id); });
+      return LocalBoard.remove(id);
+    },
+    addComment: function (postId, comment) {
+      if (useCloud()) {
+        return Cloud.addComment(postId, comment)
+          .catch(function () { return LocalBoard.addComment(postId, comment); });
+      }
+      return LocalBoard.addComment(postId, comment);
+    },
+    removeComment: function (postId, commentId) {
+      if (useCloud()) {
+        return Cloud.removeComment(postId, commentId)
+          .catch(function () { return LocalBoard.removeComment(postId, commentId); });
+      }
+      return LocalBoard.removeComment(postId, commentId);
     }
   };
 
@@ -6678,7 +7074,7 @@
       return;
     }
     if (!item || !item.pw) {
-      toast("예시 글은 관리자(🔑)만 지울 수 있어요");
+      toast("비밀번호가 없는 글은 관리자(🔑)만 지울 수 있어요");
       return;
     }
     const parent = btn.parentNode;
@@ -6995,7 +7391,7 @@
     { id: "letter-seed-2", nick: "엄공 3호", text: "조명가게 덕분에 겨울이 따뜻했어요. 다음 작품도 기다릴게요!", ts: null, ago: "그제", pw: null }
   ];
 
-  const LetterStore = {
+  const LocalLetter = {
     indexKey: "taegu-village.letters",
     itemPrefix: "taegu-village.letter.",
     _readIndex: function () {
@@ -7030,8 +7426,8 @@
       if (!index) {
         index = LETTER_SEED.map(function (s) { return s.id; });
         LETTER_SEED.forEach(function (s) {
-          if (!window.localStorage.getItem(LetterStore.itemPrefix + s.id)) {
-            LetterStore._write(JSON.parse(JSON.stringify(s)));
+          if (!window.localStorage.getItem(LocalLetter.itemPrefix + s.id)) {
+            LocalLetter._write(JSON.parse(JSON.stringify(s)));
           }
         });
         this._writeIndex(index);
@@ -7040,21 +7436,21 @@
     },
     list: function () {
       return new Promise(function (resolve) {
-        const index = LetterStore._readIndex();
+        const index = LocalLetter._readIndex();
         if (!index) {
           resolve(LETTER_SEED.map(function (s) { return JSON.parse(JSON.stringify(s)); }));
           return;
         }
-        resolve(index.map(function (id) { return LetterStore._read(id); })
+        resolve(index.map(function (id) { return LocalLetter._read(id); })
           .filter(function (l) { return l && l.text; }));
       });
     },
     add: function (letter) {
       return new Promise(function (resolve, reject) {
         try {
-          const index = LetterStore._ensureIndex();
-          LetterStore._write(letter);
-          LetterStore._writeIndex([letter.id].concat(index));
+          const index = LocalLetter._ensureIndex();
+          LocalLetter._write(letter);
+          LocalLetter._writeIndex([letter.id].concat(index));
           resolve(letter);
         } catch (e) { reject(e); }
       });
@@ -7062,12 +7458,31 @@
     remove: function (id) {
       return new Promise(function (resolve, reject) {
         try {
-          const index = LetterStore._ensureIndex();
-          LetterStore._writeIndex(index.filter(function (x) { return x !== id; }));
-          window.localStorage.removeItem(LetterStore.itemPrefix + id);
+          const index = LocalLetter._ensureIndex();
+          LocalLetter._writeIndex(index.filter(function (x) { return x !== id; }));
+          window.localStorage.removeItem(LocalLetter.itemPrefix + id);
           resolve();
         } catch (e) { reject(e); }
       });
+    }
+  };
+
+  /* 편지도 같은 방식: 실시간 우선, 끊기면 이 브라우저 저장소 */
+  const LetterStore = {
+    list: function () {
+      if (useCloud()) return Promise.resolve(Cloud.letters.slice());
+      return LocalLetter.list();
+    },
+    add: function (letter) {
+      if (useCloud()) {
+        return Cloud.addLetter(letter).then(function () { return letter; })
+          .catch(function () { return LocalLetter.add(letter); });
+      }
+      return LocalLetter.add(letter);
+    },
+    remove: function (id) {
+      if (useCloud()) return Cloud.removeLetter(id).catch(function () { return LocalLetter.remove(id); });
+      return LocalLetter.remove(id);
     }
   };
 
@@ -7471,8 +7886,76 @@
     vendingState: function () { return vnState; },
     vendingIndex: function () { return vnIndex; },
     board: BoardStore,
+    cloud: Cloud,
+    isOnline: function () { return useCloud(); },
+    others: function () {
+      const out = [];
+      Object.keys(Cloud.others).forEach(function (k) {
+        const r = Cloud.others[k];
+        out.push({ id: k, x: r.x, y: r.y, nick: r.nick, seen: r.seen });
+      });
+      return out;
+    },
     counts: function () { return { hearts: hearts, abara: abara }; }
   };
+
+
+  /* ══════════════════════════════════════════════════════════
+     15. 실시간 공유 시작 (Firebase · 마을 전체가 같은 데이터)
+     ══════════════════════════════════════════════════════════ */
+  function useCloud() {
+    return !!(Cloud.ready && Cloud.online);
+  }
+
+  Cloud.onBoard = function () { if (useCloud()) renderPosts(Cloud.board); };
+  Cloud.onLetters = function () { if (useCloud()) renderLetters(Cloud.letters); };
+  Cloud.onStats = function () {
+    if (!useCloud()) return;
+    hearts = Cloud.stats.hearts;
+    abara = Cloud.stats.abara;
+    paintCounts();
+  };
+  Cloud.onPresenceChange = function () { paintOnline(); };
+
+  /* 이 브라우저에 쌓여 있던 하트·아바라를 처음 한 번만 마을 전체에 합친다 */
+  let statsMerged = false;
+  function mergeLocalStatsOnce() {
+    if (statsMerged || !useCloud()) return;
+    statsMerged = true;
+    let already = false;
+    try { already = window.localStorage.getItem("taegu-village.statsMerged") === "1"; } catch (e) {}
+    if (already) return;
+    const lh = readInt("taegu-village.hearts");
+    const la = readInt("taegu-village.abara");
+    if (!lh && !la) {
+      try { window.localStorage.setItem("taegu-village.statsMerged", "1"); } catch (e) {}
+      return;
+    }
+    Cloud.db.ref("village/stats").transaction(function (cur) {
+      const v = cur || {};
+      return {
+        hearts: (Number(v.hearts) || 0) + lh,
+        abara: (Number(v.abara) || 0) + la
+      };
+    }, function (err, committed) {
+      if (!err && committed) {
+        try { window.localStorage.setItem("taegu-village.statsMerged", "1"); } catch (e) {}
+      }
+    });
+  }
+
+  if (Cloud.start()) {
+    Cloud.db.ref(".info/connected").on("value", function () { mergeLocalStatsOnce(); });
+    window.__cloudStarted = true;
+    // 첫 데이터가 도착하면 한 번 그려 둔다 (모달을 열기 전에도 준비)
+    setTimeout(function () {
+      if (!useCloud()) return;
+      renderPosts(Cloud.board);
+      renderLetters(Cloud.letters);
+      paintOnline();
+    }, 1200);
+    paintOnline();
+  }
 
   boot();
 })();
