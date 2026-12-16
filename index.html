@@ -2010,6 +2010,13 @@
         });
       } catch (e) {}
     },
+    /* 한참 소식이 없는 유령 접속자를 서버에서도 지운다 */
+    dropPresence: function (key) {
+      if (!key) return;
+      delete this.others[key];
+      if (!this.ready) return;
+      try { this.db.ref("village/presence/" + key).remove(); } catch (e) {}
+    },
 
     /* ── 게시판 ─────────────────────────────────────────── */
     _posts: function (val) {
@@ -4613,6 +4620,21 @@
       r.anim = (r.anim || 0) + dt * (r.walking ? 12 : 2.4);
     });
     paintOnline(list.length + 1);
+    sweepPresence();
+  }
+
+  /* 60초 넘게 조용한 접속자 기록은 서버에서도 정리한다 (가끔만) */
+  let lastSweep = 0;
+  function sweepPresence() {
+    if (!Cloud.ready || !Cloud.online) return;
+    const now = Date.now();
+    if (now - lastSweep < 45000) return;
+    lastSweep = now;
+    const all = Cloud.others || {};
+    Object.keys(all).forEach(function (k) {
+      const r = all[k];
+      if (r && now - (r.seen || 0) > 60000) Cloud.dropPresence(k);
+    });
   }
 
   function drawRemote(t, r) {
