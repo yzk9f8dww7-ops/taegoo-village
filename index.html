@@ -118,6 +118,10 @@
   .chip b{font-weight:400}
   .chip .sub{font-style:normal;font-size:10.5px;line-height:1;opacity:.6;letter-spacing:-.02em}
   .chip.off{opacity:.62}
+  /* 좁은 폰 화면에서는 칩의 ‘5/5’를 잠시 숨겨 상단 줄이 넘치지 않게 한다 (한도 안내는 조공 버튼·토스트에도 나온다) */
+  @media (max-width: 380px){
+    .chip .sub{display:none}
+  }
   .chip.bump{animation:chipBump .38s cubic-bezier(.2,1.6,.4,1)}
   @keyframes chipBump{
     0%{transform:scale(1)}
