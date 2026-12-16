@@ -1927,7 +1927,13 @@
           const ok = snap.val() === true;
           const was = self.online;
           self.online = ok;
-          if (ok && !was) self.armDisconnect();
+          if (ok && !was) {
+            self.armDisconnect();
+            // 다시 연결되면 화면을 서버 기준으로 다시 그린다
+            if (self.onBoard) self.onBoard();
+            if (self.onLetters) self.onLetters();
+            if (self.onStats) self.onStats();
+          }
           if (self.onPresenceChange) self.onPresenceChange();
         });
 
