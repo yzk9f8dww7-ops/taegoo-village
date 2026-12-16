@@ -3722,43 +3722,29 @@
     const art = p.img ? theaterImg(p.img) : null;
     const useArt = !!(art && art.complete && art.naturalWidth);
     if (useSaved || useArt) {
+      // 사진 포스터 — 사진을 그대로 보여 주고, 아래에 작은 이름표만 단다
       drawCover(g, useSaved ? savedPic : art, x, y, w, h);
-      if (!useSaved) {
-        // 기본 포스터 사진 — 사진은 살리고 아래쪽에만 어둠을 깔아 글씨를 읽게 한다
-        g.fillStyle = "rgba(8,12,20,.18)";
-        g.fillRect(x, y, w, h);
-        const pf = g.createLinearGradient(0, y + h * 0.38, 0, y + h);
-        pf.addColorStop(0, "rgba(0,0,0,0)");
-        pf.addColorStop(0.55, "rgba(0,0,0,.42)");
-        pf.addColorStop(1, "rgba(0,0,0,.8)");
-        g.fillStyle = pf;
-        g.fillRect(x, y + h * 0.38, w, h * 0.62);
-      } else {
-        g.fillStyle = "rgba(8,12,20,.18)";
-        g.fillRect(x, y, w, h);
-      }
-      if (useSaved) {
-        // 직접 올린 포스터는 그림을 그대로 보여 주고, 아래에 작은 이름표만 단다
-        const barH = 15 * u;
-        const fade = g.createLinearGradient(0, y + h - barH * 2.2, 0, y + h);
-        fade.addColorStop(0, "rgba(0,0,0,0)");
-        fade.addColorStop(1, "rgba(0,0,0,.66)");
-        g.fillStyle = fade;
-        g.fillRect(x, y + h - barH * 2.2, w, barH * 2.2);
-        let cfs = 6 * u;
-        const ctext = p.title + " · " + p.year;
+      g.fillStyle = "rgba(8,12,20,.18)";
+      g.fillRect(x, y, w, h);
+      const barH = 15 * u;
+      const fade = g.createLinearGradient(0, y + h - barH * 2.2, 0, y + h);
+      fade.addColorStop(0, "rgba(0,0,0,0)");
+      fade.addColorStop(1, "rgba(0,0,0,.66)");
+      g.fillStyle = fade;
+      g.fillRect(x, y + h - barH * 2.2, w, barH * 2.2);
+      let cfs = 6 * u;
+      const ctext = p.title + " · " + p.year;
+      g.font = '600 ' + cfs + 'px Galmuri11, "Courier New", monospace';
+      g.textAlign = "center";
+      g.textBaseline = "middle";
+      while (cfs > 3.4 * u && g.measureText(ctext).width > w * 0.9) {
+        cfs -= 0.3 * u;
         g.font = '600 ' + cfs + 'px Galmuri11, "Courier New", monospace';
-        g.textAlign = "center";
-        g.textBaseline = "middle";
-        while (cfs > 3.4 * u && g.measureText(ctext).width > w * 0.9) {
-          cfs -= 0.3 * u;
-          g.font = '600 ' + cfs + 'px Galmuri11, "Courier New", monospace';
-        }
-        g.fillStyle = "#FFF7E4";
-        g.fillText(ctext, x + w / 2, y + h - barH * 0.62);
-        g.restore();
-        return;
       }
+      g.fillStyle = "#FFF7E4";
+      g.fillText(ctext, x + w / 2, y + h - barH * 0.62);
+      g.restore();
+      return;
     } else {
 
     // 빛무리
@@ -6341,7 +6327,7 @@
     g.textAlign = "left";
     g.fillStyle = "#16263A";
     g.font = '600 24px Galmuri11, "Courier New", monospace';
-    g.fillText("엄태구 마을 · EOM TAEGU VILLAGE", 52, 56);
+    g.fillText("엄태구 마을 · UM TAEGOO VILLAGE", 52, 56);
     g.font = '400 46px Jua, Pretendard, sans-serif';
     g.fillText("입주민증", 48, 108);
     g.textAlign = "right";
@@ -6361,7 +6347,14 @@
     g.clip();
     const faceImg = images.__face;
     if (idUsePhoto && photoSafe === true && faceImg && faceImg.complete && faceImg.naturalWidth) {
-      drawCover(g, faceImg, px - pr, py - pr, pr * 2, pr * 2);
+      // 얼굴이 잘리지 않게 사진 전체를 동그라미 안에 넣고 가운데 정렬 (남는 여백은 흰색)
+      g.fillStyle = "#FFFFFF";
+      g.fillRect(px - pr, py - pr, pr * 2, pr * 2);
+      const iw0 = faceImg.naturalWidth, ih0 = faceImg.naturalHeight;
+      const box = pr * 1.8;                 // 동그라미 지름의 90%까지만
+      const k0 = Math.min(box / iw0, box / ih0);
+      const dw = iw0 * k0, dh = ih0 * k0;
+      g.drawImage(faceImg, px - dw / 2, py - dh / 2, dw, dh);
     } else {
       // 사진을 못 쓸 때는 귀여운 엄공 얼굴로 대신
       g.fillStyle = "#FFE3EE";
