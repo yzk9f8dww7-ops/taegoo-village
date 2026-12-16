@@ -136,39 +136,10 @@
     100%{transform:scale(1)}
   }
 
-  .hint{
-    flex:1 1 auto;
-    min-width:0;
-    font-family:Galmuri11, "Courier New", monospace;
-    font-size:11.5px;
-    line-height:1.35;
-    color:#F4FBFF;
-    background:rgba(16,32,48,.82);
-    border:2px solid rgba(255,255,255,.5);
-    border-radius:12px;
-    padding:6px 10px;
-    text-align:center;
-    letter-spacing:-.01em;
-    backdrop-filter:blur(4px);
-    display:flex;
-    align-items:center;
-    justify-content:center;
-    gap:6px;
-    white-space:nowrap;
-    overflow:hidden;
-  }
-  .hint #hintText{overflow:hidden;text-overflow:ellipsis}
-  .hint .dot{
-    width:7px;height:7px;border-radius:50%;
-    background:var(--yellow);
-    box-shadow:0 0 8px var(--yellow);
-    flex:0 0 auto;
-  }
-  .hint.near{background:rgba(214,58,76,.9);border-color:#FFE3C9}
-
   .quick{
     display:flex;
     gap:6px;
+    margin-left:auto;
     pointer-events:auto;
     flex:0 0 auto;
   }
@@ -189,7 +160,6 @@
   @media (max-width:560px){
     .quick .qbtn span{display:none}
     .qbtn{padding:5px 9px}
-    .hint{font-size:11px;padding:5px 8px}
   }
 
   /* ── 조이스틱 ───────────────────────────── */
@@ -848,7 +818,6 @@
   body.night .badge,
   body.night .chip,
   body.night .qbtn{background:#E7EDFF}
-  body.night .hint{background:rgba(8,16,30,.9);border-color:rgba(180,210,255,.45)}
   body.night .tip{background:rgba(238,244,255,.95);color:#1A2334}
 
   /* ── 태구극장 모달 ──────────────────────── */
@@ -1641,7 +1610,6 @@
     </div>
   </div>
   <div class="hud-row">
-    <div class="hint" id="hint" aria-live="polite"><span class="dot"></span><span id="hintText">이장님을 찾아가 보세요</span></div>
     <div class="quick">
       <button type="button" class="qbtn" id="qId" aria-label="입주민증">🪪<span> 입주민증</span></button>
       <button type="button" class="qbtn" id="qBoard" aria-label="마을 게시판">📝<span> 게시판</span></button>
@@ -3435,19 +3403,6 @@
     g.beginPath(); g.arc(x, y - 95, 4, 0, TAU); g.fill();
   });
 
-  /* 장소 이름 (힌트 문구용) */
-  const PLACES = [
-    { name: "아바라 카페 앞", x: CAFE.x, y: CAFE.y + 40 },
-    { name: "전광판 앞", x: BILL.x, y: BILL.y + 40 },
-    { name: "마을 게시판 앞", x: BOARD.x, y: BOARD.y },
-    { name: "태구극장 앞", x: THEATER.x, y: THEATER.y + 52 },
-    { name: "오늘의 추천작 자판기 앞", x: VENDING.x, y: VENDING.y },
-    { name: "빨간 우체통 앞", x: MAILBOX.x, y: MAILBOX.y + 30 },
-    { name: "분수대 앞", x: FOUNTAIN.x, y: FOUNTAIN.y + 90 },
-    { name: "마을 광장", x: 860, y: 690 },
-    { name: "연못가", x: 1400, y: 950 }
-  ];
-
   /* 지금이 밤인지 (18:00 ~ 05:59) */
   function isNightHour() {
     const h = new Date().getHours();
@@ -5163,8 +5118,6 @@
   /* ══════════════════════════════════════════════════════════
      11. HUD · 액션 버튼
      ══════════════════════════════════════════════════════════ */
-  const hintEl = $("hint");
-  const hintText = $("hintText");
   const actionsEl = $("actions");
   const toastEl = $("toast");
   const chipHeart = $("chipHeart");
@@ -5232,37 +5185,6 @@
       void el.offsetWidth;
       el.classList.add("hot");
     });
-  }
-
-  const DIR8 = ["동", "남동", "남", "남서", "서", "북서", "북", "북동"];
-  function placeName(x, y) {
-    let best = "마을 어딘가", bestD = 260;
-    PLACES.forEach(function (p) {
-      const d = Math.hypot(p.x - x, p.y - y);
-      if (d < bestD) { bestD = d; best = p.name; }
-    });
-    return best;
-  }
-
-  let lastHint = "";
-  function syncHint() {
-    const d = distToMayor();
-    let text, near = false;
-    if (d < zones.mayor.r) {
-      text = "바로 앞! 인사해 보세요";
-      near = true;
-    } else {
-      const ang = Math.atan2(mayor.y - player.y, mayor.x - player.x);
-      let idx = Math.round(ang / (Math.PI / 4));
-      if (idx < 0) idx += 8;
-      const meters = Math.max(1, Math.round(d / 16));
-      text = DIR8[idx % 8] + "쪽 " + placeName(mayor.x, mayor.y) + " · " + meters + "m";
-    }
-    if (text !== lastHint) {
-      lastHint = text;
-      hintText.textContent = text;
-    }
-    hintEl.classList.toggle("near", near);
   }
 
   /* ══════════════════════════════════════════════════════════
@@ -7514,10 +7436,8 @@
     setInterval(function () {
       if (modalOpen()) return;
       syncActions();
-      syncHint();
     }, 200);
     syncActions();
-    syncHint();
   }
 
   window.addEventListener("resize", function () {
