@@ -3096,8 +3096,8 @@
     rr(g, dx - 8, y - 8, dw + 16, 8, 4); g.fill();
   });
 
-  /* ── 극장 앞 · 오늘의 추천작 자판기 ── */
-  const VENDING = { x: 1236, y: 692 };
+  /* ── 마을 광장 남서쪽 모서리 · 오늘의 추천작 자판기 ── */
+  const VENDING = { x: 550, y: 820 };
   block(VENDING.x, VENDING.y - 6, 24);
   addProp(VENDING.y, function (t) {
     const g = ctx;
@@ -3539,6 +3539,10 @@
       images[p.key] = im;
     });
     const face = new Image();
+    face.onload = function () {
+      // 얼굴 사진이 늦게 도착해도 입주민증이 그림 얼굴로 남지 않게 다시 그린다
+      if (!idModal.hidden) drawIdCard();
+    };
     face.src = "assets/mayor-face.jpg";
     images.__face = face;
   }
