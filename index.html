@@ -1744,10 +1744,10 @@
     </div>
     <form class="post-form" id="postForm" novalidate>
       <input id="nick" type="text" maxlength="12" autocomplete="off" placeholder="닉네임 (예: 엄공 3호)">
-      <textarea id="msg" rows="2" maxlength="200" placeholder="이장님께 한마디 (200자까지)"></textarea>
+      <textarea id="msg" rows="2" maxlength="200" placeholder="마을 소식을 공유 (200자까지)"></textarea>
       <span class="char-count" id="msgCount">0 / 200</span>
       <input id="postPw" class="pw-input" type="password" inputmode="numeric" maxlength="4" autocomplete="off" placeholder="삭제 비밀번호 4자리 (선택)">
-      <p class="form-warn" id="warn" hidden>닉네임과 한마디를 둘 다 적어 주세요.</p>
+      <p class="form-warn" id="warn" hidden>닉네임과 마을 소식을 둘 다 적어 주세요.</p>
       <button type="submit" class="submit">📌 글 남기기</button>
     </form>
     <ul class="posts" id="posts"></ul>
@@ -7005,7 +7005,7 @@
     const nick = nickInput.value.trim();
     const text = msgInput.value.trim();
     if (!nick || !text) {
-      warnEl.textContent = "닉네임과 한마디를 둘 다 적어 주세요.";
+      warnEl.textContent = "닉네임과 마을 소식을 둘 다 적어 주세요.";
       warnEl.hidden = false;
       (!nick ? nickInput : msgInput).focus();
       return;
