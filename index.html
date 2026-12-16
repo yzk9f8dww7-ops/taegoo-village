@@ -10,8 +10,8 @@
 <meta property="og:site_name" content="엄태구 마을">
 <meta property="og:title" content="우리 마을 이장님은 엄태구">
 <meta property="og:description" content="엄태구 이장님이 계신 우리 마을 · 아바라 조공하고, 전광판 구경하고, 편지도 남겨 보세요 🧋">
-<meta property="og:image" content="https://yzk9f8dww7-ops.github.io/taegu-village/assets/mayor-smile.jpg">
-<meta property="og:url" content="https://yzk9f8dww7-ops.github.io/taegu-village/">
+<meta property="og:image" content="https://yzk9f8dww7-ops.github.io/taegoo--village/assets/mayor-smile.jpg">
+<meta property="og:url" content="https://yzk9f8dww7-ops.github.io/taegoo--village/">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="apple-touch-icon" href="assets/mayor-face.jpg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -1861,7 +1861,19 @@
 <div class="modal" id="mailModal" hidden>
   <div class="sheet mail-sheet" role="dialog" aria-modal="true" aria-label="이장님께 편지쓰기">
     <button type="button" class="x" data-close aria-label="닫기">✕</button>
-    <h2>📮 이장님께 편지쓰기</h2>
+    <div class="board-top">
+      <h2>📮 이장님께 편지쓰기</h2>
+      <button type="button" class="admin-key" id="mailAdminKey" aria-pressed="false">🔑 관리자</button>
+    </div>
+    <div class="admin-bar" id="mailAdminBar" hidden>
+      <input id="mailAdminPw" type="password" inputmode="numeric" maxlength="4" autocomplete="off" placeholder="관리자 비밀번호 4자리" aria-label="관리자 비밀번호">
+      <button type="button" class="admin-go" id="mailAdminGo">확인</button>
+      <p class="admin-msg" id="mailAdminMsg" hidden></p>
+    </div>
+    <div class="admin-on" id="mailAdminOn" hidden>
+      <span>🔓 관리자 모드 · 편지마다 <b>삭제</b> 버튼이 보여요</span>
+      <button type="button" id="mailAdminOff">끄기</button>
+    </div>
     <p class="mail-sub">광장 빨간 우체통에 넣은 편지는 엄공들이 같이 읽어요.</p>
     <form class="post-form letter-form" id="letterForm" novalidate>
       <input id="letterNick" type="text" maxlength="12" autocomplete="off" placeholder="닉네임 (예: 엄공 3호)">
@@ -1943,7 +1955,17 @@
     { key: "cafe",       src: "assets/mayor-cafe.jpg",       alt: "카페에 서 있는 이장님 엄태구",           label: "카페에서",   caption: "마을 카페에서 잠깐 쉬는 중" },
     { key: "conference", src: "assets/mayor-conference.jpg", alt: "기자회견에 참석한 이장님 엄태구",        label: "기자회견",   caption: "느와르 세계관 최강자, 본체는 순둥이" },
     { key: "glasses_v",  src: "assets/mayor_v2_glasses_v.jpg", alt: "안경 쓰고 브이 포즈를 한 이장님 엄태구",   label: "안경 브이",  caption: "오늘은 안경 낀 이장님" },
-    { key: "tongue",     src: "assets/mayor_v2_tongue.jpg",    alt: "빅이슈 조끼를 입고 눈 감고 혀를 내민 이장님", label: "빅이슈 조끼", caption: "장난기 가득한 하루" }
+    { key: "tongue",     src: "assets/mayor_v2_tongue.jpg",    alt: "빅이슈 조끼를 입고 눈 감고 혀를 내민 이장님", label: "빅이슈 조끼", caption: "장난기 가득한 하루" },
+    { key: "umxpmuvnm5w", src: "assets/billboard_umxpmuvnm5w.jpg", alt: "생일 축하 현수막 앞에서 선물 상자들을 두고 서 있는 이장님", label: "생일카페", caption: "생일카페에서 인사하는 이장님" },
+    { key: "umxpmv5sarw", src: "assets/billboard_umxpmv5sarw.jpg", alt: "무대에서 마이크를 들고 이야기하는 이장님", label: "무대 위", caption: "마이크 잡은 이장님" },
+    { key: "umxpmvct3nh", src: "assets/billboard_umxpmvct3nh.jpg", alt: "앉아서 머리를 만지며 카메라를 보는 이장님", label: "촬영장", caption: "머리 만지며 한 컷" },
+    { key: "umxpmvjgbxm", src: "assets/billboard_umxpmvjgbxm.jpg", alt: "어두운 배경에서 무표정하게 앞을 보는 이장님", label: "무표정", caption: "이 얼굴로 뭘 해도" },
+    { key: "umxpmvqajhf", src: "assets/billboard_umxpmvqajhf.jpg", alt: "야외에서 턱을 들고 미소 짓는 이장님", label: "햇쌀 미소", caption: "햇쌀 아래 미소" },
+    { key: "umxpmvx3iem", src: "assets/billboard_umxpmvx3iem.jpg", alt: "앞치마를 두르고 웃으며 요리하는 이장님", label: "앞치마", caption: "앞치마 두른 날" },
+    { key: "umxpmw4a9xz", src: "assets/billboard_umxpmw4a9xz.jpg", alt: "안경을 쓰고 그릇을 든 채 웃는 이장님", label: "한 입", caption: "안경 쓰고 한 입" },
+    { key: "umxpmw9ykle", src: "assets/billboard_umxpmw9ykle.jpg", alt: "생일카페 무대에서 선물 상자들 앞에 앉은 이장님", label: "생일 무대", caption: "생일 무대 인사" },
+    { key: "umxpmwk8pra", src: "assets/billboard_umxpmwk8pra.jpg", alt: "흰 티를 입고 손을 입가에 대고 생각하는 이장님", label: "생각 중", caption: "무슨 생각 중일까" },
+    { key: "umxpmwseg5c", src: "assets/billboard_umxpmwseg5c.jpg", alt: "안경을 쓰고 두 손을 모은 채 웃는 이장님", label: "두 손 미소", caption: "두 손 모은 미소" }
   ];
   const photo = (key) => PHOTOS.find((p) => p.key === key) || PHOTOS[0];
 
@@ -6648,7 +6670,9 @@
     }
     paintTheaterAdmin();
     paintBillboardAdmin();
+    paintMailAdmin();
     renderPosts(boardRows);
+    refreshLetters();
   }
 
   function tryAdmin() {
@@ -6677,14 +6701,15 @@
   adminOff.addEventListener("click", function () { setAdmin(false); });
 
   /* 삭제: 관리자 모드면 두 번 눌러 삭제, 아니면 4자리 비번 확인 */
-  function askItemDelete(btn, item, doDelete) {
+  function askItemDelete(btn, item, doDelete, idleLabel) {
+    const idle = idleLabel || "🗑";
     if (adminMode) {
       if (!btn.classList.contains("armed")) {
         btn.classList.add("armed");
         btn.textContent = "정말 삭제?";
         setTimeout(function () {
           btn.classList.remove("armed");
-          btn.textContent = "🗑";
+          btn.textContent = idle;
         }, 3200);
         return;
       }
@@ -7099,7 +7124,7 @@
     const del = document.createElement("button");
     del.type = "button";
     del.className = "cmt-del";
-    del.textContent = "🗑";
+    del.textContent = adminMode ? "🗑 삭제" : "🗑";
     del.setAttribute("aria-label", "편지 삭제");
     del.addEventListener("click", function () {
       askItemDelete(del, letter, function () {
@@ -7107,7 +7132,7 @@
           refreshLetters();
           toast("🗑️ 편지를 지웠어요");
         });
-      });
+      }, adminMode ? "🗑 삭제" : "🗑");
     });
     head.appendChild(nk);
     head.appendChild(tm);
@@ -7185,11 +7210,58 @@
 
   function openMail() {
     if (!letterNick.value.trim()) letterNick.value = nicknameDefault();
+    paintMailAdmin();
     refreshLetters();
     openModal(mailModal);
   }
 
   $("qMail").addEventListener("click", openMail);
+
+  /* ── 우체통 관리자 모드 (게시판·전광판·극장과 같은 adminMode 를 함께 쓴다) ── */
+  const mailAdminKey = $("mailAdminKey");
+  const mailAdminBar = $("mailAdminBar");
+  const mailAdminPw = $("mailAdminPw");
+  const mailAdminGo = $("mailAdminGo");
+  const mailAdminMsg = $("mailAdminMsg");
+  const mailAdminOn = $("mailAdminOn");
+  const mailAdminOff = $("mailAdminOff");
+
+  function paintMailAdmin() {
+    const on = !!adminMode;
+    mailAdminKey.setAttribute("aria-pressed", on ? "true" : "false");
+    mailAdminKey.textContent = on ? "🔓 관리자" : "🔑 관리자";
+    mailAdminOn.hidden = !on;
+    if (on) {
+      mailAdminBar.hidden = true;
+      mailAdminPw.value = "";
+      mailAdminMsg.hidden = true;
+    }
+  }
+
+  function tryMailAdmin() {
+    if (mailAdminPw.value.trim() === ADMIN_PW) {
+      setAdmin(true);
+    } else {
+      mailAdminMsg.textContent = "비밀번호가 맞지 않아요.";
+      mailAdminMsg.hidden = false;
+      try { mailAdminPw.select(); } catch (e) {}
+    }
+  }
+
+  mailAdminKey.addEventListener("click", function () {
+    if (adminMode) { setAdmin(false); return; }
+    mailAdminBar.hidden = !mailAdminBar.hidden;
+    mailAdminMsg.hidden = true;
+    if (!mailAdminBar.hidden) {
+      mailAdminPw.value = "";
+      try { mailAdminPw.focus({ preventScroll: true }); } catch (e) {}
+    }
+  });
+  mailAdminGo.addEventListener("click", tryMailAdmin);
+  mailAdminPw.addEventListener("keydown", function (e) {
+    if (e.key === "Enter") { e.preventDefault(); tryMailAdmin(); }
+  });
+  mailAdminOff.addEventListener("click", function () { setAdmin(false); });
 
   /* ══════════════════════════════════════════════════════════
      14. 조작 (탭 이동 · 조이스틱 · 키보드)
