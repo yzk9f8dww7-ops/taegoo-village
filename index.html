@@ -5576,13 +5576,20 @@
       downOnBackdrop = false;
     });
   });
+  // 입력창(게시판·댓글·편지·닉네임 등)에 글을 쓰는 중에는 마을 조작 키로 가로채지 않는다
+  function isTypingTarget(el) {
+    if (!el) return false;
+    const tag = (el.tagName || "").toUpperCase();
+    return tag === "INPUT" || tag === "TEXTAREA" || tag === "SELECT" || el.isContentEditable === true;
+  }
+
   document.addEventListener("keydown", function (e) {
     if (e.key === "Escape") {
       [greetModal, billboardModal, boardModal, managerModal, theaterModal, vendingModal, idModal, mailModal].forEach(function (m) {
         if (!m.hidden) closeModal(m);
       });
     }
-    if (!billboardModal.hidden) {
+    if (!billboardModal.hidden && !isTypingTarget(e.target)) {
       if (e.key === "ArrowRight") { e.preventDefault(); bbGo(1); }
       if (e.key === "ArrowLeft") { e.preventDefault(); bbGo(-1); }
     }
@@ -7365,6 +7372,7 @@
   });
 
   document.addEventListener("keydown", function (e) {
+    if (isTypingTarget(e.target) || isTypingTarget(document.activeElement)) return;
     if (e.key === " " || e.key === "Enter") {
       if (document.activeElement && document.activeElement.tagName === "BUTTON") return;
     }
