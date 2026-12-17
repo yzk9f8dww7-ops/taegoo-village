@@ -1210,13 +1210,33 @@
     margin:0 0 9px;
     color:#22303F;
   }
-  #idCanvas{
+  .id-preview{
+    position:relative;
+    border-radius:12px;
+    background:#FFF7E8;
+    box-shadow:0 6px 0 rgba(40,32,20,.22);
+    overflow:hidden;
+  }
+  .id-preview.pressable{
+    outline:3px solid #E08A1E;
+    outline-offset:2px;
+    animation:idPress 1.3s ease-in-out infinite;
+  }
+  @keyframes idPress{
+    0%,100%{outline-color:rgba(224,138,30,.3)}
+    50%{outline-color:rgba(224,138,30,1)}
+  }
+  /* 캔버스는 그리기용으로만 쓰고 화면에는 사진(아이엠지)을 보여 준다 */
+  #idCanvas{display:none}
+  #idImg{
     display:block;
     width:100%;
     height:auto;
     border-radius:12px;
     background:#FFF7E8;
-    box-shadow:0 6px 0 rgba(40,32,20,.22);
+    -webkit-touch-callout:default;
+    -webkit-user-select:none;
+    user-select:none;
   }
   .id-form{
     display:flex;
@@ -1259,6 +1279,18 @@
     font-size:11px;
     line-height:1.4;
     color:#6B5A44;
+  }
+  .id-hint{
+    margin:10px 0 0;
+    padding:10px 12px;
+    border-radius:11px;
+    background:#FFF1C9;
+    border:2px dashed #D9882B;
+    color:#7A4A10;
+    font-size:12px;
+    font-weight:700;
+    line-height:1.45;
+    text-align:center;
   }
 
   /* ── 게시판 관리자 ──────────────────────── */
@@ -1825,16 +1857,20 @@
   <div class="sheet id-sheet" role="dialog" aria-modal="true" aria-label="엄태구 마을 입주민증">
     <button type="button" class="x" data-close aria-label="닫기">✕</button>
     <h2>🪪 엄태구 마을 입주민증</h2>
-    <canvas id="idCanvas" width="920" height="580" aria-label="입주민증 미리보기"></canvas>
+    <div class="id-preview" id="idPreviewWrap">
+      <canvas id="idCanvas" width="920" height="580" aria-label="입주민증 미리보기"></canvas>
+      <img id="idImg" alt="엄태구 마을 입주민증 미리보기" draggable="false">
+    </div>
     <div class="id-form">
       <label for="idNick">닉네임</label>
       <input id="idNick" type="text" maxlength="12" autocomplete="off" placeholder="예: 엄공 3호">
     </div>
     <div class="id-actions">
-      <a class="btn primary id-save" id="idSave" download="엄태구-마을-입주민증.png" href="#">💾 이미지 저장</a>
+      <button type="button" class="btn primary id-save" id="idSaveBtn">💾 이미지 저장</button>
       <button type="button" class="btn ghost" data-close>닫기</button>
     </div>
-    <p class="id-note">저장을 누르면 사진첩이나 파일로 바로 저장할 수 있어요.</p>
+    <p class="id-hint" id="idHint" hidden>📱 위 입주민증 이미지를 꾹 눌러 '사진에 저장'을 눌러 주세요!</p>
+    <p class="id-note">저장을 누르거나, 위의 입주민증 이미지를 꾹 눌러 사진첩에 저장할 수 있어요.</p>
   </div>
 </div>
 
@@ -6545,10 +6581,15 @@
   /* ── 엄태구 마을 입주민증 ── */
   const idCanvas = $("idCanvas");
   const idNickInput = $("idNick");
-  const idSaveLink = $("idSave");
+  const idPreviewImg = $("idImg");
+  const idPreviewWrap = $("idPreviewWrap");
+  const idSaveBtn = $("idSaveBtn");
+  const idHint = $("idHint");
   let idUsePhoto = true;
   let idRedrawing = false;
   let photoSafe = null;
+  let idFileCache = null;   // { name, blob } — 그린 직후에 미리 만들어 둔다
+  let idSaving = false;
 
   /* 사진을 캔버스에 그려도 저장이 되는지(같은 출처인지) 먼저 확인 */
   function checkPhotoSafe() {
@@ -6797,26 +6838,169 @@
   }
 
   function exportIdImage() {
-    const nick = (idNickInput.value.trim() || "엄공");
     try {
-      idSaveLink.href = idCanvas.toDataURL("image/png");
-      idSaveLink.setAttribute("download", "엄태구-마을-입주민증-" + nick + ".png");
+      idPreviewImg.src = idCanvas.toDataURL("image/png");
     } catch (e) {
       if (idUsePhoto && !idRedrawing) {
-        // 사진을 그린 캔버스는 저장이 막릴 수 있어서, 그림 얼굴로 다시 그린다
+        // 사진을 그린 캔버스는 저장이 막힐 수 있어서, 그림 얼굴로 다시 그린다
         idUsePhoto = false;
         idRedrawing = true;
         drawIdCard();
         idRedrawing = false;
         return;
       }
-      idSaveLink.removeAttribute("href");
-      idSaveLink.removeAttribute("download");
+      idPreviewImg.removeAttribute("src");
+    }
+    prepareIdFile();
+  }
+
+  function idFileName() {
+    const nick = (idNickInput.value.trim() || "엄공").replace(/[\\/:*?"<>|]/g, "").slice(0, 12) || "엄공";
+    return "엄태구-마을-입주민증-" + nick + ".png";
+  }
+
+  /* 저장 버튼을 눌렀을 때 바로 공유할 수 있게 PNG 파일을 미리 만들어 둔다 */
+  function prepareIdFile() {
+    const name = idFileName();
+    const keep = function (blob) {
+      if (blob) idFileCache = { name: name, blob: blob };
+    };
+    try {
+      if (idCanvas.toBlob) {
+        idCanvas.toBlob(function (blob) { keep(blob); }, "image/png");
+      } else {
+        keep(dataUrlToBlob(idCanvas.toDataURL("image/png")));
+      }
+    } catch (e) {}
+  }
+
+  function dataUrlToBlob(url) {
+    try {
+      const parts = String(url).split(",");
+      const mime = (parts[0].match(/:(.*?);/) || [])[1] || "image/png";
+      const bin = atob(parts[1]);
+      const bytes = new Uint8Array(bin.length);
+      for (let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+      return new Blob([bytes], { type: mime });
+    } catch (e) { return null; }
+  }
+
+  function idIsIOSOrInApp() {
+    const ua = navigator.userAgent || "";
+    if (/iPhone|iPad|iPod|Instagram|KAKAOTALK|NAVER/i.test(ua)) return true;
+    // iPadOS는 맥으로 보이기도 한다
+    return /Macintosh/i.test(ua) && navigator.maxTouchPoints > 1;
+  }
+
+  function showIdHint() {
+    if (!idHint) return;
+    idHint.hidden = false;
+    if (idPreviewWrap) idPreviewWrap.classList.add("pressable");
+    try { idHint.scrollIntoView({ block: "nearest", behavior: "smooth" }); } catch (e) {}
+  }
+
+  function hideIdHint() {
+    if (!idHint) return;
+    idHint.hidden = true;
+    if (idPreviewWrap) idPreviewWrap.classList.remove("pressable");
+  }
+
+  /* blob을 <a download>로 내려받기 (앱 웹뷰에서는 이게 공유 시트를 연다) */
+  function idDownloadBlob(blob, name) {
+    let url = null;
+    let a = null;
+    try {
+      url = URL.createObjectURL(blob);
+      a = document.createElement("a");
+      a.href = url;
+      a.download = name;
+      a.rel = "noopener";
+      a.style.display = "none";
+      document.body.appendChild(a);
+      a.click();
+      setTimeout(function () {
+        try { a.remove(); } catch (e) {}
+        try { URL.revokeObjectURL(url); } catch (e) {}
+      }, 20000);
+      return true;
+    } catch (e) {
+      try { if (a && a.parentNode) a.remove(); } catch (e2) {}
+      try { if (url) URL.revokeObjectURL(url); } catch (e2) {}
+      return false;
     }
   }
 
+  /* 공유를 못 쓰는 환경: 내려받기를 시도하고, 아이폰·인앱 브라우저에서는 길게 눌러 저장하도록 안내 */
+  function idFallbackSave(blob, name) {
+    const tried = idDownloadBlob(blob, name);
+    if (!tried || idIsIOSOrInApp()) showIdHint();
+  }
+
+  function idShareOrFallback(blob, name) {
+    let file = null;
+    try { file = new File([blob], name, { type: "image/png" }); } catch (e) { file = null; }
+
+    let can = false;
+    if (file && typeof navigator.share === "function" && typeof navigator.canShare === "function") {
+      try { can = navigator.canShare({ files: [file] }); } catch (e) { can = false; }
+    }
+
+    if (can) {
+      let p = null;
+      try {
+        p = navigator.share({ files: [file], title: "엄태구 마을 입주민증" });
+      } catch (e) { p = null; }
+      if (p && typeof p.then === "function") {
+        p.then(function () {
+          // 공유 시트에서 저장을 마쳤다
+        }, function (err) {
+          const nm = err && err.name;
+          if (nm === "AbortError") return;   // 사용자가 그냥 닫았다 — 조용히 넘어간다
+          idFallbackSave(blob, name);
+        });
+        return;
+      }
+      if (p) return;
+    }
+
+    idFallbackSave(blob, name);
+  }
+
+  function saveIdImage() {
+    if (idSaving) return;
+    hideIdHint();
+    const name = idFileName();
+    if (idFileCache && idFileCache.name === name && idFileCache.blob) {
+      idShareOrFallback(idFileCache.blob, name);
+      return;
+    }
+    idSaving = true;
+    let done = false;
+    const finish = function (blob) {
+      if (done) return;
+      done = true;
+      idSaving = false;
+      if (!blob) { showIdHint(); return; }
+      idFileCache = { name: name, blob: blob };
+      idShareOrFallback(blob, name);
+    };
+    try {
+      if (idCanvas.toBlob) {
+        idCanvas.toBlob(finish, "image/png");
+        setTimeout(function () { if (!done) finish(dataUrlToBlob(idCanvas.toDataURL("image/png"))); }, 400);
+      } else {
+        finish(dataUrlToBlob(idCanvas.toDataURL("image/png")));
+      }
+    } catch (e) {
+      finish(null);
+    }
+  }
+
+  idSaveBtn.addEventListener("click", saveIdImage);
+
   function openIdCard() {
     if (!idNickInput.value.trim()) idNickInput.value = nicknameDefault();
+    hideIdHint();
     drawIdCard();
     openModal(idModal);
   }
