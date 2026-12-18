@@ -1,7 +1,7 @@
 {
-  "name": "엄태구 위젯",
-  "short_name": "엄태구 위젯",
-  "description": "아장아장 걸어다니는 엄태구 펫과 디데이·메모·할 일 위젯 · 행복하시9, 건강하시9",
+  "name": "김민철 위젯",
+  "short_name": "김민철 위젯",
+  "description": "아장아장 걸어다니는 김민철 펫과 디데이·메모·할 일 위젯 · 행복하시9, 건강하시9",
   "lang": "ko",
   "dir": "ltr",
   "start_url": "./",
@@ -10,10 +10,28 @@
   "orientation": "any",
   "background_color": "#eaf0f8",
   "theme_color": "#2f6bd8",
-  "categories": ["productivity", "lifestyle"],
+  "categories": [
+    "productivity",
+    "lifestyle"
+  ],
   "icons": [
-    { "src": "icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
-    { "src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
-    { "src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+    {
+      "src": "icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
   ]
 }
