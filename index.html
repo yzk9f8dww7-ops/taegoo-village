@@ -387,6 +387,36 @@
   .btn.primary{background:var(--yellow)}
   .btn.ghost{background:#FFFDF6}
 
+  /* ── 데스크탑 위젯 모달 ──────────────────── */
+  .widget-sheet{max-width:392px;text-align:center}
+  .widget-sheet h2{
+    font-family:Jua, Pretendard, sans-serif;
+    font-size:19px;
+    font-weight:400;
+    margin:2px 0 7px;
+    color:#123A63;
+  }
+  .widget-sub{
+    margin:0 0 10px;
+    font-size:12px;
+    line-height:1.55;
+    color:#40607F;
+    text-align:left;
+  }
+  .widget-thumb{
+    display:block;
+    width:100%;
+    aspect-ratio:1200/630;
+    object-fit:cover;
+    border:2.5px solid var(--navy);
+    border-radius:12px;
+    box-shadow:0 3px 0 rgba(22,38,58,.55);
+    background:#DCE6EE;
+  }
+  .widget-actions{display:grid;gap:8px;margin-top:12px}
+  .widget-actions .btn{display:flex;align-items:center;justify-content:center;text-decoration:none}
+  .widget-note{margin:9px 0 0;font-size:10.5px;line-height:1.45;color:#7A8BA0}
+
   /* ── 인사 모달 ──────────────────────────── */
   .greet-sheet{text-align:center;max-width:360px}
   .polaroid{
@@ -1648,6 +1678,7 @@
       <button type="button" class="qbtn" id="qBoard" aria-label="마을 게시판">📝<span> 게시판</span></button>
       <button type="button" class="qbtn" id="qBillboard" aria-label="전광판">📺<span> 전광판</span></button>
       <button type="button" class="qbtn" id="qMail" aria-label="이장님께 편지">📮<span> 편지</span></button>
+      <button type="button" class="qbtn" id="qWidget" aria-label="엄태구 데스크탑 위젯">🖥️<span> 위젯</span></button>
     </div>
   </div>
 </div>
@@ -1871,6 +1902,21 @@
     </div>
     <p class="id-hint" id="idHint" hidden>📱 위 입주민증 이미지를 꾹 눌러 '사진에 저장'을 눌러 주세요!</p>
     <p class="id-note">저장을 누르거나, 위의 입주민증 이미지를 꾹 눌러 사진첩에 저장할 수 있어요.</p>
+  </div>
+</div>
+
+<!-- 데스크탑 위젯 모달 -->
+<div class="modal" id="widgetModal" hidden>
+  <div class="sheet widget-sheet" role="dialog" aria-modal="true" aria-label="엄태구 데스크탑 위젯">
+    <button type="button" class="x" data-close aria-label="닫기">✕</button>
+    <h2>🖥️ 엄태구 데스크탑 위젯</h2>
+    <p class="widget-sub">아장아장 걸어다니는 엄태구 펫과 디데이·빠른 메모·오늘 할 일이 있는 작은 창이에요. 브라우저에서 바로 열거나, HTML 파일 하나로 내려받아 내 컴퓨터에 소장할 수 있어요.</p>
+    <img class="widget-thumb" src="widget/og_widget.png" alt="엄태구 데스크탑 위젯 미리보기">
+    <div class="widget-actions">
+      <a class="btn primary" id="widgetOpen" href="widget/" target="_blank" rel="noopener">🖥️ 위젯 바로 열기</a>
+      <a class="btn ghost" id="widgetDownload" href="widget/%EC%97%84%ED%83%9C%EA%B5%AC_%EB%8D%B0%EC%8A%A4%ED%81%AC%ED%83%91_%EC%9C%84%EC%A0%AF.html" download="엄태구_데스크탑_위젯.html">⬇️ HTML 파일 내려받기</a>
+    </div>
+    <p class="widget-note">내려받은 파일은 더블클릭하면 브라우저에서 열려요. 메모·디데이·할 일은 그 컴퓨터 브라우저에 저장돼요.</p>
   </div>
 </div>
 
@@ -5883,7 +5929,7 @@
   function modalOpen() {
     return !greetModal.hidden || !billboardModal.hidden || !boardModal.hidden ||
       !managerModal.hidden || !theaterModal.hidden || !vendingModal.hidden ||
-      !idModal.hidden || !mailModal.hidden;
+      !idModal.hidden || !mailModal.hidden || !widgetModal.hidden;
   }
   /* ── 모달 공통 ── */
   const billboardModal = $("billboardModal");
@@ -5893,6 +5939,7 @@
   const vendingModal = $("vendingModal");
   const idModal = $("idModal");
   const mailModal = $("mailModal");
+  const widgetModal = $("widgetModal");
 
   let lastFocus = null;
   function openModal(el) {
@@ -5916,7 +5963,7 @@
       if (m) closeModal(m);
     });
   });
-  [greetModal, billboardModal, boardModal, managerModal, theaterModal, vendingModal, idModal, mailModal].forEach(function (m) {
+  [greetModal, billboardModal, boardModal, managerModal, theaterModal, vendingModal, idModal, mailModal, widgetModal].forEach(function (m) {
     let downOnBackdrop = false;
     m.addEventListener("pointerdown", function (e) { downOnBackdrop = e.target === m; });
     m.addEventListener("click", function (e) {
@@ -5933,7 +5980,7 @@
 
   document.addEventListener("keydown", function (e) {
     if (e.key === "Escape") {
-      [greetModal, billboardModal, boardModal, managerModal, theaterModal, vendingModal, idModal, mailModal].forEach(function (m) {
+      [greetModal, billboardModal, boardModal, managerModal, theaterModal, vendingModal, idModal, mailModal, widgetModal].forEach(function (m) {
         if (!m.hidden) closeModal(m);
       });
     }
@@ -7586,6 +7633,7 @@
 
   $("qBoard").addEventListener("click", openBoard);
   $("qBillboard").addEventListener("click", openBillboard);
+  $("qWidget").addEventListener("click", function () { openModal(widgetModal); });
 
   /* ══════════════════════════════════════════════════════════
      편지함 (빨간 우체통 · 이장님께 편지쓰기)
