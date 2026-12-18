@@ -387,35 +387,61 @@
   .btn.primary{background:var(--yellow)}
   .btn.ghost{background:#FFFDF6}
 
-  /* ── 데스크탑 위젯 모달 ──────────────────── */
-  .widget-sheet{max-width:392px;text-align:center}
-  .widget-sheet h2{
+  /* ── 🎁 선물 상자 모달 ──────────────────── */
+  .gift-sheet{max-width:420px}
+  .gift-sheet h2{
     font-family:Jua, Pretendard, sans-serif;
-    font-size:19px;
+    font-size:21px;
     font-weight:400;
-    margin:2px 0 7px;
+    margin:2px 0 4px;
     color:#123A63;
+    text-align:center;
   }
-  .widget-sub{
+  .gift-sub{
     margin:0 0 10px;
     font-size:12px;
-    line-height:1.55;
+    line-height:1.5;
     color:#40607F;
+    text-align:center;
+  }
+  .gift-card{
+    border:2.5px solid var(--navy);
+    border-radius:16px;
+    padding:11px 11px 12px;
+    background:#FFFDF6;
+    box-shadow:0 3px 0 rgba(22,38,58,.55);
     text-align:left;
   }
-  .widget-thumb{
-    display:block;
-    width:100%;
-    aspect-ratio:1200/630;
-    object-fit:cover;
-    border:2.5px solid var(--navy);
-    border-radius:12px;
-    box-shadow:0 3px 0 rgba(22,38,58,.55);
-    background:#DCE6EE;
+  .gift-card + .gift-card{margin-top:11px}
+  .gift-head{display:flex;align-items:center;gap:9px}
+  .gift-ico{
+    flex:0 0 38px;height:38px;
+    border:2px solid var(--navy);border-radius:12px;
+    display:grid;place-items:center;font-size:20px;line-height:1;
   }
-  .widget-actions{display:grid;gap:8px;margin-top:12px}
-  .widget-actions .btn{display:flex;align-items:center;justify-content:center;text-decoration:none}
-  .widget-note{margin:9px 0 0;font-size:10.5px;line-height:1.45;color:#7A8BA0}
+  .gift-ico.widget{background:#C9B8FF}
+  .gift-ico.shimeji{background:#FFD0A8}
+  .gift-card h3{
+    font-family:Jua, Pretendard, sans-serif;font-weight:400;
+    font-size:17px;line-height:1.2;margin:0;color:#16263A;
+  }
+  .gift-tag{margin:2px 0 0;font-size:11px;font-weight:700;line-height:1.3;color:#2F6BD8}
+  .gift-card h3 .gift-num{color:#E0568A}
+  .gift-thumb{
+    display:block;width:100%;aspect-ratio:1200/630;object-fit:cover;
+    border:2px solid var(--navy);border-radius:10px;
+    margin-top:9px;background:#DCE6EE;
+  }
+  .gift-desc{margin:7px 0 0;font-size:12px;line-height:1.5;color:#40607F}
+  .gift-actions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px;margin-top:10px}
+  .gift-actions .btn{
+    display:flex;align-items:center;justify-content:center;text-align:center;
+    text-decoration:none;font-size:13.5px;line-height:1.25;padding:9px 7px;
+    border-width:2px;box-shadow:0 3px 0 rgba(22,38,58,.85);
+  }
+  .gift-note{margin:11px 0 0;font-size:10.5px;line-height:1.45;color:#7A8BA0;text-align:center}
+  @media (max-width:350px){ .gift-actions{grid-template-columns:1fr} }
+  .act.gift{background:#FFC6D3}
 
   /* ── 인사 모달 ──────────────────────────── */
   .greet-sheet{text-align:center;max-width:360px}
@@ -1678,7 +1704,6 @@
       <button type="button" class="qbtn" id="qBoard" aria-label="마을 게시판">📝<span> 게시판</span></button>
       <button type="button" class="qbtn" id="qBillboard" aria-label="전광판">📺<span> 전광판</span></button>
       <button type="button" class="qbtn" id="qMail" aria-label="이장님께 편지">📮<span> 편지</span></button>
-      <button type="button" class="qbtn" id="qWidget" aria-label="엄태구 데스크탑 위젯">🖥️<span> 위젯</span></button>
     </div>
   </div>
 </div>
@@ -1905,18 +1930,46 @@
   </div>
 </div>
 
-<!-- 데스크탑 위젯 모달 -->
-<div class="modal" id="widgetModal" hidden>
-  <div class="sheet widget-sheet" role="dialog" aria-modal="true" aria-label="엄태구 데스크탑 위젯">
+<!-- 🎁 선물 상자 모달 -->
+<div class="modal" id="giftModal" hidden>
+  <div class="sheet gift-sheet" role="dialog" aria-modal="true" aria-label="태구마을 선물 상자">
     <button type="button" class="x" data-close aria-label="닫기">✕</button>
-    <h2>🖥️ 엄태구 데스크탑 위젯</h2>
-    <p class="widget-sub">아장아장 걸어다니는 엄태구 펫과 디데이·빠른 메모·오늘 할 일이 있는 작은 창이에요. 브라우저에서 바로 열거나, HTML 파일 하나로 내려받아 내 컴퓨터에 소장할 수 있어요.</p>
-    <img class="widget-thumb" src="widget/og_widget.png" alt="엄태구 데스크탑 위젯 미리보기">
-    <div class="widget-actions">
-      <a class="btn primary" id="widgetOpen" href="widget/" target="_blank" rel="noopener">🖥️ 위젯 바로 열기</a>
-      <a class="btn ghost" id="widgetDownload" href="widget/%EC%97%84%ED%83%9C%EA%B5%AC_%EB%8D%B0%EC%8A%A4%ED%81%AC%ED%83%91_%EC%9C%84%EC%A0%AF.html" download="엄태구_데스크탑_위젯.html">⬇️ HTML 파일 내려받기</a>
-    </div>
-    <p class="widget-note">내려받은 파일은 더블클릭하면 브라우저에서 열려요. 메모·디데이·할 일은 그 컴퓨터 브라우저에 저장돼요.</p>
+    <h2>🎁 태구마을 선물 상자</h2>
+    <p class="gift-sub">마을을 산책하다 만난 선물 상자예요.<br>마음에 드는 선물을 골라 챙겨 가세요!</p>
+
+    <section class="gift-card">
+      <div class="gift-head">
+        <div class="gift-ico widget" aria-hidden="true">🖥️</div>
+        <div>
+          <h3>엄태구 데스크탑 위젯</h3>
+          <p class="gift-tag">행복하시9, 건강하시9 · 디데이 · 메모 · 할 일</p>
+        </div>
+      </div>
+      <img class="gift-thumb" src="widget/og_widget.png" alt="엄태구 데스크탑 위젯 미리보기" loading="lazy">
+      <p class="gift-desc">아장아장 걸어다니는 엄태구 펫과 디데이·빠른 메모·오늘 할 일이 있는 작은 창이에요. 브라우저에서 바로 열거나 HTML 파일 하나로 내려받아 소장할 수 있어요.</p>
+      <div class="gift-actions">
+        <a class="btn primary" id="giftWidgetOpen" href="widget/" target="_blank" rel="noopener">바로 열기</a>
+        <a class="btn ghost" id="giftWidgetDownload" href="widget/%EC%97%84%ED%83%9C%EA%B5%AC_%EB%8D%B0%EC%8A%A4%ED%81%AC%ED%83%91_%EC%9C%84%EC%A0%AF.html" download="엄태구_데스크탑_위젯.html">⬇️ HTML 파일 저장</a>
+      </div>
+    </section>
+
+    <section class="gift-card">
+      <div class="gift-head">
+        <div class="gift-ico shimeji" aria-hidden="true">🕺</div>
+        <div>
+          <h3>엄태구 PC 시메지 <span class="gift-num">46종</span></h3>
+          <p class="gift-tag">바탕화면 펫 · 윈도우 Shimeji-ee</p>
+        </div>
+      </div>
+      <img class="gift-thumb" src="shimeji/og_shimeji.png" alt="엄태구 PC 시메지 46종 미리보기" loading="lazy">
+      <p class="gift-desc">바탕화면을 돌아다니고 벽도 타고 아바라도 마시는 파란 츄리닝 엄태구 시메지 46종 세트예요.</p>
+      <div class="gift-actions">
+        <a class="btn primary" id="giftShimejiOpen" href="shimeji/" target="_blank" rel="noopener">미리보기 · 사용법</a>
+        <a class="btn ghost" id="giftShimejiDownload" href="shimeji/%EC%97%84%ED%83%9C%EA%B5%AC_PC_%EC%8B%9C%EB%A9%94%EC%A7%80_Shimeji.zip" download="엄태구_PC_시메지_Shimeji.zip">⬇️ ZIP 파일 내려받기</a>
+      </div>
+    </section>
+
+    <p class="gift-note">두 선물 모두 무료예요 · 내려받은 파일은 그 컴퓨터 브라우저에서 열려요</p>
   </div>
 </div>
 
@@ -3000,13 +3053,18 @@
 
   /* ── 아바라 카페 ── */
   const CAFE = { x: 620, y: 402 };
-  block(CAFE.x - 46, CAFE.y - 14, 46);
-  block(CAFE.x + 46, CAFE.y - 14, 46);
-  block(CAFE.x - 96, CAFE.y - 14, 38);
-  block(CAFE.x + 96, CAFE.y - 14, 38);
+  const CAFE_S = 0.82;   // 옆에 🎁 선물 상자가 들어올 수 있게 살짝(18%) 줄였다
+  block(CAFE.x - 46 * CAFE_S, CAFE.y - 14, 46 * CAFE_S);
+  block(CAFE.x + 46 * CAFE_S, CAFE.y - 14, 46 * CAFE_S);
+  block(CAFE.x - 96 * CAFE_S, CAFE.y - 14, 38 * CAFE_S);
+  block(CAFE.x + 96 * CAFE_S, CAFE.y - 14, 38 * CAFE_S);
   addProp(CAFE.y, function (t) {
     const g = ctx;
     const x = CAFE.x, y = CAFE.y, w = 216, h = 132;
+    g.save();
+    g.translate(x, y);
+    g.scale(CAFE_S, CAFE_S);
+    g.translate(-x, -y);
     shadow(g, x, y + 4, w * 0.56, 16, 0.22);
 
     // 몸통
@@ -3067,6 +3125,67 @@
     g.textAlign = "center";
     g.textBaseline = "middle";
     g.fillText("🧋 아바라", x, y - h - 24);
+    g.restore();
+  });
+
+  /* ── 🎁 선물 상자 (태구마을 선물상자) ── */
+  const GIFT = { x: 772, y: 432 };
+  block(GIFT.x, GIFT.y - 4, 26);
+  addProp(GIFT.y, function (t) {
+    const g = ctx;
+    const x = GIFT.x, y = GIFT.y;
+    const bob = Math.sin(t * 2.4) * 1.8;         // 둥실둥실
+    shadow(g, x, y + 2, 31, 10, 0.2);
+
+    g.save();
+    g.translate(x, y + bob * 0.45);
+
+    const bw = 54, bh = 42;
+    // 상자 몸통
+    g.fillStyle = "#FF6B81";
+    rr(g, -bw / 2, -bh, bw, bh, 9); g.fill();
+    g.strokeStyle = "rgba(90,20,40,.38)"; g.lineWidth = 2.4;
+    rr(g, -bw / 2, -bh, bw, bh, 9); g.stroke();
+    // 뚜껑
+    g.fillStyle = "#FF8FA3";
+    rr(g, -bw / 2 - 5, -bh - 12, bw + 10, 17, 6); g.fill();
+    g.strokeStyle = "rgba(90,20,40,.38)";
+    rr(g, -bw / 2 - 5, -bh - 12, bw + 10, 17, 6); g.stroke();
+    // 세로 리본
+    g.fillStyle = "#FFE9A8";
+    g.fillRect(-7, -bh - 12, 14, bh + 12);
+    g.fillStyle = "rgba(255,255,255,.5)";
+    g.fillRect(-2.5, -bh - 12, 3.5, bh + 12);
+    // 리본 매듭 (살짝 둥실)
+    g.save();
+    g.translate(0, -bh - 15 + Math.sin(t * 3.1) * 1.4);
+    g.fillStyle = "#FFD23F";
+    g.beginPath(); g.ellipse(-11, -3, 12, 8, -0.45, 0, TAU); g.fill();
+    g.beginPath(); g.ellipse(11, -3, 12, 8, 0.45, 0, TAU); g.fill();
+    g.strokeStyle = "rgba(120,80,10,.42)"; g.lineWidth = 2;
+    g.beginPath(); g.ellipse(-11, -3, 12, 8, -0.45, 0, TAU); g.stroke();
+    g.beginPath(); g.ellipse(11, -3, 12, 8, 0.45, 0, TAU); g.stroke();
+    g.fillStyle = "#FFB800";
+    g.beginPath(); g.arc(0, -2, 6.5, 0, TAU); g.fill();
+    g.fillStyle = "#FFF3C4";
+    g.beginPath(); g.arc(-2, -4, 2.4, 0, TAU); g.fill();
+    g.restore();
+
+    // 반짝이는 별
+    [[-30, -58], [33, -42], [27, -74], [-25, -20]].forEach(function (s, i) {
+      const tw = 0.5 + 0.5 * Math.sin(t * 4.2 + i * 1.7);
+      g.globalAlpha = 0.25 + 0.75 * tw;
+      g.fillStyle = i % 2 ? "#FFF6C2" : "#FFE066";
+      const sx = s[0], sy = s[1] + Math.sin(t * 2 + i) * 2;
+      const r = 4.4 + (i % 2) * 1.4;
+      g.beginPath();
+      g.moveTo(sx, sy - r); g.lineTo(sx + r * 0.32, sy - r * 0.32); g.lineTo(sx + r, sy);
+      g.lineTo(sx + r * 0.32, sy + r * 0.32); g.lineTo(sx, sy + r); g.lineTo(sx - r * 0.32, sy + r * 0.32);
+      g.lineTo(sx - r, sy); g.lineTo(sx - r * 0.32, sy - r * 0.32);
+      g.closePath(); g.fill();
+    });
+    g.globalAlpha = 1;
+    g.restore();
   });
 
   /* ── 전광판 ── */
@@ -4603,6 +4722,12 @@
       bubble(g, mg.x, gNameY - 14, mg.bubble.text);
     }
 
+    // 🎁 선물 상자 이름표
+    pill(g, "🎁 선물상자", GIFT.x, GIFT.y - 100 - Math.sin(t * 2.4) * 1.4, {
+      font: 'bold 11.5px Jua, Pretendard, sans-serif',
+      bg: "#FF8FA3", color: "#FFFFFF", h: 20, padX: 9
+    });
+
     // 여자 주민 2명
     residents.forEach(function (r) {
       const rBob = r.walking ? Math.abs(Math.sin(r.anim)) * 2 : Math.sin(t * 1.5 + r.x * 0.01) * 0.8;
@@ -5005,7 +5130,8 @@
     board: { x: BOARD.x, y: BOARD.y + 6, r: 108 },
     theater: { x: THEATER.x, y: THEATER.y + 54, r: 108 },
     vending: { x: VENDING.x, y: VENDING.y - 2, r: 80 },
-    mail: { x: MAILBOX.x, y: MAILBOX.y + 30, r: 96 }
+    mail: { x: MAILBOX.x, y: MAILBOX.y + 30, r: 96 },
+    gift: { x: GIFT.x, y: GIFT.y + 12, r: 88 }
   };
   function distToMayor() { return Math.hypot(player.x - mayor.x, player.y - mayor.y); }
   function distToManager() { return Math.hypot(player.x - manager.x, player.y - manager.y); }
@@ -5440,6 +5566,7 @@
     { x: CAFE.x, y: CAFE.y - 70, r: 175, rgb: "255,190,120", a: 0.3 },
     { x: THEATER.x, y: THEATER.y - 110, r: 215, rgb: "255,180,120", a: 0.34 },
     { x: VENDING.x, y: VENDING.y - 52, r: 104, rgb: "255,200,130", a: 0.24 },
+    { x: GIFT.x, y: GIFT.y - 44, r: 118, rgb: "255,186,170", a: 0.28 },
     { x: BOARD.x, y: BOARD.y - 100, r: 115, rgb: "255,214,140", a: 0.2 }
   ].concat(LAMP_POS.map(function (l) {
     return { x: l[0], y: l[1] - 52, r: 120, rgb: "255,214,130", a: 0.26 };
@@ -5493,7 +5620,7 @@
   }
 
   function drawZoneHints(g, t) {
-    [["board", zones.board, "#FFD23F"], ["billboard", zones.billboard, "#C9B8FF"], ["theater", zones.theater, "#FF9FB0"], ["vending", zones.vending, "#FFE07A"], ["mail", zones.mail, "#FF7A7A"]].forEach(function (z) {
+    [["board", zones.board, "#FFD23F"], ["billboard", zones.billboard, "#C9B8FF"], ["theater", zones.theater, "#FF9FB0"], ["vending", zones.vending, "#FFE07A"], ["mail", zones.mail, "#FF7A7A"], ["gift", zones.gift, "#FF8FA3"]].forEach(function (z) {
       const near = Math.hypot(player.x - z[1].x, player.y - z[1].y) < z[1].r;
       if (!near) return;
       const pulse = 0.5 + 0.5 * Math.sin(t * 3);
@@ -5582,7 +5709,8 @@
     { id: "theater", zone: "theater", icon: "🎞️", label: "태구극장 들어가기", cls: "theater", run: openTheater },
     { id: "vending", zone: "vending", icon: "🎰", label: "오늘의 추천작", cls: "vending", run: openVending },
     { id: "mail", zone: "mail", icon: "📮", label: "이장님께 편지쓰기", cls: "mail", run: openMail },
-    { id: "board", zone: "board", icon: "📝", label: "마을 게시판", cls: "board", run: openBoard }
+    { id: "board", zone: "board", icon: "📝", label: "마을 게시판", cls: "board", run: openBoard },
+    { id: "gift", zone: "gift", icon: "🎁", label: "선물 상자 열기", cls: "gift", run: openGift }
   ];
   const actEls = {};
   const actLabels = {};
@@ -5615,7 +5743,7 @@
 
   let lastZoneState = "";
   function syncActions() {
-    const state = ["mayor", "manager", "billboard", "board", "theater", "vending", "mail"].map(function (z) { return inZone(z) ? 1 : 0; }).join("");
+    const state = ["mayor", "manager", "billboard", "board", "theater", "vending", "mail", "gift"].map(function (z) { return inZone(z) ? 1 : 0; }).join("");
     if (state === lastZoneState) return;
     lastZoneState = state;
     ACTIONS.forEach(function (a) {
@@ -5929,7 +6057,7 @@
   function modalOpen() {
     return !greetModal.hidden || !billboardModal.hidden || !boardModal.hidden ||
       !managerModal.hidden || !theaterModal.hidden || !vendingModal.hidden ||
-      !idModal.hidden || !mailModal.hidden || !widgetModal.hidden;
+      !idModal.hidden || !mailModal.hidden || !giftModal.hidden;
   }
   /* ── 모달 공통 ── */
   const billboardModal = $("billboardModal");
@@ -5939,7 +6067,7 @@
   const vendingModal = $("vendingModal");
   const idModal = $("idModal");
   const mailModal = $("mailModal");
-  const widgetModal = $("widgetModal");
+  const giftModal = $("giftModal");
 
   let lastFocus = null;
   function openModal(el) {
@@ -5963,7 +6091,7 @@
       if (m) closeModal(m);
     });
   });
-  [greetModal, billboardModal, boardModal, managerModal, theaterModal, vendingModal, idModal, mailModal, widgetModal].forEach(function (m) {
+  [greetModal, billboardModal, boardModal, managerModal, theaterModal, vendingModal, idModal, mailModal, giftModal].forEach(function (m) {
     let downOnBackdrop = false;
     m.addEventListener("pointerdown", function (e) { downOnBackdrop = e.target === m; });
     m.addEventListener("click", function (e) {
@@ -5980,7 +6108,7 @@
 
   document.addEventListener("keydown", function (e) {
     if (e.key === "Escape") {
-      [greetModal, billboardModal, boardModal, managerModal, theaterModal, vendingModal, idModal, mailModal, widgetModal].forEach(function (m) {
+      [greetModal, billboardModal, boardModal, managerModal, theaterModal, vendingModal, idModal, mailModal, giftModal].forEach(function (m) {
         if (!m.hidden) closeModal(m);
       });
     }
@@ -7633,7 +7761,9 @@
 
   $("qBoard").addEventListener("click", openBoard);
   $("qBillboard").addEventListener("click", openBillboard);
-  $("qWidget").addEventListener("click", function () { openModal(widgetModal); });
+
+  /* 🎁 선물 상자 열기 (클릭·터치 · 가까이서 Space · 액션 버튼) */
+  function openGift() { openModal(giftModal); }
 
   /* ══════════════════════════════════════════════════════════
      편지함 (빨간 우체통 · 이장님께 편지쓰기)
@@ -7963,6 +8093,12 @@
     const r = canvas.getBoundingClientRect();
     const wx = (e.clientX - r.left) + cam.x - VW / 2;
     const wy = (e.clientY - r.top) + cam.y - VH / 2;
+    // 🎁 선물 상자를 콕 누르면 걸어가지 않고 바로 열린다
+    if (wx > GIFT.x - 38 && wx < GIFT.x + 38 && wy > GIFT.y - 96 && wy < GIFT.y + 12) {
+      player.target = null;
+      openGift();
+      return;
+    }
     player.target = { x: wx, y: wy };
     player.lastDist = 1e9;
     player.stuck = 0;
@@ -7972,6 +8108,8 @@
     if (isTypingTarget(e.target) || isTypingTarget(document.activeElement)) return;
     if (e.key === " " || e.key === "Enter") {
       if (document.activeElement && document.activeElement.tagName === "BUTTON") return;
+      // 🎁 선물 상자 앞에서 Space를 누르면 선물 상자를 연다
+      if (e.key === " " && !modalOpen() && inZone("gift")) { e.preventDefault(); openGift(); return; }
     }
     keys[e.key] = true;
     if (["ArrowUp", "ArrowDown", "ArrowLeft", "ArrowRight", " "].indexOf(e.key) >= 0) e.preventDefault();
@@ -8142,7 +8280,7 @@
     setAdmin: setAdmin,
     bgmState: function () { return { on: bgmOn, started: bgmStarted, paused: bgmAudio.paused, time: bgmAudio.currentTime, volume: bgmAudio.volume }; },
     openTheater: openTheater, openVending: openVending, openIdCard: openIdCard, openBoard: openBoard,
-    openBillboard: openBillboard,
+    openBillboard: openBillboard, gift: GIFT, openGift: openGift,
     vendingState: function () { return vnState; },
     vendingIndex: function () { return vnIndex; },
     board: BoardStore,
