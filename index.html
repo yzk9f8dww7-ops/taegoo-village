@@ -6216,10 +6216,12 @@
     stage.addEventListener("pointercancel", function () { sx = null; sy = null; });
   })();
 
-  /* ── 전광판 관리자 모드 (게시판·극장과 같은 adminMode 를 함께 쓴다) ── */
+  /* ── 전광판 관리자 모드 (게시판·극장과 달리 비번 1109, 별도 상태) ── */
+  let bbAdminMode = false;
+
   function bbPaintOwner() {
     const list = BillboardStore.list();
-    const on = !!adminMode && list.length > 0;
+    const on = !!bbAdminMode && list.length > 0;
     bbOwner.hidden = !on;
     bbRemoveBtn.classList.remove("armed");
     bbRemoveBtn.textContent = "🗑 삭제";
@@ -6228,7 +6230,7 @@
   }
 
   function paintBillboardAdmin() {
-    const on = !!adminMode;
+    const on = !!bbAdminMode;
     bbAdminKey.setAttribute("aria-pressed", on ? "true" : "false");
     bbAdminKey.textContent = on ? "🔓 관리자" : "🔑 관리자";
     bbAdminOn.hidden = !on;
@@ -6242,8 +6244,9 @@
   }
 
   function bbTryAdmin() {
-    if (bbAdminPw.value.trim() === ADMIN_PW) {
-      setAdmin(true);
+    if (bbAdminPw.value.trim() === BB_ADMIN_PW) {
+      bbAdminMode = true;
+      paintBillboardAdmin();
       toast("🔓 관리자 모드 · 전광판 사진을 추가·교체·삭제할 수 있어요");
     } else {
       bbAdminMsg.textContent = "비밀번호가 맞지 않아요.";
@@ -6252,7 +6255,7 @@
     }
   }
   bbAdminKey.addEventListener("click", function () {
-    if (adminMode) { setAdmin(false); return; }
+    if (bbAdminMode) { bbAdminMode = false; paintBillboardAdmin(); return; }
     bbAdminBar.hidden = !bbAdminBar.hidden;
     bbAdminMsg.hidden = true;
     if (!bbAdminBar.hidden) {
@@ -6264,7 +6267,7 @@
   bbAdminPw.addEventListener("keydown", function (e) {
     if (e.key === "Enter") { e.preventDefault(); bbTryAdmin(); }
   });
-  bbAdminOff.addEventListener("click", function () { setAdmin(false); });
+  bbAdminOff.addEventListener("click", function () { bbAdminMode = false; paintBillboardAdmin(); });
 
   /* 고른 사진을 최대 640px JPEG로 줄여서 dataURL로 돌려준다 */
   function shrunkBillboard(file, cb) {
@@ -6306,14 +6309,14 @@
   }
 
   bbAddBtn.addEventListener("click", function () {
-    if (!adminMode) { toast("🔑 관리자로 먼저 인증해 주세요"); return; }
+    if (!bbAdminMode) { toast("🔑 관리자로 먼저 인증해 주세요"); return; }
     bbTask = { mode: "add" };
     try { bbFile.value = ""; } catch (e) {}
     try { bbFile.click(); } catch (e) { toast("사진첩을 열 수 없어요"); }
   });
 
   bbReplaceBtn.addEventListener("click", function () {
-    if (!adminMode) { toast("🔑 관리자로 먼저 인증해 주세요"); return; }
+    if (!bbAdminMode) { toast("🔑 관리자로 먼저 인증해 주세요"); return; }
     const list = BillboardStore.list();
     if (!list.length) { toast("바꿀 사진이 없어요"); return; }
     bbTask = { mode: "replace", id: list[bbIndex % list.length].id };
@@ -7201,6 +7204,7 @@
   const warnEl = $("warn");
 
   const ADMIN_PW = "3515";
+  const BB_ADMIN_PW = "1109";
 
   function pwHash(s) {
     let h = 2166136261;
@@ -7410,10 +7414,9 @@
       adminBar.hidden = true;
       adminPw.value = "";
       adminMsg.hidden = true;
-      toast("🔓 관리자 모드 · 글·댓글·포스터·전광판 사진을 관리할 수 있어요");
+      toast("🔓 관리자 모드 · 글·댓글·포스터·편지를 관리할 수 있어요");
     }
     paintTheaterAdmin();
-    paintBillboardAdmin();
     paintMailAdmin();
     renderPosts(boardRows);
     refreshLetters();
@@ -7983,7 +7986,7 @@
 
   $("qMail").addEventListener("click", openMail);
 
-  /* ── 우체통 관리자 모드 (게시판·전광판·극장과 같은 adminMode 를 함께 쓴다) ── */
+  /* ── 우체통 관리자 모드 (게시판·극장과 같은 adminMode 를 함께 쓴다) ── */
   const mailAdminKey = $("mailAdminKey");
   const mailAdminBar = $("mailAdminBar");
   const mailAdminPw = $("mailAdminPw");
