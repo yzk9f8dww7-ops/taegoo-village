@@ -443,6 +443,118 @@
   @media (max-width:350px){ .gift-actions{grid-template-columns:1fr} }
   .act.gift{background:#FFC6D3}
   .act.arcade{background:#BFA8FF}
+  .act.tree{background:#A8E6A0}
+
+  /* ── 🏆 오락실 실시간 랭킹판 ─────────────── */
+  .rk-open{
+    display:flex;align-items:center;gap:10px;width:100%;max-width:460px;margin:0 auto 12px;
+    text-align:left;background:linear-gradient(135deg,#3A2890,#5A2CA0 55%,#7A3BD8);
+    border:2.5px solid #FFE45C;border-radius:16px;padding:10px 12px;cursor:pointer;color:#FFF6C9;
+    box-shadow:0 4px 0 #0C0824, 0 0 14px rgba(255,228,92,.25);touch-action:manipulation;
+  }
+  .rk-open:active{transform:translateY(3px);box-shadow:0 1px 0 #0C0824}
+  .rk-open .rk-open-ico{flex:0 0 38px;height:38px;border-radius:11px;display:grid;place-items:center;font-size:21px;background:#FFE45C;border:2px solid #0C0824}
+  .rk-open .rk-open-txt{flex:1 1 auto;min-width:0;display:flex;flex-direction:column;gap:1px}
+  .rk-open b{font-family:Jua, Pretendard, sans-serif;font-weight:400;font-size:16px;color:#FFE45C}
+  .rk-open small{font-size:10.5px;color:#D9D2FF}
+  .rk-open .rk-open-go{flex:0 0 auto;font-family:Jua, Pretendard, sans-serif;font-size:13px;color:#0C0824;background:#7DF9FF;border-radius:9px;padding:6px 8px}
+  .rk-tabs{display:flex;gap:6px;margin-top:9px}
+  .rk-tab{
+    flex:1 1 0;min-width:0;font-family:Jua, Pretendard, sans-serif;font-size:12.5px;line-height:1.2;
+    color:#BFD0FF;background:#241761;border:2px solid #4A3A9E;border-radius:11px;
+    padding:8px 4px;cursor:pointer;touch-action:manipulation;white-space:nowrap;
+  }
+  .rk-tab.on{color:#0C0824;background:#FFE45C;border-color:#FFE45C;box-shadow:0 0 10px rgba(255,228,92,.4)}
+  .rk-list{list-style:none;margin:10px 0 0;padding:0;display:flex;flex-direction:column;gap:6px;flex:1 1 auto;min-height:0}
+  .rk-row{
+    display:flex;align-items:center;gap:8px;padding:8px 9px;
+    background:#150E3A;border:1.5px solid #3B2E86;border-radius:11px;font-size:12px;color:#EAF6FF;
+  }
+  .rk-row.top1{border-color:#FFE45C;background:linear-gradient(90deg,#3A2B0E,#1B1240 60%);box-shadow:0 0 10px rgba(255,228,92,.25)}
+  .rk-row.top2{border-color:#C9D3E8;background:linear-gradient(90deg,#2A3148,#1B1240 60%)}
+  .rk-row.top3{border-color:#E09A5C;background:linear-gradient(90deg,#3A2513,#1B1240 60%)}
+  .rk-row .rk-medal{flex:0 0 22px;text-align:center;font-family:Galmuri11,"Courier New",monospace;font-size:12px;color:#9FB0E0}
+  .rk-row .rk-nick{flex:1 1 auto;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-weight:700;color:#FFF6C9}
+  .rk-row .rk-val{flex:0 0 auto;font-family:Galmuri11,"Courier New",monospace;font-size:12.5px;color:#7DF9FF}
+  .rk-row .rk-date{flex:0 0 auto;font-family:Galmuri11,"Courier New",monospace;font-size:9.5px;color:#8E9CD0}
+  .rk-row .rk-del{flex:0 0 auto;font-family:Galmuri11,"Courier New",monospace;font-size:10px;color:#FFB3B3;background:#3A1430;border:1.5px solid #B3261E;border-radius:7px;padding:3px 6px;cursor:pointer;white-space:nowrap}
+  .rk-row .rk-del.armed{background:#B3261E;color:#FFF0EE}
+  .rk-empty{margin:14px 0 0;padding:18px 12px;text-align:center;font-size:12.5px;color:#B7C6EE;background:#150E3A;border:2px dashed #3B2E86;border-radius:12px}
+  .rk-note{margin:10px 2px 2px;text-align:center;font-family:Galmuri11,"Courier New",monospace;font-size:9.5px;line-height:1.5;color:#7C86B8}
+  .arcade-sheet .admin-bar{margin-top:8px}
+  .arcade-sheet .admin-on{margin-top:8px}
+  .rk-admin-key{margin-left:auto;flex:0 0 auto}
+  /* 게임 오버·클리어 화면의 랭킹 등록 */
+  .rk-submit{margin-top:10px;padding-top:9px;border-top:1.5px dashed rgba(255,228,92,.35)}
+  .rk-submit-row{display:flex;gap:6px}
+  .rk-submit input{
+    flex:1 1 auto;min-width:0;font-family:Pretendard, sans-serif;font-size:13px;color:#EAF6FF;
+    background:#150E3A;border:2px solid #4A3A9E;border-radius:9px;padding:7px 9px;
+  }
+  .rk-submit input::placeholder{color:#7C86B8}
+  .rk-submit input:focus{outline:2px solid #7DF9FF;outline-offset:1px}
+  .rk-btn{
+    flex:0 0 auto;font-family:Jua, Pretendard, sans-serif;font-size:13px;color:#0C0824;background:#FFE45C;
+    border:2px solid #0C0824;border-radius:9px;padding:7px 10px;cursor:pointer;box-shadow:0 2px 0 #0C0824;
+    touch-action:manipulation;white-space:nowrap;
+  }
+  .rk-btn:active{transform:translateY(2px);box-shadow:none}
+  .rk-btn:disabled{opacity:.75;cursor:default;transform:none}
+  .rk-submit-msg{margin:6px 0 0;font-size:11px;line-height:1.4;color:#7DF9FF;text-align:center}
+  .rk-submit-msg.warn{color:#FFB3B3}
+  .ac-clear, .ad-over{overflow-y:auto;padding:8px 0}
+
+  /* ── 🎄 응원 트리 모달 ───────────────────── */
+  .tree-sheet{
+    max-width:430px;
+    background:
+      radial-gradient(rgba(30,107,58,.12) 1.5px, transparent 1.5px) 10px 10px/22px 22px,
+      #F3FBEF;
+    border-color:#1E6B3A;
+    box-shadow:0 10px 0 rgba(10,50,25,.45);
+  }
+  .tree-sheet h2{
+    font-family:Jua, Pretendard, sans-serif;font-size:19px;font-weight:400;margin:0 0 3px;color:#14532D;
+    display:flex;align-items:center;gap:7px;
+  }
+  .tree-sheet .admin-key{color:#14532D;border-color:rgba(20,83,45,.45);background:rgba(255,255,255,.85)}
+  .tree-sub{margin:0 0 6px;font-size:11.5px;line-height:1.45;color:#2F6B45}
+  .tree-total{
+    display:flex;align-items:center;justify-content:center;gap:6px;margin:6px 0 0;padding:8px 10px;
+    background:linear-gradient(135deg,#1E6B3A,#2F8F52);color:#FFF6C9;border:2px solid #14532D;border-radius:12px;
+    font-family:Jua, Pretendard, sans-serif;font-size:14px;box-shadow:0 3px 0 rgba(10,50,25,.4);
+  }
+  .tree-total b{font-family:Galmuri11,"Courier New",monospace;font-size:16px;color:#FFE45C;font-weight:400}
+  .wish-icons{display:flex;gap:7px}
+  .wish-ic{
+    flex:1 1 0;height:42px;font-size:21px;line-height:1;border-radius:11px;cursor:pointer;
+    background:#fff;border:2px solid rgba(20,83,45,.35);touch-action:manipulation;
+  }
+  .wish-ic.on{background:#FFF3C4;border-color:#1E6B3A;box-shadow:0 0 0 2px rgba(255,228,92,.65);transform:translateY(-1px)}
+  .wishes{list-style:none;margin:12px 0 0;padding:0;display:grid;gap:9px}
+  .wish{
+    position:relative;background:linear-gradient(180deg,#FFFFFF,#F2FAEE);
+    border:2px solid rgba(20,83,45,.28);border-radius:11px;padding:9px 11px 10px 12px;
+    box-shadow:0 3px 0 rgba(20,83,45,.16);
+  }
+  .wish::before{content:"";position:absolute;left:0;top:0;bottom:0;width:5px;background:#2F8F52;border-radius:10px 0 0 10px}
+  .wish-head{display:flex;align-items:center;gap:7px}
+  .wish-orb{
+    flex:0 0 26px;height:26px;border-radius:50%;display:grid;place-items:center;font-size:14px;line-height:1;
+    background:#FFE45C;border:2px solid #14532D;box-shadow:0 0 8px rgba(255,228,92,.55);
+  }
+  .wish-nick{font-family:Galmuri11,"Courier New",monospace;font-size:11.5px;color:#14532D;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .wish-time{font-size:10.5px;color:#7A9484;margin-left:auto;flex:0 0 auto}
+  .wish .cmt-del{flex:0 0 auto}
+  .wish-text{margin:6px 0 0;font-size:13.5px;line-height:1.5;color:#1B2A20;white-space:pre-wrap;word-break:break-word}
+  .wish-empty{margin:14px 0 0;padding:16px 12px;text-align:center;font-size:12.5px;color:#3F6B52;background:rgba(255,255,255,.7);border:2px dashed rgba(20,83,45,.3);border-radius:12px}
+  .tree-sheet .board-note{color:#3F6B52}
+  .tree-sheet .form-warn{color:#B3261E}
+  @media (max-width:400px){
+    .rk-tab{font-size:11px;padding:7px 2px}
+    .rk-row{gap:5px;font-size:11px}
+    .rk-row .rk-date{font-size:8.5px}
+  }
 
   /* ── 🕹️ 태구 오락실 모달 ────────────────── */
   .arcade-sheet{
@@ -2218,8 +2330,38 @@
     <div class="arcade-view" id="arcadeMenu">
       <h2 class="arcade-menu-title">🕹️ 태구 오락실</h2>
       <p class="arcade-menu-sub">동전 대신 손가락 한 번!<br>태구마을 오락실에서 오늘의 미니게임을 골라 보세요.</p>
+      <button type="button" class="rk-open" id="rkOpenBtn">
+        <span class="rk-open-ico" aria-hidden="true">🏆</span>
+        <span class="rk-open-txt"><b>실시간 랭킹판</b><small>마을 주민들과 겨루는 TOP 10</small></span>
+        <span class="rk-open-go">보기 ▶</span>
+      </button>
       <div class="arcade-games" id="arcadeGames"></div>
       <p class="arcade-menu-foot">INSERT FINGER · TEAGOO ARCADE</p>
+    </div>
+
+    <!-- 🏆 실시간 랭킹판 -->
+    <div class="arcade-view" id="arcadeRank" hidden>
+      <div class="arcade-head">
+        <button type="button" class="arcade-back" id="rkBackBtn">← 오락실</button>
+        <span class="arcade-title">🏆 실시간 랭킹판</span>
+        <button type="button" class="admin-key rk-admin-key" id="rkAdminKey" aria-pressed="false">🔑 관리자</button>
+      </div>
+      <div class="admin-bar" id="rkAdminBar" hidden>
+        <input id="rkAdminPw" type="password" inputmode="numeric" maxlength="4" autocomplete="off" placeholder="관리자 비밀번호 4자리" aria-label="관리자 비밀번호">
+        <button type="button" class="admin-go" id="rkAdminGo">확인</button>
+        <p class="admin-msg" id="rkAdminMsg" hidden></p>
+      </div>
+      <div class="admin-on" id="rkAdminOn" hidden>
+        <span>🔓 관리자 모드 · 잘못된 기록은 <b>삭제</b>할 수 있어요</span>
+        <button type="button" id="rkAdminOff">끄기</button>
+      </div>
+      <div class="rk-tabs" role="tablist" aria-label="게임별 랭킹">
+        <button type="button" class="rk-tab on" data-rk="dodge" role="tab" aria-selected="true">아바라 받기</button>
+        <button type="button" class="rk-tab" data-rk="card_4x4" role="tab" aria-selected="false">짝 맞추기 4×4</button>
+        <button type="button" class="rk-tab" data-rk="card_4x8" role="tab" aria-selected="false">짝 맞추기 4×8</button>
+      </div>
+      <ol class="rk-list" id="rkList"></ol>
+      <p class="rk-note" id="rkNote">아바라 받기는 점수 높은 순, 짝 맞추기는 시간 짧은 순(동률이면 시도 적은 순) TOP 10이에요 · 마을 주민 모두가 실시간으로 같이 봐요</p>
     </div>
 
     <!-- 게임 · 엄태구 카드 짝 맞추기 -->
@@ -2250,6 +2392,13 @@
               <span>시도<b id="acClearTries">0</b></span>
             </div>
             <p class="cl-best" id="acClearBest"></p>
+            <div class="rk-submit" id="acRankBox" hidden>
+              <div class="rk-submit-row">
+                <input id="acRankNick" type="text" maxlength="12" autocomplete="off" placeholder="랭킹 닉네임" aria-label="랭킹 닉네임">
+                <button type="button" class="rk-btn" id="acRankBtn">🏆 랭킹 등록</button>
+              </div>
+              <p class="rk-submit-msg" id="acRankMsg" hidden></p>
+            </div>
             <div class="ac-clear-actions">
               <button type="button" class="btn ghost" id="acClearAgain">🔄 다시 하기</button>
               <button type="button" class="btn primary" id="acClearMenu">🕹️ 오락실 메뉴</button>
@@ -2283,6 +2432,13 @@
               <span>최고 점수<b id="adFinalBest">0</b></span>
             </div>
             <p class="cl-best" id="adOverBest"></p>
+            <div class="rk-submit" id="adRankBox" hidden>
+              <div class="rk-submit-row">
+                <input id="adRankNick" type="text" maxlength="12" autocomplete="off" placeholder="랭킹 닉네임" aria-label="랭킹 닉네임">
+                <button type="button" class="rk-btn" id="adRankBtn">🏆 랭킹 등록</button>
+              </div>
+              <p class="rk-submit-msg" id="adRankMsg" hidden></p>
+            </div>
             <div class="ac-clear-actions">
               <button type="button" class="btn ghost" id="adAgain">🔄 다시 하기</button>
               <button type="button" class="btn primary" id="adMenu">🕹️ 오락실 메뉴</button>
@@ -2296,6 +2452,44 @@
         <button type="button" class="ad-btn" id="adRight" aria-label="오른쪽으로 이동">▶</button>
       </div>
     </div>
+  </div>
+</div>
+
+<!-- 🎄 응원 트리 모달 -->
+<div class="modal" id="treeModal" hidden>
+  <div class="sheet tree-sheet" role="dialog" aria-modal="true" aria-label="응원 트리">
+    <button type="button" class="x" data-close aria-label="닫기">✕</button>
+    <div class="board-top">
+      <h2>🎄 응원 트리</h2>
+      <button type="button" class="admin-key" id="treeAdminKey" aria-pressed="false">🔑 관리자</button>
+    </div>
+    <div class="admin-bar" id="treeAdminBar" hidden>
+      <input id="treeAdminPw" type="password" inputmode="numeric" maxlength="4" autocomplete="off" placeholder="관리자 비밀번호 4자리" aria-label="관리자 비밀번호">
+      <button type="button" class="admin-go" id="treeAdminGo">확인</button>
+      <p class="admin-msg" id="treeAdminMsg" hidden></p>
+    </div>
+    <div class="admin-on" id="treeAdminOn" hidden>
+      <span>🔓 관리자 모드 · 불빛마다 <b>삭제</b> 버튼이 보여요</span>
+      <button type="button" id="treeAdminOff">끄기</button>
+    </div>
+    <p class="tree-sub">마을 광장 북쪽 응원 트리에 한 줄 응원을 걸어 불빛을 켜 주세요. 불빛이 하나 켜질 때마다 트리가 환해져요!</p>
+    <div class="tree-total">✦ 총 <b id="treeTotal">0</b>개의 응원 불빛</div>
+    <form class="post-form" id="wishForm" novalidate>
+      <div class="wish-icons" role="radiogroup" aria-label="오너먼트 고르기">
+        <button type="button" class="wish-ic on" data-ic="⭐" role="radio" aria-checked="true" aria-label="별 오너먼트">⭐</button>
+        <button type="button" class="wish-ic" data-ic="💖" role="radio" aria-checked="false" aria-label="하트 오너먼트">💖</button>
+        <button type="button" class="wish-ic" data-ic="🧋" role="radio" aria-checked="false" aria-label="아바라 오너먼트">🧋</button>
+        <button type="button" class="wish-ic" data-ic="🎄" role="radio" aria-checked="false" aria-label="트리 오너먼트">🎄</button>
+      </div>
+      <input id="wishNick" type="text" maxlength="12" autocomplete="off" placeholder="닉네임 (예: 엄공 3호)">
+      <textarea id="wishText" rows="2" maxlength="80" placeholder="응원 한 줄 (80자까지) · 예: 이장님 메리 크리스마스!"></textarea>
+      <span class="char-count" id="wishCount">0 / 80</span>
+      <input id="wishPw" class="pw-input" type="password" inputmode="numeric" maxlength="4" autocomplete="off" placeholder="삭제 비밀번호 4자리 (선택)">
+      <p class="form-warn" id="wishWarn" hidden></p>
+      <button type="submit" class="submit">🎄 불빛 켜기</button>
+    </form>
+    <ul class="wishes" id="wishes"></ul>
+    <p class="board-note" id="wishNote">마을 주민 모두가 실시간으로 같이 봐요 · 팬 페이지 @sonyeon_taegoo</p>
   </div>
 </div>
 
@@ -2368,9 +2562,11 @@
     presRef: null,
     board: [],             // 서버 기준 게시판
     letters: [],           // 서버 기준 편지
+    rankings: { dodge: [], card_4x4: [], card_4x8: [] },   // 🏆 오락실 실시간 랭킹
+    wishes: [],            // 🎄 응원 트리 · 소원등
     stats: { hearts: 0, abara: 0 },
     others: {},            // 다른 접속자: sessionId -> { x, y, face, walking, nick, seen }
-    onBoard: null, onLetters: null, onStats: null, onPresenceChange: null,
+    onBoard: null, onLetters: null, onStats: null, onPresenceChange: null, onRankings: null, onWishes: null,
 
     start: function () {
       if (this.ready) return true;
@@ -2394,6 +2590,8 @@
             if (self.onBoard) self.onBoard();
             if (self.onLetters) self.onLetters();
             if (self.onStats) self.onStats();
+            if (self.onRankings) self.onRankings();
+            if (self.onWishes) self.onWishes();
           }
           if (self.onPresenceChange) self.onPresenceChange();
         });
@@ -2416,6 +2614,18 @@
           self.stats.hearts = Math.max(0, Number(v.hearts) || 0);
           self.stats.abara = Math.max(0, Number(v.abara) || 0);
           if (self.onStats) self.onStats();
+        });
+
+        // 🏆 오락실 실시간 랭킹
+        db.ref("village/arcadeRankings").on("value", function (snap) {
+          self.rankings = self._rankings(snap.val());
+          if (self.onRankings) self.onRankings();
+        });
+
+        // 🎄 응원 트리 · 소원등
+        db.ref("village/wishTree").on("value", function (snap) {
+          self.wishes = self._wishes(snap.val());
+          if (self.onWishes) self.onWishes();
         });
 
         // 지금 접속한 주민들 (창을 닫으면 서버에서 지워진다)
@@ -2551,6 +2761,72 @@
     },
     removeLetter: function (id) {
       return this.db.ref("village/letters/" + id).remove();
+    },
+
+    /* ── 🏆 오락실 랭킹 ─────────────────────────────────── */
+    _rankings: function (val) {
+      const out = { dodge: [], card_4x4: [], card_4x8: [] };
+      if (!val || typeof val !== "object") return out;
+      Object.keys(out).forEach(function (mode) {
+        const rows = val[mode];
+        if (!rows || typeof rows !== "object") return;
+        Object.keys(rows).forEach(function (k) {
+          const r = rows[k];
+          if (!r || typeof r !== "object") return;
+          const nick = (typeof r.nick === "string" && r.nick.trim()) ? r.nick.trim().slice(0, 12) : "엄공";
+          const ts = Number(r.ts) || 0;
+          if (mode === "dodge") {
+            const score = Math.floor(Number(r.score));
+            if (!isFinite(score) || score <= 0) return;
+            out[mode].push({ id: r.id || k, nick: nick, score: score, ts: ts });
+          } else {
+            const time = Math.floor(Number(r.time));
+            const tries = Math.max(0, Math.floor(Number(r.tries)) || 0);
+            if (!isFinite(time) || time <= 0) return;
+            out[mode].push({ id: r.id || k, nick: nick, time: time, tries: tries, ts: ts });
+          }
+        });
+      });
+      return out;
+    },
+    addRanking: function (mode, rec) {
+      const body = (mode === "dodge")
+        ? { id: rec.id, nick: rec.nick, score: rec.score, ts: rec.ts }
+        : { id: rec.id, nick: rec.nick, time: rec.time, tries: rec.tries, ts: rec.ts };
+      return this.db.ref("village/arcadeRankings/" + mode + "/" + rec.id).set(body);
+    },
+    removeRanking: function (mode, id) {
+      return this.db.ref("village/arcadeRankings/" + mode + "/" + id).remove();
+    },
+
+    /* ── 🎄 응원 트리 ───────────────────────────────────── */
+    _wishes: function (val) {
+      if (!val || typeof val !== "object") return [];
+      const rows = [];
+      const icons = ["⭐", "💖", "🧋", "🎄"];
+      Object.keys(val).forEach(function (k) {
+        const w = val[k];
+        if (!w || typeof w !== "object") return;
+        if (typeof w.text !== "string" || !w.text) return;
+        rows.push({
+          id: w.id || k,
+          nick: (typeof w.nick === "string" && w.nick.trim()) ? w.nick.trim().slice(0, 12) : "엄공",
+          text: w.text,
+          icon: icons.indexOf(w.icon) >= 0 ? w.icon : "⭐",
+          ts: Number(w.ts) || null,
+          pw: w.pw || null
+        });
+      });
+      rows.sort(function (a, b) { return (b.ts || 0) - (a.ts || 0); });
+      return rows;
+    },
+    addWish: function (w) {
+      return this.db.ref("village/wishTree/" + w.id).set({
+        id: w.id, nick: w.nick, text: w.text, icon: w.icon, ts: w.ts, pw: w.pw || null
+      });
+    },
+    removeWish: function (id) {
+      return this.db.ref("village/wishTree/" + id).remove();
     },
 
     /* ── 누적 카운트: 동시에 눌러도 하나도 안 빠지게 transaction ── */
@@ -3377,9 +3653,9 @@
     g.beginPath(); g.arc(x, y - 50, 5 + Math.sin(t * 6) * 1.5, 0, TAU); g.fill();
   });
 
-  /* ── 아바라 카페 ── */
-  const CAFE = { x: 620, y: 402 };
-  const CAFE_S = 0.82;   // 옆에 🎁 선물 상자가 들어올 수 있게 살짝(18%) 줄였다
+  /* ── 아바라 카페 (🎄 응원 트리 자리를 내주고 뒤쪽(위)으로 올리고 줄였다) ── */
+  const CAFE = { x: 620, y: 292 };
+  const CAFE_S = 0.66;   // 옆에 🎁 선물 상자, 앞쪽에 🎄 응원 트리가 들어오게 0.82 → 0.66
   block(CAFE.x - 46 * CAFE_S, CAFE.y - 14, 46 * CAFE_S);
   block(CAFE.x + 46 * CAFE_S, CAFE.y - 14, 46 * CAFE_S);
   block(CAFE.x - 96 * CAFE_S, CAFE.y - 14, 38 * CAFE_S);
@@ -3452,6 +3728,140 @@
     g.textBaseline = "middle";
     g.fillText("🧋 아바라", x, y - h - 24);
     g.restore();
+  });
+
+  /* ── 🎄 응원 트리 (광장 북쪽 · 아바라 가게 앞 · 응원 불빛이 켜질수록 환해진다) ── */
+  const TREE = { x: 616, y: 458 };
+  const TREE_LIGHT_MAX = 30;
+  /* 아래쪽 1단부터 위쪽 3단까지 차례로 켜지는 전구 자리 (30개) */
+  const TREE_LIGHT_POS = [
+    [-34, -22], [-17, -22], [0, -22], [17, -22], [34, -22],
+    [-24, -34], [-8, -34], [8, -34], [24, -34],
+    [-14, -46], [0, -46], [14, -46],
+    [-8, -58], [0, -58], [8, -58],
+    [-24, -54], [-8, -54], [8, -54], [24, -54],
+    [-15, -66], [0, -66], [15, -66],
+    [-8, -78], [8, -78],
+    [-13, -82], [0, -82], [13, -82],
+    [-7, -94], [7, -94],
+    [0, -104]
+  ];
+  function hexToRgba(hex, a) {
+    const h = String(hex || "").replace("#", "");
+    if (h.length !== 6) return "rgba(255,216,74," + a + ")";
+    const r = parseInt(h.slice(0, 2), 16), g0 = parseInt(h.slice(2, 4), 16), b = parseInt(h.slice(4, 6), 16);
+    return "rgba(" + r + "," + g0 + "," + b + "," + a + ")";
+  }
+  block(TREE.x, TREE.y - 8, 18);
+  addProp(TREE.y, function (t) {
+    const g = ctx;
+    const x = TREE.x, y = TREE.y;
+    const night = nightMode;
+    shadow(g, x, y + 2, 46, 13, 0.24);
+
+    // 줄기
+    g.fillStyle = "#8B5E3C";
+    rr(g, x - 7, y - 30, 14, 22, 4); g.fill();
+
+    // 3단 잣나무 잎 (아래 → 위)
+    function tier(top, half, bottom, col, hi) {
+      const apexY = y + top, baseY = y + bottom;
+      g.beginPath();
+      g.moveTo(x, apexY);
+      g.quadraticCurveTo(x + half * 0.52, apexY + (baseY - apexY) * 0.62, x + half, baseY);
+      g.quadraticCurveTo(x + half * 0.5, baseY + 7, x, baseY + 4);
+      g.quadraticCurveTo(x - half * 0.5, baseY + 7, x - half, baseY);
+      g.quadraticCurveTo(x - half * 0.52, apexY + (baseY - apexY) * 0.62, x, apexY);
+      g.closePath();
+      g.fillStyle = col; g.fill();
+      g.strokeStyle = "rgba(8,52,28,.55)"; g.lineWidth = 2.2; g.stroke();
+      // 왼쪽 하이라이트
+      g.save();
+      g.globalAlpha = 0.55;
+      g.strokeStyle = hi; g.lineWidth = 3.2; g.lineCap = "round";
+      g.beginPath();
+      g.moveTo(x - half * 0.62, baseY - (baseY - apexY) * 0.1);
+      g.quadraticCurveTo(x - half * 0.34, apexY + (baseY - apexY) * 0.55, x - half * 0.06, apexY + (baseY - apexY) * 0.22);
+      g.stroke();
+      g.restore();
+      // 금색 가랜드 한 줄
+      g.strokeStyle = "rgba(255,228,120,.72)";
+      g.lineWidth = 1.6;
+      const gy = baseY - (baseY - apexY) * 0.34;
+      g.beginPath();
+      g.moveTo(x - half * 0.72, gy);
+      g.quadraticCurveTo(x, gy + 9, x + half * 0.72, gy);
+      g.stroke();
+    }
+    tier(-80, 48, -14, "#1C7A44", "#4FC777");
+    tier(-98, 36, -48, "#22904F", "#5AD884");
+    tier(-112, 24, -78, "#2AA35A", "#6CE696");
+
+    // 화분(냄비)
+    g.fillStyle = "#A6462F";
+    g.beginPath();
+    g.moveTo(x - 20, y - 17); g.lineTo(x + 20, y - 17); g.lineTo(x + 14, y); g.lineTo(x - 14, y);
+    g.closePath(); g.fill();
+    g.strokeStyle = "rgba(80,20,10,.55)"; g.lineWidth = 1.8; g.stroke();
+    g.fillStyle = "#C85A3E";
+    rr(g, x - 22, y - 21, 44, 8, 4); g.fill();
+    g.fillStyle = "#FFE9A8";
+    rr(g, x - 22, y - 21, 44, 3, 1.5); g.fill();
+
+    // 꼭대기 별 (응원이 없어도 기본으로 켜져 있다)
+    const n = wishRows.length;
+    const starY = y - 122;
+    g.save();
+    g.shadowColor = "#FFE45C";
+    g.shadowBlur = night ? 16 : 7;
+    g.fillStyle = "#FFE45C";
+    g.beginPath();
+    for (let i = 0; i < 10; i++) {
+      const a = -Math.PI / 2 + i * Math.PI / 5;
+      const rad = i % 2 ? 4.8 : 11.5;
+      const px = x + Math.cos(a) * rad, py = starY + Math.sin(a) * rad;
+      if (i === 0) g.moveTo(px, py); else g.lineTo(px, py);
+    }
+    g.closePath(); g.fill();
+    g.restore();
+    g.fillStyle = "rgba(140,90,10,.6)";
+    g.beginPath(); g.arc(x, starY, 2, 0, TAU); g.fill();
+    g.fillStyle = "#FFF8D0";
+    g.beginPath(); g.arc(x - 0.6, starY - 0.6, 1.2, 0, TAU); g.fill();
+
+    // 응원 불빛: 하나 달릴 때마다 아래쪽 1단부터 하나씩 켜진다 (최대 30개)
+    for (let i = 0; i < TREE_LIGHT_MAX; i++) {
+      const p = TREE_LIGHT_POS[i];
+      const bx = x + p[0], by = y + p[1];
+      if (i < n) {
+        const ic = (wishRows[i] && wishRows[i].icon) || "⭐";
+        const col = (typeof WISH_COLORS !== "undefined" && WISH_COLORS[ic]) || "#FFD84A";
+        const tw = 0.72 + 0.28 * Math.sin(t * 2.7 + i * 1.9);
+        g.save();
+        g.globalCompositeOperation = "lighter";
+        const halo = g.createRadialGradient(bx, by, 0, bx, by, night ? 13 : 9);
+        halo.addColorStop(0, hexToRgba(col, 0.55 * tw));
+        halo.addColorStop(1, hexToRgba(col, 0));
+        g.fillStyle = halo;
+        g.beginPath(); g.arc(bx, by, night ? 13 : 9, 0, TAU); g.fill();
+        g.restore();
+        g.save();
+        if (night) { g.shadowColor = col; g.shadowBlur = 10; }
+        g.fillStyle = col;
+        g.beginPath(); g.arc(bx, by, 5.4, 0, TAU); g.fill();
+        g.restore();
+        g.fillStyle = "rgba(255,255,255," + (0.55 + 0.35 * tw).toFixed(2) + ")";
+        g.beginPath(); g.arc(bx - 1.6, by - 1.8, 1.7, 0, TAU); g.fill();
+        g.font = '8.5px "Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji",sans-serif';
+        g.textAlign = "center"; g.textBaseline = "middle";
+        g.fillStyle = "#FFFFFF";
+        g.fillText(ic, bx, by + 0.6);
+      } else {
+        g.fillStyle = "rgba(255,255,255,.20)";
+        g.beginPath(); g.arc(bx, by, 3.6, 0, TAU); g.fill();
+        g.strokeStyle = "rgba(8,52,28,.4)"; g.lineWidth = 1.2; g.stroke();
+      }
+    }
   });
 
   /* ── 🎁 선물 상자 (태구마을 선물상자) ── */
@@ -4398,7 +4808,7 @@
 
   const WAYPOINTS = [
     [860, 540], [700, 660], [1020, 700], [860, 810],
-    [620, 470], [1090, 480], [372, 668], [1120, 560], [560, 760]
+    [654, 516], [1090, 480], [372, 668], [1120, 560], [560, 760]
   ];
 
   function pickWaypoint(list, from, minD) {
@@ -5235,6 +5645,20 @@
       bg: "#2A1B5E", color: "#7DF9FF", border: "#7DF9FF", h: 20, padX: 9
     });
 
+    // 🎄 응원 트리 이름표 · 켜진 불빛 배지
+    (function () {
+      const wn = wishRows.length;
+      const wobble = Math.sin(t * 2.0) * 1.2;
+      pill(g, "🎄 응원 트리 (" + wn + ")", TREE.x, TREE.y - 164 + wobble, {
+        font: 'bold 11.5px Jua, Pretendard, sans-serif',
+        bg: "#1E6B3A", color: "#FFF6C9", border: "#FFE45C", h: 20, padX: 9
+      });
+      pill(g, "지금 " + wn + "개의 불빛이 켜졌어요", TREE.x, TREE.y - 145 + wobble, {
+        font: 'bold 9.5px Galmuri11, "Courier New", monospace',
+        bg: wn > 0 ? "#FFE45C" : "#FFF3C4", color: "#5A3A12", border: "rgba(90,58,18,.55)", h: 17, padX: 8
+      });
+    })();
+
     // 여자 주민 2명
     residents.forEach(function (r) {
       const rBob = r.walking ? Math.abs(Math.sin(r.anim)) * 2 : Math.sin(t * 1.5 + r.x * 0.01) * 0.8;
@@ -5639,7 +6063,8 @@
     vending: { x: VENDING.x, y: VENDING.y - 2, r: 80 },
     mail: { x: MAILBOX.x, y: MAILBOX.y + 30, r: 96 },
     arcade: { x: ARCADE.x, y: ARCADE.y + 26, r: 108 },
-    gift: { x: GIFT.x, y: GIFT.y + 12, r: 88 }
+    gift: { x: GIFT.x, y: GIFT.y + 12, r: 88 },
+    tree: { x: TREE.x, y: TREE.y + 18, r: 104 }
   };
   function distToMayor() { return Math.hypot(player.x - mayor.x, player.y - mayor.y); }
   function distToManager() { return Math.hypot(player.x - manager.x, player.y - manager.y); }
@@ -6071,7 +6496,10 @@
   const NIGHT_LIGHTS = [
     { x: FOUNTAIN.x, y: FOUNTAIN.y - 40, r: 170, rgb: "150,220,255", a: 0.3 },
     { x: BILL.x, y: BILL.y - 52 - BILL_H / 2, r: 235, rgb: "120,220,255", a: 0.26 },
-    { x: CAFE.x, y: CAFE.y - 70, r: 175, rgb: "255,190,120", a: 0.3 },
+    { x: CAFE.x, y: CAFE.y - 48, r: 150, rgb: "255,190,120", a: 0.28 },
+    { x: TREE.x, y: TREE.y - 80, r: 185, rgb: "255,214,120", a: 0.34 },
+    { x: TREE.x - 26, y: TREE.y - 112, r: 118, rgb: "255,140,200", a: 0.26 },
+    { x: TREE.x + 28, y: TREE.y - 54, r: 112, rgb: "130,200,255", a: 0.24 },
     { x: THEATER.x, y: THEATER.y - 110, r: 215, rgb: "255,180,120", a: 0.34 },
     { x: VENDING.x, y: VENDING.y - 52, r: 104, rgb: "255,200,130", a: 0.24 },
     { x: GIFT.x, y: GIFT.y - 44, r: 118, rgb: "255,186,170", a: 0.28 },
@@ -6130,7 +6558,7 @@
   }
 
   function drawZoneHints(g, t) {
-    [["board", zones.board, "#FFD23F"], ["billboard", zones.billboard, "#C9B8FF"], ["theater", zones.theater, "#FF9FB0"], ["vending", zones.vending, "#FFE07A"], ["mail", zones.mail, "#FF7A7A"], ["gift", zones.gift, "#FF8FA3"]].forEach(function (z) {
+    [["board", zones.board, "#FFD23F"], ["billboard", zones.billboard, "#C9B8FF"], ["theater", zones.theater, "#FF9FB0"], ["vending", zones.vending, "#FFE07A"], ["mail", zones.mail, "#FF7A7A"], ["gift", zones.gift, "#FF8FA3"], ["tree", zones.tree, "#FFE45C"]].forEach(function (z) {
       const near = Math.hypot(player.x - z[1].x, player.y - z[1].y) < z[1].r;
       if (!near) return;
       const pulse = 0.5 + 0.5 * Math.sin(t * 3);
@@ -6221,7 +6649,8 @@
     { id: "mail", zone: "mail", icon: "📮", label: "이장님께 편지쓰기", cls: "mail", run: openMail },
     { id: "board", zone: "board", icon: "📝", label: "마을 게시판", cls: "board", run: openBoard },
     { id: "gift", zone: "gift", icon: "🎁", label: "선물 상자 열기", cls: "gift", run: openGift },
-    { id: "arcade", zone: "arcade", icon: "🕹️", label: "태구 오락실 들어가기", cls: "arcade", run: openArcade }
+    { id: "arcade", zone: "arcade", icon: "🕹️", label: "태구 오락실 들어가기", cls: "arcade", run: openArcade },
+    { id: "tree", zone: "tree", icon: "🎄", label: "응원 트리 불빛 켜기", cls: "tree", run: openTree }
   ];
   const actEls = {};
   const actLabels = {};
@@ -6254,7 +6683,7 @@
 
   let lastZoneState = "";
   function syncActions() {
-    const state = ["mayor", "manager", "billboard", "board", "theater", "vending", "mail", "gift", "arcade"].map(function (z) { return inZone(z) ? 1 : 0; }).join("");
+    const state = ["mayor", "manager", "billboard", "board", "theater", "vending", "mail", "gift", "arcade", "tree"].map(function (z) { return inZone(z) ? 1 : 0; }).join("");
     if (state === lastZoneState) return;
     lastZoneState = state;
     ACTIONS.forEach(function (a) {
@@ -6568,7 +6997,7 @@
   function modalOpen() {
     return !greetModal.hidden || !billboardModal.hidden || !boardModal.hidden ||
       !managerModal.hidden || !theaterModal.hidden || !vendingModal.hidden ||
-      !idModal.hidden || !mailModal.hidden || !giftModal.hidden || !arcadeModal.hidden;
+      !idModal.hidden || !mailModal.hidden || !giftModal.hidden || !arcadeModal.hidden || !treeModal.hidden;
   }
   /* ── 모달 공통 ── */
   const billboardModal = $("billboardModal");
@@ -6580,6 +7009,7 @@
   const mailModal = $("mailModal");
   const giftModal = $("giftModal");
   const arcadeModal = $("arcadeModal");
+  const treeModal = $("treeModal");
 
   let lastFocus = null;
   function openModal(el) {
@@ -6588,6 +7018,7 @@
     stickVec.x = 0; stickVec.y = 0;
     resetKnob();
     el.hidden = false;
+    el._openedAt = performance.now();   // 방금 열린 모달에 탭의 잔여 클릭이 튀지 않게
     const btn = el.querySelector(".x");
     if (btn) { try { btn.focus({ preventScroll: true }); } catch (e) {} }
   }
@@ -6604,9 +7035,13 @@
       if (m) closeModal(m);
     });
   });
-  [greetModal, billboardModal, boardModal, managerModal, theaterModal, vendingModal, idModal, mailModal, giftModal, arcadeModal].forEach(function (m) {
+  [greetModal, billboardModal, boardModal, managerModal, theaterModal, vendingModal, idModal, mailModal, giftModal, arcadeModal, treeModal].forEach(function (m) {
     let downOnBackdrop = false;
     m.addEventListener("pointerdown", function (e) { downOnBackdrop = e.target === m; });
+    // 모달을 연 그 탭/클릭이 모달 안 버튼으로 튀어 들어가지 않게 0.36초 동안 클릭을 무시한다
+    m.addEventListener("click", function (e) {
+      if (performance.now() - (m._openedAt || 0) < 360) { e.stopPropagation(); e.preventDefault(); }
+    }, true);
     m.addEventListener("click", function (e) {
       if (e.target === m && downOnBackdrop) closeModal(m);
       downOnBackdrop = false;
@@ -6621,7 +7056,7 @@
 
   document.addEventListener("keydown", function (e) {
     if (e.key === "Escape") {
-      [greetModal, billboardModal, boardModal, managerModal, theaterModal, vendingModal, idModal, mailModal, giftModal, arcadeModal].forEach(function (m) {
+      [greetModal, billboardModal, boardModal, managerModal, theaterModal, vendingModal, idModal, mailModal, giftModal, arcadeModal, treeModal].forEach(function (m) {
         if (!m.hidden) closeModal(m);
       });
     }
@@ -7933,6 +8368,10 @@
     paintMailAdmin();
     renderPosts(boardRows);
     refreshLetters();
+    paintRankAdmin();
+    paintTreeAdmin();
+    renderRankList();
+    renderWishes();
   }
 
   function tryAdmin() {
@@ -8390,6 +8829,7 @@
     acState.finished = false;
     if (acState.timer) { clearInterval(acState.timer); acState.timer = null; }
     $("acClear").hidden = true;
+    rkDisarm("ac");
   }
 
   function acStartTimer() {
@@ -8512,6 +8952,7 @@
     $("acClear").hidden = false;
     acUpdateStats();
     acRefreshMenuBest();
+    rkArmSubmit("ac", acRankKey(acState.mode), { time: Math.max(1, Math.round(elapsed)), tries: tries });
   }
 
   const ARCADE_GAMES = [
@@ -8564,6 +9005,7 @@
     if (mode) acState.lastMode = mode;
     adStop();
     arcadeDodge.hidden = true;
+    arcadeRank.hidden = true;
     arcadeMenu.hidden = true;
     arcadeGame.hidden = false;
     arcadeSheet.classList.remove("menu-mode");
@@ -8578,6 +9020,7 @@
     acGen++;
     arcadeGame.hidden = true;
     arcadeDodge.hidden = true;
+    arcadeRank.hidden = true;
     arcadeMenu.hidden = false;
     arcadeSheet.classList.add("menu-mode");
     acRenderMenu();
@@ -8587,6 +9030,7 @@
     acStopGame();
     adStop();
     acRenderMenu();
+    arcadeRank.hidden = true;
     arcadeMenu.hidden = false;
     arcadeGame.hidden = true;
     arcadeDodge.hidden = true;
@@ -8710,6 +9154,7 @@
     ad.player.animT = 0; ad.player.happyT = 0; ad.player.hitT = 0; ad.player.invUntil = 0;
     $("adOver").hidden = true;
     $("adNew").hidden = true;
+    rkDisarm("ad");
     adLayout();
     adPaintHud();
     ad.running = true;
@@ -8720,6 +9165,7 @@
   function adOpen() {
     acStopGame();
     acState.busy = false;
+    arcadeRank.hidden = true;
     arcadeMenu.hidden = true;
     arcadeGame.hidden = true;
     arcadeDodge.hidden = false;
@@ -8892,6 +9338,7 @@
     $("adOver").hidden = false;
     adPaintHud();
     acRefreshMenuBest();
+    rkArmSubmit("ad", "dodge", { score: score });
   }
 
   function adLoop(now) {
@@ -9246,9 +9693,510 @@
       acStartGame(b.getAttribute("data-mode"));
     });
   });
-  window.addEventListener("resize", function () {
-    if (!arcadeGame.hidden) acLayout();
+  /* ══════════════════════════════════════════════════════════
+     🏆 오락실 실시간 랭킹 + 🎄 응원 트리 (소원등)
+     ──────────────────────────────────────────────────────────
+     • 연결돼 있으면(Cloud) Firebase village/arcadeRankings · village/wishTree
+     • 연결이 없거나 미니앱에서는 이 기기(localStorage)로 조용히 대신한다
+     ══════════════════════════════════════════════════════════ */
+  function cloudOn() {
+    return (typeof Cloud !== "undefined") && !!(Cloud && Cloud.ready && Cloud.online);
+  }
+
+  /* ── 🏆 오락실 랭킹 ─────────────────────────────────────── */
+  const ARCADE_RANK_MODES = ["dodge", "card_4x4", "card_4x8"];
+  let rankRows = { dodge: [], card_4x4: [], card_4x8: [] };
+  let rkMode = "dodge";
+  let acRankPending = null, adRankPending = null;
+  const rkListEl = $("rkList");
+  const arcadeRank = $("arcadeRank");
+
+  function acRankKey(mode) { return mode === "4x8" ? "card_4x8" : "card_4x4"; }
+  function rkNickDefault() {
+    try {
+      const s = (window.localStorage.getItem("taegu-village.nickname") ||
+        window.sessionStorage.getItem("taegu-village.nick") || "").trim();
+      if (s) return s.slice(0, 12);
+    } catch (e) {}
+    return "익명 엄공";
+  }
+  function rkDate(ts) {
+    if (!ts) return "";
+    const d = new Date(ts);
+    const md = (d.getMonth() + 1) + "." + d.getDate();
+    return d.getFullYear() === new Date().getFullYear() ? md : (d.getFullYear() + "." + md);
+  }
+  function rkTop(mode) {
+    const rows = (rankRows[mode] || []).slice();
+    if (mode === "dodge") rows.sort(function (a, b) { return (b.score - a.score) || ((a.ts || 0) - (b.ts || 0)); });
+    else rows.sort(function (a, b) { return (a.time - b.time) || (a.tries - b.tries) || ((a.ts || 0) - (b.ts || 0)); });
+    return rows.slice(0, 10);
+  }
+
+  const LocalArcadeRank = {
+    prefix: "taegu-village.arcade.rankings.v1.",
+    _read: function (mode) {
+      try {
+        const a = JSON.parse(window.localStorage.getItem(this.prefix + mode) || "[]");
+        return Array.isArray(a) ? a : [];
+      } catch (e) { return []; }
+    },
+    _write: function (mode, rows) {
+      try { window.localStorage.setItem(this.prefix + mode, JSON.stringify(rows.slice(0, 50))); } catch (e) {}
+    },
+    all: function () {
+      return Promise.resolve({
+        dodge: LocalArcadeRank._read("dodge"),
+        card_4x4: LocalArcadeRank._read("card_4x4"),
+        card_4x8: LocalArcadeRank._read("card_4x8")
+      });
+    },
+    add: function (mode, rec) {
+      return new Promise(function (resolve, reject) {
+        try {
+          const rows = LocalArcadeRank._read(mode);
+          rows.unshift(rec);
+          LocalArcadeRank._write(mode, rows);
+          resolve(rec);
+        } catch (e) { reject(e); }
+      });
+    },
+    remove: function (mode, id) {
+      return new Promise(function (resolve, reject) {
+        try {
+          const rows = LocalArcadeRank._read(mode).filter(function (r) { return r.id !== id; });
+          LocalArcadeRank._write(mode, rows);
+          resolve();
+        } catch (e) { reject(e); }
+      });
+    }
+  };
+
+  const RankStore = {
+    list: function (mode) {
+      if (cloudOn()) return Promise.resolve((Cloud.rankings && Cloud.rankings[mode]) ? Cloud.rankings[mode].slice() : []);
+      return LocalArcadeRank.all().then(function (all) { return all[mode] || []; });
+    },
+    add: function (mode, rec) {
+      if (cloudOn()) {
+        return Cloud.addRanking(mode, rec).then(function () { return rec; })
+          .catch(function () { return LocalArcadeRank.add(mode, rec); });
+      }
+      return LocalArcadeRank.add(mode, rec);
+    },
+    remove: function (mode, id) {
+      if (cloudOn()) return Cloud.removeRanking(mode, id).catch(function () { return LocalArcadeRank.remove(mode, id); });
+      return LocalArcadeRank.remove(mode, id);
+    }
+  };
+
+  function applyRankings(all) {
+    const out = { dodge: [], card_4x4: [], card_4x8: [] };
+    if (all && typeof all === "object") {
+      ARCADE_RANK_MODES.forEach(function (m) { out[m] = Array.isArray(all[m]) ? all[m] : []; });
+    }
+    rankRows = out;
+    renderRankList();
+  }
+  function refreshRankings() {
+    if (cloudOn()) { applyRankings(Cloud.rankings); return Promise.resolve(); }
+    return LocalArcadeRank.all().then(applyRankings);
+  }
+
+  function bindRankAdmin() {
+    const ak = $("rkAdminKey"), ab = $("rkAdminBar"), apw = $("rkAdminPw"), ago = $("rkAdminGo"), amsg = $("rkAdminMsg"), aoff = $("rkAdminOff");
+    function tryRkAdmin() {
+      if (apw.value.trim() === ADMIN_PW) setAdmin(true);
+      else { amsg.textContent = "비밀번호가 맞지 않아요."; amsg.hidden = false; try { apw.select(); } catch (e) {} }
+    }
+    ak.addEventListener("click", function () {
+      if (adminMode) { setAdmin(false); return; }
+      ab.hidden = !ab.hidden;
+      amsg.hidden = true;
+      if (!ab.hidden) { apw.value = ""; try { apw.focus({ preventScroll: true }); } catch (e) {} }
+    });
+    ago.addEventListener("click", tryRkAdmin);
+    apw.addEventListener("keydown", function (e) { if (e.key === "Enter") { e.preventDefault(); tryRkAdmin(); } });
+    aoff.addEventListener("click", function () { setAdmin(false); });
+  }
+
+  function paintRankAdmin() {
+    const key = $("rkAdminKey"), bar = $("rkAdminBar"), onEl = $("rkAdminOn");
+    if (!key) return;
+    const on = !!adminMode;
+    key.setAttribute("aria-pressed", on ? "true" : "false");
+    key.textContent = on ? "🔓 관리자" : "🔑 관리자";
+    onEl.hidden = !on;
+    if (on) { bar.hidden = true; $("rkAdminPw").value = ""; $("rkAdminMsg").hidden = true; }
+  }
+
+  function renderRankList() {
+    if (!rkListEl) return;
+    document.querySelectorAll(".rk-tab").forEach(function (b) {
+      const on = b.getAttribute("data-rk") === rkMode;
+      b.classList.toggle("on", on);
+      b.setAttribute("aria-selected", on ? "true" : "false");
+    });
+    rkListEl.textContent = "";
+    const rows = rkTop(rkMode);
+    if (!rows.length) {
+      const li = document.createElement("li");
+      li.className = "rk-empty";
+      li.textContent = rkMode === "dodge"
+        ? "아직 기록이 없어요. 민철이의 아바라 받기에 도전해 첫 1위를 차지해 보세요!"
+        : "아직 기록이 없어요. 엄태구 카드 짝 맞추기에 도전해 첫 1위를 차지해 보세요!";
+      rkListEl.appendChild(li);
+      return;
+    }
+    rows.forEach(function (r, i) {
+      const li = document.createElement("li");
+      li.className = "rk-row" + (i === 0 ? " top1" : i === 1 ? " top2" : i === 2 ? " top3" : "");
+      li.setAttribute("data-rank", String(i + 1));
+      const med = document.createElement("span");
+      med.className = "rk-medal";
+      med.textContent = i === 0 ? "🥇" : i === 1 ? "🥈" : i === 2 ? "🥉" : String(i + 1);
+      const nk = document.createElement("span");
+      nk.className = "rk-nick";
+      nk.textContent = r.nick || "엄공";
+      const val = document.createElement("span");
+      val.className = "rk-val";
+      val.textContent = rkMode === "dodge" ? (r.score + "점") : (acFmt(r.time) + " · " + r.tries + "번");
+      const dt = document.createElement("span");
+      dt.className = "rk-date";
+      dt.textContent = rkDate(r.ts);
+      li.appendChild(med); li.appendChild(nk); li.appendChild(val); li.appendChild(dt);
+      if (adminMode) {
+        const del = document.createElement("button");
+        del.type = "button";
+        del.className = "rk-del";
+        del.textContent = "🗑 삭제";
+        del.setAttribute("aria-label", (r.nick || "엄공") + "님의 기록 삭제");
+        del.addEventListener("click", function () {
+          askItemDelete(del, r, function () {
+            RankStore.remove(rkMode, r.id).then(function () {
+              refreshRankings();
+              toast("🗑️ 기록을 삭제했어요");
+            }).catch(function () { toast("삭제가 안 됐어요. 다시 시도해 주세요."); });
+          }, "🗑 삭제");
+        });
+        li.appendChild(del);
+      }
+      rkListEl.appendChild(li);
+    });
+  }
+
+  function rkShow() {
+    acStopGame();
+    adStop();
+    acState.busy = false;
+    arcadeMenu.hidden = true;
+    arcadeGame.hidden = true;
+    arcadeDodge.hidden = true;
+    arcadeRank.hidden = false;
+    arcadeSheet.classList.add("menu-mode");
+    paintRankAdmin();
+    refreshRankings();
+  }
+
+  function rkDisarm(prefix) {
+    if (prefix === "ac") acRankPending = null; else adRankPending = null;
+  }
+  function rkArmSubmit(prefix, key, data) {
+    const box = $(prefix + "RankBox"), nick = $(prefix + "RankNick"), msg = $(prefix + "RankMsg"), btn = $(prefix + "RankBtn");
+    if (!box) return;
+    const valid = key !== "dodge" || data.score > 0;
+    const pending = valid ? { key: key, data: data, done: false } : null;
+    if (prefix === "ac") acRankPending = pending; else adRankPending = pending;
+    box.hidden = !valid;
+    if (!valid) return;
+    nick.value = rkNickDefault();
+    msg.hidden = true;
+    msg.className = "rk-submit-msg";
+    btn.disabled = false;
+    btn.textContent = "🏆 랭킹 등록";
+  }
+  function rkSubmit(prefix) {
+    const p = prefix === "ac" ? acRankPending : adRankPending;
+    const nickEl = $(prefix + "RankNick"), msg = $(prefix + "RankMsg"), btn = $(prefix + "RankBtn");
+    if (!p || p.done) return;
+    const nick = (nickEl.value || "").trim().slice(0, 12);
+    if (!nick) {
+      msg.textContent = "랭킹에 올릴 닉네임을 적어 주세요.";
+      msg.className = "rk-submit-msg warn";
+      msg.hidden = false;
+      try { nickEl.focus(); } catch (e) {}
+      return;
+    }
+    btn.disabled = true;
+    btn.textContent = "등록 중…";
+    const rec = { id: "r" + Date.now().toString(36) + Math.random().toString(36).slice(2, 6), nick: nick, ts: Date.now() };
+    if (p.key === "dodge") rec.score = Math.floor(p.data.score);
+    else { rec.time = Math.max(1, Math.round(p.data.time)); rec.tries = Math.max(0, Math.round(p.data.tries)); }
+    RankStore.add(p.key, rec).then(function () {
+      p.done = true;
+      try { window.localStorage.setItem("taegu-village.nickname", nick); } catch (e) {}
+      try { window.sessionStorage.setItem("taegu-village.nick", nick); } catch (e) {}
+      btn.textContent = "✓ 등록 완료";
+      msg.textContent = "🏆 실시간 랭킹판에 올렸어요! (오락실 메뉴 → 🏆 실시간 랭킹판)";
+      msg.className = "rk-submit-msg";
+      msg.hidden = false;
+      refreshRankings();
+    }).catch(function () {
+      btn.disabled = false;
+      btn.textContent = "🏆 랭킹 등록";
+      msg.textContent = "등록이 안 됐어요. 잠시 뒤 다시 시도해 주세요.";
+      msg.className = "rk-submit-msg warn";
+      msg.hidden = false;
+    });
+  }
+
+  $("rkOpenBtn").addEventListener("click", function () { rkShow(); });
+  $("rkBackBtn").addEventListener("click", function () { acBackToMenu(); });
+  document.querySelectorAll(".rk-tab").forEach(function (b) {
+    b.addEventListener("click", function () {
+      const m = b.getAttribute("data-rk");
+      if (m && rankRows[m]) { rkMode = m; renderRankList(); }
+    });
   });
+  bindRankAdmin();
+  $("acRankBtn").addEventListener("click", function () { rkSubmit("ac"); });
+  $("adRankBtn").addEventListener("click", function () { rkSubmit("ad"); });
+  $("acRankNick").addEventListener("keydown", function (e) { if (e.key === "Enter") { e.preventDefault(); rkSubmit("ac"); } });
+  $("adRankNick").addEventListener("keydown", function (e) { if (e.key === "Enter") { e.preventDefault(); rkSubmit("ad"); } });
+
+  /* ── 🎄 응원 트리 (소원등) ──────────────────────────────── */
+  const WISH_ICONS = ["⭐", "💖", "🧋", "🎄"];
+  const WISH_COLORS = { "⭐": "#FFD84A", "💖": "#FF7FC4", "🧋": "#6FD8FF", "🎄": "#7CE08A" };
+  const WISH_MAX = 80;
+  let wishIconSel = "⭐";
+  let wishRows = [];
+
+  function wishSortAsc(a, b) { return (a.ts || 0) - (b.ts || 0); }
+
+  const LocalWish = {
+    indexKey: "taegu-village.wishTree.v1",
+    itemPrefix: "taegu-village.wishTree.item.v1.",
+    _readIndex: function () {
+      try {
+        const raw = window.localStorage.getItem(this.indexKey);
+        const arr = raw ? JSON.parse(raw) : null;
+        return Array.isArray(arr) ? arr : [];
+      } catch (e) { return []; }
+    },
+    _writeIndex: function (arr) {
+      try { window.localStorage.setItem(this.indexKey, JSON.stringify(arr)); } catch (e) {}
+    },
+    _read: function (id) {
+      try {
+        const raw = window.localStorage.getItem(this.itemPrefix + id);
+        if (raw) { const w = JSON.parse(raw); if (w && w.text) return w; }
+      } catch (e) {}
+      return null;
+    },
+    _write: function (w) {
+      try { window.localStorage.setItem(this.itemPrefix + w.id, JSON.stringify(w)); } catch (e) {}
+    },
+    list: function () {
+      return new Promise(function (resolve) {
+        const index = LocalWish._readIndex();
+        resolve(index.map(function (id) { return LocalWish._read(id); }).filter(function (w) { return w && w.text; }));
+      });
+    },
+    add: function (w) {
+      return new Promise(function (resolve, reject) {
+        try {
+          const index = LocalWish._readIndex();
+          LocalWish._write(w);
+          LocalWish._writeIndex([w.id].concat(index.filter(function (x) { return x !== w.id; })));
+          resolve(w);
+        } catch (e) { reject(e); }
+      });
+    },
+    remove: function (id) {
+      return new Promise(function (resolve, reject) {
+        try {
+          const index = LocalWish._readIndex();
+          LocalWish._writeIndex(index.filter(function (x) { return x !== id; }));
+          window.localStorage.removeItem(LocalWish.itemPrefix + id);
+          resolve();
+        } catch (e) { reject(e); }
+      });
+    }
+  };
+
+  const WishStore = {
+    list: function () {
+      if (cloudOn()) return Promise.resolve((Cloud.wishes || []).slice().sort(wishSortAsc));
+      return LocalWish.list().then(function (rows) { return rows.sort(wishSortAsc); });
+    },
+    add: function (w) {
+      if (cloudOn()) {
+        return Cloud.addWish(w).then(function () { return w; })
+          .catch(function () { return LocalWish.add(w); });
+      }
+      return LocalWish.add(w);
+    },
+    remove: function (id) {
+      if (cloudOn()) return Cloud.removeWish(id).catch(function () { return LocalWish.remove(id); });
+      return LocalWish.remove(id);
+    }
+  };
+
+  const wishForm = $("wishForm");
+  const wishNick = $("wishNick");
+  const wishText = $("wishText");
+  const wishPw = $("wishPw");
+  const wishWarn = $("wishWarn");
+  const wishCountEl = $("wishCount");
+  const wishesEl = $("wishes");
+  const treeTotalEl = $("treeTotal");
+
+  function applyWishes(rows) {
+    wishRows = (rows || []).slice().sort(wishSortAsc);
+    renderWishes();
+  }
+  function refreshWishes() {
+    WishStore.list().then(applyWishes).catch(function () { applyWishes([]); });
+  }
+
+  function wishNode(w) {
+    const li = document.createElement("li");
+    li.className = "wish";
+    const head = document.createElement("div");
+    head.className = "wish-head";
+    const orb = document.createElement("span");
+    orb.className = "wish-orb";
+    orb.textContent = WISH_ICONS.indexOf(w.icon) >= 0 ? w.icon : "⭐";
+    orb.style.background = WISH_COLORS[w.icon] || "#FFD84A";
+    const nk = document.createElement("span");
+    nk.className = "wish-nick";
+    nk.textContent = w.nick || "엄공";
+    const tm = document.createElement("span");
+    tm.className = "wish-time";
+    tm.textContent = timeLabel(w);
+    const del = document.createElement("button");
+    del.type = "button";
+    del.className = "cmt-del";
+    del.textContent = adminMode ? "🗑 삭제" : "🗑";
+    del.setAttribute("aria-label", "응원 불빛 삭제");
+    del.addEventListener("click", function () {
+      askItemDelete(del, w, function () {
+        WishStore.remove(w.id).then(function () {
+          refreshWishes();
+          toast("🗑️ 응원 불빛을 껐어요");
+        }).catch(function () { toast("삭제가 안 됐어요. 다시 시도해 주세요."); });
+      }, adminMode ? "🗑 삭제" : "🗑");
+    });
+    head.appendChild(orb); head.appendChild(nk); head.appendChild(tm); head.appendChild(del);
+    const body = document.createElement("p");
+    body.className = "wish-text";
+    body.textContent = w.text;
+    li.appendChild(head); li.appendChild(body);
+    return li;
+  }
+
+  function renderWishes() {
+    if (!wishesEl || !wishesEl.isConnected) return;
+    if (treeTotalEl) treeTotalEl.textContent = String(wishRows.length);
+    wishesEl.textContent = "";
+    if (!wishRows.length) {
+      const li = document.createElement("li");
+      li.className = "wish-empty";
+      li.textContent = "아직 걸린 응원이 없어요. 첫 불빛을 켜서 트리를 밝혀 주세요! 🎄";
+      wishesEl.appendChild(li);
+      return;
+    }
+    const frag = document.createDocumentFragment();
+    wishRows.slice().reverse().forEach(function (w) { frag.appendChild(wishNode(w)); });
+    wishesEl.appendChild(frag);
+  }
+
+  function paintTreeAdmin() {
+    const key = $("treeAdminKey"), bar = $("treeAdminBar"), onEl = $("treeAdminOn");
+    if (!key) return;
+    const on = !!adminMode;
+    key.setAttribute("aria-pressed", on ? "true" : "false");
+    key.textContent = on ? "🔓 관리자" : "🔑 관리자";
+    onEl.hidden = !on;
+    if (on) { bar.hidden = true; $("treeAdminPw").value = ""; $("treeAdminMsg").hidden = true; }
+  }
+  (function bindTreeAdmin() {
+    const key = $("treeAdminKey"), bar = $("treeAdminBar"), pw = $("treeAdminPw"), go = $("treeAdminGo"), msg = $("treeAdminMsg"), off = $("treeAdminOff");
+    function tryTreeAdmin() {
+      if (pw.value.trim() === ADMIN_PW) setAdmin(true);
+      else { msg.textContent = "비밀번호가 맞지 않아요."; msg.hidden = false; try { pw.select(); } catch (e) {} }
+    }
+    key.addEventListener("click", function () {
+      if (adminMode) { setAdmin(false); return; }
+      bar.hidden = !bar.hidden;
+      msg.hidden = true;
+      if (!bar.hidden) { pw.value = ""; try { pw.focus({ preventScroll: true }); } catch (e) {} }
+    });
+    go.addEventListener("click", tryTreeAdmin);
+    pw.addEventListener("keydown", function (e) { if (e.key === "Enter") { e.preventDefault(); tryTreeAdmin(); } });
+    off.addEventListener("click", function () { setAdmin(false); });
+  })();
+
+  document.querySelectorAll(".wish-ic").forEach(function (b) {
+    b.addEventListener("click", function () {
+      wishIconSel = b.getAttribute("data-ic") || "⭐";
+      document.querySelectorAll(".wish-ic").forEach(function (x) {
+        const on = x === b;
+        x.classList.toggle("on", on);
+        x.setAttribute("aria-checked", on ? "true" : "false");
+      });
+    });
+  });
+
+  wishText.addEventListener("input", function () {
+    wishCountEl.textContent = wishText.value.length + " / " + WISH_MAX;
+  });
+
+  wishForm.addEventListener("submit", function (e) {
+    e.preventDefault();
+    const nick = wishNick.value.trim();
+    const text = wishText.value.trim();
+    if (!nick || !text) {
+      wishWarn.textContent = "닉네임과 응원 한 줄을 둘 다 적어 주세요.";
+      wishWarn.hidden = false;
+      (!nick ? wishNick : wishText).focus();
+      return;
+    }
+    wishWarn.hidden = true;
+    const pwv = wishPw.value.trim();
+    const w = {
+      id: "w" + Date.now().toString(36) + Math.random().toString(36).slice(2, 6),
+      nick: nick.slice(0, 12), text: text.slice(0, WISH_MAX), icon: wishIconSel, ts: Date.now(),
+      pw: pwv ? pwHash(pwv) : null
+    };
+    WishStore.add(w).then(function () {
+      try { window.localStorage.setItem("taegu-village.nickname", w.nick); } catch (err) {}
+      wishText.value = "";
+      wishPw.value = "";
+      wishCountEl.textContent = "0 / " + WISH_MAX;
+      refreshWishes();
+      toast("🎄 응원 불빛을 하나 켰어요!");
+      for (let i = 0; i < 8; i++) {
+        addSpark(TREE.x + (Math.random() - 0.5) * 70, TREE.y - 70 - Math.random() * 60, WISH_COLORS[w.icon] || "#FFE45C");
+      }
+    }).catch(function () {
+      wishWarn.textContent = "저장이 안 됐어요. 잠시 뒤 다시 시도해 주세요.";
+      wishWarn.hidden = false;
+    });
+  });
+
+  try {
+    const savedNick3 = window.localStorage.getItem("taegu-village.nickname") ||
+      window.sessionStorage.getItem("taegu-village.nick");
+    if (savedNick3) wishNick.value = savedNick3;
+  } catch (e) {}
+
+  function openTree() {
+    if (!wishNick.value.trim()) wishNick.value = nicknameDefault();
+    paintTreeAdmin();
+    refreshWishes();
+    openModal(treeModal);
+  }
 
   /* 🎁 선물 상자 열기 (클릭·터치 · 가까이서 Space · 액션 버튼) */
   function openGift() { openModal(giftModal); }
@@ -9581,6 +10529,12 @@
     const r = canvas.getBoundingClientRect();
     const wx = (e.clientX - r.left) + cam.x - VW / 2;
     const wy = (e.clientY - r.top) + cam.y - VH / 2;
+    // 🎄 응원 트리를 콕 누르면 걸어가지 않고 바로 연다
+    if (wx > TREE.x - 54 && wx < TREE.x + 54 && wy > TREE.y - 150 && wy < TREE.y + 12) {
+      player.target = null;
+      openTree();
+      return;
+    }
     // 🎁 선물 상자를 콕 누르면 걸어가지 않고 바로 열린다
     if (wx > GIFT.x - 38 && wx < GIFT.x + 38 && wy > GIFT.y - 96 && wy < GIFT.y + 12) {
       player.target = null;
@@ -9605,6 +10559,7 @@
       // 🎁 선물 상자 앞에서 Space를 누르면 선물 상자를 연다
       if (e.key === " " && !modalOpen() && inZone("gift")) { e.preventDefault(); openGift(); return; }
       if (e.key === " " && !modalOpen() && inZone("arcade")) { e.preventDefault(); openArcade(); return; }
+      if (e.key === " " && !modalOpen() && inZone("tree")) { e.preventDefault(); openTree(); return; }
     }
     keys[e.key] = true;
     if (["ArrowUp", "ArrowDown", "ArrowLeft", "ArrowRight", " "].indexOf(e.key) >= 0) e.preventDefault();
@@ -9777,6 +10732,15 @@
     openTheater: openTheater, openVending: openVending, openIdCard: openIdCard, openBoard: openBoard,
     openBillboard: openBillboard, gift: GIFT, openGift: openGift,
     arcade: ARCADE, openArcade: openArcade,
+    tree: TREE, openTree: openTree, treeLightPos: TREE_LIGHT_POS,
+    openRank: function (m) { if (m && rankRows[m]) rkMode = m; openModal(arcadeModal); rkShow(); },
+    wishState: function () {
+      return { count: wishRows.length, wishes: wishRows.map(function (w) { return { id: w.id, nick: w.nick, text: w.text, icon: w.icon, ts: w.ts, hasPw: !!w.pw }; }) };
+    },
+    rankState: function () {
+      return { mode: rkMode, rankings: JSON.parse(JSON.stringify(rankRows)), top: rkTop(rkMode) };
+    },
+    cloudOn: function () { return cloudOn(); },
     arcadeState: function () {
       return {
         view: !arcadeGame.hidden ? "game" : (!arcadeDodge.hidden ? "dodge" : "menu"),
@@ -9834,6 +10798,8 @@
 
   Cloud.onBoard = function () { if (useCloud()) renderPosts(Cloud.board); };
   Cloud.onLetters = function () { if (useCloud()) renderLetters(Cloud.letters); };
+  Cloud.onRankings = function () { if (useCloud()) applyRankings(Cloud.rankings); };
+  Cloud.onWishes = function () { if (useCloud()) applyWishes(Cloud.wishes || []); };
   Cloud.onStats = function () {
     if (!useCloud()) return;
     hearts = Cloud.stats.hearts;
