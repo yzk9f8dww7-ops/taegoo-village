@@ -6854,7 +6854,7 @@
     vpWrite();
     paintVp();
     if (!(opts && opts.quiet)) {
-      vpFloat(n);
+      if (!wardrobeOpen()) vpFloat(n);
       const btn = $("qWardrobe");
       if (btn) { btn.classList.remove("bump"); void btn.offsetWidth; btn.classList.add("bump"); }
     }
@@ -6868,7 +6868,7 @@
     vpVal = vpRead() - n;
     vpWrite();
     paintVp();
-    vpFloat(-n);
+    if (!wardrobeOpen()) vpFloat(-n);
     return true;
   }
   /* 이장님 인사하기 +5P (60초 쿨다운) */
