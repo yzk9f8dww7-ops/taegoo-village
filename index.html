@@ -442,6 +442,183 @@
   .gift-note{margin:11px 0 0;font-size:10.5px;line-height:1.45;color:#7A8BA0;text-align:center}
   @media (max-width:350px){ .gift-actions{grid-template-columns:1fr} }
   .act.gift{background:#FFC6D3}
+  .act.arcade{background:#BFA8FF}
+
+  /* ── 🕹️ 태구 오락실 모달 ────────────────── */
+  .arcade-sheet{
+    max-width:min(96vw, 840px);
+    height:min(100%, 820px);
+    overflow:hidden;
+    display:flex;
+    flex-direction:column;
+    padding:15px 12px 12px;
+    background:
+      radial-gradient(circle at 20% 0%, rgba(125,249,255,.16), transparent 42%),
+      radial-gradient(circle at 85% 100%, rgba(255,110,199,.14), transparent 46%),
+      #1B1240;
+    border-color:#0C0824;
+    color:#EAF6FF;
+  }
+  .arcade-sheet.menu-mode{height:auto;max-height:100%;overflow:auto}
+  .arcade-sheet .x{background:#7DF9FF;border-color:#0C0824;color:#0C0824;box-shadow:0 2px 0 rgba(0,0,0,.55)}
+  .arcade-view{display:flex;flex-direction:column;flex:1 1 auto;min-height:0}
+  .arcade-view[hidden]{display:none}
+  .arcade-head{
+    display:flex;align-items:center;gap:8px;
+    padding-right:40px;min-height:34px;
+  }
+  .arcade-back{
+    flex:0 0 auto;font-family:Jua, Pretendard, sans-serif;font-size:13px;
+    color:#7DF9FF;background:#241761;border:2px solid #7DF9FF;border-radius:10px;
+    padding:6px 10px;cursor:pointer;box-shadow:0 2px 0 rgba(0,0,0,.5);
+    touch-action:manipulation;
+  }
+  .arcade-back:active{transform:translateY(2px);box-shadow:none}
+  .arcade-title{
+    font-family:Jua, Pretendard, sans-serif;font-weight:400;font-size:17px;
+    color:#FFE45C;letter-spacing:-.01em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
+  }
+  /* 오락실 메뉴 */
+  .arcade-menu-title{
+    font-family:Jua, Pretendard, sans-serif;font-weight:400;font-size:24px;
+    margin:2px 0 4px;text-align:center;color:#7DF9FF;
+    text-shadow:0 0 12px rgba(125,249,255,.6), 0 2px 0 #0C0824;
+  }
+  .arcade-menu-sub{
+    margin:0 0 14px;text-align:center;font-size:12px;line-height:1.5;color:#B7C6EE;
+  }
+  .arcade-games{display:flex;flex-direction:column;gap:11px;max-width:460px;width:100%;margin:0 auto}
+  .arcade-game{
+    display:flex;align-items:center;gap:12px;width:100%;text-align:left;
+    background:#2A1B66;border:2.5px solid #7DF9FF;border-radius:16px;
+    padding:12px 13px;cursor:pointer;color:#EAF6FF;
+    box-shadow:0 4px 0 #0C0824;transition:transform .12s;
+    touch-action:manipulation;
+  }
+  .arcade-game:active{transform:translateY(3px);box-shadow:0 1px 0 #0C0824}
+  .arcade-game .ag-ico{
+    flex:0 0 46px;height:46px;border-radius:12px;display:grid;place-items:center;
+    font-size:25px;background:linear-gradient(140deg,#FF6EC7,#7DF9FF);border:2px solid #0C0824;
+  }
+  .arcade-game .ag-txt{flex:1 1 auto;min-width:0}
+  .arcade-game h3{margin:0;font-family:Jua, Pretendard, sans-serif;font-weight:400;font-size:17px;color:#FFE45C}
+  .arcade-game p{margin:2px 0 0;font-size:11.5px;line-height:1.4;color:#B7C6EE}
+  .arcade-game .ag-best{margin-top:4px;font-family:Galmuri11,"Courier New",monospace;font-size:10px;line-height:1.4;color:#7DF9FF}
+  .arcade-game .ag-go{flex:0 0 auto;font-family:Jua, Pretendard, sans-serif;font-size:14px;color:#0C0824;background:#FFE45C;border-radius:10px;padding:7px 10px}
+  .arcade-menu-foot{margin:14px 0 0;text-align:center;font-family:Galmuri11,"Courier New",monospace;font-size:10px;color:#7C86B8}
+  /* 난이도 선택 */
+  .ac-modes{display:flex;gap:7px;margin-top:8px}
+  .ac-mode{
+    flex:1 1 0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;
+    font-family:Jua, Pretendard, sans-serif;font-size:14px;line-height:1.2;
+    color:#BFD0FF;background:#241761;border:2px solid #4A3A9E;border-radius:11px;
+    padding:6px 6px;cursor:pointer;touch-action:manipulation;
+  }
+  .ac-mode small{font-family:Pretendard, sans-serif;font-size:10px;font-weight:600;color:#8E9CD0}
+  .ac-mode.on{color:#0C0824;background:#7DF9FF;border-color:#7DF9FF;box-shadow:0 0 10px rgba(125,249,255,.45)}
+  .ac-mode.on small{color:#0C3A4A}
+  /* 전적 */
+  .ac-stats{
+    display:flex;justify-content:space-between;gap:4px;margin-top:8px;
+    font-size:11px;color:#B7C6EE;
+  }
+  .ac-stats span{
+    flex:1 1 0;display:flex;flex-direction:column;align-items:center;gap:1px;
+    background:#150E3A;border:1.5px solid #3B2E86;border-radius:10px;padding:4px 2px;
+    white-space:nowrap;
+  }
+  .ac-stats b{font-family:Galmuri11,"Courier New",monospace;font-size:13px;color:#FFE45C;font-weight:400}
+  /* 카드 판 */
+  .ac-boardwrap{
+    position:relative;flex:1 1 auto;min-height:170px;margin-top:9px;
+    display:flex;align-items:center;justify-content:center;overflow:hidden;
+  }
+  .ac-board{
+    display:grid;
+    grid-template-columns:repeat(var(--cols,4), var(--cw,64px));
+    gap:var(--gap,7px);
+    justify-content:center;align-content:center;
+  }
+  .ac-card{
+    position:relative;width:var(--cw,64px);height:var(--ch,80px);
+    padding:0;border:0;background:none;cursor:pointer;
+    perspective:700px;-webkit-perspective:700px;
+    -webkit-tap-highlight-color:transparent;touch-action:manipulation;
+    transition:transform .18s;
+  }
+  .ac-card:active{transform:scale(.96)}
+  .ac-card.is-matched:active{transform:none}
+  .ac-inner{
+    position:relative;width:100%;height:100%;display:block;
+    transform-style:preserve-3d;-webkit-transform-style:preserve-3d;
+    transition:transform .42s cubic-bezier(.2,.75,.3,1.12);
+  }
+  .ac-card.is-flipped .ac-inner{transform:rotateY(180deg)}
+  .ac-face{
+    position:absolute;inset:0;display:block;overflow:hidden;border-radius:10px;
+    backface-visibility:hidden;-webkit-backface-visibility:hidden;
+    border:2px solid #0C0824;
+  }
+  .ac-back{
+    background:
+      radial-gradient(circle at 50% 38%, rgba(125,249,255,.22), transparent 58%),
+      repeating-linear-gradient(45deg, #2B1C66 0 6px, #3A2890 6px 12px);
+    display:grid;place-items:center;
+  }
+  .ac-back::before{
+    content:"";position:absolute;inset:4px;border-radius:6px;
+    border:1.5px dashed rgba(125,249,255,.5);
+  }
+  .ac-back .tg{
+    font-family:Galmuri11,"Courier New",monospace;font-size:19px;line-height:1;
+    color:#7DF9FF;text-shadow:0 0 6px rgba(125,249,255,.8), 2px 2px 0 #FF4FB8;
+    letter-spacing:-.04em;
+  }
+  .ac-card:not(.is-flipped):not(.is-matched) .ac-back .tg{animation:acTgPulse 2.2s ease-in-out infinite}
+  @keyframes acTgPulse{0%,100%{opacity:.72}50%{opacity:1}}
+  .ac-front{transform:rotateY(180deg);background:#1B1238}
+  .ac-front img{display:block;width:100%;height:100%;object-fit:cover;object-position:center top;pointer-events:none}
+  .ac-card.is-matched{cursor:default}
+  .ac-card.is-matched{
+    border-radius:10px;
+    box-shadow:0 0 0 2.5px #FFD23F, 0 0 12px 2px rgba(255,210,63,.75);
+    animation:acMatchPop .5s cubic-bezier(.2,1.5,.4,1);
+  }
+  .ac-card.is-matched .ac-front::after{
+    content:"";position:absolute;inset:0;
+    background:linear-gradient(115deg, transparent 32%, rgba(255,255,255,.8) 50%, transparent 68%);
+    background-size:260% 100%;
+    animation:acShine .85s ease-out 1;
+  }
+  @keyframes acMatchPop{0%{transform:scale(1)} 45%{transform:scale(1.08)} 100%{transform:scale(1)}}
+  @keyframes acShine{from{background-position:130% 0} to{background-position:-130% 0}}
+  /* 클리어 */
+  .ac-clear{
+    position:absolute;inset:0;z-index:6;display:flex;align-items:center;justify-content:center;
+    background:rgba(10,6,32,.84);border-radius:14px;animation:fadeIn .25s ease;
+  }
+  .ac-clear-card{
+    width:min(92%, 320px);text-align:center;padding:18px 14px 14px;
+    background:#241761;border:2.5px solid #FFE45C;border-radius:18px;
+    box-shadow:0 0 22px rgba(255,228,92,.35), 0 6px 0 #0C0824;
+    animation:sheetIn .3s cubic-bezier(.2,1.3,.4,1);
+  }
+  .ac-clear-card .cl-emoji{font-size:34px;line-height:1;animation:acMatchPop 1.2s ease-in-out infinite}
+  .ac-clear-card h3{margin:6px 0 2px;font-family:Jua, Pretendard, sans-serif;font-weight:400;font-size:22px;color:#FFE45C}
+  .ac-clear-card .cl-new{display:inline-block;margin:4px 0 2px;padding:3px 10px;border-radius:999px;background:#FF4FB8;color:#fff;font-size:11.5px;font-weight:800}
+  .ac-clear-card .cl-rows{display:flex;justify-content:center;gap:8px;margin:10px 0 2px}
+  .ac-clear-card .cl-rows span{flex:1 1 0;background:#150E3A;border:1.5px solid #4A3A9E;border-radius:10px;padding:6px 4px;font-size:10.5px;color:#B7C6EE;display:flex;flex-direction:column;gap:2px}
+  .ac-clear-card .cl-rows b{font-family:Galmuri11,"Courier New",monospace;font-size:15px;color:#7DF9FF;font-weight:400}
+  .ac-clear-card .cl-best{margin:8px 0 0;font-size:11px;color:#B7C6EE}
+  .ac-clear-actions{display:flex;gap:8px;margin-top:12px}
+  .ac-clear-actions .btn{flex:1 1 0;font-size:14px;padding:9px 6px;border-color:#0C0824}
+  .ac-hint{margin:6px 0 0;text-align:center;font-family:Galmuri11,"Courier New",monospace;font-size:9.5px;color:#7C86B8}
+  @media (max-width:380px){
+    .ac-stats{font-size:10px}
+    .ac-stats b{font-size:12px}
+    .arcade-title{font-size:15px}
+    .ac-mode{font-size:13px}
+  }
 
   /* ── 인사 모달 ──────────────────────────── */
   .greet-sheet{text-align:center;max-width:360px}
@@ -1970,6 +2147,59 @@
     </section>
 
     <p class="gift-note">두 선물 모두 무료예요 · 내려받은 파일은 그 컴퓨터 브라우저에서 열려요</p>
+  </div>
+</div>
+
+<!-- 🕹️ 태구 오락실 모달 -->
+<div class="modal" id="arcadeModal" hidden>
+  <div class="sheet arcade-sheet menu-mode" id="arcadeSheet" role="dialog" aria-modal="true" aria-label="태구 오락실">
+    <button type="button" class="x" data-close aria-label="닫기">✕</button>
+
+    <!-- 오락실 메뉴 -->
+    <div class="arcade-view" id="arcadeMenu">
+      <h2 class="arcade-menu-title">🕹️ 태구 오락실</h2>
+      <p class="arcade-menu-sub">동전 대신 손가락 한 번!<br>태구마을 오락실에서 오늘의 미니게임을 골라 보세요.</p>
+      <div class="arcade-games" id="arcadeGames"></div>
+      <p class="arcade-menu-foot">INSERT FINGER · TEAGOO ARCADE</p>
+    </div>
+
+    <!-- 게임 · 엄태구 카드 짝 맞추기 -->
+    <div class="arcade-view" id="arcadeGame" hidden>
+      <div class="arcade-head">
+        <button type="button" class="arcade-back" id="acBackBtn">← 오락실</button>
+        <span class="arcade-title" id="acGameTitle">🃏 엄태구 카드 짝 맞추기</span>
+      </div>
+      <div class="ac-modes" role="tablist" aria-label="난이도 선택">
+        <button type="button" class="ac-mode on" data-mode="4x4" role="tab" aria-selected="true">4×4 기본<small>16장 · 8쌍</small></button>
+        <button type="button" class="ac-mode" data-mode="4x8" role="tab" aria-selected="false">4×8 전체<small>32장 · 16쌍</small></button>
+      </div>
+      <div class="ac-stats">
+        <span>⏱ 경과 시간<b id="acTime">0:00</b></span>
+        <span>🎯 시도 횟수<b id="acTries">0</b></span>
+        <span>🧩 남은 짝<b id="acLeft">8</b></span>
+        <span>🏆 최고 기록<b id="acBest">—</b></span>
+      </div>
+      <div class="ac-boardwrap" id="acBoardWrap">
+        <div class="ac-board" id="acBoard"></div>
+        <div class="ac-clear" id="acClear" hidden>
+          <div class="ac-clear-card">
+            <div class="cl-emoji" aria-hidden="true">🎉</div>
+            <h3>짝을 다 맞췄어요!</h3>
+            <span class="cl-new" id="acClearNew" hidden>🏆 신기록!</span>
+            <div class="cl-rows">
+              <span>시간<b id="acClearTime">0:00</b></span>
+              <span>시도<b id="acClearTries">0</b></span>
+            </div>
+            <p class="cl-best" id="acClearBest"></p>
+            <div class="ac-clear-actions">
+              <button type="button" class="btn ghost" id="acClearAgain">🔄 다시 하기</button>
+              <button type="button" class="btn primary" id="acClearMenu">🕹️ 오락실 메뉴</button>
+            </div>
+          </div>
+        </div>
+      </div>
+      <p class="ac-hint">카드를 눌러 뒤집어요 · 같은 사진 두 장을 찾으면 짝!</p>
+    </div>
   </div>
 </div>
 
@@ -3612,7 +3842,7 @@
   });
 
   /* ── 빨간 우체통 ── */
-  const MAILBOX = { x: 1080, y: 772 };
+  const MAILBOX = { x: 942, y: 1076 };   // '엄태구 마을' 표지판 옆으로 이동 (옛 자리는 🕹️ 태구 오락실)
   block(MAILBOX.x, MAILBOX.y - 8, 20);
   addProp(MAILBOX.y, function (t) {
     const g = ctx;
@@ -3670,6 +3900,178 @@
     rr(g, -9, -7, 18, 12, 2); g.stroke();
     g.beginPath(); g.moveTo(-9, -7); g.lineTo(0, 0); g.lineTo(9, -7); g.stroke();
     g.restore();
+  });
+
+  /* ── 🕹️ 태구 오락실 (옛 빨간 우체통 자리 · 광장 남동쪽 모서리) ── */
+  const ARCADE = { x: 1130, y: 824 };
+  const ARCADE_W = 144, ARCADE_H = 120;
+  block(ARCADE.x - 42, ARCADE.y - 16, 42);
+  block(ARCADE.x + 42, ARCADE.y - 16, 42);
+  block(ARCADE.x - 68, ARCADE.y - 14, 22);
+  block(ARCADE.x + 68, ARCADE.y - 14, 22);
+  block(ARCADE.x - 36, ARCADE.y - 74, 34);
+  block(ARCADE.x + 36, ARCADE.y - 74, 34);
+  addProp(ARCADE.y, function (t) {
+    const g = ctx;
+    const x = ARCADE.x, y = ARCADE.y;
+    const W = ARCADE_W, H = ARCADE_H, top = y - H;
+    const night = nightMode;
+    shadow(g, x, y + 2, W * 0.53, 15, 0.28);
+
+    // 기단
+    g.fillStyle = "#0C0824";
+    rr(g, x - W / 2 - 3, y - 14, W + 6, 14, 5); g.fill();
+
+    // 벽체 (보랏빛 레트로 오락실)
+    const body = g.createLinearGradient(x, top, x, y);
+    body.addColorStop(0, "#3B2585");
+    body.addColorStop(0.55, "#2A1A66");
+    body.addColorStop(1, "#1A0F45");
+    g.fillStyle = body;
+    rr(g, x - W / 2, top, W, H - 10, 11); g.fill();
+    g.strokeStyle = "#0C0824";
+    g.lineWidth = 3.2;
+    rr(g, x - W / 2, top, W, H - 10, 11); g.stroke();
+
+    // 픽셀 벽돌 패턴
+    g.strokeStyle = "rgba(125,249,255,.12)";
+    g.lineWidth = 1.2;
+    for (let i = 0; i < 5; i++) {
+      const ly = top + 34 + i * 16;
+      g.beginPath(); g.moveTo(x - W / 2 + 5, ly); g.lineTo(x + W / 2 - 5, ly); g.stroke();
+      for (let j = 0; j < 7; j++) {
+        const lx = x - W / 2 + 14 + j * 19 + (i % 2 ? 9 : 0);
+        if (lx < x + W / 2 - 5) { g.beginPath(); g.moveTo(lx, ly); g.lineTo(lx, ly + 16); g.stroke(); }
+      }
+    }
+
+    // 지붕 라인 네온 띠
+    g.save();
+    g.shadowColor = "#7DF9FF";
+    g.shadowBlur = night ? 16 : 7;
+    g.strokeStyle = "#7DF9FF";
+    g.lineWidth = 2.6;
+    g.beginPath(); g.moveTo(x - W / 2 + 6, top + 5); g.lineTo(x + W / 2 - 6, top + 5); g.stroke();
+    g.restore();
+
+    // 간판 마퀴
+    const mw = W - 2, mh = 30, my = top - mh + 4;
+    g.fillStyle = "#140D38";
+    rr(g, x - mw / 2, my, mw, mh, 9); g.fill();
+    g.save();
+    g.shadowColor = "#FF4FB8";
+    g.shadowBlur = night ? 18 : 8;
+    g.strokeStyle = "#FF4FB8";
+    g.lineWidth = 2.4;
+    rr(g, x - mw / 2, my, mw, mh, 9); g.stroke();
+    g.restore();
+    // 마퀴 전구
+    for (let i = 0; i < 9; i++) {
+      const bx = x - mw / 2 + 8 + (i / 8) * (mw - 16);
+      const on = ((Math.sin(t * 3.2 + i * 0.9) + 1) / 2) > 0.36;
+      g.fillStyle = on ? "#FFE45C" : "#5D4A2A";
+      g.beginPath(); g.arc(bx, my + mh - 4, 1.9, 0, TAU); g.fill();
+    }
+    // 간판 글씨
+    g.save();
+    g.shadowColor = night ? "#7DF9FF" : "rgba(125,249,255,.55)";
+    g.shadowBlur = night ? 12 : 4;
+    g.fillStyle = "#FFF6B8";
+    g.font = '15px Jua, Pretendard, sans-serif';
+    g.textAlign = "center";
+    g.textBaseline = "middle";
+    g.fillText("🕹️ 태구 오락실", x, my + 12);
+    g.restore();
+
+    // 진열창 (픽셀 스크린)
+    const wx = x - W / 2 + 11, wy = top + 20, ww = 80, wh = 54;
+    g.fillStyle = "#070B1E";
+    rr(g, wx, wy, ww, wh, 7); g.fill();
+    g.save();
+    g.shadowColor = "#7DF9FF";
+    g.shadowBlur = night ? 12 : 4;
+    g.strokeStyle = "#7DF9FF";
+    g.lineWidth = 2;
+    rr(g, wx, wy, ww, wh, 7); g.stroke();
+    g.restore();
+    // 스캔라인
+    g.strokeStyle = "rgba(125,249,255,.1)";
+    g.lineWidth = 1;
+    for (let i = 1; i < 9; i++) {
+      g.beginPath(); g.moveTo(wx + 3, wy + i * 6); g.lineTo(wx + ww - 3, wy + i * 6); g.stroke();
+    }
+    // 픽셀 스프라이트 (하트 · 별)
+    function px(points, ox, oy, s, color) {
+      g.fillStyle = color;
+      for (let i = 0; i < points.length; i++) g.fillRect(ox + points[i][0] * s, oy + points[i][1] * s, s, s);
+    }
+    const pixelHeart = [[1,0],[2,0],[5,0],[6,0],[0,1],[1,1],[2,1],[3,1],[4,1],[5,1],[6,1],[7,1],[0,2],[1,2],[2,2],[3,2],[4,2],[5,2],[6,2],[7,2],[1,3],[2,3],[3,3],[4,3],[5,3],[6,3],[2,4],[3,4],[4,4],[5,4],[3,5],[4,5]];
+    const pixelStar = [[3,0],[3,1],[0,2],[1,2],[2,2],[3,2],[4,2],[5,2],[6,2],[1,3],[2,3],[3,3],[4,3],[5,3],[2,4],[4,4]];
+    const blink = Math.floor(t * 2.2) % 2 === 0;
+    px(pixelHeart, wx + 8, wy + 7, 3, "#FF4FB8");
+    px(pixelStar, wx + 7, wy + 29, 2.0, "#FFE45C");
+    px(pixelStar, wx + 52, wy + 7, 2.4, "#7DF9FF");
+    g.fillStyle = blink ? "#FFE45C" : "rgba(255,228,92,.35)";
+    g.font = '7px Galmuri11, "Courier New", monospace';
+    g.textAlign = "center";
+    g.textBaseline = "middle";
+    g.fillText("PAIR MATCH", wx + ww / 2 + 10, wy + 34);
+    g.fillStyle = "rgba(125,249,255,.9)";
+    g.fillText("INSERT COIN", wx + ww / 2 + 2, wy + 45);
+    // 유리 반짝임
+    g.save();
+    rr(g, wx, wy, ww, wh, 7); g.clip();
+    const gl = g.createLinearGradient(wx, wy, wx + ww, wy + wh);
+    gl.addColorStop(0, "rgba(255,255,255,.16)");
+    gl.addColorStop(0.4, "rgba(255,255,255,0)");
+    g.fillStyle = gl;
+    g.fillRect(wx, wy, ww, wh);
+    g.restore();
+
+    // 출입문
+    const dx = x + 27, dw = 30, dh = 46;
+    g.fillStyle = "#0E0A2C";
+    rr(g, dx - 4, y - dh - 8, dw + 8, dh + 2, 8); g.fill();
+    const dg = g.createLinearGradient(dx, y - dh, dx, y - 8);
+    dg.addColorStop(0, night ? "#FF8FD6" : "#C75FB4");
+    dg.addColorStop(1, night ? "#7A3BD8" : "#5A2CA0");
+    g.fillStyle = dg;
+    rr(g, dx, y - dh - 4, dw, dh - 8, 5); g.fill();
+    g.strokeStyle = "rgba(255,255,255,.45)";
+    g.lineWidth = 1.4;
+    rr(g, dx, y - dh - 4, dw, dh - 8, 5); g.stroke();
+    g.fillStyle = "#FFE45C";
+    g.beginPath(); g.arc(dx + dw - 6, y - dh / 2 - 6, 2, 0, TAU); g.fill();
+
+    // 진입 매트
+    g.fillStyle = "rgba(255,79,184,.42)";
+    rr(g, dx - 7, y - 9, dw + 14, 8, 4); g.fill();
+
+    // 옆면 네온 세로 간판
+    const vx = x - W / 2 - 9, vy = top + 22;
+    g.fillStyle = "#1A0E44";
+    rr(g, vx, vy, 16, 62, 5); g.fill();
+    g.save();
+    g.shadowColor = "#7DF9FF";
+    g.shadowBlur = night ? 14 : 6;
+    g.strokeStyle = "#7DF9FF";
+    g.lineWidth = 1.8;
+    rr(g, vx, vy, 16, 62, 5); g.stroke();
+    g.restore();
+    g.fillStyle = "#7DF9FF";
+    g.font = '10px Jua, Pretendard, sans-serif';
+    g.textAlign = "center";
+    g.textBaseline = "middle";
+    ["오", "락", "실"].forEach(function (ch, i) { g.fillText(ch, vx + 8, vy + 14 + i * 17); });
+
+    // 밤에는 은은한 네온 번짐
+    if (night) {
+      const ng = g.createRadialGradient(x, top - 12, 6, x, top - 12, 96);
+      ng.addColorStop(0, "rgba(255,120,220,.28)");
+      ng.addColorStop(1, "rgba(255,120,220,0)");
+      g.fillStyle = ng;
+      g.fillRect(x - 100, top - 112, 200, 200);
+    }
   });
 
   // 나무 · 벤치 · 가로등 배치
@@ -4728,6 +5130,12 @@
       bg: "#FF8FA3", color: "#FFFFFF", h: 20, padX: 9
     });
 
+    // 🕹️ 태구 오락실 이름표
+    pill(g, "🕹️ 태구 오락실", ARCADE.x, ARCADE.y - ARCADE_H - 40 - Math.sin(t * 2.2) * 1.2, {
+      font: 'bold 11.5px Jua, Pretendard, sans-serif',
+      bg: "#2A1B5E", color: "#7DF9FF", border: "#7DF9FF", h: 20, padX: 9
+    });
+
     // 여자 주민 2명
     residents.forEach(function (r) {
       const rBob = r.walking ? Math.abs(Math.sin(r.anim)) * 2 : Math.sin(t * 1.5 + r.x * 0.01) * 0.8;
@@ -5131,6 +5539,7 @@
     theater: { x: THEATER.x, y: THEATER.y + 54, r: 108 },
     vending: { x: VENDING.x, y: VENDING.y - 2, r: 80 },
     mail: { x: MAILBOX.x, y: MAILBOX.y + 30, r: 96 },
+    arcade: { x: ARCADE.x, y: ARCADE.y + 26, r: 108 },
     gift: { x: GIFT.x, y: GIFT.y + 12, r: 88 }
   };
   function distToMayor() { return Math.hypot(player.x - mayor.x, player.y - mayor.y); }
@@ -5567,6 +5976,8 @@
     { x: THEATER.x, y: THEATER.y - 110, r: 215, rgb: "255,180,120", a: 0.34 },
     { x: VENDING.x, y: VENDING.y - 52, r: 104, rgb: "255,200,130", a: 0.24 },
     { x: GIFT.x, y: GIFT.y - 44, r: 118, rgb: "255,186,170", a: 0.28 },
+    { x: ARCADE.x, y: ARCADE.y - 62, r: 200, rgb: "150,130,255", a: 0.3 },
+    { x: ARCADE.x - 22, y: ARCADE.y - 96, r: 120, rgb: "255,110,210", a: 0.26 },
     { x: BOARD.x, y: BOARD.y - 100, r: 115, rgb: "255,214,140", a: 0.2 }
   ].concat(LAMP_POS.map(function (l) {
     return { x: l[0], y: l[1] - 52, r: 120, rgb: "255,214,130", a: 0.26 };
@@ -5710,7 +6121,8 @@
     { id: "vending", zone: "vending", icon: "🎰", label: "오늘의 추천작", cls: "vending", run: openVending },
     { id: "mail", zone: "mail", icon: "📮", label: "이장님께 편지쓰기", cls: "mail", run: openMail },
     { id: "board", zone: "board", icon: "📝", label: "마을 게시판", cls: "board", run: openBoard },
-    { id: "gift", zone: "gift", icon: "🎁", label: "선물 상자 열기", cls: "gift", run: openGift }
+    { id: "gift", zone: "gift", icon: "🎁", label: "선물 상자 열기", cls: "gift", run: openGift },
+    { id: "arcade", zone: "arcade", icon: "🕹️", label: "태구 오락실 들어가기", cls: "arcade", run: openArcade }
   ];
   const actEls = {};
   const actLabels = {};
@@ -5743,7 +6155,7 @@
 
   let lastZoneState = "";
   function syncActions() {
-    const state = ["mayor", "manager", "billboard", "board", "theater", "vending", "mail", "gift"].map(function (z) { return inZone(z) ? 1 : 0; }).join("");
+    const state = ["mayor", "manager", "billboard", "board", "theater", "vending", "mail", "gift", "arcade"].map(function (z) { return inZone(z) ? 1 : 0; }).join("");
     if (state === lastZoneState) return;
     lastZoneState = state;
     ACTIONS.forEach(function (a) {
@@ -6057,7 +6469,7 @@
   function modalOpen() {
     return !greetModal.hidden || !billboardModal.hidden || !boardModal.hidden ||
       !managerModal.hidden || !theaterModal.hidden || !vendingModal.hidden ||
-      !idModal.hidden || !mailModal.hidden || !giftModal.hidden;
+      !idModal.hidden || !mailModal.hidden || !giftModal.hidden || !arcadeModal.hidden;
   }
   /* ── 모달 공통 ── */
   const billboardModal = $("billboardModal");
@@ -6068,6 +6480,7 @@
   const idModal = $("idModal");
   const mailModal = $("mailModal");
   const giftModal = $("giftModal");
+  const arcadeModal = $("arcadeModal");
 
   let lastFocus = null;
   function openModal(el) {
@@ -6083,6 +6496,7 @@
     el.hidden = true;
     if (el === greetModal) stopVoice();
     if (el === vendingModal) stopVendingSpin(true);
+    if (el === arcadeModal) { acStopGame(); acState.busy = false; }
     if (lastFocus && lastFocus.focus) { try { lastFocus.focus({ preventScroll: true }); } catch (e) {} }
   }
   document.querySelectorAll("[data-close]").forEach(function (b) {
@@ -6091,7 +6505,7 @@
       if (m) closeModal(m);
     });
   });
-  [greetModal, billboardModal, boardModal, managerModal, theaterModal, vendingModal, idModal, mailModal, giftModal].forEach(function (m) {
+  [greetModal, billboardModal, boardModal, managerModal, theaterModal, vendingModal, idModal, mailModal, giftModal, arcadeModal].forEach(function (m) {
     let downOnBackdrop = false;
     m.addEventListener("pointerdown", function (e) { downOnBackdrop = e.target === m; });
     m.addEventListener("click", function (e) {
@@ -6108,7 +6522,7 @@
 
   document.addEventListener("keydown", function (e) {
     if (e.key === "Escape") {
-      [greetModal, billboardModal, boardModal, managerModal, theaterModal, vendingModal, idModal, mailModal, giftModal].forEach(function (m) {
+      [greetModal, billboardModal, boardModal, managerModal, theaterModal, vendingModal, idModal, mailModal, giftModal, arcadeModal].forEach(function (m) {
         if (!m.hidden) closeModal(m);
       });
     }
@@ -7765,6 +8179,319 @@
   $("qBoard").addEventListener("click", openBoard);
   $("qBillboard").addEventListener("click", openBillboard);
 
+  /* ══════════════════════════════════════════════════════════
+     🕹️ 태구 오락실 (메뉴 + 미니게임)
+     ──────────────────────────────────────────────────────────
+     오락실 메뉴는 ARCADE_GAMES 목록으로 그린다. 새 게임은 여기에
+     { id, icon, title, desc, start } 를 하나 더하면 메뉴에 카드가 생긴다.
+     ══════════════════════════════════════════════════════════ */
+  const arcadeSheet = $("arcadeSheet");
+  const arcadeMenu = $("arcadeMenu");
+  const arcadeGame = $("arcadeGame");
+  const acBoard = $("acBoard");
+  const acBoardWrap = $("acBoardWrap");
+
+  const ACARD_COUNT = 16;
+  const ACARD_BEST_KEY = "taegu-village.arcade.best.v1.";
+  function acardSrc(i) { return "assets/arcade_cards/card_" + (i < 9 ? "0" : "") + (i + 1) + ".jpg"; }
+
+  function acReadBest(mode) {
+    try {
+      const raw = window.localStorage.getItem(ACARD_BEST_KEY + mode);
+      if (!raw) return null;
+      const v = JSON.parse(raw);
+      if (v && typeof v.time === "number" && isFinite(v.time) && v.time >= 0) {
+        return { time: v.time, tries: Math.max(0, Number(v.tries) || 0) };
+      }
+    } catch (e) {}
+    return null;
+  }
+  function acWriteBest(mode, rec) {
+    try { window.localStorage.setItem(ACARD_BEST_KEY + mode, JSON.stringify(rec)); } catch (e) {}
+  }
+  function acFmt(ms) {
+    const s = Math.max(0, Math.floor(ms / 1000));
+    const m = Math.floor(s / 60);
+    return m + ":" + (s % 60 < 10 ? "0" : "") + (s % 60);
+  }
+  function acBestText(mode) {
+    const b = acReadBest(mode);
+    return b ? acFmt(b.time) + " · " + b.tries + "번" : "—";
+  }
+  function acShuffle(arr) {
+    for (let i = arr.length - 1; i > 0; i--) {
+      const j = (Math.random() * (i + 1)) | 0;
+      const tmp = arr[i]; arr[i] = arr[j]; arr[j] = tmp;
+    }
+    return arr;
+  }
+
+  const acState = {
+    mode: "4x4",
+    lastMode: "4x4",
+    cards: [],
+    first: null,
+    second: null,
+    busy: false,
+    tries: 0,
+    matched: 0,
+    pairs: 8,
+    startedAt: 0,
+    elapsed: 0,
+    timer: null,
+    running: false,
+    finished: false,
+    cols: 4,
+    rows: 4
+  };
+  let acGen = 0;
+
+  function acUpdateStats() {
+    $("acTime").textContent = acFmt(acState.elapsed);
+    $("acTries").textContent = String(acState.tries);
+    $("acLeft").textContent = String(Math.max(0, acState.pairs - acState.matched));
+    $("acBest").textContent = acBestText(acState.mode);
+  }
+
+  function acLayout() {
+    const total = acState.cards.length || (acState.mode === "4x8" ? 32 : 16);
+    // 4×8 은 가로가 넓은 화면에서 8열 × 4줄로 눕혀 한눈에 들어오게 한다
+    const wide = window.innerWidth >= 760;
+    const cols = (acState.mode === "4x8" && wide) ? 8 : 4;
+    const rows = Math.ceil(total / cols);
+    const wrapW = Math.max(150, acBoardWrap.clientWidth || 0);
+    const wrapH = Math.max(150, acBoardWrap.clientHeight || 0);
+    const gap = cols >= 8 ? 6 : 7;
+    const cw = Math.floor((wrapW - gap * (cols - 1)) / cols);
+    const ch = Math.floor((wrapH - gap * (rows - 1)) / rows);
+    const ratio = 0.80; // 카드 가로/세로 (사진 비율 4:5)
+    let w = Math.min(cw, 118, Math.floor(ch * ratio));
+    let h = Math.floor(w / ratio);
+    if (h > ch) { h = ch; w = Math.floor(h * ratio); }
+    w = Math.max(28, w); h = Math.max(35, h);
+    acBoard.style.setProperty("--cols", String(cols));
+    acBoard.style.setProperty("--cw", w + "px");
+    acBoard.style.setProperty("--ch", h + "px");
+    acBoard.style.setProperty("--gap", gap + "px");
+    acState.cols = cols;
+    acState.rows = rows;
+  }
+
+  function acClearField() {
+    acGen++;
+    acBoard.innerHTML = "";
+    acState.cards = [];
+    acState.first = null;
+    acState.second = null;
+    acState.busy = false;
+    acState.tries = 0;
+    acState.matched = 0;
+    acState.elapsed = 0;
+    acState.running = false;
+    acState.finished = false;
+    if (acState.timer) { clearInterval(acState.timer); acState.timer = null; }
+    $("acClear").hidden = true;
+  }
+
+  function acStartTimer() {
+    acState.running = true;
+    acState.startedAt = performance.now();
+    if (acState.timer) clearInterval(acState.timer);
+    acState.timer = setInterval(function () {
+      if (acState.finished) return;
+      acState.elapsed = performance.now() - acState.startedAt;
+      $("acTime").textContent = acFmt(acState.elapsed);
+    }, 200);
+  }
+
+  function acStopGame() {
+    if (acState.timer) { clearInterval(acState.timer); acState.timer = null; }
+    acState.running = false;
+  }
+
+  function acStartGame(mode) {
+    if (mode) acState.mode = mode;
+    acState.lastMode = acState.mode;
+    const m = acState.mode;
+    acClearField();
+    acState.pairs = m === "4x8" ? 16 : 8;
+    document.querySelectorAll(".ac-mode").forEach(function (b) {
+      const on = b.getAttribute("data-mode") === m;
+      b.classList.toggle("on", on);
+      b.setAttribute("aria-selected", on ? "true" : "false");
+    });
+    // 사진 고르기: 4×4 는 16장 중 8장 랜덤, 4×8 은 16장 전부
+    const idx = [];
+    for (let i = 0; i < ACARD_COUNT; i++) idx.push(i);
+    acShuffle(idx);
+    const picked = m === "4x8" ? idx.slice() : idx.slice(0, 8);
+    const deck = picked.concat(picked).map(function (k) { return { key: k, matched: false, flipped: false, el: null }; });
+    acShuffle(deck);
+    deck.forEach(function (card) {
+      const b = document.createElement("button");
+      b.type = "button";
+      b.className = "ac-card";
+      b.setAttribute("aria-label", "카드 뒤집기");
+      const inner = document.createElement("span");
+      inner.className = "ac-inner";
+      const back = document.createElement("span");
+      back.className = "ac-face ac-back";
+      const tg = document.createElement("span");
+      tg.className = "tg";
+      tg.textContent = "TG";
+      back.appendChild(tg);
+      const front = document.createElement("span");
+      front.className = "ac-face ac-front";
+      const im = document.createElement("img");
+      im.src = acardSrc(card.key);
+      im.alt = "";
+      im.draggable = false;
+      im.decoding = "async";
+      front.appendChild(im);
+      inner.appendChild(back);
+      inner.appendChild(front);
+      b.appendChild(inner);
+      card.el = b;
+      b.addEventListener("click", function () { acFlip(card); });
+      acBoard.appendChild(b);
+      acState.cards.push(card);
+    });
+    acLayout();
+    acUpdateStats();
+  }
+
+  function acFlip(card) {
+    if (acState.finished || acState.busy || !card.el) return;
+    if (card.matched || card.flipped) return;
+    if (!acState.running) acStartTimer();
+    card.flipped = true;
+    card.el.classList.add("is-flipped");
+    if (!acState.first) { acState.first = card; return; }
+    acState.second = card;
+    acState.tries += 1;
+    acUpdateStats();
+    if (acState.first.key === card.key) {
+      const a = acState.first, b = acState.second;
+      a.matched = true; b.matched = true;
+      a.el.classList.add("is-matched");
+      b.el.classList.add("is-matched");
+      a.el.setAttribute("aria-label", "짝 맞춘 카드");
+      b.el.setAttribute("aria-label", "짝 맞춘 카드");
+      acState.matched += 1;
+      acState.first = null; acState.second = null;
+      acUpdateStats();
+      if (acState.matched >= acState.pairs) acWin();
+    } else {
+      acState.busy = true;
+      const gen = acGen;
+      const a = acState.first, b = acState.second;
+      setTimeout(function () {
+        if (gen !== acGen) return;   // 그 사이 새 판이 시작됐으면 무시
+        a.flipped = false; b.flipped = false;
+        a.el.classList.remove("is-flipped");
+        b.el.classList.remove("is-flipped");
+        acState.first = null; acState.second = null;
+        acState.busy = false;
+      }, 650);
+    }
+  }
+
+  function acWin() {
+    acState.finished = true;
+    acStopGame();
+    const elapsed = acState.elapsed;
+    const tries = acState.tries;
+    const best = acReadBest(acState.mode);
+    const isNew = !best || elapsed < best.time || (elapsed === best.time && tries < best.tries);
+    if (isNew) acWriteBest(acState.mode, { time: elapsed, tries: tries, at: Date.now() });
+    $("acClearTime").textContent = acFmt(elapsed);
+    $("acClearTries").textContent = String(tries);
+    $("acClearNew").hidden = !isNew;
+    $("acClearBest").textContent = isNew
+      ? (best ? "이전 최고 기록 " + acFmt(best.time) + " 를 깼어요!" : "첫 클리어 기록이 저장됐어요!")
+      : "최고 기록 " + acFmt(best.time) + " · " + best.tries + "번";
+    $("acClear").hidden = false;
+    acUpdateStats();
+    acRefreshMenuBest();
+  }
+
+  const ARCADE_GAMES = [
+    {
+      id: "cardmatch",
+      icon: "🃏",
+      title: "엄태구 카드 짝 맞추기",
+      desc: "사진 카드를 뒤집어 같은 사진 두 장을 찾아요 · 4×4(16장) / 4×8(32장)",
+      start: function () { acOpenGame(acState.lastMode || "4x4"); }
+    }
+  ];
+
+  function acRefreshMenuBest() {
+    const el = document.getElementById("agBest-cardmatch");
+    if (el) el.textContent = "BEST 4×4 " + acBestText("4x4") + " · 4×8 " + acBestText("4x8");
+  }
+
+  function acRenderMenu() {
+    const box = $("arcadeGames");
+    box.innerHTML = "";
+    ARCADE_GAMES.forEach(function (gme) {
+      const b = document.createElement("button");
+      b.type = "button";
+      b.className = "arcade-game";
+      b.id = "game-" + gme.id;
+      const ic = document.createElement("span"); ic.className = "ag-ico"; ic.textContent = gme.icon;
+      const tx = document.createElement("span"); tx.className = "ag-txt";
+      const h3 = document.createElement("h3"); h3.textContent = gme.title;
+      const p = document.createElement("p"); p.textContent = gme.desc;
+      const bt = document.createElement("span"); bt.className = "ag-best"; bt.id = "agBest-" + gme.id;
+      tx.appendChild(h3); tx.appendChild(p); tx.appendChild(bt);
+      const go = document.createElement("span"); go.className = "ag-go"; go.textContent = "PLAY ▶";
+      b.appendChild(ic); b.appendChild(tx); b.appendChild(go);
+      b.addEventListener("click", function () { gme.start(); });
+      box.appendChild(b);
+    });
+    acRefreshMenuBest();
+  }
+
+  function acOpenGame(mode) {
+    if (mode) acState.lastMode = mode;
+    arcadeMenu.hidden = true;
+    arcadeGame.hidden = false;
+    arcadeSheet.classList.remove("menu-mode");
+    acStartGame(acState.lastMode || "4x4");
+    try { requestAnimationFrame(acLayout); } catch (e) {}
+  }
+
+  function acBackToMenu() {
+    acStopGame();
+    acState.busy = false;
+    acGen++;
+    arcadeGame.hidden = true;
+    arcadeMenu.hidden = false;
+    arcadeSheet.classList.add("menu-mode");
+    acRenderMenu();
+  }
+
+  function openArcade() {
+    acStopGame();
+    acRenderMenu();
+    arcadeMenu.hidden = false;
+    arcadeGame.hidden = true;
+    arcadeSheet.classList.add("menu-mode");
+    openModal(arcadeModal);
+  }
+
+  $("acBackBtn").addEventListener("click", acBackToMenu);
+  $("acClearAgain").addEventListener("click", function () { acStartGame(acState.mode); });
+  $("acClearMenu").addEventListener("click", acBackToMenu);
+  document.querySelectorAll(".ac-mode").forEach(function (b) {
+    b.addEventListener("click", function () {
+      acStartGame(b.getAttribute("data-mode"));
+    });
+  });
+  window.addEventListener("resize", function () {
+    if (!arcadeGame.hidden) acLayout();
+  });
+
   /* 🎁 선물 상자 열기 (클릭·터치 · 가까이서 Space · 액션 버튼) */
   function openGift() { openModal(giftModal); }
 
@@ -8102,6 +8829,12 @@
       openGift();
       return;
     }
+    // 🕹️ 태구 오락실 건물을 콕 누르면 바로 연다
+    if (wx > ARCADE.x - 78 && wx < ARCADE.x + 78 && wy > ARCADE.y - 150 && wy < ARCADE.y + 8) {
+      player.target = null;
+      openArcade();
+      return;
+    }
     player.target = { x: wx, y: wy };
     player.lastDist = 1e9;
     player.stuck = 0;
@@ -8113,6 +8846,7 @@
       if (document.activeElement && document.activeElement.tagName === "BUTTON") return;
       // 🎁 선물 상자 앞에서 Space를 누르면 선물 상자를 연다
       if (e.key === " " && !modalOpen() && inZone("gift")) { e.preventDefault(); openGift(); return; }
+      if (e.key === " " && !modalOpen() && inZone("arcade")) { e.preventDefault(); openArcade(); return; }
     }
     keys[e.key] = true;
     if (["ArrowUp", "ArrowDown", "ArrowLeft", "ArrowRight", " "].indexOf(e.key) >= 0) e.preventDefault();
@@ -8284,6 +9018,17 @@
     bgmState: function () { return { on: bgmOn, started: bgmStarted, paused: bgmAudio.paused, time: bgmAudio.currentTime, volume: bgmAudio.volume }; },
     openTheater: openTheater, openVending: openVending, openIdCard: openIdCard, openBoard: openBoard,
     openBillboard: openBillboard, gift: GIFT, openGift: openGift,
+    arcade: ARCADE, openArcade: openArcade,
+    arcadeState: function () {
+      return {
+        view: arcadeGame.hidden ? "menu" : "game",
+        mode: acState.mode, pairs: acState.pairs, tries: acState.tries, matched: acState.matched,
+        running: acState.running, finished: acState.finished, busy: acState.busy,
+        elapsed: acState.elapsed, cols: acState.cols, rows: acState.rows,
+        cards: acState.cards.map(function (c) { return { key: c.key, flipped: c.flipped, matched: c.matched }; })
+      };
+    },
+    arcadeBest: acReadBest,
     vendingState: function () { return vnState; },
     vendingIndex: function () { return vnIndex; },
     board: BoardStore,
