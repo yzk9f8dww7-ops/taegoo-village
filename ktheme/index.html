@@ -1,0 +1,318 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E📱%3C/text%3E%3C/svg%3E">
+<meta name="apple-mobile-web-app-title" content="엄태구 카톡 테마">
+<meta name="description" content="엄태구 마을 · @sonyeon_taegoo의 아이폰 카카오톡 테마 2종 (다크모드 · 일반모드). .ktheme 파일 내려받기와 설치 방법.">
+<meta name="theme-color" content="#1C2A4A">
+<link rel="canonical" href="https://yzk9f8dww7-ops.github.io/taegoo-village/ktheme/">
+<!-- 공유 미리보기 (인스타·X·카카오) -->
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="태구마을 선물상자">
+<meta property="og:title" content="엄태구 아이폰 카카오톡 테마 2종 (다크·일반) | 태구마을 선물상자">
+<meta property="og:description" content="엄태구 마을 · @sonyeon_taegoo의 아이폰 카카오톡 테마 .ktheme 2종 — 다크모드 · 일반모드 내려받기와 설치 방법">
+<meta property="og:url" content="https://yzk9f8dww7-ops.github.io/taegoo-village/ktheme/">
+<meta property="og:image" content="https://yzk9f8dww7-ops.github.io/taegoo-village/ktheme/ktheme_preview_dark.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="2000">
+<meta property="og:image:height" content="1300">
+<meta property="og:image:alt" content="엄태구 다크모드 아이폰 카카오톡 테마 미리보기 — 친구목록, 채팅방, 잠금화면">
+<meta property="og:locale" content="ko_KR">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="엄태구 아이폰 카카오톡 테마 2종 (다크·일반) | 태구마을 선물상자">
+<meta name="twitter:description" content="아이폰 카카오톡 테마 .ktheme 2종 — 다크모드 · 일반모드 내려받기와 설치 방법">
+<meta name="twitter:image" content="https://yzk9f8dww7-ops.github.io/taegoo-village/ktheme/ktheme_preview_dark.png">
+<title>엄태구 아이폰 카카오톡 테마 2종 (다크·일반) | 태구마을 선물상자</title>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Jua&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#eef2ff;
+  --card:#ffffff;
+  --ink:#16263A;
+  --muted:#5D6D85;
+  --blue:#2F6BD8;
+  --blue-soft:#E4EDFD;
+  --pink:#E0568A;
+  --pink-soft:#FDE9F2;
+  --yellow:#FFD23F;
+  --line:#D9E0F4;
+  --navy:#16263A;
+  --dark:#131B30;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{
+  margin:0;
+  font-family:"Apple SD Gothic Neo","Malgun Gothic","맑은 고딕","Noto Sans KR",system-ui,-apple-system,"Segoe UI",sans-serif;
+  color:var(--ink);
+  background:
+    radial-gradient(820px 420px at 8% -8%, rgba(170,160,255,.42), transparent 62%),
+    radial-gradient(760px 420px at 104% 108%, rgba(255,178,206,.40), transparent 62%),
+    var(--bg);
+  background-attachment:fixed;
+  line-height:1.6;
+  -webkit-font-smoothing:antialiased;
+}
+a{color:var(--blue)}
+.wrap{max-width:860px;margin:0 auto;padding:18px 16px 56px;padding-bottom:calc(56px + env(safe-area-inset-bottom))}
+
+.topbar{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-bottom:14px}
+.topbar a{
+  display:inline-flex;align-items:center;gap:6px;
+  font-size:13.5px;font-weight:700;text-decoration:none;
+  color:var(--navy);background:rgba(255,255,255,.82);
+  border:2px solid var(--navy);border-radius:999px;padding:7px 13px;
+  box-shadow:0 2px 0 rgba(22,38,58,.75);
+}
+.topbar a:active{transform:translateY(2px);box-shadow:none}
+
+.hero{text-align:center;margin:6px 0 18px}
+.chip{
+  display:inline-flex;align-items:center;gap:8px;
+  font-size:12.5px;font-weight:800;color:var(--blue);
+  background:#fff;border:1.5px solid var(--line);border-radius:999px;padding:5px 13px;
+  box-shadow:0 2px 6px rgba(24,44,80,.06);
+}
+.chip i{width:9px;height:9px;border-radius:50%;background:var(--pink);display:inline-block}
+h1{
+  font-family:Jua,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;
+  font-weight:400;
+  font-size:clamp(28px, 7vw, 44px);
+  line-height:1.18;
+  margin:12px 0 6px;
+  letter-spacing:-.01em;
+}
+h1 .num{color:var(--pink)}
+.sub{margin:0 auto;max-width:580px;font-size:clamp(14px,3.6vw,16.5px);color:var(--muted);font-weight:600}
+.sub b{color:var(--ink)}
+
+/* ── 테마 2종 카드 ── */
+.themes{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-top:20px}
+@media (max-width:640px){ .themes{grid-template-columns:1fr} }
+.theme{
+  background:var(--card);border:3px solid var(--navy);border-radius:22px;overflow:hidden;
+  box-shadow:0 7px 0 rgba(22,38,58,.78);
+  display:flex;flex-direction:column;
+}
+.theme.dark{background:linear-gradient(180deg,#1B2747,#131B30);color:#EAF1FF}
+.theme .shot{display:block;background:#0E1730}
+.theme .shot img{display:block;width:100%;height:auto;aspect-ratio:20/13;object-fit:cover}
+.theme .body{padding:14px 16px 16px;display:flex;flex-direction:column;gap:8px;flex:1}
+.theme h2{
+  font-family:Jua,"Apple SD Gothic Neo",sans-serif;font-weight:400;
+  font-size:23px;line-height:1.2;margin:0;display:flex;align-items:center;gap:8px;
+}
+.theme p{margin:0;font-size:13px;line-height:1.55;color:var(--muted)}
+.theme.dark p{color:#B9C6E4}
+.theme .meta{display:flex;flex-wrap:wrap;gap:6px;margin-top:2px}
+.theme .meta span{
+  font-size:11.5px;font-weight:700;border-radius:999px;padding:3px 9px;
+  background:var(--blue-soft);color:var(--blue);
+}
+.theme.dark .meta span{background:#27365E;color:#9FC2FF}
+.theme .dl{margin-top:auto;padding-top:6px}
+
+.btn{
+  display:inline-flex;align-items:center;justify-content:center;gap:8px;
+  font-family:Jua,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;
+  font-size:18px;color:var(--navy);text-decoration:none;
+  background:var(--yellow);border:3px solid var(--navy);border-radius:16px;
+  padding:13px 18px;min-height:52px;
+  box-shadow:0 5px 0 rgba(22,38,58,.85);
+  cursor:pointer;touch-action:manipulation;
+  width:100%;
+}
+.btn:active{transform:translateY(4px);box-shadow:0 1px 0 rgba(22,38,58,.85)}
+.btn.dark-btn{background:#26365F;color:#FFF3C4;border-color:#0B1224;box-shadow:0 5px 0 #070C18}
+.btn.dark-btn:active{box-shadow:0 1px 0 #070C18}
+.btn.small{font-size:15px;min-height:44px;padding:9px 14px;border-width:2.5px;box-shadow:0 4px 0 rgba(22,38,58,.85)}
+.btn.small:active{transform:translateY(3px);box-shadow:0 1px 0 rgba(22,38,58,.85)}
+
+/* ── 공통 카드 ── */
+.card{
+  background:rgba(255,255,255,.88);border:2.5px solid var(--navy);border-radius:20px;
+  padding:16px 16px 18px;margin-top:18px;
+  box-shadow:0 5px 0 rgba(22,38,58,.55);
+}
+.card h2{
+  font-family:Jua,"Apple SD Gothic Neo",sans-serif;font-weight:400;
+  font-size:21px;line-height:1.3;margin:0 0 6px;color:#123A63;
+}
+.card h2 small{font-size:12px;color:var(--muted);font-family:inherit;font-weight:600}
+.lead{margin:0 0 10px;font-size:13.5px;color:var(--muted)}
+.steps{list-style:none;margin:8px 0 0;padding:0;display:flex;flex-direction:column;gap:10px}
+.steps li{display:flex;align-items:flex-start;gap:10px}
+.steps .no{
+  flex:0 0 28px;height:28px;border-radius:50%;background:var(--navy);color:#FFF6C9;
+  font-family:Jua,sans-serif;font-size:15px;line-height:28px;text-align:center;
+}
+.steps li > div{flex:1;min-width:0}
+.steps b{color:var(--ink)}
+.steps p{margin:2px 0 0;font-size:13px;line-height:1.6;color:var(--muted)}
+code{
+  font-family:ui-monospace,Menlo,Consolas,monospace;font-size:.9em;
+  background:#EAF0FB;border-radius:6px;padding:1px 5px;color:#1F3C6E;word-break:break-all;
+}
+.nw{white-space:nowrap}
+.tip{margin:12px 0 0;padding:10px 12px;background:#FFF7D6;border:1.5px solid #F0D574;border-radius:12px;font-size:12.5px;line-height:1.6;color:#5B4410}
+.warn{margin:10px 0 0;padding:10px 12px;background:#FFEAF1;border:1.5px solid #F5B7CE;border-radius:12px;font-size:12.5px;line-height:1.6;color:#7A2144}
+.direct{margin:8px 0 0;padding:0;list-style:none;display:flex;flex-direction:column;gap:8px}
+.direct li{background:#F4F8FF;border:1.5px dashed rgba(22,38,58,.3);border-radius:12px;padding:9px 11px;font-size:12.5px;line-height:1.6}
+.direct b{display:block;color:#123A63;margin-bottom:1px}
+.direct a{word-break:break-all}
+.faq{display:flex;flex-direction:column;gap:8px;margin:6px 0 0}
+.faq details{background:#F7FAFF;border:1.5px solid var(--line);border-radius:12px;padding:9px 12px}
+.faq summary{cursor:pointer;font-weight:700;font-size:13.5px;color:var(--ink)}
+.faq p{margin:6px 0 0;font-size:13px;line-height:1.65;color:var(--muted)}
+.chips{display:flex;flex-wrap:wrap;justify-content:center;gap:6px;margin-top:10px}
+.chips span{font-size:11.5px;font-weight:700;color:#3D5680;background:#fff;border:1.5px solid var(--line);border-radius:999px;padding:4px 10px}
+.foot{text-align:center;margin-top:26px;font-size:12.5px;color:var(--muted)}
+.foot .links{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin-top:8px}
+.foot .links a{
+  text-decoration:none;font-weight:700;font-size:13px;color:var(--navy);
+  background:#fff;border:2px solid var(--navy);border-radius:999px;padding:7px 13px;
+  box-shadow:0 2px 0 rgba(22,38,58,.7);
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <nav class="topbar" aria-label="태구마을 이동">
+    <a href="../">🏡 태구마을</a>
+    <a href="../widget/">🖥️ 데스크탑 위젯</a>
+    <a href="../shimeji/">🕺 PC 시메지</a>
+  </nav>
+
+  <header class="hero">
+    <span class="chip"><i></i>태구마을 선물상자 · iPhone 카카오톡 테마</span>
+    <h1>엄태구 아이폰 카카오톡 테마 <span class="num">2종</span></h1>
+    <p class="sub">다크모드 · 일반(라이트)모드<br><b>.ktheme</b> 파일 딱 두 개, 아이폰 카카오톡에 바로 적용해요.</p>
+  </header>
+
+  <section class="themes" aria-label="테마 2종 미리보기와 다운로드">
+    <article class="theme dark">
+      <a class="shot" href="ktheme_preview_dark.png" target="_blank" rel="noopener" aria-label="다크모드 미리보기 크게 보기">
+        <img src="ktheme_preview_dark.png" alt="엄태구 다크모드 카카오톡 테마 미리보기 — 친구목록, 채팅방, 잠금화면" width="2000" height="1300">
+      </a>
+      <div class="body">
+        <h2>🌙 엄태구 다크</h2>
+        <p>밤하늘처럼 짙은 네이비 배경에 미드나잇 네이비·딥 스카이블루, 잠금화면은 UMTAEGOO 워터마크까지.</p>
+        <div class="meta"><span>v6</span><span>26.12.20.2</span><span>2.8MB</span><span>아이폰 전용</span></div>
+        <div class="dl">
+          <a class="btn dark-btn" href="%EC%97%84%ED%83%9C%EA%B5%AC_%EB%8B%A4%ED%81%AC%EB%AA%A8%EB%93%9C.ktheme" download="엄태구_다크모드.ktheme">🌙 다크모드 받기 (.ktheme)</a>
+        </div>
+      </div>
+    </article>
+
+    <article class="theme">
+      <a class="shot" href="ktheme_preview_light.png" target="_blank" rel="noopener" aria-label="일반모드 미리보기 크게 보기">
+        <img src="ktheme_preview_light.png" alt="엄태구 일반모드 카카오톡 테마 미리보기 — 친구목록, 채팅방, 잠금화면" width="2000" height="1300">
+      </a>
+      <div class="body">
+        <h2>☀️ 엄태구 라이트</h2>
+        <p>포근한 크림과 파스텔 스카이블루. 브이 환한 미소와 빨간 조끼 윙크가 들어간 잠금화면까지.</p>
+        <div class="meta"><span>v6</span><span>26.12.20.2</span><span>3.3MB</span><span>아이폰 전용</span></div>
+        <div class="dl">
+          <a class="btn" href="%EC%97%84%ED%83%9C%EA%B5%AC_%EC%9D%BC%EB%B0%98%EB%AA%A8%EB%93%9C.ktheme" download="엄태구_일반모드.ktheme">☀️ 일반모드 받기 (.ktheme)</a>
+        </div>
+      </div>
+    </article>
+  </section>
+
+  <div class="chips" aria-label="테마 구성">
+    <span>아이폰 카카오톡 전용</span>
+    <span>친구목록 · 채팅방 · 잠금화면</span>
+    <span>하단 탭바 얼굴 5종</span>
+    <span>🧋 아바라 비밀번호 버튼</span>
+    <span>무료</span>
+  </div>
+
+  <section class="card" aria-labelledby="howto">
+    <h2 id="howto">📲 아이폰 설치 방법 <small>(약 1분)</small></h2>
+    <p class="lead">사파리든, 카카오톡·인스타그램 안 브라우저든 순서는 같아요.</p>
+    <ol class="steps">
+      <li>
+        <span class="no">1</span>
+        <div>
+          <b>원하는 테마(<code>.ktheme</code>) 받기</b>
+          <p>위의 <b>다크모드 받기</b> / <b>일반모드 받기</b> 버튼을 눌러요. 사파리에서는 바로 내려받아지고, 아이폰 <b>'파일' 앱 → 다운로드</b>에 저장돼요.</p>
+        </div>
+      </li>
+      <li>
+        <span class="no">2</span>
+        <div>
+          <b>아이폰 '파일' 앱(또는 사파리 다운로드)에서 파일 열기</b>
+          <p><code>엄태구_다크모드.ktheme</code> 또는 <code>엄태구_일반모드.ktheme</code>를 눌러요. 카카오톡으로 바로 넘어가요.</p>
+        </div>
+      </li>
+      <li>
+        <span class="no">3</span>
+        <div>
+          <b>공유(<span class="nw">⬆️</span>) 버튼을 눌러 <span class="nw">'카카오톡'</span> 선택</b>
+          <p>공유 시트가 바로 안 뜨면 파일을 열었을 때의 공유 버튼을 눌러요. 카카오톡 <b>'나와의 채팅'</b>으로 보내서 누르는 방법도 돼요.</p>
+        </div>
+      </li>
+      <li>
+        <span class="no">4</span>
+        <div>
+          <b>카카오톡에서 <span class="nw">'테마 적용하기'</span> 누르기</b>
+          <p>적용되면 카카오톡을 껐다가 켜면 새 테마가 보여요. 마음에 안 들면 카카오톡 <b>더보기 → 설정 → 테마</b>에서 기본 테마로 되돌릴 수 있어요.</p>
+        </div>
+      </li>
+    </ol>
+    <p class="tip"><b>🌙 잠금화면 테마도 보이게 하려면</b> — 카카오톡 <b>더보기 → 설정 → 개인/보안 → 화면 잠금 → 비밀번호 잠금</b>(4자리)을 켜요. Face ID가 켜져 있으면 잠금화면이 바로 지나갈 수 있어요.</p>
+    <p class="warn">⚠️ 아이폰(iOS) 카카오톡 전용 테마예요. 안드로이드 카카오톡에서는 쓸 수 없어요.</p>
+  </section>
+
+  <section class="card" aria-labelledby="links">
+    <h2 id="links">🔗 직접 링크 (공유·복사용)</h2>
+    <p class="lead">버튼이 안 될 때 주소창에 붙여 넣거나, 카톡·인스타로 이 링크를 그대로 보내도 돼요.</p>
+    <ul class="direct">
+      <li><b>🌙 엄태구_다크모드.ktheme (2.8MB)</b>
+        <a href="https://yzk9f8dww7-ops.github.io/taegoo-village/ktheme/%EC%97%84%ED%83%9C%EA%B5%AC_%EB%8B%A4%ED%81%AC%EB%AA%A8%EB%93%9C.ktheme" download="엄태구_다크모드.ktheme">https://yzk9f8dww7-ops.github.io/taegoo-village/ktheme/엄태구_다크모드.ktheme</a></li>
+      <li><b>☀️ 엄태구_일반모드.ktheme (3.3MB)</b>
+        <a href="https://yzk9f8dww7-ops.github.io/taegoo-village/ktheme/%EC%97%84%ED%83%9C%EA%B5%AC_%EC%9D%BC%EB%B0%98%EB%AA%A8%EB%93%9C.ktheme" download="엄태구_일반모드.ktheme">https://yzk9f8dww7-ops.github.io/taegoo-village/ktheme/엄태구_일반모드.ktheme</a></li>
+      <li><b>🏡 이 페이지 (테마 2종 모음)</b>
+        <a href="https://yzk9f8dww7-ops.github.io/taegoo-village/ktheme/">https://yzk9f8dww7-ops.github.io/taegoo-village/ktheme/</a></li>
+    </ul>
+  </section>
+
+  <section class="card" aria-labelledby="faq">
+    <h2 id="faq">❓ 자주 묻는 것</h2>
+    <div class="faq">
+      <details>
+        <summary>다크모드랑 일반모드 중 뭘 받아야 하나요?</summary>
+        <p>평소 아이폰이 다크모드면 <b>다크</b>, 밝은 화면이면 <b>일반(라이트)</b>이 어울려요. 둘 다 받아서 카카오톡 설정에서 바꿔 끼워도 돼요.</p>
+      </details>
+      <details>
+        <summary>새 버전을 다시 받으면 기존 테마는 어떻게 되나요?</summary>
+        <p>테마 ID가 같아서 새 파일(.ktheme)을 적용하면 기존 엄태구 테마가 그대로 업데이트돼요. 테마 목록에 중복으로 쌓이지 않아요.</p>
+      </details>
+      <details>
+        <summary>안드로이드에서도 되는 건가요?</summary>
+        <p>아니요. <code>.ktheme</code>는 아이폰 카카오톡 테마 규격이에요. 안드로이드용은 별도 규격(.apk)이라 이 파일로는 적용되지 않아요.</p>
+      </details>
+      <details>
+        <summary>잠금화면 사진·비밀번호 버튼이 안 보여요.</summary>
+        <p>잠금화면 테마는 카카오톡 <b>화면 잠금(비밀번호 4자리)</b>이 켜져 있을 때 보여요. 켜는 방법은 위 <b>🌙 잠금화면 테마</b> 안내를 봐 주세요.</p>
+      </details>
+    </div>
+  </section>
+
+  <footer class="foot">
+    <p>태구마을 선물상자 · 팬 페이지 @sonyeon_taegoo · 엄태구 아이폰 카카오톡 테마 v6 (26.12.20.2)</p>
+    <div class="links">
+      <a href="../">🏡 태구마을 놀러 가기</a>
+      <a href="../widget/">🖥️ 데스크탑 위젯 보기</a>
+      <a href="../shimeji/">🕺 PC 시메지 보기</a>
+    </div>
+  </footer>
+
+</div>
+</body>
+</html>

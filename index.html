@@ -440,6 +440,26 @@
     border-width:2px;box-shadow:0 3px 0 rgba(22,38,58,.85);
   }
   .gift-note{margin:11px 0 0;font-size:10.5px;line-height:1.45;color:#7A8BA0;text-align:center}
+  /* 🎁 맨 위 카드 — 📱 엄태구 아이폰 카카오톡 테마 */
+  .gift-ico.ktheme{background:#FFE3A0}
+  .kt-previews{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px;margin-top:9px}
+  .kt-previews figure{margin:0;min-width:0}
+  .kt-previews a{display:block;text-decoration:none}
+  .kt-previews img{display:block;width:100%;height:auto;aspect-ratio:20/13;object-fit:cover;border:2px solid var(--navy);border-radius:10px;background:#DCE6EE}
+  .kt-previews figcaption{margin-top:4px;font-size:11.5px;font-weight:700;line-height:1.3;color:#40607F;text-align:center}
+  .gift-steps{margin-top:9px;padding:9px 10px;background:#F2F8FF;border:1.5px dashed rgba(22,38,58,.35);border-radius:11px}
+  .gift-steps-title{margin:0 0 5px;font-family:Jua, Pretendard, sans-serif;font-size:13.5px;line-height:1.3;color:#123A63}
+  .gift-steps ol{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:4px}
+  .gift-steps li{display:flex;align-items:flex-start;gap:6px;font-size:11.5px;line-height:1.45;color:#2E4A66}
+  .gift-steps li .n{flex:0 0 17px;height:17px;margin-top:1px;border-radius:50%;background:#16263A;color:#FFF6C9;font-family:Galmuri11,"Courier New",monospace;font-size:10px;line-height:17px;text-align:center}
+  .gift-steps li b{color:#123A63}
+  .gift-steps-foot{margin:6px 0 0;font-size:10.5px;line-height:1.45;color:#6B7C92}
+  .gift-direct{margin-top:8px;font-size:11px;line-height:1.45;color:#4A6482}
+  .gift-direct summary{cursor:pointer;font-weight:700;color:#2F6BD8}
+  .gift-direct p{margin:5px 0 0;word-break:break-all}
+  .gift-direct a{color:#2F6BD8}
+  .gift-more{margin:8px 0 0;text-align:center}
+  .gift-more a{font-size:11.5px;font-weight:700;color:#2F6BD8;text-underline-offset:2px}
   @media (max-width:350px){ .gift-actions{grid-template-columns:1fr} }
   .act.gift{background:#FFC6D3}
   .act.arcade{background:#BFA8FF}
@@ -2365,6 +2385,47 @@
     <h2>🎁 태구마을 선물 상자</h2>
     <p class="gift-sub">마을을 산책하다 만난 선물 상자예요.<br>마음에 드는 선물을 골라 챙겨 가세요!</p>
 
+    <section class="gift-card ktheme" id="giftKtheme">
+      <div class="gift-head">
+        <div class="gift-ico ktheme" aria-hidden="true">📱</div>
+        <div>
+          <h3>엄태구 아이폰 카카오톡 테마 <span class="gift-num">2종</span></h3>
+          <p class="gift-tag">다크 · 일반(라이트) · iPhone 카카오톡 .ktheme · v6</p>
+        </div>
+      </div>
+      <div class="kt-previews">
+        <figure>
+          <a href="ktheme/%EC%97%84%ED%83%9C%EA%B5%AC_%EB%8B%A4%ED%81%AC%EB%AA%A8%EB%93%9C.ktheme" download="엄태구_다크모드.ktheme"><img src="ktheme/ktheme_preview_dark.png" alt="엄태구 다크모드 카카오톡 테마 미리보기 — 친구목록, 채팅방, 잠금화면" loading="lazy" width="2000" height="1300"></a>
+          <figcaption>🌙 다크모드</figcaption>
+        </figure>
+        <figure>
+          <a href="ktheme/%EC%97%84%ED%83%9C%EA%B5%AC_%EC%9D%BC%EB%B0%98%EB%AA%A8%EB%93%9C.ktheme" download="엄태구_일반모드.ktheme"><img src="ktheme/ktheme_preview_light.png" alt="엄태구 일반모드 카카오톡 테마 미리보기 — 친구목록, 채팅방, 잠금화면" loading="lazy" width="2000" height="1300"></a>
+          <figcaption>☀️ 일반모드</figcaption>
+        </figure>
+      </div>
+      <p class="gift-desc">엄태구 마을 · @sonyeon_taegoo의 아이폰 카카오톡 테마예요. 친구목록·채팅방·잠금화면 배경과 하단 탭바 얼굴 5종, 🧋 아바라 비밀번호 버튼까지 들어 있어요. <b>(아이폰 전용)</b></p>
+      <div class="gift-actions">
+        <a class="btn primary" id="giftKthemeDark" href="ktheme/%EC%97%84%ED%83%9C%EA%B5%AC_%EB%8B%A4%ED%81%AC%EB%AA%A8%EB%93%9C.ktheme" download="엄태구_다크모드.ktheme">🌙 다크모드 받기 (.ktheme)</a>
+        <a class="btn ghost" id="giftKthemeLight" href="ktheme/%EC%97%84%ED%83%9C%EA%B5%AC_%EC%9D%BC%EB%B0%98%EB%AA%A8%EB%93%9C.ktheme" download="엄태구_일반모드.ktheme">☀️ 일반모드 받기 (.ktheme)</a>
+      </div>
+      <div class="gift-steps">
+        <p class="gift-steps-title">📲 아이폰 설치 방법</p>
+        <ol>
+          <li><span class="n">1</span><span>원하는 테마(<b>.ktheme</b>) 받기</span></li>
+          <li><span class="n">2</span><span>아이폰 <b>'파일' 앱</b>(또는 사파리 다운로드)에서 받은 파일 열기</span></li>
+          <li><span class="n">3</span><span>공유(<b>⬆️</b>) 버튼을 눌러 <b>'카카오톡'</b> 선택</span></li>
+          <li><span class="n">4</span><span>카카오톡에서 <b>'테마 적용하기'</b> 누르기</span></li>
+        </ol>
+        <p class="gift-steps-foot">아이폰 전용 · 카카오톡 '나와의 채팅'으로 보내 눌러도 적용돼요. 잠금화면 테마는 카카오톡 화면 잠금(비밀번호 4자리)을 켜면 보여요.</p>
+      </div>
+      <details class="gift-direct">
+        <summary>다운로드가 안 될 때 — 직접 링크</summary>
+        <p>🌙 <a href="ktheme/%EC%97%84%ED%83%9C%EA%B5%AC_%EB%8B%A4%ED%81%AC%EB%AA%A8%EB%93%9C.ktheme" download="엄태구_다크모드.ktheme">ktheme/엄태구_다크모드.ktheme</a></p>
+        <p>☀️ <a href="ktheme/%EC%97%84%ED%83%9C%EA%B5%AC_%EC%9D%BC%EB%B0%98%EB%AA%A8%EB%93%9C.ktheme" download="엄태구_일반모드.ktheme">ktheme/엄태구_일반모드.ktheme</a></p>
+      </details>
+      <p class="gift-more"><a href="ktheme/">테마 자세히 보기 · 공유용 페이지 →</a></p>
+    </section>
+
     <section class="gift-card">
       <div class="gift-head">
         <div class="gift-ico widget" aria-hidden="true">🖥️</div>
@@ -2397,7 +2458,7 @@
       </div>
     </section>
 
-    <p class="gift-note">두 선물 모두 무료예요 · 내려받은 파일은 그 컴퓨터 브라우저에서 열려요</p>
+    <p class="gift-note">세 선물 모두 무료예요 · 카톡 테마는 아이폰에서, 위젯·시메지는 컴퓨터 브라우저에서 열려요</p>
   </div>
 </div>
 
@@ -2596,7 +2657,7 @@
       <span>🔓 관리자 모드 · 불빛마다 <b>삭제</b> 버튼이 보여요</span>
       <button type="button" id="treeAdminOff">끄기</button>
     </div>
-    <p class="tree-sub">마을 광장 북쪽 응원 트리에 한 줄 응원을 걸어 불빛을 켜 주세요. 불빛이 하나 켜질 때마다 트리가 환해져요!</p>
+    <p class="tree-sub">마을 광장 남서쪽 모서리 응원 트리에 한 줄 응원을 걸어 불빛을 켜 주세요. 불빛이 하나 켜질 때마다 트리가 환해져요!</p>
     <div class="tree-total">✦ 총 <b id="treeTotal">0</b>개의 응원 불빛</div>
     <form class="post-form" id="wishForm" novalidate>
       <div class="wish-icons" role="radiogroup" aria-label="오너먼트 고르기">
@@ -3800,9 +3861,9 @@
     g.beginPath(); g.arc(x, y - 50, 5 + Math.sin(t * 6) * 1.5, 0, TAU); g.fill();
   });
 
-  /* ── 아바라 카페 (🎄 응원 트리 자리를 내주고 뒤쪽(위)으로 올리고 줄였다) ── */
+  /* ── 아바라 카페 (앞쪽 자리를 내주고 뒤쪽(위)으로 올리고 줄였다) ── */
   const CAFE = { x: 620, y: 292 };
-  const CAFE_S = 0.66;   // 옆에 🎁 선물 상자, 앞쪽에 🎄 응원 트리가 들어오게 0.82 → 0.66
+  const CAFE_S = 0.66;   // 옆에 🎁 선물 상자, 앞쪽에 🎰 오늘의 추천작 자판기가 들어오게 0.82 → 0.66
   block(CAFE.x - 46 * CAFE_S, CAFE.y - 14, 46 * CAFE_S);
   block(CAFE.x + 46 * CAFE_S, CAFE.y - 14, 46 * CAFE_S);
   block(CAFE.x - 96 * CAFE_S, CAFE.y - 14, 38 * CAFE_S);
@@ -3877,8 +3938,8 @@
     g.restore();
   });
 
-  /* ── 🎄 응원 트리 (광장 북쪽 · 아바라 가게 앞 · 응원 불빛이 켜질수록 환해진다) ── */
-  const TREE = { x: 616, y: 458 };
+  /* ── 🎄 응원 트리 (광장 남서쪽 모서리 · 옛 오늘의 추천작 자판기 자리 · 응원 불빛이 켜질수록 환해진다) ── */
+  const TREE = { x: 550, y: 820 };
   const TREE_LIGHT_MAX = 30;
   /* 아래쪽 1단부터 위쪽 3단까지 차례로 켜지는 전구 자리 (30개) */
   const TREE_LIGHT_POS = [
@@ -4375,8 +4436,8 @@
     rr(g, dx - 8, y - 8, dw + 16, 8, 4); g.fill();
   });
 
-  /* ── 마을 광장 남서쪽 모서리 · 오늘의 추천작 자판기 ── */
-  const VENDING = { x: 550, y: 820 };
+  /* ── 아바라 가게 앞 (옛 🎄 응원 트리 자리) · 오늘의 추천작 자판기 ── */
+  const VENDING = { x: 616, y: 458 };
   block(VENDING.x, VENDING.y - 6, 24);
   addProp(VENDING.y, function (t) {
     const g = ctx;
