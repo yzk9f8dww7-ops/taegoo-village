@@ -444,6 +444,84 @@
   .act.gift{background:#FFC6D3}
   .act.arcade{background:#BFA8FF}
   .act.tree{background:#A8E6A0}
+  .act.tree{background:#A8E6A0}
+
+  /* ── 🎀 꾸미기 버튼 · ⭐ 마을 포인트 ──────── */
+  .ward-btn{
+    pointer-events:auto;display:inline-flex;align-items:center;gap:4px;
+    background:#FFE9F4;border-color:#B0176B;color:#7A1350;
+    flex:0 0 auto;
+  }
+  .ward-btn .wd-pt{
+    font-style:normal;font-family:Galmuri11,"Courier New",monospace;font-size:11px;line-height:1.2;
+    color:#8A5A00;background:#FFF6C9;border:1.5px solid #E0A800;border-radius:999px;
+    padding:1px 6px;display:inline-flex;align-items:center;gap:2px;white-space:nowrap;
+  }
+  .ward-btn .wd-pt b{font-weight:400}
+  .ward-btn.bump{animation:chipBump .38s cubic-bezier(.2,1.6,.4,1)}
+  @media (max-width:350px){ .ward-btn .wd-txt{display:none} }
+  .vp-float{
+    position:fixed;z-index:70;pointer-events:none;
+    font-family:Galmuri11,"Courier New",monospace;font-size:12px;color:#8A5A00;
+    background:#FFF6C9;border:2px solid #E0A800;border-radius:999px;padding:2px 8px;
+    box-shadow:0 2px 0 rgba(22,38,58,.45);white-space:nowrap;
+    animation:vpFloat 1.15s ease-out forwards;
+  }
+  @keyframes vpFloat{
+    0%{opacity:0;transform:translate(-50%,6px) scale(.9)}
+    18%{opacity:1;transform:translate(-50%,0) scale(1)}
+    100%{opacity:0;transform:translate(-50%,-26px) scale(1)}
+  }
+
+  /* ── 🎀 꾸미기(옷장) 모달 ─────────────────── */
+  .ward-sheet{
+    max-width:460px;
+    background:
+      radial-gradient(circle at 12% 0%, rgba(255,143,186,.22), transparent 44%),
+      radial-gradient(circle at 92% 100%, rgba(255,228,92,.20), transparent 46%),
+      #FFF6FB;
+    border-color:#7A1350;
+    box-shadow:0 10px 0 rgba(90,20,60,.42);
+  }
+  .ward-top{display:flex;align-items:center;gap:8px;padding-right:38px}
+  .ward-top h2{margin:0;font-family:Jua, Pretendard, sans-serif;font-weight:400;font-size:20px;color:#7A1350;flex:1 1 auto;min-width:0}
+  .ward-pt{flex:0 0 auto;font-family:Galmuri11,"Courier New",monospace;font-size:13px;color:#8A5A00;background:#FFF6C9;border:2px solid #E0A800;border-radius:999px;padding:4px 10px;white-space:nowrap}
+  .ward-pt b{font-weight:400;font-size:15px}
+  .ward-sub{margin:6px 0 8px;font-size:11.5px;line-height:1.5;color:#7A4A66}
+  .ward-preview{display:flex;align-items:center;gap:10px;background:linear-gradient(180deg,#DFF6E0,#BFE6C2);border:2px solid #2E8B57;border-radius:14px;padding:6px 10px;margin-bottom:10px}
+  .ward-preview canvas{flex:0 0 auto;width:132px;height:124px;display:block}
+  .ward-tip{flex:1 1 auto;font-size:11px;line-height:1.5;color:#1E5B3A;font-weight:600;word-break:keep-all}
+  .ward-slots{display:flex;flex-direction:column;gap:10px}
+  .ward-slot{background:#FFFFFF;border:2px solid rgba(122,19,80,.22);border-radius:13px;padding:8px 9px 9px;box-shadow:0 3px 0 rgba(122,19,80,.14)}
+  .ward-slot-head{display:flex;align-items:center;gap:6px;margin-bottom:6px}
+  .ws-title{font-family:Jua, Pretendard, sans-serif;font-size:14px;color:#7A1350;white-space:nowrap}
+  .ws-cur{font-size:10.5px;color:#9A6A85;flex:1 1 auto;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .ws-off{flex:0 0 auto;font-family:Jua, Pretendard, sans-serif;font-size:11.5px;color:#7A1350;background:#FFE3F0;border:1.5px solid #B0176B;border-radius:8px;padding:3px 8px;cursor:pointer;touch-action:manipulation}
+  .ws-off:disabled{opacity:.4;cursor:default}
+  .ward-items{display:grid;grid-template-columns:repeat(auto-fill, minmax(82px, 1fr));gap:6px}
+  .wi{display:flex;flex-direction:column;align-items:center;gap:2px;padding:7px 4px 6px;border-radius:11px;background:#FFF9FC;border:2px solid rgba(122,19,80,.22);cursor:pointer;touch-action:manipulation;color:#5A2342;text-align:center}
+  .wi:active{transform:translateY(1px)}
+  .wi .wi-ico{font-size:22px;line-height:1.15}
+  .wi .wi-name{font-size:10px;font-weight:700;line-height:1.25;word-break:keep-all}
+  .wi .wi-meta{font-family:Galmuri11,"Courier New",monospace;font-size:10px;color:#8A5A00;background:#FFF6C9;border:1px solid #E0A800;border-radius:999px;padding:1px 6px;margin-top:2px;white-space:nowrap}
+  .wi.locked{background:#F6F0F4}
+  .wi.locked .wi-ico{filter:grayscale(.75);opacity:.72}
+  .wi.can{border-color:#E0A800;box-shadow:0 0 0 1.5px rgba(255,228,92,.65)}
+  .wi.unlocked{background:#FFFFFF;border-color:#3E9B5A}
+  .wi.unlocked .wi-meta{color:#14532D;background:#DDF3E4;border-color:#3E9B5A}
+  .wi.on{background:#FFE9F4;border-color:#B0176B;box-shadow:0 0 0 2px rgba(255,110,199,.35)}
+  .wi.on .wi-meta{color:#FFFFFF;background:#B0176B;border-color:#B0176B}
+  .ward-earn{margin:10px 2px 0;font-size:10.5px;line-height:1.5;color:#9A6A85;text-align:center}
+  .cl-points{margin:7px 0 0;font-family:Galmuri11,"Courier New",monospace;font-size:11.5px;color:#FFE45C}
+
+  /* ── 🔨 뿅뿅 이장님 찾기 ──────────────────── */
+  .wh-stagewrap{
+    position:relative;flex:1 1 auto;min-height:190px;margin-top:9px;
+    border-radius:14px;overflow:hidden;border:2px solid #0C0824;background:#130C33;
+  }
+  .wh-stagewrap canvas{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:none;cursor:pointer}
+  .wh-hint{margin:6px 0 0;text-align:center;font-family:Galmuri11,"Courier New",monospace;font-size:9.5px;line-height:1.45;color:#8E9CD0;word-break:keep-all}
+  @media (max-width:420px){ .wh-hint{font-size:8.5px} }
 
   /* ── 🏆 오락실 실시간 랭킹판 ─────────────── */
   .rk-open{
@@ -551,7 +629,7 @@
   .tree-sheet .board-note{color:#3F6B52}
   .tree-sheet .form-warn{color:#B3261E}
   @media (max-width:400px){
-    .rk-tab{font-size:11px;padding:7px 2px}
+    .rk-tab{font-size:10.5px;padding:7px 1px}
     .rk-row{gap:5px;font-size:11px}
     .rk-row .rk-date{font-size:8.5px}
   }
@@ -2047,6 +2125,7 @@
     </div>
   </div>
   <div class="hud-row">
+    <button type="button" class="qbtn ward-btn" id="qWardrobe" aria-label="캐릭터 꾸미기 옷장">🎀 <span class="wd-txt">꾸미기 · </span><i class="wd-pt">⭐ <b id="vpChip">30</b></i></button>
     <div class="quick">
       <button type="button" class="qbtn" id="qId" aria-label="입주민증">🪪<span> 입주민증</span></button>
       <button type="button" class="qbtn" id="qBoard" aria-label="마을 게시판">📝<span> 게시판</span></button>
@@ -2357,11 +2436,12 @@
       </div>
       <div class="rk-tabs" role="tablist" aria-label="게임별 랭킹">
         <button type="button" class="rk-tab on" data-rk="dodge" role="tab" aria-selected="true">아바라 받기</button>
+        <button type="button" class="rk-tab" data-rk="whack" role="tab" aria-selected="false">뿅뿅 이장님</button>
         <button type="button" class="rk-tab" data-rk="card_4x4" role="tab" aria-selected="false">짝 맞추기 4×4</button>
         <button type="button" class="rk-tab" data-rk="card_4x8" role="tab" aria-selected="false">짝 맞추기 4×8</button>
       </div>
       <ol class="rk-list" id="rkList"></ol>
-      <p class="rk-note" id="rkNote">아바라 받기는 점수 높은 순, 짝 맞추기는 시간 짧은 순(동률이면 시도 적은 순) TOP 10이에요 · 마을 주민 모두가 실시간으로 같이 봐요</p>
+      <p class="rk-note" id="rkNote">아바라 받기·뿅뿅 이장님은 점수 높은 순, 짝 맞추기는 시간 짧은 순(동률이면 시도 적은 순) TOP 10이에요 · 마을 주민 모두가 실시간으로 같이 봐요</p>
     </div>
 
     <!-- 게임 · 엄태구 카드 짝 맞추기 -->
@@ -2392,6 +2472,7 @@
               <span>시도<b id="acClearTries">0</b></span>
             </div>
             <p class="cl-best" id="acClearBest"></p>
+            <p class="cl-points" id="acClearPts" hidden></p>
             <div class="rk-submit" id="acRankBox" hidden>
               <div class="rk-submit-row">
                 <input id="acRankNick" type="text" maxlength="12" autocomplete="off" placeholder="랭킹 닉네임" aria-label="랭킹 닉네임">
@@ -2432,6 +2513,7 @@
               <span>최고 점수<b id="adFinalBest">0</b></span>
             </div>
             <p class="cl-best" id="adOverBest"></p>
+            <p class="cl-points" id="adPoints" hidden></p>
             <div class="rk-submit" id="adRankBox" hidden>
               <div class="rk-submit-row">
                 <input id="adRankNick" type="text" maxlength="12" autocomplete="off" placeholder="랭킹 닉네임" aria-label="랭킹 닉네임">
@@ -2451,6 +2533,47 @@
         <span class="ad-hint">끌어서 이동 · 🧋 아바라 +10 · 💖 하트 +30 · 💣 폭탄 피하기</span>
         <button type="button" class="ad-btn" id="adRight" aria-label="오른쪽으로 이동">▶</button>
       </div>
+    </div>
+
+    <!-- 게임 · 뿅뿅 이장님 찾기 -->
+    <div class="arcade-view" id="arcadeWhack" hidden>
+      <div class="arcade-head">
+        <button type="button" class="arcade-back" id="whBackBtn">← 오락실</button>
+        <span class="arcade-title">🔨 뿅뿅 이장님 찾기</span>
+      </div>
+      <div class="ad-hud wh-hud">
+        <span>점수<b id="whScore">0</b></span>
+        <span>남은 시간<b id="whTime">30</b></span>
+        <span>최고 점수<b id="whBest">0점</b></span>
+      </div>
+      <div class="wh-stagewrap" id="whStageWrap">
+        <canvas id="whCanvas" role="img" aria-label="뿅뿅 이장님 찾기 게임 화면"></canvas>
+        <div class="ad-over" id="whOver" hidden>
+          <div class="ad-over-card">
+            <div class="cl-emoji" aria-hidden="true">🔨</div>
+            <h3>시간 종료!</h3>
+            <span class="cl-new" id="whNew" hidden>🏆 신기록!</span>
+            <div class="cl-rows">
+              <span>점수<b id="whFinal">0</b></span>
+              <span>최고 점수<b id="whFinalBest">0</b></span>
+            </div>
+            <p class="cl-best" id="whOverBest"></p>
+            <p class="cl-points" id="whPoints" hidden></p>
+            <div class="rk-submit" id="whRankBox" hidden>
+              <div class="rk-submit-row">
+                <input id="whRankNick" type="text" maxlength="12" autocomplete="off" placeholder="랭킹 닉네임" aria-label="랭킹 닉네임">
+                <button type="button" class="rk-btn" id="whRankBtn">🏆 랭킹 등록</button>
+              </div>
+              <p class="rk-submit-msg" id="whRankMsg" hidden></p>
+            </div>
+            <div class="ac-clear-actions">
+              <button type="button" class="btn ghost" id="whAgain">🔄 다시 하기</button>
+              <button type="button" class="btn primary" id="whMenu">🕹️ 오락실 메뉴</button>
+            </div>
+          </div>
+        </div>
+      </div>
+      <p class="wh-hint">구멍에서 튀어나오는 이장님을 뿅뿅! · 일반 이장님 +10 (콤보 보너스 최대 +10) · 🧋 황금 이장님 +30 · 💣 폭탄 -20</p>
     </div>
   </div>
 </div>
@@ -2490,6 +2613,24 @@
     </form>
     <ul class="wishes" id="wishes"></ul>
     <p class="board-note" id="wishNote">마을 주민 모두가 실시간으로 같이 봐요 · 팬 페이지 @sonyeon_taegoo</p>
+  </div>
+</div>
+
+<!-- 🎀 꾸미기 (내 엄공 옷장) 모달 -->
+<div class="modal" id="wardrobeModal" hidden>
+  <div class="sheet ward-sheet" role="dialog" aria-modal="true" aria-label="내 엄공 꾸미기 옷장">
+    <button type="button" class="x" data-close aria-label="닫기">✕</button>
+    <div class="ward-top">
+      <h2>🎀 내 엄공 꾸미기</h2>
+      <span class="ward-pt">⭐ <b id="wardPoints">30</b> P</span>
+    </div>
+    <p class="ward-sub">마을에서 모은 별(⭐)로 머리 장식·손 소품·반려/이펙트를 해금하고 입혀 보세요. 마을을 돌아다니는 다른 주민 화면에도 실시간으로 보여요!</p>
+    <div class="ward-preview">
+      <canvas id="wardPreview" width="264" height="248" aria-label="꾸민 내 엄공 미리보기"></canvas>
+      <div class="ward-tip">미리보기<br>아이템을 누르면 바로 장착돼요.<br>이미 장착한 아이템을 다시 누르거나 <b>해제</b>를 누르면 벗을 수 있어요.</div>
+    </div>
+    <div class="ward-slots" id="wardSlots"></div>
+    <p class="ward-earn">⭐ 모으는 법 · 오락실 게임 · 이장님 인사(+5) · 하트(+2) · 아바라 조공(+10) · 응원 트리 불빛(+15)</p>
   </div>
 </div>
 
@@ -2562,7 +2703,7 @@
     presRef: null,
     board: [],             // 서버 기준 게시판
     letters: [],           // 서버 기준 편지
-    rankings: { dodge: [], card_4x4: [], card_4x8: [] },   // 🏆 오락실 실시간 랭킹
+    rankings: { dodge: [], whack: [], card_4x4: [], card_4x8: [] },   // 🏆 오락실 실시간 랭킹
     wishes: [],            // 🎄 응원 트리 · 소원등
     stats: { hearts: 0, abara: 0 },
     others: {},            // 다른 접속자: sessionId -> { x, y, face, walking, nick, seen }
@@ -2661,6 +2802,10 @@
       const look = remoteLook(key);
       o.top = look.top; o.skirt = look.skirt; o.hair = look.hair;
       o.style = look.style; o.accent = look.accent;
+      // 🎀 다른 주민이 장착한 꾸미기 (없거나 모르는 값이면 기본 모습 그대로)
+      o.hat = wardValidItem("hat", val.hat);
+      o.hand = wardValidItem("hand", val.hand);
+      o.pet = wardValidItem("pet", val.pet);
       this.others[key] = o;
       if (this.onPresenceChange) this.onPresenceChange();
     },
@@ -2677,7 +2822,8 @@
       try {
         if (!this.presRef) this.armDisconnect();
         this.presRef.set({
-          x: p.x, y: p.y, face: p.face, walking: p.walking, nick: p.nick, ts: Date.now()
+          x: p.x, y: p.y, face: p.face, walking: p.walking, nick: p.nick, ts: Date.now(),
+          hat: p.hat || null, hand: p.hand || null, pet: p.pet || null
         });
       } catch (e) {}
     },
@@ -2765,7 +2911,7 @@
 
     /* ── 🏆 오락실 랭킹 ─────────────────────────────────── */
     _rankings: function (val) {
-      const out = { dodge: [], card_4x4: [], card_4x8: [] };
+      const out = { dodge: [], whack: [], card_4x4: [], card_4x8: [] };
       if (!val || typeof val !== "object") return out;
       Object.keys(out).forEach(function (mode) {
         const rows = val[mode];
@@ -2775,7 +2921,7 @@
           if (!r || typeof r !== "object") return;
           const nick = (typeof r.nick === "string" && r.nick.trim()) ? r.nick.trim().slice(0, 12) : "엄공";
           const ts = Number(r.ts) || 0;
-          if (mode === "dodge") {
+          if (mode === "dodge" || mode === "whack") {
             const score = Math.floor(Number(r.score));
             if (!isFinite(score) || score <= 0) return;
             out[mode].push({ id: r.id || k, nick: nick, score: score, ts: ts });
@@ -2790,7 +2936,7 @@
       return out;
     },
     addRanking: function (mode, rec) {
-      const body = (mode === "dodge")
+      const body = (mode === "dodge" || mode === "whack")
         ? { id: rec.id, nick: rec.nick, score: rec.score, ts: rec.ts }
         : { id: rec.id, nick: rec.nick, time: rec.time, tries: rec.tries, ts: rec.ts };
       return this.db.ref("village/arcadeRankings/" + mode + "/" + rec.id).set(body);
@@ -5383,6 +5529,7 @@
     g.save();
     g.translate(p.x, p.y - bob);
     g.scale(p.face, 1);
+    drawCosmeticsBack(g, wardEquip, t);
 
     girlBody(g, { walk: walk, top: "#9BE3C9", skirt: "#F7A9C4", shoe: "#6B4A63", accent: "#FF6F9C" });
     girlHair(g, "bob", "#3A2A24");
@@ -5392,6 +5539,7 @@
     g.beginPath(); g.arc(8.6, -70.6, 2.4, 0, TAU); g.fill();
     g.fillStyle = "#FF6F9C";
     g.beginPath(); g.arc(10.6, -68.2, 1.7, 0, TAU); g.fill();
+    drawCosmeticsFront(g, wardEquip, t);
     g.restore();
   }
 
@@ -5676,7 +5824,7 @@
     // 플레이어 (이장님·관리인과 겹칠 땐 생략)
     const nearNpc = Math.min(distToMayor(), distToManager());
     if (nearNpc > 62) {
-      pill(g, "엄공", player.x, player.y - 92, {
+      pill(g, "엄공", player.x, player.y - (wardEquip.hat ? 107 : 92), {
         font: 'bold 11.5px Galmuri11, Pretendard, sans-serif',
         bg: "#EAF3FF", h: 19
       });
@@ -5785,15 +5933,18 @@
     g.save();
     g.translate(x, y - bob);
     g.scale(r.face === -1 ? -1 : 1, 1);
+    const rEq = { hat: r.hat || null, hand: r.hand || null, pet: r.pet || null };
+    drawCosmeticsBack(g, rEq, t);
     girlBody(g, {
       walk: walk, top: r.top || "#B9E2FF", skirt: r.skirt || "#7FB3E8",
       shoe: "#5A3E52", accent: r.accent || "#FFF3B0"
     });
     girlHair(g, r.style || "bob", r.hair || "#3A2A24");
     girlFace(g, false);
+    drawCosmeticsFront(g, rEq, t);
     g.restore();
     const name = (r.nick || "엄공").slice(0, 14);
-    pill(g, "👋 " + name, x, y - 96, {
+    pill(g, "👋 " + name, x, y - (r.hat ? 111 : 96), {
       font: 'bold 11px Galmuri11, Pretendard, sans-serif',
       bg: "#EAF3FF", h: 18, padX: 7
     });
@@ -5814,7 +5965,7 @@
     const now = Date.now();
     const nick = presenceNick();
     const sig = Math.round(player.x) + "," + Math.round(player.y) + "," +
-      (player.face > 0 ? 1 : -1) + "," + (player.walking ? 1 : 0) + "," + nick;
+      (player.face > 0 ? 1 : -1) + "," + (player.walking ? 1 : 0) + "," + nick + "," + wardEquipSig();
     const moved = sig !== presSig;
     if (!moved && now - presAt < 10000) return;
     if (moved && now - presAt < 125) return;
@@ -5822,7 +5973,8 @@
     presAt = now;
     Cloud.publishPresence({
       x: Math.round(player.x), y: Math.round(player.y),
-      face: player.face > 0 ? 1 : -1, walking: !!player.walking, nick: nick
+      face: player.face > 0 ? 1 : -1, walking: !!player.walking, nick: nick,
+      hat: wardEquip.hat || null, hand: wardEquip.hand || null, pet: wardEquip.pet || null
     });
   }
 
@@ -6623,6 +6775,575 @@
   }
 
   /* ══════════════════════════════════════════════════════════
+     ⭐ 마을 포인트 · 🎀 내 엄공 꾸미기 (옷장)
+     ──────────────────────────────────────────────────────────
+     • 포인트   : localStorage taegu-village.points.v1 (첫 방문 30P)
+                  오락실 게임 · 이장님 인사(+5) · 하트(+2) ·
+                  아바라 조공(+10) · 응원 트리 불빛(+15) 로 모은다
+     • 해금 목록: taegu-village.wardrobe.v1  (["hat:santa", ...])
+     • 장착 상태: taegu-village.equip.v1     ({hat, hand, pet})
+     • 장착한 모자·손 소품·강아지/오라는 presence 에 함께 실려
+       마을을 돌아다니는 다른 접속자 화면에도 그려진다
+     ══════════════════════════════════════════════════════════ */
+  const VP_KEY = "taegu-village.points.v1";
+  const VP_START = 30;
+  const GREET_PTS_KEY = "taegu-village.points.greetAt";
+  const GREET_PTS_CD = 60000;
+  let vpVal = null;
+  let greetPtsAt = 0;
+  try { greetPtsAt = parseInt(window.localStorage.getItem(GREET_PTS_KEY) || "0", 10) || 0; } catch (e) {}
+
+  function vpRead() {
+    if (vpVal != null) return vpVal;
+    let n = null;
+    try {
+      const raw = window.localStorage.getItem(VP_KEY);
+      if (raw != null && raw !== "") {
+        const p = parseInt(raw, 10);
+        if (isFinite(p) && p >= 0) n = p;
+      }
+    } catch (e) {}
+    if (n == null) {
+      n = VP_START;
+      try { window.localStorage.setItem(VP_KEY, String(n)); } catch (e) {}
+    }
+    vpVal = n;
+    return vpVal;
+  }
+  function vpWrite() {
+    try { window.localStorage.setItem(VP_KEY, String(Math.max(0, Math.floor(vpVal || 0)))); } catch (e) {}
+  }
+  function vpInit() {
+    let fresh = false;
+    try {
+      const raw = window.localStorage.getItem(VP_KEY);
+      fresh = (raw == null || raw === "");
+    } catch (e) { fresh = true; }
+    vpRead();
+    paintVp();
+    return fresh;
+  }
+  function paintVp() {
+    const n = vpRead();
+    const chip = $("vpChip");
+    if (chip) chip.textContent = String(n);
+    const wp = $("wardPoints");
+    if (wp) wp.textContent = String(n);
+    const btn = $("qWardrobe");
+    if (btn) btn.setAttribute("aria-label", "캐릭터 꾸미기 옷장 · 보유 별 " + n + "P");
+  }
+  function vpFloat(n) {
+    try {
+      const btn = $("qWardrobe");
+      if (!btn) return;
+      const r = btn.getBoundingClientRect();
+      const el = document.createElement("span");
+      el.className = "vp-float";
+      el.textContent = (n >= 0 ? "+" : "") + n + " ⭐";
+      el.style.left = (r.left + r.width / 2) + "px";
+      el.style.top = (r.bottom + 4) + "px";
+      document.body.appendChild(el);
+      setTimeout(function () { try { el.remove(); } catch (e) {} }, 1200);
+    } catch (e) {}
+  }
+  /* 마을 포인트 적립 — quiet 면 떠다니는 +N 표시 없이 숫자만 올린다(게임 결과 화면 등) */
+  function vpAward(n, opts) {
+    n = Math.floor(Number(n) || 0);
+    if (n <= 0) return 0;
+    vpVal = Math.max(0, vpRead() + n);
+    vpWrite();
+    paintVp();
+    if (!(opts && opts.quiet)) {
+      vpFloat(n);
+      const btn = $("qWardrobe");
+      if (btn) { btn.classList.remove("bump"); void btn.offsetWidth; btn.classList.add("bump"); }
+    }
+    if (!wardrobeModal.hidden) paintWardrobe();
+    return n;
+  }
+  function vpSpend(n) {
+    n = Math.floor(Number(n) || 0);
+    if (n <= 0) return true;
+    if (vpRead() < n) return false;
+    vpVal = vpRead() - n;
+    vpWrite();
+    paintVp();
+    vpFloat(-n);
+    return true;
+  }
+  /* 이장님 인사하기 +5P (60초 쿨다운) */
+  function greetPts() {
+    const now = Date.now();
+    if (now - greetPtsAt < GREET_PTS_CD) return;
+    greetPtsAt = now;
+    try { window.localStorage.setItem(GREET_PTS_KEY, String(now)); } catch (e) {}
+    vpAward(5);
+  }
+
+  /* ── 꾸미기 아이템 목록 ─────────────────────── */
+  const WARDROBE_SLOTS = [
+    { key: "hat", label: "머리 장식", icon: "🎩" },
+    { key: "hand", label: "손 소품", icon: "✋" },
+    { key: "pet", label: "반려/이펙트", icon: "🐾" }
+  ];
+  const WARDROBE_ITEMS = [
+    { slot: "hat", id: "santa", name: "산타 모자", icon: "🎅", price: 20 },
+    { slot: "hat", id: "semaul", name: "새마을 모자", icon: "🧢", price: 30 },
+    { slot: "hat", id: "bunny", name: "토끼 귀", icon: "🐰", price: 40 },
+    { slot: "hat", id: "flower", name: "꽃핀", icon: "🌸", price: 30 },
+    { slot: "hat", id: "crown", name: "왕관", icon: "👑", price: 80 },
+    { slot: "hand", id: "boba", name: "아바라 컵", icon: "🧋", price: 20 },
+    { slot: "hand", id: "heartstick", name: "하트 응원봉", icon: "💖", price: 35 },
+    { slot: "hand", id: "clover", name: "네잎클로버", icon: "🍀", price: 40 },
+    { slot: "hand", id: "wand", name: "별 요술봉", icon: "⭐", price: 70 },
+    { slot: "pet", id: "dog", name: "따라다니는 흰 강아지", icon: "🐶", price: 60 },
+    { slot: "pet", id: "aura", name: "반짝이 별 오라", icon: "✨", price: 50 }
+  ];
+  const WARD_IDS = { hat: {}, hand: {}, pet: {} };
+  WARDROBE_ITEMS.forEach(function (it) { WARD_IDS[it.slot][it.id] = it; });
+  function wardItem(slot, id) { return (slot && id && WARD_IDS[slot] && WARD_IDS[slot][id]) ? WARD_IDS[slot][id] : null; }
+  function wardValidItem(slot, id) { return (typeof id === "string" && wardItem(slot, id)) ? id : null; }
+
+  const WARD_KEY = "taegu-village.wardrobe.v1";
+  const EQUIP_KEY = "taegu-village.equip.v1";
+  let wardUnlocked = [];
+  let wardEquip = { hat: null, hand: null, pet: null };
+
+  function wardLoad() {
+    let unlocked = [];
+    try {
+      const raw = window.localStorage.getItem(WARD_KEY);
+      const a = raw ? JSON.parse(raw) : [];
+      if (Array.isArray(a)) {
+        unlocked = a.filter(function (x) {
+          if (typeof x !== "string") return false;
+          const parts = x.split(":");
+          return !!(wardItem(parts[0], parts[1]));
+        });
+      }
+    } catch (e) { unlocked = []; }
+    wardUnlocked = unlocked;
+    const eq = { hat: null, hand: null, pet: null };
+    try {
+      const raw = window.localStorage.getItem(EQUIP_KEY);
+      const o = raw ? JSON.parse(raw) : null;
+      if (o && typeof o === "object") {
+        ["hat", "hand", "pet"].forEach(function (slot) {
+          const id = o[slot];
+          if (id && wardItem(slot, id) && wardUnlocked.indexOf(slot + ":" + id) >= 0) eq[slot] = id;
+        });
+      }
+    } catch (e) {}
+    wardEquip = eq;
+  }
+  function wardSaveUnlocked() {
+    try { window.localStorage.setItem(WARD_KEY, JSON.stringify(wardUnlocked)); } catch (e) {}
+  }
+  function wardSaveEquip() {
+    try { window.localStorage.setItem(EQUIP_KEY, JSON.stringify({ hat: wardEquip.hat || null, hand: wardEquip.hand || null, pet: wardEquip.pet || null })); } catch (e) {}
+    wardPokePresence();
+  }
+  function wardIsUnlocked(slot, id) { return wardUnlocked.indexOf(slot + ":" + id) >= 0; }
+  function wardEquipSig() { return (wardEquip.hat || "") + "|" + (wardEquip.hand || "") + "|" + (wardEquip.pet || ""); }
+  /* 장착이 바뀌면 다음 프레임에 바로 접속자들에게 알린다 */
+  function wardPokePresence() {
+    if (typeof presenceTick !== "function") return;
+    try { presSig = ""; presAt = 0; presenceTick(); } catch (e) {}
+  }
+
+  function wardEquipItem(slot, id) {
+    if (!wardItem(slot, id) || !wardIsUnlocked(slot, id)) return false;
+    wardEquip[slot] = id;
+    wardSaveEquip();
+    paintWardrobe();
+    return true;
+  }
+  function wardUnequip(slot) {
+    if (!wardEquip || !(slot in wardEquip)) return;
+    wardEquip[slot] = null;
+    wardSaveEquip();
+    paintWardrobe();
+  }
+  function wardBuy(item) {
+    if (!item || wardIsUnlocked(item.slot, item.id)) return false;
+    if (!vpSpend(item.price)) {
+      toast("⭐ 별이 " + item.price + "P 필요해요 · 게임·마을 활동으로 모아 보세요!");
+      return false;
+    }
+    wardUnlocked.push(item.slot + ":" + item.id);
+    wardSaveUnlocked();
+    wardEquip[item.slot] = item.id;
+    wardSaveEquip();
+    toast("🎀 " + item.name + " 해금! 바로 장착했어요");
+    paintWardrobe();
+    return true;
+  }
+  function wardOnItemClick(slot, id) {
+    const item = wardItem(slot, id);
+    if (!item) return;
+    if (!wardIsUnlocked(slot, id)) { wardBuy(item); return; }
+    if (wardEquip[slot] === id) { wardUnequip(slot); return; }
+    wardEquipItem(slot, id);
+    toast("🎀 " + item.name + " 장착!");
+  }
+
+  /* ── 캐릭터 꾸밈 그리기 (엄공 몸 좌표계: 발이 0,0 · 머리 끝 ~ -95) ── */
+  function wardStar4(g, x, y, r, color) {
+    g.fillStyle = color;
+    g.beginPath();
+    for (let i = 0; i < 8; i++) {
+      const rad = (i % 2 === 0) ? r : r * 0.36;
+      const a = i * Math.PI / 4 - Math.PI / 2;
+      if (i === 0) g.moveTo(x + Math.cos(a) * rad, y + Math.sin(a) * rad);
+      else g.lineTo(x + Math.cos(a) * rad, y + Math.sin(a) * rad);
+    }
+    g.closePath();
+    g.fill();
+  }
+  function wardStar5(g, x, y, r, fill, stroke) {
+    g.beginPath();
+    for (let i = 0; i < 10; i++) {
+      const rad = (i % 2 === 0) ? r : r * 0.44;
+      const a = i * Math.PI / 5 - Math.PI / 2;
+      if (i === 0) g.moveTo(x + Math.cos(a) * rad, y + Math.sin(a) * rad);
+      else g.lineTo(x + Math.cos(a) * rad, y + Math.sin(a) * rad);
+    }
+    g.closePath();
+    g.fillStyle = fill; g.fill();
+    if (stroke) { g.strokeStyle = stroke; g.lineWidth = 1; g.stroke(); }
+  }
+  /* 🐶 따라다니는 흰 강아지 (마을 강아지를 작게 줄인 미니 버전) */
+  function drawWardDog(g, t) {
+    const wag = Math.sin(t * 9) * 0.5;
+    const hop = Math.abs(Math.sin(t * 4.4)) * 1.4;
+    g.save();
+    g.translate(0, -hop);
+    g.save();
+    g.translate(-11, -16);
+    g.rotate(-0.5 + wag);
+    g.fillStyle = "#FFFFFF";
+    rr(g, -9, -2.4, 11, 4.8, 2.4); g.fill();
+    g.strokeStyle = "rgba(140,130,118,.4)";
+    g.lineWidth = 1;
+    rr(g, -9, -2.4, 11, 4.8, 2.4); g.stroke();
+    g.restore();
+    g.fillStyle = "#F2EFE8";
+    [-7, -2, 3, 8].forEach(function (x) { rr(g, x, -9, 4, 9, 2); g.fill(); });
+    g.fillStyle = "#FFFFFF";
+    g.beginPath(); g.ellipse(0, -15, 13, 9, 0, 0, TAU); g.fill();
+    g.fillStyle = "rgba(222,214,200,.45)";
+    g.beginPath(); g.ellipse(2, -12, 8, 4.4, 0, 0, TAU); g.fill();
+    g.fillStyle = "#FFFFFF";
+    g.beginPath(); g.arc(11, -24, 7.4, 0, TAU); g.fill();
+    g.fillStyle = "#E9E3D6";
+    g.beginPath(); g.ellipse(7.4, -27, 2.6, 4.6, -0.4, 0, TAU); g.fill();
+    g.beginPath(); g.ellipse(15, -27.4, 2.6, 4.4, 0.4, 0, TAU); g.fill();
+    g.fillStyle = "#2A2430";
+    g.beginPath(); g.arc(13.2, -25.4, 1.4, 0, TAU); g.fill();
+    g.beginPath(); g.arc(8.6, -25.4, 1.2, 0, TAU); g.fill();
+    g.fillStyle = "#3A3038";
+    g.beginPath(); g.ellipse(16.4, -22.6, 1.9, 1.5, 0, 0, TAU); g.fill();
+    g.fillStyle = "#FF9FB0";
+    g.beginPath(); g.ellipse(15.4, -19.6, 1.7, 1.9, 0, 0, TAU); g.fill();
+    g.strokeStyle = "#FF6F9C";
+    g.lineWidth = 2;
+    g.beginPath(); g.arc(6.6, -20.4, 3.6, -0.6, 1.4); g.stroke();
+    g.restore();
+  }
+
+  function drawCosmeticsBack(g, eq, t) {
+    if (!eq) return;
+    // ✨ 반짝이 별 오라 — 뒤쪽 은은한 빛
+    if (eq.pet === "aura") {
+      const glow = g.createRadialGradient(0, -46, 4, 0, -46, 31);
+      glow.addColorStop(0, "rgba(255,228,92,.36)");
+      glow.addColorStop(1, "rgba(255,228,92,0)");
+      g.fillStyle = glow;
+      g.beginPath(); g.arc(0, -46, 31, 0, TAU); g.fill();
+    }
+    // 🐶 따라다니는 흰 강아지
+    if (eq.pet === "dog") {
+      g.save();
+      g.translate(-20, 0);
+      g.scale(0.46, 0.46);
+      drawWardDog(g, t);
+      g.restore();
+    }
+  }
+
+  function drawCosmeticsFront(g, eq, t) {
+    if (!eq) return;
+    // ── 🎩 머리 장식 ──
+    if (eq.hat === "santa") {
+      g.fillStyle = "#E23B4E";
+      g.beginPath();
+      g.moveTo(-13, -74);
+      g.quadraticCurveTo(-10, -96, 4, -94);
+      g.quadraticCurveTo(16, -92, 15, -80);
+      g.quadraticCurveTo(6, -82, -13, -74);
+      g.closePath(); g.fill();
+      g.strokeStyle = "rgba(22,38,58,.32)";
+      g.lineWidth = 1.2;
+      g.stroke();
+      g.fillStyle = "#FFFFFF";
+      rr(g, -14.5, -78.5, 29, 7, 3.5); g.fill();
+      g.strokeStyle = "rgba(22,38,58,.22)";
+      g.lineWidth = 1;
+      rr(g, -14.5, -78.5, 29, 7, 3.5); g.stroke();
+      g.fillStyle = "#FFFFFF";
+      g.beginPath(); g.arc(16, -80, 4.4, 0, TAU); g.fill();
+      g.strokeStyle = "rgba(22,38,58,.22)";
+      g.stroke();
+    } else if (eq.hat === "semaul") {
+      g.fillStyle = "#2E8B57";
+      g.beginPath();
+      g.ellipse(0, -77, 13.5, 9.6, 0, Math.PI, TAU);
+      g.closePath(); g.fill();
+      g.fillStyle = "#226A43";
+      rr(g, -14, -78, 28, 4.6, 2.3); g.fill();
+      g.beginPath(); g.ellipse(6, -76.4, 10.5, 3.4, 0.12, 0, TAU); g.fill();
+      g.fillStyle = "#FFFFFF";
+      g.beginPath(); g.arc(0, -81.6, 3.8, 0, TAU); g.fill();
+      g.fillStyle = "#FFD23F";
+      g.beginPath(); g.arc(0, -81.6, 2.2, 0, TAU); g.fill();
+    } else if (eq.hat === "bunny") {
+      [[-5.6, -0.16], [5.6, 0.16]].forEach(function (e) {
+        g.save();
+        g.translate(e[0], -74);
+        g.rotate(e[1]);
+        g.fillStyle = "#FFFFFF";
+        rr(g, -3.6, -22, 7.2, 24, 3.6); g.fill();
+        g.strokeStyle = "rgba(22,38,58,.28)";
+        g.lineWidth = 1;
+        rr(g, -3.6, -22, 7.2, 24, 3.6); g.stroke();
+        g.fillStyle = "#FFB3CC";
+        rr(g, -1.8, -18, 3.6, 17, 1.8); g.fill();
+        g.restore();
+      });
+      g.fillStyle = "#FFFFFF";
+      rr(g, -11.5, -77.5, 23, 4.6, 2.3); g.fill();
+      g.strokeStyle = "rgba(22,38,58,.22)";
+      g.lineWidth = 1;
+      rr(g, -11.5, -77.5, 23, 4.6, 2.3); g.stroke();
+    } else if (eq.hat === "flower") {
+      g.save();
+      g.translate(9.5, -73);
+      g.rotate(-0.3);
+      for (let i = 0; i < 5; i++) {
+        const a = i * TAU / 5 - Math.PI / 2;
+        g.fillStyle = (i % 2) ? "#FFB3D1" : "#FF8FBA";
+        g.beginPath();
+        g.arc(Math.cos(a) * 3.4, Math.sin(a) * 3.4, 2.8, 0, TAU);
+        g.fill();
+      }
+      g.fillStyle = "#FFE45C";
+      g.beginPath(); g.arc(0, 0, 2.2, 0, TAU); g.fill();
+      g.restore();
+    } else if (eq.hat === "crown") {
+      g.save();
+      g.translate(0, -75);
+      g.fillStyle = "#FFD23F";
+      g.beginPath();
+      g.moveTo(-9.5, 0);
+      g.lineTo(-11, -13);
+      g.lineTo(-5, -7);
+      g.lineTo(0, -16);
+      g.lineTo(5, -7);
+      g.lineTo(11, -13);
+      g.lineTo(9.5, 0);
+      g.closePath(); g.fill();
+      g.strokeStyle = "#B8860B";
+      g.lineWidth = 1;
+      g.stroke();
+      g.fillStyle = "#FF6F9C";
+      g.beginPath(); g.arc(0, -3.4, 1.9, 0, TAU); g.fill();
+      g.fillStyle = "#7DF9FF";
+      g.beginPath(); g.arc(-5.2, -3, 1.4, 0, TAU); g.fill();
+      g.beginPath(); g.arc(5.2, -3, 1.4, 0, TAU); g.fill();
+      g.restore();
+    }
+
+    // ── ✋ 손 소품 (오른손: x≈15, y≈-35) ──
+    if (eq.hand === "boba") {
+      g.save();
+      g.translate(15.5, -36);
+      g.rotate(-0.08);
+      g.strokeStyle = "#FF6FA5";
+      g.lineWidth = 1.8;
+      g.lineCap = "round";
+      g.beginPath(); g.moveTo(0.6, -7); g.lineTo(2.4, -13); g.stroke();
+      g.fillStyle = "#EBC187";
+      g.beginPath();
+      g.moveTo(-4.6, -7); g.lineTo(4.6, -7); g.lineTo(3.2, 5.5);
+      g.quadraticCurveTo(0, 7, -3.2, 5.5);
+      g.closePath(); g.fill();
+      g.strokeStyle = "#4A2C14";
+      g.lineWidth = 1.1;
+      g.stroke();
+      g.fillStyle = "#FFF4DD";
+      rr(g, -5.4, -8.6, 10.8, 2.6, 1.3); g.fill(); g.stroke();
+      g.fillStyle = "#3B2414";
+      [[-1.6, 3.4], [1.2, 4], [-0.2, 1.4]].forEach(function (p) {
+        g.beginPath(); g.arc(p[0], p[1], 1, 0, TAU); g.fill();
+      });
+      g.restore();
+    } else if (eq.hand === "heartstick") {
+      g.save();
+      g.translate(15.5, -36);
+      g.rotate(0.14);
+      g.strokeStyle = "#FFD1E3";
+      g.lineWidth = 2.4;
+      g.lineCap = "round";
+      g.beginPath(); g.moveTo(0, 6); g.lineTo(0, -8); g.stroke();
+      g.fillStyle = "rgba(255,143,186,.32)";
+      g.beginPath(); g.arc(0, -12.5, 7.2, 0, TAU); g.fill();
+      g.save();
+      g.translate(0, -12.5);
+      heartPath(g, 12);
+      g.fillStyle = "#FF4D8D"; g.fill();
+      g.strokeStyle = "#7A1748"; g.lineWidth = 1.1; g.stroke();
+      g.restore();
+      g.restore();
+    } else if (eq.hand === "clover") {
+      g.save();
+      g.translate(15.5, -36);
+      g.rotate(-0.2);
+      g.strokeStyle = "#2E8B57";
+      g.lineWidth = 1.6;
+      g.lineCap = "round";
+      g.beginPath(); g.moveTo(0, 2); g.quadraticCurveTo(1.6, 6, 0.6, 9.5); g.stroke();
+      [[-2.5, -1.6], [2.5, -1.6], [-2.5, 2.3], [2.5, 2.3]].forEach(function (p, i) {
+        g.fillStyle = (i % 2) ? "#3E9B5A" : "#4FB36B";
+        g.beginPath(); g.arc(p[0], p[1], 2.8, 0, TAU); g.fill();
+      });
+      g.fillStyle = "#2E8B57";
+      g.beginPath(); g.arc(0, 0.4, 1.2, 0, TAU); g.fill();
+      g.restore();
+    } else if (eq.hand === "wand") {
+      g.save();
+      g.translate(15.5, -36);
+      g.rotate(0.18);
+      g.strokeStyle = "#FFE45C";
+      g.lineWidth = 2.2;
+      g.lineCap = "round";
+      g.beginPath(); g.moveTo(0, 7); g.lineTo(0, -8); g.stroke();
+      wardStar5(g, 0, -12.5, 6.2, "#FFD23F", "#B8860B");
+      g.fillStyle = "#FFFFFF";
+      g.beginPath(); g.arc(-5.6, -17, 1.1, 0, TAU); g.fill();
+      g.beginPath(); g.arc(5.4, -7.6, 0.9, 0, TAU); g.fill();
+      g.restore();
+    }
+
+    // ── ✨ 반짝이 별 오라 — 돌아다니는 반짝이 ──
+    if (eq.pet === "aura") {
+      for (let i = 0; i < 6; i++) {
+        const a = t * 1.9 + i * TAU / 6;
+        const px = Math.cos(a) * 25;
+        const py = -46 + Math.sin(a) * 28;
+        const r = 2.6 + 1.3 * (0.5 + 0.5 * Math.sin(t * 5 + i * 1.7));
+        g.globalAlpha = 0.72 + 0.28 * Math.sin(t * 6 + i);
+        wardStar4(g, px, py, r, (i % 2) ? "#FFF6C9" : "#FFE45C");
+        g.globalAlpha = 1;
+      }
+    }
+  }
+
+  /* ── 꾸미기 옷장 모달 ─────────────────────── */
+  function wardrobeOpen() { return !!(wardrobeModal && !wardrobeModal.hidden); }
+  function openWardrobe() {
+    paintWardrobe();
+    openModal(wardrobeModal);
+    paintWardPreview();
+  }
+  function paintWardPreview() {
+    const cv = $("wardPreview");
+    if (!cv || !cv.getContext) return;
+    const g = cv.getContext("2d");
+    const CW = 132, CH = 124;
+    const dpr = Math.min(2, window.devicePixelRatio || 1);
+    if (cv.width !== CW * 2) { cv.width = CW * 2; cv.height = CH * 2; }
+    g.setTransform(2, 0, 0, 2, 0, 0);
+    g.clearRect(0, 0, CW, CH);
+    const t = (typeof elapsed === "number" ? elapsed : 0) + performance.now() / 1000;
+    g.fillStyle = "rgba(255,255,255,.6)";
+    g.beginPath(); g.ellipse(CW / 2, CH - 12, 46, 10, 0, 0, TAU); g.fill();
+    g.save();
+    g.translate(CW / 2, CH - 10);
+    g.scale(1.06, 1.06);
+    drawCosmeticsBack(g, wardEquip, t);
+    girlBody(g, { walk: 0, top: "#9BE3C9", skirt: "#F7A9C4", shoe: "#6B4A63", accent: "#FF6F9C" });
+    girlHair(g, "bob", "#3A2A24");
+    girlFace(g, false);
+    g.fillStyle = "#FFD23F";
+    g.beginPath(); g.arc(8.6, -70.6, 2.4, 0, TAU); g.fill();
+    g.fillStyle = "#FF6F9C";
+    g.beginPath(); g.arc(10.6, -68.2, 1.7, 0, TAU); g.fill();
+    drawCosmeticsFront(g, wardEquip, t);
+    g.restore();
+  }
+  function paintWardrobe() {
+    paintVp();
+    const box = $("wardSlots");
+    if (!box) return;
+    box.textContent = "";
+    WARDROBE_SLOTS.forEach(function (sl) {
+      const items = WARDROBE_ITEMS.filter(function (it) { return it.slot === sl.key; });
+      const eqId = wardEquip[sl.key];
+      const eqIt = eqId ? wardItem(sl.key, eqId) : null;
+      const sec = document.createElement("div");
+      sec.className = "ward-slot";
+      sec.setAttribute("data-slot", sl.key);
+      const head = document.createElement("div");
+      head.className = "ward-slot-head";
+      const ttl = document.createElement("span");
+      ttl.className = "ws-title";
+      ttl.textContent = sl.icon + " " + sl.label;
+      const cur = document.createElement("span");
+      cur.className = "ws-cur";
+      cur.textContent = eqIt ? ("장착: " + eqIt.name) : "장착 없음";
+      const off = document.createElement("button");
+      off.type = "button";
+      off.className = "ws-off";
+      off.setAttribute("data-slot", sl.key);
+      off.textContent = "해제";
+      off.disabled = !eqIt;
+      off.setAttribute("aria-label", sl.label + " 해제");
+      off.addEventListener("click", function () {
+        wardUnequip(sl.key);
+        toast("🎀 " + sl.label + " 해제했어요");
+      });
+      head.appendChild(ttl); head.appendChild(cur); head.appendChild(off);
+      sec.appendChild(head);
+      const grid = document.createElement("div");
+      grid.className = "ward-items";
+      items.forEach(function (it) {
+        const unlocked = wardIsUnlocked(it.slot, it.id);
+        const equipped = wardEquip[it.slot] === it.id;
+        const b = document.createElement("button");
+        b.type = "button";
+        b.className = "wi " + (equipped ? "on" : unlocked ? "unlocked" : (vpRead() >= it.price ? "locked can" : "locked"));
+        b.setAttribute("data-slot", it.slot);
+        b.setAttribute("data-id", it.id);
+        b.setAttribute("aria-pressed", equipped ? "true" : "false");
+        b.setAttribute("aria-label", it.name + (equipped ? " 장착 중" : unlocked ? " 장착" : " 해금 " + it.price + "P"));
+        const ico = document.createElement("span"); ico.className = "wi-ico"; ico.textContent = it.icon;
+        const nm = document.createElement("span"); nm.className = "wi-name"; nm.textContent = it.name;
+        const mt = document.createElement("span"); mt.className = "wi-meta";
+        mt.textContent = equipped ? "장착 중 ✓" : unlocked ? "장착" : (it.price + "P");
+        b.appendChild(ico); b.appendChild(nm); b.appendChild(mt);
+        b.addEventListener("click", function () { wardOnItemClick(it.slot, it.id); });
+        grid.appendChild(b);
+      });
+      sec.appendChild(grid);
+      box.appendChild(sec);
+    });
+    paintWardPreview();
+  }
+  $("qWardrobe").addEventListener("click", openWardrobe);
+  /* 옷장을 열어 둔 동안 미리보기 반짝임을 살짝 움직인다 */
+  setInterval(function () { if (wardrobeOpen()) paintWardPreview(); }, 220);
+
+  /* ══════════════════════════════════════════════════════════
      11. HUD · 액션 버튼
      ══════════════════════════════════════════════════════════ */
   const actionsEl = $("actions");
@@ -6827,6 +7548,7 @@
     nextMente(true);
     openModal(greetModal);
     mayor.face = player.x < mayor.x ? -1 : 1;
+    greetPts();
   }
   $("btnNextGreet").addEventListener("click", function () { nextMente(true); });
 
@@ -6912,6 +7634,7 @@
         mayor.bubble = { text: line, t: 3.2 };
       }, 640);
       toast("💖 하트 " + hearts + "개째 보냈어요!");
+      vpAward(2);
     };
     if (Cloud.ready && Cloud.online) {
       // 마을 전체 누적에 하나 더한다 (동시에 눌러도 빠지지 않게)
@@ -6989,6 +7712,7 @@
     }, 700);
     toast("🧋 아바라 조공 완료! 오늘 " + abaraToday + "/" + MAX_ABARA_PER_DAY + "잔" +
       (abaraLeft() > 0 ? " · 남은 " + abaraLeft() + "잔" : " · 오늘 몫은 다 드렸어요!"));
+    vpAward(10);
   }
 
   /* ══════════════════════════════════════════════════════════
@@ -6997,7 +7721,7 @@
   function modalOpen() {
     return !greetModal.hidden || !billboardModal.hidden || !boardModal.hidden ||
       !managerModal.hidden || !theaterModal.hidden || !vendingModal.hidden ||
-      !idModal.hidden || !mailModal.hidden || !giftModal.hidden || !arcadeModal.hidden || !treeModal.hidden;
+      !idModal.hidden || !mailModal.hidden || !giftModal.hidden || !arcadeModal.hidden || !treeModal.hidden || !wardrobeModal.hidden;
   }
   /* ── 모달 공통 ── */
   const billboardModal = $("billboardModal");
@@ -7010,6 +7734,7 @@
   const giftModal = $("giftModal");
   const arcadeModal = $("arcadeModal");
   const treeModal = $("treeModal");
+  const wardrobeModal = $("wardrobeModal");
 
   let lastFocus = null;
   function openModal(el) {
@@ -7026,7 +7751,7 @@
     el.hidden = true;
     if (el === greetModal) stopVoice();
     if (el === vendingModal) stopVendingSpin(true);
-    if (el === arcadeModal) { acStopGame(); acState.busy = false; adStop(); }
+    if (el === arcadeModal) { acStopGame(); acState.busy = false; adStop(); whStop(); }
     if (lastFocus && lastFocus.focus) { try { lastFocus.focus({ preventScroll: true }); } catch (e) {} }
   }
   document.querySelectorAll("[data-close]").forEach(function (b) {
@@ -7035,7 +7760,7 @@
       if (m) closeModal(m);
     });
   });
-  [greetModal, billboardModal, boardModal, managerModal, theaterModal, vendingModal, idModal, mailModal, giftModal, arcadeModal, treeModal].forEach(function (m) {
+  [greetModal, billboardModal, boardModal, managerModal, theaterModal, vendingModal, idModal, mailModal, giftModal, arcadeModal, treeModal, wardrobeModal].forEach(function (m) {
     let downOnBackdrop = false;
     m.addEventListener("pointerdown", function (e) { downOnBackdrop = e.target === m; });
     // 모달을 연 그 탭/클릭이 모달 안 버튼으로 튀어 들어가지 않게 0.36초 동안 클릭을 무시한다
@@ -7056,7 +7781,7 @@
 
   document.addEventListener("keydown", function (e) {
     if (e.key === "Escape") {
-      [greetModal, billboardModal, boardModal, managerModal, theaterModal, vendingModal, idModal, mailModal, giftModal, arcadeModal, treeModal].forEach(function (m) {
+      [greetModal, billboardModal, boardModal, managerModal, theaterModal, vendingModal, idModal, mailModal, giftModal, arcadeModal, treeModal, wardrobeModal].forEach(function (m) {
         if (!m.hidden) closeModal(m);
       });
     }
@@ -8950,6 +9675,12 @@
       ? (best ? "이전 최고 기록 " + acFmt(best.time) + " 를 깼어요!" : "첫 클리어 기록이 저장됐어요!")
       : "최고 기록 " + acFmt(best.time) + " · " + best.tries + "번";
     $("acClear").hidden = false;
+    const ptsGot = vpAward(acState.mode === "4x8" ? 40 : 20, { quiet: true });
+    const ptsEl = $("acClearPts");
+    if (ptsEl) {
+      ptsEl.textContent = "⭐ 마을 포인트 +" + ptsGot + "P 적립! (보유 " + vpRead() + "P)";
+      ptsEl.hidden = false;
+    }
     acUpdateStats();
     acRefreshMenuBest();
     rkArmSubmit("ac", acRankKey(acState.mode), { time: Math.max(1, Math.round(elapsed)), tries: tries });
@@ -8969,6 +9700,13 @@
       title: "민철이의 아바라 받기",
       desc: "떨어지는 아바라를 받아 점수를 쌓아요 · 하트는 목숨 회복, 폭탄은 피하기!",
       start: function () { adOpen(); }
+    },
+    {
+      id: "whack",
+      icon: "🔨",
+      title: "뿅뿅 이장님 찾기",
+      desc: "30초 동안 구멍에서 튀어나오는 이장님을 뿅뿅! · 🧋 황금 이장님 +30 · 💣 폭탄 -20",
+      start: function () { whOpen(); }
     }
   ];
 
@@ -8977,6 +9715,8 @@
     if (el) el.textContent = "BEST 4×4 " + acBestText("4x4") + " · 4×8 " + acBestText("4x8");
     const el2 = document.getElementById("agBest-abara");
     if (el2) el2.textContent = "BEST " + adBestText();
+    const el3 = document.getElementById("agBest-whack");
+    if (el3) el3.textContent = "BEST " + whBestText();
   }
 
   function acRenderMenu() {
@@ -9004,7 +9744,9 @@
   function acOpenGame(mode) {
     if (mode) acState.lastMode = mode;
     adStop();
+    whStop();
     arcadeDodge.hidden = true;
+    arcadeWhack.hidden = true;
     arcadeRank.hidden = true;
     arcadeMenu.hidden = true;
     arcadeGame.hidden = false;
@@ -9016,10 +9758,12 @@
   function acBackToMenu() {
     acStopGame();
     adStop();
+    whStop();
     acState.busy = false;
     acGen++;
     arcadeGame.hidden = true;
     arcadeDodge.hidden = true;
+    arcadeWhack.hidden = true;
     arcadeRank.hidden = true;
     arcadeMenu.hidden = false;
     arcadeSheet.classList.add("menu-mode");
@@ -9029,11 +9773,13 @@
   function openArcade() {
     acStopGame();
     adStop();
+    whStop();
     acRenderMenu();
     arcadeRank.hidden = true;
     arcadeMenu.hidden = false;
     arcadeGame.hidden = true;
     arcadeDodge.hidden = true;
+    arcadeWhack.hidden = true;
     arcadeSheet.classList.add("menu-mode");
     openModal(arcadeModal);
   }
@@ -9164,10 +9910,12 @@
 
   function adOpen() {
     acStopGame();
+    whStop();
     acState.busy = false;
     arcadeRank.hidden = true;
     arcadeMenu.hidden = true;
     arcadeGame.hidden = true;
+    arcadeWhack.hidden = true;
     arcadeDodge.hidden = false;
     arcadeSheet.classList.remove("menu-mode");
     adStart();
@@ -9336,6 +10084,14 @@
       ? (prevBest != null && prevBest > 0 ? "이전 최고 " + prevBest + "점을 깼어요!" : "첫 기록이 저장됐어요!")
       : "최고 점수 " + best + "점";
     $("adOver").hidden = false;
+    const ptsGot = vpAward((score > 0) ? Math.min(50, Math.max(5, Math.floor(score / 5))) : 0, { quiet: true });
+    const ptsEl = $("adPoints");
+    if (ptsEl) {
+      ptsEl.textContent = ptsGot > 0
+        ? "⭐ 마을 포인트 +" + ptsGot + "P 적립! (보유 " + vpRead() + "P)"
+        : "⭐ 점수를 내면 마을 포인트가 적립돼요!";
+      ptsEl.hidden = false;
+    }
     adPaintHud();
     acRefreshMenuBest();
     rkArmSubmit("ad", "dodge", { score: score });
@@ -9694,6 +10450,635 @@
     });
   });
   /* ══════════════════════════════════════════════════════════
+     🔨 뿅뿅 이장님 찾기 (두더지 잡기 · 30초 타임어택)
+     ──────────────────────────────────────────────────────────
+     • 3×3 구멍에서 튀어나오는 엄태구 이장님을 뿅뿅 눌러 잡는다
+       - 일반 이장님 +10 (연속 콤보 보너스 +2씩 · 최대 +10)
+       - 아바라 든 황금 이장님 +30
+       - 폭탄 💣 -20 (최저 0) · 콤보 리셋 · 흔들림 피드백
+     • 남은 시간이 줄수록 빨라지고 2~3곳에서 동시에 등장
+     • 최고 점수는 localStorage 의 taegu-village.arcade.best.v1.whack
+     ══════════════════════════════════════════════════════════ */
+  const arcadeWhack = $("arcadeWhack");
+  const whStageWrap = $("whStageWrap");
+  const whCanvas = $("whCanvas");
+  const whCtx = whCanvas.getContext("2d");
+
+  const WH_BEST_KEY = "taegu-village.arcade.best.v1.whack";
+  const WH_TIME = 30;
+  const WH_FRAME_SRC = {
+    stand: "assets/arcade_whack/mayor_stand.png",
+    happy: "assets/arcade_whack/mayor_happy.png",
+    gold: "assets/arcade_whack/mayor_gold.png",
+    hit: "assets/arcade_whack/mayor_hit.png"
+  };
+  const whImg = {};
+  Object.keys(WH_FRAME_SRC).forEach(function (k) {
+    const im = new Image();
+    im.src = WH_FRAME_SRC[k];
+    whImg[k] = im;
+  });
+
+  function whReadBest() {
+    try {
+      const raw = window.localStorage.getItem(WH_BEST_KEY);
+      if (raw == null || raw === "") return null;
+      let v;
+      try { v = JSON.parse(raw); } catch (e) { v = Number(raw); }
+      const n = (v && typeof v === "object") ? Number(v.score) : Number(v);
+      if (isFinite(n) && n >= 0) return Math.floor(n);
+    } catch (e) {}
+    return null;
+  }
+  function whWriteBest(score) {
+    try { window.localStorage.setItem(WH_BEST_KEY, JSON.stringify({ score: Math.floor(score), at: Date.now() })); } catch (e) {}
+  }
+  function whBestText() {
+    const b = whReadBest();
+    return (b == null ? 0 : b) + "점";
+  }
+
+  const WH_LINES_HIT = ["뿅!", "뿅뿅!", "잡았다!", "이장님!", "뿅뿅뿅!"];
+  const WH_LINES_GOLD = ["황금 이장님! 🧋", "아바라 이장님!", "황금 뿅뿅!"];
+
+  const wh = {
+    W: 0, H: 0, dpr: 1, running: false, over: false,
+    t: 0, last: 0, raf: 0,
+    score: 0, best: 0, combo: 0, maxCombo: 0,
+    timeLeft: WH_TIME, spawnTimer: 0.4, spawnCount: 0, maxActive: 0,
+    holes: [], pops: [], sparks: [], stars: [], tufts: [],
+    say: { text: "", t: 0 }, hitT: 0, goldT: 0, flashT: 0,
+    auto: true, awarded: 0
+  };
+  (function initWhackData() {
+    for (let i = 0; i < 9; i++) {
+      wh.holes.push({ i: i, x: 0, y: 0, rx: 0, ry: 0, size: 70, active: false, type: null, t: 0, hold: 1, upT: 0, hitT: 0, wigg: Math.random() * 6.28 });
+    }
+    for (let i = 0; i < 36; i++) {
+      wh.stars.push({ x: Math.random(), y: Math.random(), r: 0.7 + Math.random() * 1.3, ph: Math.random() * 6.28, sp: 1 + Math.random() * 2.2, c: ["#FFF6C9", "#BFF6FF", "#FFD1EC", "#FFFFFF"][i % 4] });
+    }
+    for (let i = 0; i < 46; i++) {
+      wh.tufts.push({ x: Math.random(), y: 0.44 + Math.random() * 0.54, s: 0.7 + Math.random() * 0.9 });
+    }
+  })();
+
+  function whPaintHud() {
+    $("whScore").textContent = String(wh.score);
+    $("whTime").textContent = String(Math.max(0, Math.ceil(wh.timeLeft)));
+    const shownBest = Math.max(wh.best || 0, wh.score || 0);
+    $("whBest").textContent = shownBest + "점";
+  }
+
+  function whLayout() {
+    if (arcadeWhack.hidden) return;
+    const w = whStageWrap.clientWidth, h = whStageWrap.clientHeight;
+    if (w < 20 || h < 20) return;
+    const dpr = Math.min(2, window.devicePixelRatio || 1);
+    wh.W = w; wh.H = h; wh.dpr = dpr;
+    whCanvas.width = Math.round(w * dpr);
+    whCanvas.height = Math.round(h * dpr);
+    const mx = w * 0.045, myTop = h * 0.09, myBot = h * 0.035;
+    const cw = (w - mx * 2) / 3, chh = (h - myTop - myBot) / 3;
+    for (let i = 0; i < 9; i++) {
+      const c = i % 3, r = Math.floor(i / 3);
+      const hole = wh.holes[i];
+      hole.x = mx + cw * (c + 0.5);
+      hole.y = myTop + chh * (r + 0.68);
+      hole.rx = Math.min(cw * 0.37, chh * 0.46);
+      hole.ry = hole.rx * 0.36;
+      hole.size = Math.max(46, Math.min(cw * 0.92, chh * 1.06, hole.y - 8));
+    }
+  }
+
+  function whStop() {
+    wh.running = false;
+    if (wh.raf) { try { cancelAnimationFrame(wh.raf); } catch (e) {} wh.raf = 0; }
+  }
+
+  function whStart() {
+    whStop();
+    wh.over = false; wh.t = 0; wh.last = 0;
+    wh.score = 0; wh.combo = 0; wh.maxCombo = 0; wh.spawnCount = 0; wh.maxActive = 0;
+    wh.timeLeft = WH_TIME; wh.spawnTimer = 0.4; wh.auto = true; wh.awarded = 0;
+    wh.best = whReadBest() || 0;
+    wh.pops = []; wh.sparks = []; wh.say = { text: "", t: 0 };
+    wh.hitT = 0; wh.goldT = 0; wh.flashT = 0;
+    for (let i = 0; i < 9; i++) {
+      const h = wh.holes[i];
+      h.active = false; h.type = null; h.t = 0; h.upT = 0; h.hitT = 0;
+    }
+    $("whOver").hidden = true;
+    $("whNew").hidden = true;
+    rkDisarm("wh");
+    whLayout();
+    whPaintHud();
+    wh.running = true;
+    wh.last = performance.now();
+    wh.raf = requestAnimationFrame(whLoop);
+  }
+
+  function whOpen() {
+    acStopGame();
+    adStop();
+    acState.busy = false;
+    arcadeRank.hidden = true;
+    arcadeMenu.hidden = true;
+    arcadeGame.hidden = true;
+    arcadeDodge.hidden = true;
+    arcadeWhack.hidden = false;
+    arcadeSheet.classList.remove("menu-mode");
+    whStart();
+    try { requestAnimationFrame(whLayout); } catch (e) {}
+  }
+
+  function whProg() { return clamp(1 - wh.timeLeft / WH_TIME, 0, 1); }
+  function whSpawnGap() { return 0.95 - 0.55 * whProg(); }
+  function whHoldTime(type) {
+    let base = 1.08 - 0.46 * whProg();
+    if (type === "gold") base *= 0.84;
+    if (type === "bomb") base *= 0.95;
+    return base;
+  }
+  function whPickType() {
+    if (wh.t < 1.1) return "normal";
+    const r = Math.random();
+    const goldChance = 0.09 + 0.05 * whProg();
+    const bombChance = 0.18;
+    if (r < goldChance) return "gold";
+    if (r < goldChance + bombChance) return "bomb";
+    return "normal";
+  }
+  function whSpawn(type, idx) {
+    if (!wh.running || wh.over) return null;
+    let hole = null;
+    if (idx != null && wh.holes[idx] && !wh.holes[idx].active) hole = wh.holes[idx];
+    if (!hole) {
+      const free = wh.holes.filter(function (h) { return !h.active; });
+      if (!free.length) return null;
+      hole = free[(Math.random() * free.length) | 0];
+    }
+    const kind = type || whPickType();
+    hole.active = true;
+    hole.type = kind;
+    hole.t = 0;
+    hole.hold = whHoldTime(kind);
+    hole.upT = 0;
+    hole.hitT = 0;
+    hole.wigg = Math.random() * 6.28;
+    wh.spawnCount++;
+    let actNow = 0;
+    for (let i = 0; i < 9; i++) if (wh.holes[i].active) actNow++;
+    if (actNow > wh.maxActive) wh.maxActive = actNow;
+    return hole;
+  }
+  function whSpawnSpark(x, y, color) {
+    const a = Math.random() * TAU, sp = 30 + Math.random() * 90;
+    wh.sparks.push({ x: x, y: y, vx: Math.cos(a) * sp, vy: Math.sin(a) * sp - 40, life: 0.55, max: 0.55, size: 2 + Math.random() * 2.4, color: color || "#FFE45C" });
+  }
+
+  function whResolve(hole) {
+    const type = hole.type;
+    if (type === "bomb") {
+      wh.score = Math.max(0, wh.score - 20);
+      wh.combo = 0;
+      wh.hitT = 0.55;
+      wh.flashT = 0.4;
+      hole.hitT = 0.3;
+      wh.pops.push({ text: "-20", x: hole.x, y: hole.y - hole.size * 0.52, t: 0, dur: 0.9, color: "#FF6B7A", size: 20 });
+      wh.say = { text: "으악! 💥", t: 0.9 };
+      for (let i = 0; i < 9; i++) whSpawnSpark(hole.x, hole.y - hole.size * 0.4, "#FF6B7A");
+      whPaintHud();
+      return "bomb";
+    }
+    if (type === "gold") {
+      wh.combo += 1;
+      wh.maxCombo = Math.max(wh.maxCombo, wh.combo);
+      wh.score += 30;
+      wh.goldT = 0.5;
+      hole.hitT = 0.3;
+      wh.pops.push({ text: "+30", x: hole.x, y: hole.y - hole.size * 0.72, t: 0, dur: 0.95, color: "#FFE45C", size: 21 });
+      wh.say = { text: WH_LINES_GOLD[(Math.random() * WH_LINES_GOLD.length) | 0], t: 0.95 };
+      for (let i = 0; i < 12; i++) whSpawnSpark(hole.x, hole.y - hole.size * 0.5, (i % 2) ? "#FFF6C9" : "#FFD23F");
+      whPaintHud();
+      return "gold";
+    }
+    wh.combo += 1;
+    wh.maxCombo = Math.max(wh.maxCombo, wh.combo);
+    const bonus = Math.min((wh.combo - 1) * 2, 10);
+    const gain = 10 + bonus;
+    wh.score += gain;
+    hole.hitT = 0.28;
+    wh.pops.push({ text: "+" + gain, x: hole.x, y: hole.y - hole.size * 0.72, t: 0, dur: 0.85, color: bonus > 0 ? "#FFE45C" : "#BFF6FF", size: 18 + Math.min(4, wh.combo) });
+    if (wh.combo >= 2) {
+      wh.pops.push({ text: "콤보 ×" + wh.combo, x: hole.x, y: hole.y - hole.size * 0.72 - 18, t: 0, dur: 0.8, color: "#FF8FC0", size: 12 });
+    }
+    wh.say = { text: WH_LINES_HIT[(Math.random() * WH_LINES_HIT.length) | 0], t: 0.6 };
+    for (let i = 0; i < 6; i++) whSpawnSpark(hole.x, hole.y - hole.size * 0.4, "#FFE45C");
+    whPaintHud();
+    return "normal";
+  }
+
+  function whPointer(e) {
+    if (!wh.running || wh.over) return;
+    const rect = whCanvas.getBoundingClientRect();
+    if (!rect.width || !rect.height) return;
+    const px = (e.clientX - rect.left) * (wh.W / rect.width);
+    const py = (e.clientY - rect.top) * (wh.H / rect.height);
+    let picked = null;
+    for (let i = 0; i < 9; i++) {
+      const h = wh.holes[i];
+      if (!h.active || h.hitT > 0 || h.upT < 0.45) continue;
+      if (Math.abs(px - h.x) > h.rx * 1.3) continue;
+      const top = h.y - h.size * h.upT * 0.96;
+      if (py < top - 6 || py > h.y + h.ry * 1.75) continue;
+      if (!picked || h.y > picked.y) picked = h;
+    }
+    if (picked) whResolve(picked);
+    else whSpawnSpark(px, py, "#8E9CD0");
+    e.preventDefault();
+  }
+
+  function whUpdate(dt) {
+    wh.t += dt;
+    if (wh.say.t > 0) wh.say.t = Math.max(0, wh.say.t - dt);
+    if (wh.hitT > 0) wh.hitT = Math.max(0, wh.hitT - dt);
+    if (wh.goldT > 0) wh.goldT = Math.max(0, wh.goldT - dt);
+    if (wh.flashT > 0) wh.flashT = Math.max(0, wh.flashT - dt);
+
+    wh.timeLeft -= dt;
+    if (wh.timeLeft <= 0) {
+      wh.timeLeft = 0;
+      whPaintHud();
+      whGameOver();
+      return;
+    }
+
+    if (wh.auto && wh.t > 0.2) {
+      wh.spawnTimer -= dt;
+      if (wh.spawnTimer <= 0) {
+        wh.spawnTimer = whSpawnGap();
+        const prog = whProg();
+        let n = 1;
+        if (prog > 0.35 && Math.random() < 0.4 + prog * 0.3) n = 2;
+        if (prog > 0.68 && Math.random() < 0.3 + prog * 0.25) n = 3;
+        let freeN = 0, activeNow = 0;
+        for (let i = 0; i < 9; i++) { if (wh.holes[i].active) activeNow++; else freeN++; }
+        n = Math.min(n, freeN, Math.max(0, 4 - activeNow));
+        for (let i = 0; i < n; i++) whSpawn();
+      }
+    }
+
+    for (let i = 0; i < 9; i++) {
+      const hole = wh.holes[i];
+      if (!hole.active) continue;
+      hole.t += dt;
+      if (hole.hitT > 0) {
+        hole.hitT -= dt;
+        hole.upT = 1;
+        if (hole.hitT <= 0) hole.hitT = 0;
+        continue;
+      }
+      const rise = 0.13, fall = 0.11;
+      if (hole.t < rise) hole.upT = hole.t / rise;
+      else if (hole.t < rise + hole.hold) hole.upT = 1;
+      else {
+        const k = (hole.t - rise - hole.hold) / fall;
+        hole.upT = Math.max(0, 1 - k);
+        if (k >= 1) { hole.active = false; hole.type = null; hole.upT = 0; }
+      }
+    }
+
+    for (let i = wh.pops.length - 1; i >= 0; i--) {
+      const pop = wh.pops[i];
+      pop.t += dt;
+      if (pop.t >= pop.dur) wh.pops.splice(i, 1);
+    }
+    for (let i = wh.sparks.length - 1; i >= 0; i--) {
+      const sp = wh.sparks[i];
+      sp.x += sp.vx * dt;
+      sp.y += sp.vy * dt;
+      sp.vy += 140 * dt;
+      sp.life -= dt;
+      if (sp.life <= 0) wh.sparks.splice(i, 1);
+    }
+  }
+
+  function whGameOver() {
+    if (wh.over) return;
+    wh.running = false;
+    wh.over = true;
+    if (wh.raf) { try { cancelAnimationFrame(wh.raf); } catch (e) {} wh.raf = 0; }
+    for (let i = 0; i < 9; i++) { wh.holes[i].active = false; wh.holes[i].type = null; wh.holes[i].upT = 0; wh.holes[i].hitT = 0; }
+    const prevBest = whReadBest();
+    const score = wh.score;
+    const isNew = (prevBest == null) ? score > 0 : score > prevBest;
+    const best = Math.max(prevBest == null ? 0 : prevBest, score);
+    if (isNew) whWriteBest(score);
+    wh.best = best;
+    const got = vpAward((score > 0) ? Math.min(50, Math.max(5, Math.floor(score / 5))) : 0, { quiet: true });
+    wh.awarded = got;
+    $("whFinal").textContent = String(score);
+    $("whFinalBest").textContent = String(best);
+    $("whNew").hidden = !isNew;
+    $("whOverBest").textContent = isNew
+      ? (prevBest != null && prevBest > 0 ? "이전 최고 " + prevBest + "점을 깼어요!" : "첫 기록이 저장됐어요!")
+      : "최고 점수 " + best + "점";
+    const ptsEl = $("whPoints");
+    if (ptsEl) {
+      ptsEl.textContent = got > 0
+        ? "⭐ 마을 포인트 +" + got + "P 적립! (보유 " + vpRead() + "P)"
+        : "⭐ 이장님을 잡으면 마을 포인트가 쌓여요!";
+      ptsEl.hidden = false;
+    }
+    $("whOver").hidden = false;
+    whPaintHud();
+    acRefreshMenuBest();
+    rkArmSubmit("wh", "whack", { score: score });
+  }
+
+  function whLoop(now) {
+    if (!wh.running) return;
+    let dt = (now - wh.last) / 1000;
+    wh.last = now;
+    if (!(dt > 0)) dt = 0;
+    if (dt > 0.05) dt = 0.05;
+    whUpdate(dt);
+    whDraw();
+    if (wh.running) wh.raf = requestAnimationFrame(whLoop);
+  }
+
+  function whStar4(g, x, y, r, color) {
+    g.save();
+    g.translate(x, y);
+    g.fillStyle = color;
+    g.beginPath();
+    for (let i = 0; i < 8; i++) {
+      const rr2 = (i % 2 === 0) ? r : r * 0.36;
+      const a = i * Math.PI / 4 - Math.PI / 2;
+      if (i === 0) g.moveTo(Math.cos(a) * rr2, Math.sin(a) * rr2);
+      else g.lineTo(Math.cos(a) * rr2, Math.sin(a) * rr2);
+    }
+    g.closePath();
+    g.fill();
+    g.restore();
+  }
+
+  function whDrawHoleBack(g, hole) {
+    const rx = hole.rx, ry = hole.ry;
+    g.save();
+    g.translate(hole.x, hole.y);
+    g.fillStyle = "rgba(8,24,16,.4)";
+    g.beginPath(); g.ellipse(0, ry * 1.2, rx * 1.22, ry * 1.5, 0, 0, TAU); g.fill();
+    const rim = g.createLinearGradient(0, -ry * 3.6, 0, ry * 1.6);
+    rim.addColorStop(0, "#57BB63");
+    rim.addColorStop(1, "#2A7A45");
+    g.fillStyle = rim;
+    g.beginPath(); g.ellipse(0, -ry * 0.4, rx * 1.18, ry * 2.5, 0, 0, TAU); g.fill();
+    const hg = g.createLinearGradient(0, -ry, 0, ry);
+    hg.addColorStop(0, "#070416");
+    hg.addColorStop(1, "#2A185E");
+    g.fillStyle = hg;
+    g.beginPath(); g.ellipse(0, 0, rx, ry, 0, 0, TAU); g.fill();
+    g.strokeStyle = "rgba(125,249,255,.3)";
+    g.lineWidth = 2;
+    g.beginPath(); g.ellipse(0, 0, rx, ry, 0, 0, Math.PI); g.stroke();
+    g.restore();
+  }
+
+  function whDrawHoleFront(g, hole) {
+    const rx = hole.rx, ry = hole.ry;
+    g.save();
+    g.translate(hole.x, hole.y);
+    g.fillStyle = "#1E1248";
+    g.beginPath();
+    g.ellipse(0, 0, rx, ry, 0, 0, Math.PI);
+    g.closePath();
+    g.fill();
+    g.strokeStyle = "rgba(125,249,255,.45)";
+    g.lineWidth = 2.2;
+    g.beginPath(); g.ellipse(0, 0, rx, ry, 0, 0.1, Math.PI - 0.1); g.stroke();
+    g.strokeStyle = "#7BDC86";
+    g.lineWidth = Math.max(1.6, rx * 0.05);
+    g.lineCap = "round";
+    [-0.82, -0.4, 0.34, 0.8].forEach(function (kx, i) {
+      const gx = kx * rx;
+      const gy = ry * 0.55 - Math.abs(kx) * ry * 0.3;
+      g.beginPath();
+      g.moveTo(gx, gy + ry * 0.25);
+      g.quadraticCurveTo(gx + (i % 2 ? 3 : -3), gy - ry * 0.2, gx + (i % 2 ? 6 : -6), gy - ry * 0.42);
+      g.stroke();
+    });
+    g.restore();
+  }
+
+  function whDrawBomb(g, x, y, r, phase) {
+    g.save();
+    g.translate(x, y);
+    g.fillStyle = "rgba(255,80,60,.2)";
+    g.beginPath(); g.arc(0, 0, r * 1.5, 0, TAU); g.fill();
+    g.rotate(Math.sin(wh.t * 2.8 + phase) * 0.14);
+    g.fillStyle = "#6B5A4A";
+    rr(g, -r * 0.2, -r * 1.08, r * 0.4, r * 0.34, r * 0.08); g.fill();
+    const bg = g.createRadialGradient(-r * 0.3, -r * 0.35, r * 0.1, 0, 0, r * 1.05);
+    bg.addColorStop(0, "#5A5F7A");
+    bg.addColorStop(0.55, "#262A44");
+    bg.addColorStop(1, "#0C0E1E");
+    g.fillStyle = bg;
+    g.beginPath(); g.arc(0, 0, r * 0.92, 0, TAU); g.fill();
+    g.strokeStyle = "#080A16";
+    g.lineWidth = Math.max(2, r * 0.1);
+    g.stroke();
+    g.fillStyle = "rgba(255,255,255,.32)";
+    g.beginPath(); g.ellipse(-r * 0.34, -r * 0.36, r * 0.24, r * 0.14, -0.6, 0, TAU); g.fill();
+    g.strokeStyle = "#C9A36A";
+    g.lineWidth = Math.max(2.2, r * 0.14);
+    g.lineCap = "round";
+    g.beginPath();
+    g.moveTo(r * 0.12, -r * 1.02);
+    g.quadraticCurveTo(r * 0.55, -r * 1.5, r * 0.28, -r * 1.72);
+    g.stroke();
+    const sp = 0.75 + 0.25 * Math.sin(wh.t * 22 + phase);
+    g.fillStyle = "#FFD23F";
+    g.beginPath(); g.arc(r * 0.28, -r * 1.74, r * 0.22 * sp, 0, TAU); g.fill();
+    g.fillStyle = "#FF6B3D";
+    g.beginPath(); g.arc(r * 0.28, -r * 1.74, r * 0.12 * sp, 0, TAU); g.fill();
+    g.strokeStyle = "rgba(255,255,255,.65)";
+    g.lineWidth = Math.max(1.8, r * 0.1);
+    g.beginPath();
+    g.moveTo(-r * 0.22, -r * 0.1); g.lineTo(r * 0.22, r * 0.34);
+    g.moveTo(r * 0.22, -r * 0.1); g.lineTo(-r * 0.22, r * 0.34);
+    g.stroke();
+    g.restore();
+  }
+
+  function whDrawHoleActor(g, hole) {
+    if (!hole.active) return;
+    const eased = 1 - Math.pow(1 - clamp(hole.upT, 0, 1), 3);
+    const rise = (1 - eased) * hole.size * 1.02;
+    const hitK = hole.hitT > 0 ? Math.min(1, hole.hitT / 0.28) : 0;
+    const bounce = hole.hitT > 0 ? Math.sin(hitK * Math.PI) * hole.size * 0.085 : 0;
+    const baseY = hole.y + hole.ry * 0.62;
+    if (hole.type === "bomb") {
+      whDrawBomb(g, hole.x, baseY - hole.size * 0.34 - rise + bounce, hole.size * 0.24, hole.wigg || 0);
+      return;
+    }
+    const size = hole.size;
+    if (hole.type === "gold") {
+      g.save();
+      g.translate(hole.x, baseY - size * 0.5 - rise);
+      const rg = g.createRadialGradient(0, 0, size * 0.06, 0, 0, size * 0.62);
+      rg.addColorStop(0, "rgba(255,228,92,.62)");
+      rg.addColorStop(0.55, "rgba(255,200,60,.26)");
+      rg.addColorStop(1, "rgba(255,200,60,0)");
+      g.fillStyle = rg;
+      g.beginPath(); g.arc(0, 0, size * 0.62, 0, TAU); g.fill();
+      g.strokeStyle = "rgba(255,228,92,.85)";
+      g.lineWidth = Math.max(2, size * 0.02);
+      g.beginPath(); g.ellipse(0, size * 0.5, hole.rx * 1.08, hole.ry * 1.25, 0, Math.PI, TAU); g.stroke();
+      for (let i = 0; i < 4; i++) {
+        const a = wh.t * 3.2 + i * Math.PI / 2;
+        whStar4(g, Math.cos(a) * size * 0.5, Math.sin(a) * size * 0.34 - size * 0.06, size * (0.045 + 0.02 * Math.sin(wh.t * 8 + i)), (i % 2) ? "#FFF6C9" : "#FFE45C");
+      }
+      g.restore();
+    }
+    let key = hole.type === "gold" ? "gold" : "stand";
+    if (hole.hitT > 0) key = hole.type === "gold" ? "gold" : "happy";
+    const im = whImg[key] || whImg.stand;
+    g.save();
+    g.translate(hole.x, baseY - rise + bounce);
+    const wig = hole.hitT > 0 ? Math.sin(wh.t * 46) * 0.09 : Math.sin(wh.t * 7 + (hole.wigg || 0)) * 0.03;
+    g.rotate(wig);
+    if (hole.hitT > 0) {
+      const sc = 1 + 0.1 * Math.sin(hitK * Math.PI);
+      g.scale(sc, sc);
+    }
+    if (im.complete && im.naturalWidth > 0) {
+      g.drawImage(im, -size / 2, -size, size, size);
+    } else {
+      g.fillStyle = "#D63A4C";
+      rr(g, -size * 0.2, -size * 0.8, size * 0.4, size * 0.8, size * 0.1); g.fill();
+    }
+    g.restore();
+  }
+
+  function whDraw() {
+    const g = whCtx, W = wh.W, H = wh.H, dpr = wh.dpr;
+    if (!W || !H) return;
+    g.setTransform(dpr, 0, 0, dpr, 0, 0);
+    g.clearRect(0, 0, W, H);
+
+    g.save();
+    if (wh.hitT > 0) {
+      const a = wh.hitT * 5;
+      g.translate(Math.sin(wh.t * 68) * a, Math.cos(wh.t * 51) * a * 0.7);
+    }
+
+    // 하늘
+    const sky = g.createLinearGradient(0, 0, 0, H * 0.5);
+    sky.addColorStop(0, "#150D3A");
+    sky.addColorStop(1, "#2C1A68");
+    g.fillStyle = sky;
+    g.fillRect(-10, -10, W + 20, H * 0.46 + 10);
+    // 별
+    wh.stars.forEach(function (s) {
+      const tw = 0.35 + 0.65 * (0.5 + 0.5 * Math.sin(wh.t * s.sp + s.ph));
+      g.globalAlpha = tw;
+      g.fillStyle = s.c;
+      g.beginPath(); g.arc(s.x * W, s.y * H * 0.38, s.r, 0, TAU); g.fill();
+    });
+    g.globalAlpha = 1;
+    // 무대 조명
+    const glow = g.createRadialGradient(W / 2, 0, 8, W / 2, 0, Math.max(W, H) * 0.62);
+    glow.addColorStop(0, "rgba(125,249,255,.18)");
+    glow.addColorStop(1, "rgba(125,249,255,0)");
+    g.fillStyle = glow;
+    g.fillRect(-10, -10, W + 20, H * 0.6 + 10);
+    // 잔디
+    const grass = g.createLinearGradient(0, H * 0.34, 0, H);
+    grass.addColorStop(0, "#2F8A52");
+    grass.addColorStop(1, "#1A5836");
+    g.fillStyle = grass;
+    g.beginPath();
+    g.moveTo(-10, H * 0.42);
+    g.quadraticCurveTo(W * 0.5, H * 0.34, W + 10, H * 0.42);
+    g.lineTo(W + 10, H + 10);
+    g.lineTo(-10, H + 10);
+    g.closePath();
+    g.fill();
+    // 잔디 결
+    wh.tufts.forEach(function (tf) {
+      const x = tf.x * W, y = tf.y * H;
+      g.strokeStyle = "rgba(190,245,180,.22)";
+      g.lineWidth = 1.6 * tf.s;
+      g.beginPath();
+      g.moveTo(x, y);
+      g.lineTo(x - 3 * tf.s, y - 5 * tf.s);
+      g.moveTo(x, y);
+      g.lineTo(x + 3.4 * tf.s, y - 4.4 * tf.s);
+      g.stroke();
+    });
+
+    // 남은 시간 바
+    const barX = 14, barY = 10, barW = W - 28, barH = 7;
+    g.fillStyle = "rgba(12,8,36,.72)";
+    rr(g, barX, barY, barW, barH, 3.5); g.fill();
+    const frac = clamp(wh.timeLeft / WH_TIME, 0, 1);
+    g.fillStyle = frac > 0.25 ? "#7DF9FF" : "#FF6B7A";
+    rr(g, barX, barY, Math.max(0, barW * frac), barH, 3.5); g.fill();
+
+    // 구멍 뒤쪽 → 튀어나온 이장님 → 구멍 앞쪽
+    for (let i = 0; i < 9; i++) whDrawHoleBack(g, wh.holes[i]);
+    for (let i = 0; i < 9; i++) whDrawHoleActor(g, wh.holes[i]);
+    for (let i = 0; i < 9; i++) whDrawHoleFront(g, wh.holes[i]);
+
+    // 반짝이
+    wh.sparks.forEach(function (sp) {
+      g.globalAlpha = Math.max(0, sp.life / sp.max);
+      g.fillStyle = sp.color;
+      g.beginPath(); g.arc(sp.x, sp.y, sp.size, 0, TAU); g.fill();
+    });
+    g.globalAlpha = 1;
+
+    // 점수 팝업
+    const k = clamp(W / 720, 0.74, 1.08);
+    wh.pops.forEach(function (pop) {
+      const kk = pop.t / pop.dur;
+      g.globalAlpha = Math.max(0, 1 - kk * kk);
+      const fs = Math.round(pop.size * k);
+      g.font = "700 " + fs + "px Galmuri11, Jua, Pretendard, sans-serif";
+      g.textAlign = "center";
+      g.textBaseline = "middle";
+      g.lineWidth = 4;
+      g.strokeStyle = "rgba(12,8,36,.85)";
+      g.strokeText(pop.text, pop.x, pop.y - kk * 34);
+      g.fillStyle = pop.color;
+      g.fillText(pop.text, pop.x, pop.y - kk * 34);
+      g.globalAlpha = 1;
+    });
+
+    // 폭탄 맞았을 때 붉은 플래시
+    if (wh.flashT > 0) {
+      g.fillStyle = "rgba(255,70,90," + (wh.flashT * 0.6) + ")";
+      g.fillRect(-20, -20, W + 40, H + 40);
+    }
+    g.restore();
+  }
+
+  whCanvas.addEventListener("pointerdown", whPointer);
+  $("whBackBtn").addEventListener("click", acBackToMenu);
+  $("whAgain").addEventListener("click", function () { whStart(); });
+  $("whMenu").addEventListener("click", function () { acBackToMenu(); });
+  $("whRankBtn").addEventListener("click", function () { rkSubmit("wh"); });
+  $("whRankNick").addEventListener("keydown", function (e) { if (e.key === "Enter") { e.preventDefault(); rkSubmit("wh"); } });
+  window.addEventListener("resize", function () { if (!arcadeWhack.hidden) whLayout(); });
+  if (window.ResizeObserver) {
+    try {
+      const whRO = new ResizeObserver(function () { if (!arcadeWhack.hidden) whLayout(); });
+      whRO.observe(whStageWrap);
+    } catch (e) {}
+  }
+
+  /* ══════════════════════════════════════════════════════════
      🏆 오락실 실시간 랭킹 + 🎄 응원 트리 (소원등)
      ──────────────────────────────────────────────────────────
      • 연결돼 있으면(Cloud) Firebase village/arcadeRankings · village/wishTree
@@ -9704,10 +11089,10 @@
   }
 
   /* ── 🏆 오락실 랭킹 ─────────────────────────────────────── */
-  const ARCADE_RANK_MODES = ["dodge", "card_4x4", "card_4x8"];
-  let rankRows = { dodge: [], card_4x4: [], card_4x8: [] };
+  const ARCADE_RANK_MODES = ["dodge", "whack", "card_4x4", "card_4x8"];
+  let rankRows = { dodge: [], whack: [], card_4x4: [], card_4x8: [] };
   let rkMode = "dodge";
-  let acRankPending = null, adRankPending = null;
+  let acRankPending = null, adRankPending = null, whRankPending = null;
   const rkListEl = $("rkList");
   const arcadeRank = $("arcadeRank");
 
@@ -9728,7 +11113,7 @@
   }
   function rkTop(mode) {
     const rows = (rankRows[mode] || []).slice();
-    if (mode === "dodge") rows.sort(function (a, b) { return (b.score - a.score) || ((a.ts || 0) - (b.ts || 0)); });
+    if (mode === "dodge" || mode === "whack") rows.sort(function (a, b) { return (b.score - a.score) || ((a.ts || 0) - (b.ts || 0)); });
     else rows.sort(function (a, b) { return (a.time - b.time) || (a.tries - b.tries) || ((a.ts || 0) - (b.ts || 0)); });
     return rows.slice(0, 10);
   }
@@ -9747,6 +11132,7 @@
     all: function () {
       return Promise.resolve({
         dodge: LocalArcadeRank._read("dodge"),
+        whack: LocalArcadeRank._read("whack"),
         card_4x4: LocalArcadeRank._read("card_4x4"),
         card_4x8: LocalArcadeRank._read("card_4x8")
       });
@@ -9791,7 +11177,7 @@
   };
 
   function applyRankings(all) {
-    const out = { dodge: [], card_4x4: [], card_4x8: [] };
+    const out = { dodge: [], whack: [], card_4x4: [], card_4x8: [] };
     if (all && typeof all === "object") {
       ARCADE_RANK_MODES.forEach(function (m) { out[m] = Array.isArray(all[m]) ? all[m] : []; });
     }
@@ -9844,7 +11230,9 @@
       li.className = "rk-empty";
       li.textContent = rkMode === "dodge"
         ? "아직 기록이 없어요. 민철이의 아바라 받기에 도전해 첫 1위를 차지해 보세요!"
-        : "아직 기록이 없어요. 엄태구 카드 짝 맞추기에 도전해 첫 1위를 차지해 보세요!";
+        : rkMode === "whack"
+          ? "아직 기록이 없어요. 뿅뿅 이장님 찾기에 도전해 첫 1위를 차지해 보세요!"
+          : "아직 기록이 없어요. 엄태구 카드 짝 맞추기에 도전해 첫 1위를 차지해 보세요!";
       rkListEl.appendChild(li);
       return;
     }
@@ -9860,7 +11248,7 @@
       nk.textContent = r.nick || "엄공";
       const val = document.createElement("span");
       val.className = "rk-val";
-      val.textContent = rkMode === "dodge" ? (r.score + "점") : (acFmt(r.time) + " · " + r.tries + "번");
+      val.textContent = (rkMode === "dodge" || rkMode === "whack") ? (r.score + "점") : (acFmt(r.time) + " · " + r.tries + "번");
       const dt = document.createElement("span");
       dt.className = "rk-date";
       dt.textContent = rkDate(r.ts);
@@ -9888,10 +11276,12 @@
   function rkShow() {
     acStopGame();
     adStop();
+    whStop();
     acState.busy = false;
     arcadeMenu.hidden = true;
     arcadeGame.hidden = true;
     arcadeDodge.hidden = true;
+    arcadeWhack.hidden = true;
     arcadeRank.hidden = false;
     arcadeSheet.classList.add("menu-mode");
     paintRankAdmin();
@@ -9899,14 +11289,18 @@
   }
 
   function rkDisarm(prefix) {
-    if (prefix === "ac") acRankPending = null; else adRankPending = null;
+    if (prefix === "ac") acRankPending = null;
+    else if (prefix === "wh") whRankPending = null;
+    else adRankPending = null;
   }
   function rkArmSubmit(prefix, key, data) {
     const box = $(prefix + "RankBox"), nick = $(prefix + "RankNick"), msg = $(prefix + "RankMsg"), btn = $(prefix + "RankBtn");
     if (!box) return;
-    const valid = key !== "dodge" || data.score > 0;
+    const valid = (key !== "dodge" && key !== "whack") || data.score > 0;
     const pending = valid ? { key: key, data: data, done: false } : null;
-    if (prefix === "ac") acRankPending = pending; else adRankPending = pending;
+    if (prefix === "ac") acRankPending = pending;
+    else if (prefix === "wh") whRankPending = pending;
+    else adRankPending = pending;
     box.hidden = !valid;
     if (!valid) return;
     nick.value = rkNickDefault();
@@ -9916,7 +11310,7 @@
     btn.textContent = "🏆 랭킹 등록";
   }
   function rkSubmit(prefix) {
-    const p = prefix === "ac" ? acRankPending : adRankPending;
+    const p = prefix === "ac" ? acRankPending : (prefix === "wh" ? whRankPending : adRankPending);
     const nickEl = $(prefix + "RankNick"), msg = $(prefix + "RankMsg"), btn = $(prefix + "RankBtn");
     if (!p || p.done) return;
     const nick = (nickEl.value || "").trim().slice(0, 12);
@@ -9930,7 +11324,7 @@
     btn.disabled = true;
     btn.textContent = "등록 중…";
     const rec = { id: "r" + Date.now().toString(36) + Math.random().toString(36).slice(2, 6), nick: nick, ts: Date.now() };
-    if (p.key === "dodge") rec.score = Math.floor(p.data.score);
+    if (p.key === "dodge" || p.key === "whack") rec.score = Math.floor(p.data.score);
     else { rec.time = Math.max(1, Math.round(p.data.time)); rec.tries = Math.max(0, Math.round(p.data.tries)); }
     RankStore.add(p.key, rec).then(function () {
       p.done = true;
@@ -10176,6 +11570,7 @@
       wishCountEl.textContent = "0 / " + WISH_MAX;
       refreshWishes();
       toast("🎄 응원 불빛을 하나 켰어요!");
+      vpAward(15);
       for (let i = 0; i < 8; i++) {
         addSpark(TREE.x + (Math.random() - 0.5) * 70, TREE.y - 70 - Math.random() * 60, WISH_COLORS[w.icon] || "#FFE45C");
       }
@@ -10670,6 +12065,9 @@
 
   function boot() {
     resize();
+    wardLoad();
+    const vpFresh = vpInit();
+    if (vpFresh) setTimeout(function () { toast("🎀 환영 보너스 ⭐ 30P! 상단 꾸미기에서 꾸며 보세요"); }, 1400);
     loadPhotos();
     paintMode();
     rebuildGround();
@@ -10743,7 +12141,7 @@
     cloudOn: function () { return cloudOn(); },
     arcadeState: function () {
       return {
-        view: !arcadeGame.hidden ? "game" : (!arcadeDodge.hidden ? "dodge" : "menu"),
+        view: !arcadeGame.hidden ? "game" : (!arcadeDodge.hidden ? "dodge" : (!arcadeWhack.hidden ? "whack" : "menu")),
         mode: acState.mode, pairs: acState.pairs, tries: acState.tries, matched: acState.matched,
         running: acState.running, finished: acState.finished, busy: acState.busy,
         elapsed: acState.elapsed, cols: acState.cols, rows: acState.rows,
@@ -10781,12 +12179,45 @@
       const out = [];
       Object.keys(Cloud.others).forEach(function (k) {
         const r = Cloud.others[k];
-        out.push({ id: k, x: r.x, y: r.y, nick: r.nick, seen: r.seen });
+        out.push({ id: k, x: r.x, y: r.y, nick: r.nick, seen: r.seen, hat: r.hat || null, hand: r.hand || null, pet: r.pet || null });
       });
       return out;
     },
-    counts: function () { return { hearts: hearts, abara: abara }; }
+    counts: function () { return { hearts: hearts, abara: abara }; },
+    /* ⭐ 마을 포인트 · 🎀 꾸미기 · 🔨 뿅뿅 이장님 찾기 */
+    vp: function () { return vpRead(); },
+    vpAdd: function (n) { return vpAward(n, { quiet: true }); },
+    wardrobeState: function () {
+      return { points: vpRead(), unlocked: wardUnlocked.slice(), equip: JSON.parse(JSON.stringify(wardEquip)), sig: wardEquipSig() };
+    },
+    openWardrobe: openWardrobe,
+    whackState: function () {
+      return {
+        view: !arcadeWhack.hidden ? "whack" : "hidden",
+        running: wh.running, over: wh.over, score: wh.score, combo: wh.combo, maxCombo: wh.maxCombo,
+        timeLeft: wh.timeLeft, best: whReadBest() || 0, t: wh.t, W: wh.W, H: wh.H,
+        spawnCount: wh.spawnCount, auto: wh.auto, awarded: wh.awarded, say: wh.say.text,
+        gap: whSpawnGap(), hold: whHoldTime('normal'), maxActive: wh.maxActive,
+        holes: wh.holes.map(function (h) {
+          return { i: h.i, x: h.x, y: h.y, rx: h.rx, ry: h.ry, size: h.size, active: h.active, type: h.type, upT: h.upT, hitT: h.hitT, hold: h.hold, t: h.t };
+        }),
+        pops: wh.pops.map(function (p) { return { text: p.text, x: p.x, y: p.y }; }),
+        sprites: Object.keys(whImg).map(function (k) {
+          return { key: k, src: WH_FRAME_SRC[k], ok: whImg[k].complete && whImg[k].naturalWidth > 0, w: whImg[k].naturalWidth, h: whImg[k].naturalHeight };
+        })
+      };
+    },
+    whackSpawn: function (type, idx) { const h = whSpawn(type || "normal", idx == null ? null : idx); return h ? h.i : null; },
+    whackAuto: function (on) { wh.auto = on !== false; },
+    whackClear: function () {
+      wh.pops = []; wh.sparks = []; wh.maxActive = 0;
+      for (let i = 0; i < 9; i++) { const h = wh.holes[i]; h.active = false; h.type = null; h.upT = 0; h.hitT = 0; }
+    },
+    whackSetTime: function (sec) { wh.timeLeft = Math.max(0, Number(sec) || 0); whPaintHud(); },
+    whackForceOver: function () { whGameOver(); },
+    whackBest: whReadBest
   };
+
 
 
   /* ══════════════════════════════════════════════════════════
