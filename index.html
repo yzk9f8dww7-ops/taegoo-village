@@ -613,6 +613,65 @@
   .ac-clear-actions{display:flex;gap:8px;margin-top:12px}
   .ac-clear-actions .btn{flex:1 1 0;font-size:14px;padding:9px 6px;border-color:#0C0824}
   .ac-hint{margin:6px 0 0;text-align:center;font-family:Galmuri11,"Courier New",monospace;font-size:9.5px;color:#7C86B8}
+  /* 🧋 민철이의 아바라 받기 */
+  .ad-hud{
+    display:flex;justify-content:space-between;gap:4px;margin-top:8px;
+    font-size:11px;color:#B7C6EE;
+  }
+  .ad-hud>span{
+    flex:1 1 0;min-width:0;display:flex;flex-direction:column;align-items:center;gap:1px;
+    background:#150E3A;border:1.5px solid #3B2E86;border-radius:10px;padding:4px 2px;
+    white-space:nowrap;
+  }
+  .ad-hud b{font-family:Galmuri11,"Courier New",monospace;font-size:13px;color:#FFE45C;font-weight:400}
+  #adLives{letter-spacing:-1px}
+  .ad-stagewrap{
+    position:relative;flex:1 1 auto;min-height:170px;margin-top:9px;
+    border-radius:14px;overflow:hidden;border:2px solid #0C0824;
+    background:#130C33;
+  }
+  .ad-stagewrap canvas{
+    position:absolute;inset:0;width:100%;height:100%;display:block;
+    touch-action:none;cursor:grab;
+  }
+  .ad-stagewrap canvas:active{cursor:grabbing}
+  .ad-over{
+    position:absolute;inset:0;z-index:6;display:flex;align-items:center;justify-content:center;
+    background:rgba(10,6,32,.84);border-radius:12px;animation:fadeIn .25s ease;
+  }
+  .ad-over-card{
+    width:min(92%, 320px);text-align:center;padding:16px 14px 14px;
+    background:#241761;border:2.5px solid #FFE45C;border-radius:18px;
+    box-shadow:0 0 22px rgba(255,228,92,.35), 0 6px 0 #0C0824;
+    animation:sheetIn .3s cubic-bezier(.2,1.3,.4,1);
+  }
+  .ad-over-card .cl-emoji{font-size:32px;line-height:1;animation:acMatchPop 1.2s ease-in-out infinite}
+  .ad-over-card h3{margin:6px 0 2px;font-family:Jua, Pretendard, sans-serif;font-weight:400;font-size:22px;color:#FFE45C}
+  .ad-over-card .cl-new{display:inline-block;margin:4px 0 2px;padding:3px 10px;border-radius:999px;background:#FF4FB8;color:#fff;font-size:11.5px;font-weight:800}
+  .ad-over-card .cl-rows{display:flex;justify-content:center;gap:8px;margin:10px 0 2px}
+  .ad-over-card .cl-rows span{flex:1 1 0;background:#150E3A;border:1.5px solid #4A3A9E;border-radius:10px;padding:6px 4px;font-size:10.5px;color:#B7C6EE;display:flex;flex-direction:column;gap:2px}
+  .ad-over-card .cl-rows b{font-family:Galmuri11,"Courier New",monospace;font-size:15px;color:#7DF9FF;font-weight:400}
+  .ad-over-card .cl-best{margin:8px 0 0;font-size:11px;color:#B7C6EE}
+  .ad-controls{
+    display:flex;align-items:center;gap:8px;margin-top:8px;
+    touch-action:none;user-select:none;-webkit-user-select:none;
+  }
+  .ad-btn{
+    flex:0 0 56px;height:48px;border-radius:14px;border:2.5px solid #7DF9FF;
+    background:#2A1B66;color:#7DF9FF;font-size:21px;line-height:1;
+    box-shadow:0 3px 0 #0C0824;cursor:pointer;touch-action:none;
+    display:grid;place-items:center;-webkit-tap-highlight-color:transparent;
+  }
+  .ad-btn:active,.ad-btn.held{transform:translateY(2px);box-shadow:0 1px 0 #0C0824;background:#3A2890}
+  .ad-hint{
+    flex:1 1 auto;min-width:0;text-align:center;
+    font-family:Galmuri11,"Courier New",monospace;font-size:9px;line-height:1.45;color:#8E9CD0;
+    word-break:keep-all;
+  }
+  @media (max-width:420px){
+    .ad-hint{font-size:8.5px}
+    .ad-btn{flex-basis:52px;height:46px}
+  }
   @media (max-width:380px){
     .ac-stats{font-size:10px}
     .ac-stats b{font-size:12px}
@@ -2199,6 +2258,43 @@
         </div>
       </div>
       <p class="ac-hint">카드를 눌러 뒤집어요 · 같은 사진 두 장을 찾으면 짝!</p>
+    </div>
+
+    <!-- 게임 · 민철이의 아바라 받기 -->
+    <div class="arcade-view" id="arcadeDodge" hidden>
+      <div class="arcade-head">
+        <button type="button" class="arcade-back" id="adBackBtn">← 오락실</button>
+        <span class="arcade-title">🧋 민철이의 아바라 받기</span>
+      </div>
+      <div class="ad-hud">
+        <span>점수<b id="adScore">0</b></span>
+        <span>남은 목숨<b id="adLives" aria-label="남은 목숨 3">❤️❤️❤️</b></span>
+        <span>최고 점수<b id="adBest">0점</b></span>
+      </div>
+      <div class="ad-stagewrap" id="adStageWrap">
+        <canvas id="adCanvas" role="img" aria-label="민철이의 아바라 받기 게임 화면"></canvas>
+        <div class="ad-over" id="adOver" hidden>
+          <div class="ad-over-card">
+            <div class="cl-emoji" aria-hidden="true">💥</div>
+            <h3>게임 오버!</h3>
+            <span class="cl-new" id="adNew" hidden>🏆 신기록!</span>
+            <div class="cl-rows">
+              <span>점수<b id="adFinal">0</b></span>
+              <span>최고 점수<b id="adFinalBest">0</b></span>
+            </div>
+            <p class="cl-best" id="adOverBest"></p>
+            <div class="ac-clear-actions">
+              <button type="button" class="btn ghost" id="adAgain">🔄 다시 하기</button>
+              <button type="button" class="btn primary" id="adMenu">🕹️ 오락실 메뉴</button>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="ad-controls">
+        <button type="button" class="ad-btn" id="adLeft" aria-label="왼쪽으로 이동">◀</button>
+        <span class="ad-hint">끌어서 이동 · 🧋 아바라 +10 · 💖 하트 +30 · 💣 폭탄 피하기</span>
+        <button type="button" class="ad-btn" id="adRight" aria-label="오른쪽으로 이동">▶</button>
+      </div>
     </div>
   </div>
 </div>
@@ -3842,7 +3938,7 @@
   });
 
   /* ── 빨간 우체통 ── */
-  const MAILBOX = { x: 942, y: 1076 };   // '엄태구 마을' 표지판 옆으로 이동 (옛 자리는 🕹️ 태구 오락실)
+  const MAILBOX = { x: 986, y: 986 };   // '엄태구 마을' 표지판과 자리를 맞바꿈 (옛 표지판 자리, 옆 체리나무와 6px 여유)
   block(MAILBOX.x, MAILBOX.y - 8, 20);
   addProp(MAILBOX.y, function (t) {
     const g = ctx;
@@ -4212,25 +4308,28 @@
     });
   })();
 
-  /* 남쪽 길목의 마을 표지판 */
-  block(992, 986, 16);
-  addProp(986, function () {
+  /* 남쪽 길목의 마을 표지판 (옛 빨간 우체통 자리로 이동 · 길과 체리나무 사이에 팻말이 들어가게 폭을 줄여 오른쪽으로 올림) */
+  const VILLAGE_SIGN = { x: 942, y: 1082 };
+  block(VILLAGE_SIGN.x, VILLAGE_SIGN.y, 16);
+  addProp(VILLAGE_SIGN.y, function () {
     const g = ctx;
-    const x = 992, y = 986;
-    shadow(g, x, y, 20, 7, 0.2);
+    const x = VILLAGE_SIGN.x, y = VILLAGE_SIGN.y;
+    const bx = x + 36;   // 기둥은 옛 우체통 자리(942)에, 팻말은 길(922)과 체리나무(1034) 사이로
+    shadow(g, bx, y, 26, 7, 0.2);
     g.fillStyle = "#8A5B33";
     rr(g, x - 4, y - 62, 8, 62, 4); g.fill();
     g.fillStyle = "#5E3E1E";
-    rr(g, x - 62, y - 92, 124, 34, 8); g.fill();
+    rr(g, bx - 52, y - 92, 104, 34, 8); g.fill();
     g.fillStyle = "#C89159";
-    rr(g, x - 58, y - 89, 116, 28, 6); g.fill();
+    rr(g, bx - 48, y - 89, 96, 28, 6); g.fill();
     g.fillStyle = "#3F2A14";
-    g.font = '15px Jua, Pretendard, sans-serif';
+    g.font = '14.5px Jua, Pretendard, sans-serif';
     g.textAlign = "center";
     g.textBaseline = "middle";
-    g.fillText("엄태구 마을", x, y - 74);
+    g.fillText("엄태구 마을", bx, y - 74);
     g.fillStyle = "#FFD23F";
-    g.beginPath(); g.arc(x, y - 95, 4, 0, TAU); g.fill();
+    g.beginPath(); g.arc(bx - 44, y - 74, 2.6, 0, TAU); g.fill();
+    g.beginPath(); g.arc(bx + 44, y - 74, 2.6, 0, TAU); g.fill();
   });
 
   /* 지금이 밤인지 (18:00 ~ 05:59) */
@@ -6496,7 +6595,7 @@
     el.hidden = true;
     if (el === greetModal) stopVoice();
     if (el === vendingModal) stopVendingSpin(true);
-    if (el === arcadeModal) { acStopGame(); acState.busy = false; }
+    if (el === arcadeModal) { acStopGame(); acState.busy = false; adStop(); }
     if (lastFocus && lastFocus.focus) { try { lastFocus.focus({ preventScroll: true }); } catch (e) {} }
   }
   document.querySelectorAll("[data-close]").forEach(function (b) {
@@ -8422,12 +8521,21 @@
       title: "엄태구 카드 짝 맞추기",
       desc: "사진 카드를 뒤집어 같은 사진 두 장을 찾아요 · 4×4(16장) / 4×8(32장)",
       start: function () { acOpenGame(acState.lastMode || "4x4"); }
+    },
+    {
+      id: "abara",
+      icon: "🧋",
+      title: "민철이의 아바라 받기",
+      desc: "떨어지는 아바라를 받아 점수를 쌓아요 · 하트는 목숨 회복, 폭탄은 피하기!",
+      start: function () { adOpen(); }
     }
   ];
 
   function acRefreshMenuBest() {
     const el = document.getElementById("agBest-cardmatch");
     if (el) el.textContent = "BEST 4×4 " + acBestText("4x4") + " · 4×8 " + acBestText("4x8");
+    const el2 = document.getElementById("agBest-abara");
+    if (el2) el2.textContent = "BEST " + adBestText();
   }
 
   function acRenderMenu() {
@@ -8454,6 +8562,8 @@
 
   function acOpenGame(mode) {
     if (mode) acState.lastMode = mode;
+    adStop();
+    arcadeDodge.hidden = true;
     arcadeMenu.hidden = true;
     arcadeGame.hidden = false;
     arcadeSheet.classList.remove("menu-mode");
@@ -8463,9 +8573,11 @@
 
   function acBackToMenu() {
     acStopGame();
+    adStop();
     acState.busy = false;
     acGen++;
     arcadeGame.hidden = true;
+    arcadeDodge.hidden = true;
     arcadeMenu.hidden = false;
     arcadeSheet.classList.add("menu-mode");
     acRenderMenu();
@@ -8473,11 +8585,657 @@
 
   function openArcade() {
     acStopGame();
+    adStop();
     acRenderMenu();
     arcadeMenu.hidden = false;
     arcadeGame.hidden = true;
+    arcadeDodge.hidden = true;
     arcadeSheet.classList.add("menu-mode");
     openModal(arcadeModal);
+  }
+
+
+  /* ══════════════════════════════════════════════════════════
+     🧋 민철이의 아바라 받기 (닷지 & 캐치 미니게임)
+     ──────────────────────────────────────────────────────────
+     하단의 김민철이 좌우로 움직여 떨어지는 아바라를 받고
+     폭탄을 피한다. 최고 점수는 localStorage 의
+     taegu-village.arcade.best.v1.dodge 에 저장한다.
+     ══════════════════════════════════════════════════════════ */
+  const arcadeDodge = $("arcadeDodge");
+  const adStageWrap = $("adStageWrap");
+  const adCanvas = $("adCanvas");
+  const adCtx = adCanvas.getContext("2d");
+
+  const AD_BEST_KEY = "taegu-village.arcade.best.v1.dodge";
+  const AD_FRAME_SRC = {
+    stand: "assets/arcade_dodge/mincheol_stand.png",
+    walk1: "assets/arcade_dodge/mincheol_walk1.png",
+    walk2: "assets/arcade_dodge/mincheol_walk2.png",
+    happy: "assets/arcade_dodge/mincheol_happy.png",
+    cheer: "assets/arcade_dodge/mincheol_cheer.png",
+    hit: "assets/arcade_dodge/mincheol_hit.png",
+    worry: "assets/arcade_dodge/mincheol_worry.png"
+  };
+  const adImg = {};
+  Object.keys(AD_FRAME_SRC).forEach(function (k) {
+    const im = new Image();
+    im.src = AD_FRAME_SRC[k];
+    adImg[k] = im;
+  });
+
+  function adReadBest() {
+    try {
+      const raw = window.localStorage.getItem(AD_BEST_KEY);
+      if (raw == null || raw === "") return null;
+      let v;
+      try { v = JSON.parse(raw); } catch (e) { v = Number(raw); }
+      const n = (v && typeof v === "object") ? Number(v.score) : Number(v);
+      if (isFinite(n) && n >= 0) return Math.floor(n);
+    } catch (e) {}
+    return null;
+  }
+  function adWriteBest(score) {
+    try {
+      window.localStorage.setItem(AD_BEST_KEY, JSON.stringify({ score: Math.floor(score), at: Date.now() }));
+    } catch (e) {}
+  }
+  function adBestText() {
+    const b = adReadBest();
+    return (b == null ? 0 : b) + "점";
+  }
+
+  const AD_LINES_HAPPY = ["아바라 냠냠!", "아바라 최고!", "냠냠 행복!", "또 왔어?!", "오늘도 아바라!"];
+  const AD_LINES_COMBO = ["콤보 ×", "연속 캐치 ×", "아바라 행진 ×"];
+
+  const ad = {
+    W: 0, H: 0, dpr: 1, groundY: 0,
+    running: false, over: false, t: 0, last: 0, raf: 0,
+    score: 0, lives: 3, combo: 0, best: 0, spawnCount: 0,
+    lastSpawn: 0, spawnGap: 0.95, auto: true,
+    items: [], pops: [], say: { text: "", t: 0 },
+    player: { x: 0, size: 120, face: 1, targetX: null, moving: false, animT: 0, happyT: 0, hitT: 0, invUntil: 0 },
+    keys: { left: false, right: false }, btnDir: 0,
+    dragId: null, stars: []
+  };
+  (function () {
+    for (let i = 0; i < 46; i++) {
+      ad.stars.push({
+        x: Math.random(), y: Math.random(), r: 0.7 + Math.random() * 1.4,
+        ph: Math.random() * 6.28, sp: 1 + Math.random() * 2.2,
+        c: ["#FFF6C9", "#BFF6FF", "#FFD1EC", "#FFFFFF"][i % 4]
+      });
+    }
+  })();
+
+  function adPaintHud() {
+    $("adScore").textContent = String(ad.score);
+    const lives = Math.max(0, Math.min(3, ad.lives));
+    $("adLives").textContent = lives > 0 ? new Array(lives + 1).join("❤️") : "💔";
+    $("adLives").setAttribute("aria-label", "남은 목숨 " + lives);
+    const shownBest = Math.max(ad.best || 0, ad.score || 0);
+    $("adBest").textContent = shownBest + "점";
+  }
+
+  function adLayout() {
+    if (arcadeDodge.hidden) return;
+    const w = adStageWrap.clientWidth, h = adStageWrap.clientHeight;
+    if (w < 20 || h < 20) return;
+    const dpr = Math.min(2, window.devicePixelRatio || 1);
+    ad.W = w; ad.H = h; ad.dpr = dpr;
+    adCanvas.width = Math.round(w * dpr);
+    adCanvas.height = Math.round(h * dpr);
+    ad.groundY = Math.round(h - Math.max(20, h * 0.06));
+    ad.player.size = Math.max(96, Math.min(152, h * 0.28));
+    const pad = ad.player.size * 0.19;
+    if (!ad.player.x) ad.player.x = w / 2;
+    ad.player.x = clamp(ad.player.x, pad, w - pad);
+    if (ad.player.targetX != null) ad.player.targetX = clamp(ad.player.targetX, pad, w - pad);
+  }
+
+  function adStop() {
+    ad.running = false;
+    if (ad.raf) { try { cancelAnimationFrame(ad.raf); } catch (e) {} ad.raf = 0; }
+    ad.keys.left = false; ad.keys.right = false;
+    ad.btnDir = 0; ad.dragId = null;
+  }
+
+  function adStart() {
+    adStop();
+    ad.over = false; ad.t = 0; ad.last = 0; ad.lastSpawn = 0; ad.spawnGap = 0.95;
+    ad.score = 0; ad.lives = 3; ad.combo = 0; ad.spawnCount = 0; ad.auto = true;
+    ad.best = adReadBest() || 0;
+    ad.items = []; ad.pops = []; ad.say = { text: "", t: 0 };
+    ad.player.x = 0; ad.player.face = 1; ad.player.targetX = null; ad.player.moving = false;
+    ad.player.animT = 0; ad.player.happyT = 0; ad.player.hitT = 0; ad.player.invUntil = 0;
+    $("adOver").hidden = true;
+    $("adNew").hidden = true;
+    adLayout();
+    adPaintHud();
+    ad.running = true;
+    ad.last = performance.now();
+    ad.raf = requestAnimationFrame(adLoop);
+  }
+
+  function adOpen() {
+    acStopGame();
+    acState.busy = false;
+    arcadeMenu.hidden = true;
+    arcadeGame.hidden = true;
+    arcadeDodge.hidden = false;
+    arcadeSheet.classList.remove("menu-mode");
+    adStart();
+    try { requestAnimationFrame(adLayout); } catch (e) {}
+  }
+
+  function adFallSpeed() {
+    const prog = Math.min(1, ad.t / 110);
+    return ad.H * (0.30 + 0.44 * prog);
+  }
+  function adGap() {
+    return Math.max(0.34, 0.95 - ad.t * 0.0055);
+  }
+  function adPickType() {
+    if (ad.t < 2.2) return "abara";
+    const r = Math.random();
+    if (r < 0.09) return "heart";
+    if (r < 0.31) return "bomb";
+    return "abara";
+  }
+  function adSpawn(type, x) {
+    const r = clamp(ad.H * 0.043, 16, 24);
+    const kind = type || adPickType();
+    const xmin = r + 14, xmax = Math.max(xmin + 1, ad.W - r - 14);
+    const it = {
+      type: kind,
+      x: (x == null) ? xmin + Math.random() * (xmax - xmin) : clamp(x, xmin, xmax),
+      y: -r * 2.4,
+      r: r,
+      rot: (Math.random() - 0.5) * 0.5,
+      phase: Math.random() * Math.PI * 2,
+      spd: kind === "bomb" ? 1.07 : (kind === "heart" ? 0.92 : 1)
+    };
+    ad.items.push(it);
+    ad.spawnCount++;
+    return it;
+  }
+
+  function adUpdate(dt) {
+    ad.t += dt;
+    const p = ad.player;
+    if (p.happyT > 0) p.happyT = Math.max(0, p.happyT - dt);
+    if (p.hitT > 0) p.hitT = Math.max(0, p.hitT - dt);
+    if (ad.say.t > 0) ad.say.t = Math.max(0, ad.say.t - dt);
+
+    // 이동
+    const size = p.size;
+    const pad = size * 0.19;
+    const spd = Math.max(360, ad.W * 0.92);
+    let dir = 0;
+    if (ad.keys.left || ad.btnDir < 0) dir -= 1;
+    if (ad.keys.right || ad.btnDir > 0) dir += 1;
+    p.moving = false;
+    if (dir !== 0) {
+      p.targetX = null;
+      p.x += dir * spd * dt;
+      p.face = dir;
+      p.moving = true;
+    } else if (p.targetX != null) {
+      const dx = p.targetX - p.x;
+      if (Math.abs(dx) > 1.2) {
+        const step = Math.min(Math.abs(dx), spd * 1.55 * dt);
+        p.x += (dx > 0 ? 1 : -1) * step;
+        p.face = dx < 0 ? -1 : 1;
+        p.moving = true;
+      } else {
+        p.x = p.targetX;
+      }
+    }
+    p.x = clamp(p.x, pad, ad.W - pad);
+    if (p.moving) p.animT += dt; else p.animT = 0;
+
+    // 낙하물 스폰
+    if (ad.auto && ad.t - ad.lastSpawn >= ad.spawnGap) {
+      ad.lastSpawn = ad.t;
+      ad.spawnGap = adGap();
+      adSpawn();
+    }
+
+    // 낙하 · 충돌 판정
+    const catchY = ad.groundY - size * 0.36;
+    const reach = size * 0.17;
+    const fall = adFallSpeed();
+    for (let i = ad.items.length - 1; i >= 0; i--) {
+      const it = ad.items[i];
+      it.y += fall * it.spd * dt;
+      const d = Math.hypot(it.x - p.x, it.y - catchY);
+      if (d < reach + it.r * 0.92) {
+        adResolve(it);
+        ad.items.splice(i, 1);
+        if (!ad.running) return;
+        continue;
+      }
+      if (it.y - it.r > ad.H + 8) {
+        if (it.type === "abara") ad.combo = 0;
+        ad.items.splice(i, 1);
+      }
+    }
+
+    // 점수 팝업
+    for (let i = ad.pops.length - 1; i >= 0; i--) {
+      const pop = ad.pops[i];
+      pop.t += dt;
+      if (pop.t >= pop.dur) ad.pops.splice(i, 1);
+    }
+  }
+
+  function adResolve(it) {
+    const psz = ad.player.size;
+    const popSide = (it.x < ad.W / 2) ? 1 : -1;
+    const popX = clamp(it.x + popSide * psz * 0.5, 30, ad.W - 30);
+    const popY = ad.groundY - psz * 0.76;
+    if (it.type === "abara") {
+      ad.combo += 1;
+      const bonus = Math.min(ad.combo - 1, 5) * 5;
+      const gain = 10 + bonus;
+      ad.score += gain;
+      ad.player.happyT = 0.85;
+      ad.pops.push({ text: "+" + gain, x: popX, y: popY, t: 0, dur: 0.85, color: "#FFE45C", size: 18 });
+      if (ad.combo >= 2) {
+        const line = AD_LINES_COMBO[(ad.combo + ((Math.random() * 3) | 0)) % AD_LINES_COMBO.length];
+        ad.say = { text: line + ad.combo + "!", t: 1.0 };
+        if (ad.combo >= 3) ad.player.happyT = 1.0;
+      } else {
+        ad.say = { text: AD_LINES_HAPPY[(Math.random() * AD_LINES_HAPPY.length) | 0], t: 0.85 };
+      }
+    } else if (it.type === "heart") {
+      ad.score += 30;
+      let healed = false;
+      if (ad.lives < 3) { ad.lives += 1; healed = true; }
+      ad.player.happyT = 0.9;
+      ad.pops.push({ text: "+30", x: popX, y: popY, t: 0, dur: 0.9, color: "#FF8FC0", size: 18 });
+      ad.say = { text: healed ? "하트 회복! ❤️" : "하트 +30! 💖", t: 0.95 };
+    } else if (it.type === "bomb") {
+      if (ad.t < ad.player.invUntil) return;   // 무적 중에는 무시
+      ad.lives -= 1;
+      ad.combo = 0;
+      ad.player.hitT = 0.8;
+      ad.player.invUntil = ad.t + 1.5;
+      ad.say = { text: "으악! 💥", t: 0.9 };
+      ad.pops.push({ text: "목숨 -1", x: popX, y: popY, t: 0, dur: 0.9, color: "#FF6B7A", size: 15 });
+      if (ad.lives <= 0) {
+        ad.lives = 0;
+        adPaintHud();
+        adGameOver();
+        return;
+      }
+    }
+    adPaintHud();
+  }
+
+  function adGameOver() {
+    ad.running = false;
+    ad.over = true;
+    if (ad.raf) { try { cancelAnimationFrame(ad.raf); } catch (e) {} ad.raf = 0; }
+    const prevBest = adReadBest();
+    const score = ad.score;
+    const isNew = (prevBest == null) ? score > 0 : score > prevBest;
+    const best = Math.max(prevBest == null ? 0 : prevBest, score);
+    if (isNew) adWriteBest(score);
+    ad.best = best;
+    $("adFinal").textContent = String(score);
+    $("adFinalBest").textContent = String(best);
+    $("adNew").hidden = !isNew;
+    $("adOverBest").textContent = isNew
+      ? (prevBest != null && prevBest > 0 ? "이전 최고 " + prevBest + "점을 깼어요!" : "첫 기록이 저장됐어요!")
+      : "최고 점수 " + best + "점";
+    $("adOver").hidden = false;
+    adPaintHud();
+    acRefreshMenuBest();
+  }
+
+  function adLoop(now) {
+    if (!ad.running) return;
+    let dt = (now - ad.last) / 1000;
+    ad.last = now;
+    if (!(dt > 0)) dt = 0;
+    if (dt > 0.05) dt = 0.05;
+    adUpdate(dt);
+    adDraw();
+    if (ad.running) ad.raf = requestAnimationFrame(adLoop);
+  }
+
+  function adDrawAbara(g, it) {
+    const r = it.r;
+    g.save();
+    g.translate(it.x, it.y);
+    g.rotate(Math.sin(it.phase + ad.t * 3) * 0.12);
+    g.fillStyle = "rgba(255,220,160,.20)";
+    g.beginPath(); g.arc(0, 0, r * 1.45, 0, TAU); g.fill();
+    // 빨대
+    g.strokeStyle = "#FF6FA5";
+    g.lineWidth = Math.max(2.6, r * 0.2);
+    g.lineCap = "round";
+    g.beginPath();
+    g.moveTo(r * 0.18, -r * 0.5);
+    g.lineTo(r * 0.45, -r * 1.18);
+    g.stroke();
+    // 컵 몸통
+    const tw = r * 0.82, bw = r * 0.56, top = -r * 0.5, bot = r * 0.95;
+    const cup = g.createLinearGradient(0, top, 0, bot);
+    cup.addColorStop(0, "#F7D9AC");
+    cup.addColorStop(0.6, "#E6B97F");
+    cup.addColorStop(1, "#D19A5B");
+    g.fillStyle = cup;
+    g.beginPath();
+    g.moveTo(-tw, top);
+    g.lineTo(tw, top);
+    g.lineTo(bw, bot);
+    g.quadraticCurveTo(0, bot + r * 0.12, -bw, bot);
+    g.closePath();
+    g.fill();
+    g.strokeStyle = "#4A2C14";
+    g.lineWidth = Math.max(2, r * 0.11);
+    g.stroke();
+    // 뚜껑
+    g.fillStyle = "#FFF4DD";
+    g.beginPath();
+    g.ellipse(0, top, tw * 1.02, r * 0.28, 0, Math.PI, TAU);
+    g.closePath();
+    g.fill();
+    g.stroke();
+    g.fillStyle = "#F2B24C";
+    rr(g, -tw * 1.05, top - r * 0.05, tw * 2.1, r * 0.16, r * 0.08); g.fill();
+    // 타피오카 펄
+    g.fillStyle = "#3B2414";
+    [[-0.28, 0.62], [0.02, 0.7], [0.3, 0.6], [-0.1, 0.5], [0.2, 0.44]].forEach(function (p) {
+      g.beginPath(); g.arc(p[0] * r, p[1] * r, r * 0.16, 0, TAU); g.fill();
+    });
+    // 빛 반사
+    g.fillStyle = "rgba(255,255,255,.4)";
+    rr(g, -tw * 0.72, top + r * 0.15, r * 0.16, r * 0.85, r * 0.08); g.fill();
+    g.restore();
+  }
+
+  function adDrawHeart(g, x, y, r, phase) {
+    const s = r * 2.15;
+    g.save();
+    g.translate(x, y);
+    g.rotate(Math.sin(ad.t * 3 + phase) * 0.12);
+    g.fillStyle = "rgba(255,120,190,.22)";
+    g.beginPath(); g.arc(0, 0, r * 1.5, 0, TAU); g.fill();
+    heartPath(g, s);
+    const gr = g.createLinearGradient(0, -s * 0.5, 0, s * 0.5);
+    gr.addColorStop(0, "#FF8FC0");
+    gr.addColorStop(1, "#FF3F8E");
+    g.fillStyle = gr;
+    g.fill();
+    g.strokeStyle = "#7A1748";
+    g.lineWidth = Math.max(2, r * 0.12);
+    g.stroke();
+    g.fillStyle = "rgba(255,255,255,.6)";
+    g.beginPath(); g.ellipse(-s * 0.16, -s * 0.2, s * 0.1, s * 0.06, -0.5, 0, TAU); g.fill();
+    g.restore();
+  }
+
+  function adDrawBomb(g, it) {
+    const r = it.r;
+    g.save();
+    g.translate(it.x, it.y);
+    g.fillStyle = "rgba(255,80,60,.18)";
+    g.beginPath(); g.arc(0, 0, r * 1.45, 0, TAU); g.fill();
+    g.rotate(Math.sin(ad.t * 2.6 + it.phase) * 0.12);
+    // 꼭지
+    g.fillStyle = "#6B5A4A";
+    rr(g, -r * 0.2, -r * 1.08, r * 0.4, r * 0.34, r * 0.08); g.fill();
+    // 몸통
+    const bg = g.createRadialGradient(-r * 0.3, -r * 0.35, r * 0.1, 0, 0, r * 1.05);
+    bg.addColorStop(0, "#5A5F7A");
+    bg.addColorStop(0.55, "#262A44");
+    bg.addColorStop(1, "#0C0E1E");
+    g.fillStyle = bg;
+    g.beginPath(); g.arc(0, 0, r * 0.92, 0, TAU); g.fill();
+    g.strokeStyle = "#080A16";
+    g.lineWidth = Math.max(2, r * 0.1);
+    g.stroke();
+    g.fillStyle = "rgba(255,255,255,.32)";
+    g.beginPath(); g.ellipse(-r * 0.34, -r * 0.36, r * 0.24, r * 0.14, -0.6, 0, TAU); g.fill();
+    // 심지 · 불꽃
+    g.strokeStyle = "#C9A36A";
+    g.lineWidth = Math.max(2.2, r * 0.14);
+    g.lineCap = "round";
+    g.beginPath();
+    g.moveTo(r * 0.12, -r * 1.02);
+    g.quadraticCurveTo(r * 0.55, -r * 1.5, r * 0.28, -r * 1.72);
+    g.stroke();
+    const sp = 0.75 + 0.25 * Math.sin(ad.t * 22 + it.phase);
+    g.fillStyle = "#FFD23F";
+    g.beginPath(); g.arc(r * 0.28, -r * 1.74, r * 0.22 * sp, 0, TAU); g.fill();
+    g.fillStyle = "#FF6B3D";
+    g.beginPath(); g.arc(r * 0.28, -r * 1.74, r * 0.12 * sp, 0, TAU); g.fill();
+    // X 표시
+    g.strokeStyle = "rgba(255,255,255,.65)";
+    g.lineWidth = Math.max(1.8, r * 0.1);
+    g.beginPath();
+    g.moveTo(-r * 0.22, -r * 0.1); g.lineTo(r * 0.22, r * 0.34);
+    g.moveTo(r * 0.22, -r * 0.1); g.lineTo(-r * 0.22, r * 0.34);
+    g.stroke();
+    g.restore();
+  }
+
+  function adSpriteKey() {
+    const p = ad.player;
+    if (p.hitT > 0) return "hit";
+    if (p.happyT > 0) return (ad.combo >= 3 ? "cheer" : "happy");
+    if (p.moving) return (Math.floor(p.animT / 0.12) % 2 === 0) ? "walk1" : "walk2";
+    if (ad.lives === 1 && !ad.over) return "worry";
+    return "stand";
+  }
+
+  function adDrawPlayer(g) {
+    const p = ad.player, gy = ad.groundY;
+    const size = p.size;
+    const key = adSpriteKey();
+    const im = adImg[key] || adImg.stand;
+
+    g.fillStyle = "rgba(5,3,20,.45)";
+    g.beginPath();
+    g.ellipse(p.x, gy + 3, size * 0.23, size * 0.055, 0, 0, TAU);
+    g.fill();
+
+    const inv = ad.t < p.invUntil;
+    if (inv) g.globalAlpha = 0.35 + 0.55 * (0.5 + 0.5 * Math.sin(ad.t * 26));
+
+    g.save();
+    g.translate(p.x, gy + 2);
+    const bob = p.moving ? -Math.abs(Math.sin(p.animT * 22)) * size * 0.03 : Math.sin(ad.t * 2) * size * 0.006;
+    g.translate(0, bob);
+    if (p.face < 0) g.scale(-1, 1);
+    if (im.complete && im.naturalWidth > 0) {
+      g.drawImage(im, -size / 2, -size, size, size);
+    } else {
+      g.fillStyle = "#3A6FB0";
+      rr(g, -size * 0.16, -size * 0.72, size * 0.32, size * 0.72, size * 0.1); g.fill();
+    }
+    g.restore();
+    g.globalAlpha = 1;
+  }
+
+  function adDraw() {
+    const g = adCtx, W = ad.W, H = ad.H, dpr = ad.dpr;
+    if (!W || !H) return;
+    g.setTransform(dpr, 0, 0, dpr, 0, 0);
+    g.clearRect(0, 0, W, H);
+
+    g.save();
+    if (ad.player.hitT > 0) {
+      const a = ad.player.hitT * 6;
+      g.translate(Math.sin(ad.t * 70) * a, Math.cos(ad.t * 53) * a * 0.6);
+    }
+
+    // 하늘
+    const sky = g.createLinearGradient(0, 0, 0, H);
+    sky.addColorStop(0, "#150D3A");
+    sky.addColorStop(0.55, "#2A1A66");
+    sky.addColorStop(1, "#3A2585");
+    g.fillStyle = sky;
+    g.fillRect(0, 0, W, H);
+
+    // 별
+    ad.stars.forEach(function (s) {
+      const tw = 0.35 + 0.65 * (0.5 + 0.5 * Math.sin(ad.t * s.sp + s.ph));
+      g.globalAlpha = tw;
+      g.fillStyle = s.c;
+      g.beginPath();
+      g.arc(s.x * W, s.y * H * 0.62, s.r, 0, TAU);
+      g.fill();
+    });
+    g.globalAlpha = 1;
+
+    // 무대 조명
+    const glow = g.createRadialGradient(W / 2, 0, 10, W / 2, 0, Math.max(W, H) * 0.7);
+    glow.addColorStop(0, "rgba(125,249,255,.16)");
+    glow.addColorStop(1, "rgba(125,249,255,0)");
+    g.fillStyle = glow;
+    g.fillRect(0, 0, W, ad.groundY);
+
+    // 바닥
+    const gy = ad.groundY;
+    const floor = g.createLinearGradient(0, gy - 8, 0, H);
+    floor.addColorStop(0, "#241761");
+    floor.addColorStop(1, "#120B30");
+    g.fillStyle = floor;
+    g.fillRect(0, gy - 8, W, H - gy + 8);
+    g.fillStyle = "#7DF9FF";
+    g.globalAlpha = 0.5;
+    g.fillRect(0, gy - 8, W, 2.5);
+    g.globalAlpha = 1;
+    for (let x = 14; x < W; x += 34) {
+      g.fillStyle = (Math.floor(x / 34) % 2 === 0) ? "#FF6EC7" : "#FFE45C";
+      g.globalAlpha = 0.5 + 0.5 * (0.5 + 0.5 * Math.sin(ad.t * 3 + x * 0.05));
+      g.beginPath(); g.arc(x, gy - 4.2, 2.2, 0, TAU); g.fill();
+    }
+    g.globalAlpha = 1;
+
+    // 낙하물
+    ad.items.forEach(function (it) {
+      if (it.type === "abara") adDrawAbara(g, it);
+      else if (it.type === "heart") adDrawHeart(g, it.x, it.y, it.r, it.phase);
+      else adDrawBomb(g, it);
+    });
+
+    // 김민철
+    adDrawPlayer(g);
+
+    // 점수 팝업
+    ad.pops.forEach(function (pop) {
+      const k = pop.t / pop.dur;
+      g.globalAlpha = Math.max(0, 1 - k * k);
+      g.font = "700 " + pop.size + "px Galmuri11, Jua, Pretendard, sans-serif";
+      g.textAlign = "center";
+      g.textBaseline = "middle";
+      g.lineWidth = 4;
+      g.strokeStyle = "rgba(12,8,36,.8)";
+      g.strokeText(pop.text, pop.x, pop.y - k * 38);
+      g.fillStyle = pop.color;
+      g.fillText(pop.text, pop.x, pop.y - k * 38);
+      g.globalAlpha = 1;
+    });
+
+    // 말풍선
+    if (ad.say.t > 0 && ad.say.text) {
+      const p = ad.player;
+      const topY = gy - p.size * 0.96;
+      g.globalAlpha = Math.min(1, ad.say.t / 0.18);
+      bubble(g, clamp(p.x, Math.min(92, W / 2), Math.max(W - 92, W / 2)), topY, ad.say.text);
+      g.globalAlpha = 1;
+    }
+
+    // 피격 붉은 플래시
+    if (ad.player.hitT > 0) {
+      g.fillStyle = "rgba(255,70,90," + (ad.player.hitT * 0.28) + ")";
+      g.fillRect(-20, -20, W + 40, H + 40);
+    }
+    g.restore();
+  }
+
+  function adBindHold(btn, dir) {
+    const start = function (e) {
+      if (ad.over) return;
+      btn.classList.add("held");
+      ad.btnDir = dir;
+      ad.player.targetX = null;
+      try { btn.setPointerCapture(e.pointerId); } catch (err) {}
+      e.preventDefault();
+    };
+    const end = function () {
+      btn.classList.remove("held");
+      if (ad.btnDir === dir) ad.btnDir = 0;
+    };
+    btn.addEventListener("pointerdown", start);
+    btn.addEventListener("pointerup", end);
+    btn.addEventListener("pointercancel", end);
+    btn.addEventListener("lostpointercapture", end);
+  }
+  adBindHold($("adLeft"), -1);
+  adBindHold($("adRight"), 1);
+
+  function adPointerX(e) {
+    const r = adCanvas.getBoundingClientRect();
+    if (!r.width) return ad.W / 2;
+    return clamp((e.clientX - r.left) * (ad.W / r.width), 0, ad.W);
+  }
+  adCanvas.addEventListener("pointerdown", function (e) {
+    if (ad.over) return;
+    ad.dragId = e.pointerId;
+    ad.player.targetX = adPointerX(e);
+    try { adCanvas.setPointerCapture(e.pointerId); } catch (err) {}
+    e.preventDefault();
+  });
+  adCanvas.addEventListener("pointermove", function (e) {
+    if (ad.over) return;
+    if (e.pointerType === "mouse" || e.pointerId === ad.dragId) {
+      ad.player.targetX = adPointerX(e);
+    }
+  });
+  function adPointerEnd(e) {
+    if (e.pointerId === ad.dragId) ad.dragId = null;
+  }
+  adCanvas.addEventListener("pointerup", adPointerEnd);
+  adCanvas.addEventListener("pointercancel", adPointerEnd);
+  adCanvas.addEventListener("lostpointercapture", adPointerEnd);
+
+  function adKeyDir(e) {
+    const k = e.key;
+    if (k === "ArrowLeft" || k === "a" || k === "A") return -1;
+    if (k === "ArrowRight" || k === "d" || k === "D") return 1;
+    return 0;
+  }
+  document.addEventListener("keydown", function (e) {
+    if (arcadeDodge.hidden || ad.over) return;
+    const d = adKeyDir(e);
+    if (!d) return;
+    ad.keys[d < 0 ? "left" : "right"] = true;
+    e.preventDefault();
+  });
+  document.addEventListener("keyup", function (e) {
+    const d = adKeyDir(e);
+    if (!d) return;
+    ad.keys[d < 0 ? "left" : "right"] = false;
+  });
+
+  $("adBackBtn").addEventListener("click", acBackToMenu);
+  $("adAgain").addEventListener("click", function () { adStart(); });
+  $("adMenu").addEventListener("click", function () { acBackToMenu(); });
+
+  window.addEventListener("resize", function () {
+    if (!arcadeDodge.hidden) adLayout();
+  });
+  if (window.ResizeObserver) {
+    try {
+      const adRO = new ResizeObserver(function () { if (!arcadeDodge.hidden) adLayout(); });
+      adRO.observe(adStageWrap);
+    } catch (e) {}
   }
 
   $("acBackBtn").addEventListener("click", acBackToMenu);
@@ -9021,7 +9779,7 @@
     arcade: ARCADE, openArcade: openArcade,
     arcadeState: function () {
       return {
-        view: arcadeGame.hidden ? "menu" : "game",
+        view: !arcadeGame.hidden ? "game" : (!arcadeDodge.hidden ? "dodge" : "menu"),
         mode: acState.mode, pairs: acState.pairs, tries: acState.tries, matched: acState.matched,
         running: acState.running, finished: acState.finished, busy: acState.busy,
         elapsed: acState.elapsed, cols: acState.cols, rows: acState.rows,
@@ -9029,6 +9787,27 @@
       };
     },
     arcadeBest: acReadBest,
+    dodgeState: function () {
+      const p = ad.player;
+      return {
+        view: !arcadeDodge.hidden ? "dodge" : "hidden",
+        running: ad.running, over: ad.over, score: ad.score, lives: ad.lives, combo: ad.combo,
+        best: adReadBest() || 0, t: ad.t, W: ad.W, H: ad.H, groundY: ad.groundY,
+        spawnCount: ad.spawnCount, spawnGap: ad.spawnGap,
+        player: { x: p.x, size: p.size, face: p.face, moving: p.moving, sprite: adSpriteKey(),
+                  invincible: ad.t < p.invUntil, happyT: p.happyT, hitT: p.hitT },
+        items: ad.items.map(function (it) { return { type: it.type, x: it.x, y: it.y, r: it.r }; }),
+        say: ad.say.text, sayT: ad.say.t,
+        sprites: Object.keys(adImg).map(function (k) {
+          return { key: k, src: AD_FRAME_SRC[k], ok: adImg[k].complete && adImg[k].naturalWidth > 0, w: adImg[k].naturalWidth, h: adImg[k].naturalHeight };
+        })
+      };
+    },
+    dodgeSpawn: function (type, x) { return adSpawn(type || "abara", x); },
+    dodgeAuto: function (on) { ad.auto = on !== false; },
+    dodgeClear: function () { ad.items = []; ad.pops = []; },
+    dodgeForceOver: function () { adGameOver(); },
+    dodgeBest: adReadBest,
     vendingState: function () { return vnState; },
     vendingIndex: function () { return vnIndex; },
     board: BoardStore,
