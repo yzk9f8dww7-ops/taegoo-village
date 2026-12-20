@@ -2487,7 +2487,7 @@
       <button type="button" class="x" data-close aria-label="닫기">✕</button>
     </div>
     <div class="vn-body">
-      <div class="vn-marquee"><i></i>태구극장<i></i> 오늘의 추천작 <i></i><b id="vnCount">31편</b><i></i></div>
+      <div class="vn-marquee"><i></i>태구극장<i></i> 오늘의 추천작 <i></i><b id="vnCount">32편</b><i></i></div>
       <div class="vn-window">
         <canvas id="vnPoster" width="360" height="500" aria-label="추천작 포스터"></canvas>
         <div class="vn-glass"></div>
@@ -3570,6 +3570,11 @@
     { id: "p33", title: "시시콜콜한 이야기", year: "2017", kind: "단편영화", role: "백도환", img: "assets/posters/poster_p33.jpg",
       line: "문자와 통화로 가까워지는 사이, 사랑은 시작된다.",
       bg: ["#2E2438", "#B26A5A"], ink: "#FFEFD2", sub: "#F0C3A8", motif: "talk" },
+
+    /* ── 2023 단편영화 〈업보 (KARMA)〉 (염라대왕 역 · 흑백 판타지 블랙코미디 · 부산국제영화제 출품 · 엄태화 감독 공동 편집) ── */
+    { id: "p34", title: "업보 (KARMA)", year: "2023", kind: "단편영화 (20분)", role: "염라대왕", img: null,
+      line: "저승으로 간 죄인 봉식에게 100년의 극형을 내리는 염라대왕 — 흑백 판타지 블랙코미디. 부산국제영화제 출품 · 엄태화 감독 공동 편집.",
+      bg: ["#0E0E12", "#4B4B56"], ink: "#F7F4EC", sub: "#D2D2DC", motif: "karma" },
 
     { id: "p16", title: "차이나타운", year: "2015", kind: "영화", role: "우곤", img: "assets/posters/poster_p16.jpg",
       line: "인천 골목 끝, 살아남으려면 먼저 물러서지 않는 것.",
@@ -5524,6 +5529,32 @@
       for (let i = 0; i < 3; i++) {
         g.beginPath(); g.arc((-6 + i * 6) * s, -3.5 * s, 1.9 * s, 0, TAU); g.fill();
       }
+    } else if (p.motif === "karma") {
+      /* 저승의 저울 — 업보 (KARMA) */
+      g.fillStyle = "rgba(255,255,255,.82)";
+      g.fillRect(-1.4 * s, -14 * s, 2.8 * s, 29 * s);
+      rr(g, -10 * s, 15 * s, 20 * s, 3.4 * s, 1.7 * s); g.fill();
+      g.beginPath(); g.arc(0, -15.4 * s, 2.6 * s, 0, TAU); g.fill();
+      g.save();
+      g.rotate(-0.09);
+      g.fillStyle = "rgba(255,255,255,.86)";
+      rr(g, -17 * s, -15.4 * s, 34 * s, 2.4 * s, 1.2 * s); g.fill();
+      [-13, 13].forEach(function (px) {
+        g.strokeStyle = "rgba(255,255,255,.5)";
+        g.lineWidth = 1.1 * s;
+        [-1, 1].forEach(function (dir) {
+          g.beginPath();
+          g.moveTo(px * s, -13 * s);
+          g.lineTo((px + dir * 4.6) * s, -0.5 * s);
+          g.stroke();
+        });
+        g.fillStyle = "rgba(255,255,255,.78)";
+        g.beginPath();
+        g.arc(px * s, -0.5 * s, 5.6 * s, 0, Math.PI);
+        g.closePath();
+        g.fill();
+      });
+      g.restore();
     } else {
       g.fillStyle = "rgba(255,255,255,.6)";
       for (let i = 0; i < 16; i++) {
