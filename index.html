@@ -2303,6 +2303,7 @@
 </div>
 
 <audio id="voice" preload="none"></audio>
+<audio id="mgrVoice" preload="none"></audio>
 <audio id="bgmAudio" src="assets/village_bgm_v4.mp3" loop preload="auto"></audio>
 
 <!-- 태구극장 모달 (필모 포스터 전시 · 관리자 사진 등록) -->
@@ -3349,10 +3350,19 @@
   const MGR_LINES = [
     "안녕하세요! 마을 관리인 소년태구입니다 🧢",
     "이장님 찾으러 오셨나요? 아바라 좋아하시니 한 잔 챙겨 가세요!",
-    "인스타 @sonyeon_taegoo 도 놀러 오세요~",
     "마을 게시판에 한 줄 남기고 가실래요? 전광판 앞이 제일 잘 보여요!",
     "이장님은 지금쯤 광장 쪽을 산책하고 계실 거예요. 천천히 따라가 보세요!",
-    "마을이 처음이시죠? 화면을 콕 누르면 그쪽으로 걸어가요 🧢"
+    "마을이 처음이시죠? 화면을 콕 누르면 그쪽으로 걸어가요 🧢",
+    "우리 이장님 오늘도 잘생겼죠!"
+  ];
+  /* MGR_LINES[i] 와 1:1 짝을 이루는 소년태구 목소리 (1번 발랄한 꼬마 캐릭터 톤 + 조금 빠르게) */
+  const MGR_VOICES = [
+    "assets/mgr_voice_01.mp3",
+    "assets/mgr_voice_02.mp3",
+    "assets/mgr_voice_03.mp3",
+    "assets/mgr_voice_04.mp3",
+    "assets/mgr_voice_05.mp3",
+    "assets/mgr_voice_06.mp3"
   ];
   const MGR_NEAR = [
     "안녕하세요! 마을 관리인입니다 🧢",
@@ -8257,6 +8267,7 @@
   function closeModal(el) {
     el.hidden = true;
     if (el === greetModal) stopVoice();
+    if (el === managerModal) stopMgrVoice();
     if (el === vendingModal) stopVendingSpin(true);
     if (el === arcadeModal) { acStopGame(); acState.busy = false; adStop(); whStop(); }
     if (lastFocus && lastFocus.focus) { try { lastFocus.focus({ preventScroll: true }); } catch (e) {} }
@@ -8300,6 +8311,39 @@
 
   /* ── 관리인 인사 ── */
   let mgrIndex = -1;
+  const mgrVoice = $("mgrVoice");
+  let mgrVoiceSafetyTimer = null;
+  /* 소년태구 음성 정지 · 모달을 닫으면 여기서 멈춘다. 이장님 인사 음성처럼 배경음악도 되돌린다. */
+  function stopMgrVoice() {
+    try { mgrVoice.pause(); mgrVoice.currentTime = 0; } catch (e) {}
+    if (mgrVoiceSafetyTimer) { clearTimeout(mgrVoiceSafetyTimer); mgrVoiceSafetyTimer = null; }
+    unduckBgm();
+  }
+  /* 지금 표시한 멘트(MGR_LINES[idx])와 1:1 짝인 목소리를 처음부터 재생한다.
+     음소거(🔇, bgmOn=false) 상태에서는 재생하지 않고,
+     이전 소년태구 음성이 재생 중이면 멈춘 뒤 새 음성을 처음부터 튼다. */
+  function playMgrVoice(idx) {
+    try { mgrVoice.pause(); } catch (e) {}
+    try { mgrVoice.currentTime = 0; } catch (e) {}
+    if (mgrVoiceSafetyTimer) { clearTimeout(mgrVoiceSafetyTimer); mgrVoiceSafetyTimer = null; }
+    const src = MGR_VOICES[idx];
+    if (!src || !bgmOn) { unduckBgm(); return; }
+    try {
+      mgrVoice.src = src;
+      try { mgrVoice.volume = 1; } catch (e) {}
+      duckBgmForVoice();
+      mgrVoiceSafetyTimer = setTimeout(function () {
+        mgrVoiceSafetyTimer = null;
+        if (mgrVoice.paused || mgrVoice.ended) unduckBgm();
+      }, 8000);
+      const p = mgrVoice.play();
+      if (p && p.catch) p.catch(function () { unduckBgm(); });
+    } catch (e) {
+      unduckBgm();
+    }
+  }
+  mgrVoice.addEventListener("ended", function () { unduckBgm(); });
+  mgrVoice.addEventListener("error", function () { unduckBgm(); });
   function nextMgrLine(advance) {
     if (advance) mgrIndex = (mgrIndex + 1) % MGR_LINES.length;
     else mgrIndex = (Math.random() * MGR_LINES.length) | 0;
@@ -8308,6 +8352,7 @@
     badge.classList.remove("pop");
     void badge.offsetWidth;
     badge.classList.add("pop");
+    playMgrVoice(mgrIndex);
   }
   function openManager() {
     nextMgrLine(true);
