@@ -5526,18 +5526,21 @@
      나중에 외부 웹페이지(DB·구글시트)로 옮길 때는
      get / set / remove / has / src · image 만 바꾸면 된다.
      ══════════════════════════════════════════════════════════ */
+  /* 기본 내장 포스터(p.img)를 관리자가 지웠을 때 저장하는 표시값 */
+  const POSTER_NONE = "__NONE__";
   const PosterStore = {
+    NONE: POSTER_NONE,
     prefix: "taegu-village.poster.",
     _srcCache: {},
     _imgs: {},
     key: function (id) { return this.prefix + id; },
 
-    /* 저장된 포스터 dataURL (없으면 null) */
+    /* 저장된 포스터 dataURL (없으면 null · 숨김 표시값 "__NONE__" 은 그대로 돌려준다) */
     get: function (id) {
       if (!id) return null;
       try { return window.localStorage.getItem(this.key(id)) || null; } catch (e) { return null; }
     },
-    /* 포스터 저장 — 성공하면 true */
+    /* 포스터 저장 — 성공하면 true (값이 "__NONE__" 이면 기본 내장 포스터를 숨긴다) */
     set: function (id, dataUrl) {
       if (!id || !dataUrl) return false;
       try { window.localStorage.setItem(this.key(id), dataUrl); }
@@ -5553,7 +5556,10 @@
       this._changed(id);
       return ok;
     },
-    has: function (id) { return !!this.get(id); },
+    /* 관리자가 올린 실제 사진이 있는지 (숨김 표시값 "__NONE__" 은 없는 것으로 본다) */
+    has: function (id) { const v = this.get(id); return !!v && v !== POSTER_NONE; },
+    /* 기본 내장 포스터를 숨김 처리했는지 */
+    isHidden: function (id) { return this.get(id) === POSTER_NONE; },
 
     /* 그리기용 — dataURL 문자열 (한 번 읽으면 캐시) */
     src: function (id) {
@@ -5564,7 +5570,7 @@
     /* 그리기용 — Image 객체 (없으면 null) */
     image: function (id) {
       const src = this.src(id);
-      if (!src) return null;
+      if (!src || src === POSTER_NONE) return null;
       let rec = this._imgs[id];
       if (!rec || rec.src !== src) {
         const img = new Image();
@@ -5608,9 +5614,11 @@
     g.fillRect(x, y, w, h);
 
     // 실제 포스터 이미지가 있으면 우선으로 (등록된 사진 > assets 경로 > 레트로 카드)
+    // 관리자가 기본 포스터를 지운 작품(POSTER_NONE)은 assets 사진도 쓰지 않고 레트로 카드로 그린다
     const savedPic = p.id ? PosterStore.image(p.id) : null;
     const useSaved = !!(savedPic && savedPic.complete && savedPic.naturalWidth);
-    const art = p.img ? theaterImg(p.img) : null;
+    const hiddenArt = !!(p.id && PosterStore.isHidden(p.id));
+    const art = (p.img && !hiddenArt) ? theaterImg(p.img) : null;
     const useArt = !!(art && art.complete && art.naturalWidth);
     if (useSaved || useArt) {
       // 사진 포스터 — 사진을 그대로 보여 주고, 아래에 작은 이름표만 단다
@@ -9404,13 +9412,31 @@
     thPaint();
   }
 
+  /* 지금 사진 포스터(관리자 등록 사진 또는 숨김 처리 안 된 기본 포스터)가 걸려 있는지 */
+  function hasActivePoster(p) {
+    if (!p) return false;
+    if (PosterStore.has(p.id)) return true;
+    return !!p.img && !PosterStore.isHidden(p.id);
+  }
+
   /* 현재 작품의 관리자 버튼 */
   function thPaintOwner() {
     const p = THEATER_POSTERS[thIndex];
-    const has = p ? PosterStore.has(p.id) : false;
+    const has = hasActivePoster(p);
+    const pid = p ? p.id : "";
+    if (thRemoveBtn.dataset.for !== pid) {
+      /* 다른 작품으로 넘어가면 '정말 삭제?' 대기 상태를 푼다 */
+      thRemoveBtn.dataset.for = pid;
+      thRemoveBtn.classList.remove("armed");
+      thRemoveBtn.textContent = "🗑 삭제";
+    }
     thOwner.hidden = !adminMode;
     thPickBtn.textContent = has ? "📷 포스터 사진 교체" : "📷 포스터 사진 넣기";
     thRemoveBtn.disabled = !has;
+    if (!has) {
+      thRemoveBtn.classList.remove("armed");
+      thRemoveBtn.textContent = "🗑 삭제";
+    }
   }
 
   function paintTheaterAdmin() {
@@ -9545,7 +9571,7 @@
   function thRemovePhoto(i, btn) {
     const p = THEATER_POSTERS[i];
     if (!p) return;
-    if (!PosterStore.has(p.id)) { toast("등록된 포스터가 없어요"); return; }
+    if (!hasActivePoster(p)) { toast("등록된 포스터가 없어요"); return; }
     if (btn && !btn.classList.contains("armed")) {
       btn.classList.add("armed");
       btn.textContent = "정말 삭제?";
@@ -9555,8 +9581,14 @@
       }, 3200);
       return;
     }
-    if (PosterStore.remove(p.id)) {
-      toast("🗑 " + p.title + " 포스터를 지웠어요 · 기본 포스터로 돌아가요");
+    /* 관리자가 올린 사진만 있으면 저장값을 지우고,
+       기본 내장 사진(p.img)이 걸린 작품이면 "__NONE__" 으로 숨겨 레트로 포스터로 바뀌게 한다 */
+    const uploaded = PosterStore.has(p.id);
+    const ok = uploaded ? PosterStore.remove(p.id) : PosterStore.set(p.id, POSTER_NONE);
+    if (ok) {
+      toast(uploaded
+        ? "🗑 " + p.title + " 포스터 사진을 지웠어요 · " + (p.img ? "기본 포스터로 돌아가요" : "레트로 포스터로 돌아가요")
+        : "🗑 " + p.title + " 기본 포스터를 지웠어요 · 레트로 포스터로 바뀌어요");
       thRefreshAll();
     } else {
       toast("지우지 못했어요. 잠시 뒤 다시 해 주세요.");
@@ -9571,6 +9603,8 @@
 
   function thRefreshAll() {
     posterCache.length = 0;
+    thRemoveBtn.classList.remove("armed");
+    thRemoveBtn.textContent = "🗑 삭제";
     paintTheaterAdmin();
     thPaint();
   }
@@ -9662,8 +9696,9 @@
 
   function vnRefreshThumb() {
     const p = THEATER_POSTERS[vnWin];
-    // 관리자가 올린 사진이 있으면 그것, 없으면 기본 포스터 사진
-    const src = p ? (PosterStore.get(p.id) || p.img || null) : null;
+    // 관리자가 올린 사진이 있으면 그것, 없으면 기본 포스터 사진 (숨김 "__NONE__" 이면 레트로 카드만)
+    const stored = p ? PosterStore.get(p.id) : null;
+    const src = p ? (stored === POSTER_NONE ? null : (stored || p.img || null)) : null;
     if (src) {
       vnThumb.src = src;
       vnThumb.hidden = false;
