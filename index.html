@@ -387,6 +387,46 @@
   .btn.primary{background:var(--yellow)}
   .btn.ghost{background:#FFFDF6}
 
+  /* ── 🏷️ 최초 1회 입장 닉네임 모달 ─────────── */
+  .nick-sheet{
+    max-width:330px;
+    padding:20px 16px 15px;
+    text-align:center;
+  }
+  .nick-sheet h2{
+    font-family:Jua, Pretendard, sans-serif;
+    font-size:19px;
+    font-weight:400;
+    line-height:1.35;
+    margin:0 0 5px;
+    color:#123A63;
+  }
+  .nick-sub{
+    margin:0 0 12px;
+    font-size:12.5px;
+    line-height:1.45;
+    color:#40607F;
+  }
+  .nick-input{
+    display:block;
+    width:100%;
+    font-family:Galmuri11, Pretendard, sans-serif;
+    font-size:16px;
+    line-height:1.3;
+    color:var(--navy);
+    text-align:center;
+    padding:11px 12px;
+    border:2.5px solid var(--navy);
+    border-radius:12px;
+    background:#fff;
+    outline:none;
+  }
+  .nick-input::placeholder{color:#8CA0B5}
+  .nick-input:focus{border-color:#2F6BD8;box-shadow:0 0 0 3px rgba(47,107,216,.2)}
+  .nick-actions{display:flex;flex-direction:column;gap:8px;margin-top:11px}
+  .nick-actions .btn{width:100%;min-height:44px}
+  .nick-note{margin:10px 0 0;font-size:11px;line-height:1.45;color:#6B7C92}
+
   /* ── 🎁 선물 상자 모달 ──────────────────── */
   .gift-sheet{max-width:420px}
   .gift-sheet h2{
@@ -2307,6 +2347,22 @@
 <div class="toast" id="toast" role="status"></div>
 <div class="tip" id="tip">화면을 <b>콕 눌러</b> 걸어가거나<br>왼쪽 <b>조이스틱</b>을 끌어 보세요!</div>
 
+<!-- 🏷️ 최초 1회 닉네임 설정 모달 -->
+<div class="modal" id="nickModal" hidden>
+  <div class="sheet nick-sheet" role="dialog" aria-modal="true" aria-labelledby="nickTitle">
+    <h2 id="nickTitle">🏡 태구마을에 오신 걸 환영해요!</h2>
+    <p class="nick-sub">마을에서 쓸 닉네임을 정해 주세요 (최대 12자)</p>
+    <form id="nickForm" novalidate>
+      <input id="nickPromptInput" class="nick-input" type="text" maxlength="12" autocomplete="off" enterkeyhint="done" placeholder="예: 엄공 1호" aria-label="마을에서 쓸 닉네임">
+      <div class="nick-actions">
+        <button type="submit" class="btn primary" id="nickEnterBtn">이 이름으로 입장하기</button>
+        <button type="button" class="btn ghost" id="nickSkipBtn">그냥 엄공으로 들어갈래요</button>
+      </div>
+    </form>
+    <p class="nick-note">나중에 입주민증·게시판에서 언제든 바꿀 수 있어요.</p>
+  </div>
+</div>
+
 <!-- 인사 모달 -->
 <div class="modal" id="greetModal" hidden>
   <div class="sheet greet-sheet" role="dialog" aria-modal="true" aria-label="이장님 인사">
@@ -3018,7 +3074,7 @@
       if (o.dx == null) { o.dx = x; o.dy = y; }
       o.face = val.face === -1 ? -1 : 1;
       o.walking = !!val.walking;
-      o.nick = (typeof val.nick === "string" && val.nick.trim()) ? val.nick.trim().slice(0, 14) : "엄공";
+      o.nick = (typeof val.nick === "string" && val.nick.trim()) ? val.nick.trim().slice(0, 12) : "엄공";
       o.seen = Date.now();
       const look = remoteLook(key);
       o.top = look.top; o.skirt = look.skirt; o.hair = look.hair;
@@ -6080,7 +6136,7 @@
     residents.forEach(function (r) {
       const rBob = r.walking ? Math.abs(Math.sin(r.anim)) * 2 : Math.sin(t * 1.5 + r.x * 0.01) * 0.8;
       const rNameY = r.y - 98 - rBob;
-      pill(g, "엄공", r.x, rNameY, {
+      pill(g, (r.nick && r.nick.trim()) ? r.nick.trim().slice(0, 12) : "엄공", r.x, rNameY, {
         font: 'bold 11px Galmuri11, Pretendard, sans-serif',
         bg: "#FFE1EC", h: 18, padX: 7
       });
@@ -6093,7 +6149,7 @@
     // 플레이어 (이장님·관리인과 겹칠 땐 생략)
     const nearNpc = Math.min(distToMayor(), distToManager());
     if (nearNpc > 62) {
-      pill(g, "엄공", player.x, player.y - (wardEquip.hat ? 107 : 92), {
+      pill(g, presenceNick(), player.x, player.y - (wardEquip.hat ? 107 : 92), {
         font: 'bold 11.5px Galmuri11, Pretendard, sans-serif',
         bg: "#EAF3FF", h: 19
       });
@@ -6212,7 +6268,7 @@
     girlFace(g, false);
     drawCosmeticsFront(g, rEq, t);
     g.restore();
-    const name = (r.nick || "엄공").slice(0, 14);
+    const name = (r.nick && r.nick.trim()) ? r.nick.trim().slice(0, 12) : "엄공";
     pill(g, "👋 " + name, x, y - (r.hat ? 111 : 96), {
       font: 'bold 11px Galmuri11, Pretendard, sans-serif',
       bg: "#EAF3FF", h: 18, padX: 7
@@ -6222,7 +6278,7 @@
   function presenceNick() {
     try {
       const n = window.localStorage.getItem("taegu-village.nickname");
-      if (n && n.trim()) return n.trim().slice(0, 14);
+      if (n && n.trim()) return n.trim().slice(0, 12);
     } catch (e) {}
     return "엄공";
   }
@@ -8440,7 +8496,7 @@
   function modalOpen() {
     return !greetModal.hidden || !billboardModal.hidden || !boardModal.hidden ||
       !managerModal.hidden || !theaterModal.hidden || !vendingModal.hidden ||
-      !idModal.hidden || !mailModal.hidden || !giftModal.hidden || !arcadeModal.hidden || !treeModal.hidden || !wardrobeModal.hidden;
+      !idModal.hidden || !mailModal.hidden || !giftModal.hidden || !arcadeModal.hidden || !treeModal.hidden || !wardrobeModal.hidden || !nickModal.hidden;
   }
   /* ── 모달 공통 ── */
   const billboardModal = $("billboardModal");
@@ -8454,6 +8510,7 @@
   const arcadeModal = $("arcadeModal");
   const treeModal = $("treeModal");
   const wardrobeModal = $("wardrobeModal");
+  const nickModal = $("nickModal");
 
   let lastFocus = null;
   function openModal(el) {
@@ -8468,6 +8525,7 @@
   }
   function closeModal(el) {
     el.hidden = true;
+    if (el === nickModal) nickPromptedMark();
     if (el === greetModal) stopVoice();
     if (el === managerModal) stopMgrVoice();
     if (el === vendingModal) stopVendingSpin(true);
@@ -8480,7 +8538,7 @@
       if (m) closeModal(m);
     });
   });
-  [greetModal, billboardModal, boardModal, managerModal, theaterModal, vendingModal, idModal, mailModal, giftModal, arcadeModal, treeModal, wardrobeModal].forEach(function (m) {
+  [greetModal, billboardModal, boardModal, managerModal, theaterModal, vendingModal, idModal, mailModal, giftModal, arcadeModal, treeModal, wardrobeModal, nickModal].forEach(function (m) {
     let downOnBackdrop = false;
     m.addEventListener("pointerdown", function (e) { downOnBackdrop = e.target === m; });
     // 모달을 연 그 탭/클릭이 모달 안 버튼으로 튀어 들어가지 않게 0.36초 동안 클릭을 무시한다
@@ -8501,7 +8559,7 @@
 
   document.addEventListener("keydown", function (e) {
     if (e.key === "Escape") {
-      [greetModal, billboardModal, boardModal, managerModal, theaterModal, vendingModal, idModal, mailModal, giftModal, arcadeModal, treeModal, wardrobeModal].forEach(function (m) {
+      [greetModal, billboardModal, boardModal, managerModal, theaterModal, vendingModal, idModal, mailModal, giftModal, arcadeModal, treeModal, wardrobeModal, nickModal].forEach(function (m) {
         if (!m.hidden) closeModal(m);
       });
     }
@@ -8510,6 +8568,60 @@
       if (e.key === "ArrowLeft") { e.preventDefault(); bbGo(-1); }
     }
   });
+
+  /* ══════════════════════════════════════════════════════════
+     🏷️ 최초 1회 입장 닉네임 설정 (처음 온 사람에게만 한 번)
+     ══════════════════════════════════════════════════════════ */
+  const nickForm = $("nickForm");
+  const nickPromptInput = $("nickPromptInput");
+  const NICK_KEY = "taegu-village.nickname";
+  const NICK_PROMPTED_KEY = "taegu-village.nickPrompted";
+
+  function nickPromptedMark() {
+    try { window.localStorage.setItem(NICK_PROMPTED_KEY, "1"); } catch (e) {}
+  }
+  /* 닉네임이 없고, 이 팝업을 한 번도 보여 준 적이 없을 때만 띄운다.
+     이미 닉네임을 저장해 둔 기존 사용자에게는 다시 띄우지 않는다. */
+  function nickPromptNeeded() {
+    try {
+      const n = window.localStorage.getItem(NICK_KEY);
+      if (n && n.trim()) return false;
+      if (window.localStorage.getItem(NICK_PROMPTED_KEY)) return false;
+      return true;
+    } catch (e) { return false; }
+  }
+  /* 머리 위 이름표·동시 접속자 화면에 바뀐 닉네임을 바로 반영한다 */
+  function nickPokePresence() {
+    try {
+      if (typeof presenceTick === "function") { presSig = ""; presAt = 0; presenceTick(); }
+    } catch (e) {}
+  }
+  /* 닉네임을 저장·수정하면 이 팝업은 다시 뜨지 않게 기억하고 이름표를 즉시 갱신한다 */
+  function nickSaved() {
+    nickPromptedMark();
+    nickPokePresence();
+  }
+  function nickPromptClose(enterWithName) {
+    if (enterWithName) {
+      const v = (nickPromptInput.value || "").trim().slice(0, 12);
+      if (v) {
+        try { window.localStorage.setItem(NICK_KEY, v); } catch (e) {}
+        try { window.sessionStorage.setItem("taegu-village.nick", v); } catch (e) {}
+      }
+      nickPokePresence();
+    }
+    nickPromptedMark();
+    closeModal(nickModal);
+  }
+  nickForm.addEventListener("submit", function (e) {
+    e.preventDefault();
+    nickPromptClose(true);
+  });
+  $("nickSkipBtn").addEventListener("click", function () { nickPromptClose(false); });
+  function maybeShowNickPrompt() {
+    if (!nickPromptNeeded()) return;
+    openModal(nickModal);
+  }
 
   /* ── 관리인 인사 ── */
   let mgrIndex = -1;
@@ -9616,6 +9728,7 @@
 
   idNickInput.addEventListener("input", function () {
     try { window.localStorage.setItem("taegu-village.nickname", idNickInput.value.trim()); } catch (e) {}
+    nickSaved();
     drawIdCard();
   });
 
@@ -9993,6 +10106,7 @@
       BoardStore.addComment(post.id, c).then(function () {
         try { window.sessionStorage.setItem("taegu-village.nick", n); } catch (e) {}
         try { window.localStorage.setItem("taegu-village.nickname", n); } catch (e) {}
+        nickSaved();
         refreshBoard();
         toast(parentId ? "↳ 답글을 남겼어요" : "💬 댓글을 남겼어요");
       }).catch(function () {
@@ -10169,6 +10283,7 @@
     BoardStore.add(post).then(function () {
       try { window.sessionStorage.setItem("taegu-village.nick", nick); } catch (err) {}
       try { window.localStorage.setItem("taegu-village.nickname", nick); } catch (err) {}
+      nickSaved();
       msgInput.value = "";
       postPwInput.value = "";
       msgCountEl.textContent = "0 / 200";
@@ -12123,6 +12238,7 @@
       p.done = true;
       try { window.localStorage.setItem("taegu-village.nickname", nick); } catch (e) {}
       try { window.sessionStorage.setItem("taegu-village.nick", nick); } catch (e) {}
+      nickSaved();
       btn.textContent = "✓ 등록 완료";
       msg.textContent = "🏆 실시간 랭킹판에 올렸어요! (오락실 메뉴 → 🏆 실시간 랭킹판)";
       msg.className = "rk-submit-msg";
@@ -12358,6 +12474,7 @@
     };
     WishStore.add(w).then(function () {
       try { window.localStorage.setItem("taegu-village.nickname", w.nick); } catch (err) {}
+      nickSaved();
       wishText.value = "";
       wishPw.value = "";
       wishCountEl.textContent = "0 / " + WISH_MAX;
@@ -12580,6 +12697,7 @@
     };
     LetterStore.add(letter).then(function () {
       try { window.localStorage.setItem("taegu-village.nickname", nick); } catch (err) {}
+      nickSaved();
       letterText.value = "";
       letterPw.value = "";
       letterCountEl.textContent = "0 / 100";
@@ -12892,6 +13010,7 @@
       syncActions();
     }, 200);
     syncActions();
+    maybeShowNickPrompt();
   }
 
   window.addEventListener("resize", function () {
