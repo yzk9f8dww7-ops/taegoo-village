@@ -461,6 +461,24 @@
   .gift-more{margin:8px 0 0;text-align:center}
   .gift-more a{font-size:11.5px;font-weight:700;color:#2F6BD8;text-underline-offset:2px}
   @media (max-width:350px){ .gift-actions{grid-template-columns:1fr} }
+  /* ktheme 다운로드 안내 — 토스트 · 인앱 브라우저 안내 (모달 위 z-index) */
+  .kt-tip{margin:8px 0 0;padding:8px 10px;background:#FFF7DA;border:1.5px solid #F0D574;border-radius:11px;font-size:10.5px;line-height:1.5;color:#5B4410}
+  .kt-tip b{color:#4A3608}
+  .kt-share{margin:7px 0 0;text-align:center;font-size:10.5px;line-height:1.5;color:#5D6D85}
+  .kt-share b{color:#123A63}
+  .kt-share-btn{display:inline-flex;align-items:center;justify-content:center;min-height:32px;margin:3px 2px 0;padding:4px 10px;border:1.5px solid var(--navy);border-radius:999px;background:#fff;color:#123A63;font-family:inherit;font-size:10.5px;font-weight:800;line-height:1.2;cursor:pointer;touch-action:manipulation}
+  .kt-share-btn:active{transform:translateY(1px)}
+  .kt-share-btn[disabled]{opacity:.55}
+  .kt-toast{position:fixed;left:50%;bottom:calc(18px + env(safe-area-inset-bottom));transform:translate(-50%,14px);z-index:95;box-sizing:border-box;width:max-content;max-width:min(92vw,430px);padding:10px 15px;border-radius:16px;background:rgba(16,32,48,.95);color:#FFF8E7;border:2px solid rgba(255,255,255,.42);box-shadow:0 6px 0 rgba(8,18,30,.4);font-size:12.5px;font-weight:700;line-height:1.5;text-align:center;opacity:0;pointer-events:none;transition:opacity .2s,transform .2s}
+  .kt-toast.show{opacity:1;transform:translate(-50%,0)}
+  .kt-toast.kt-guide{padding:13px 15px 12px;text-align:left;pointer-events:auto}
+  .kt-guide-msg{margin:0;padding-right:24px}
+  .kt-guide-msg b{color:#FFE27A}
+  .kt-guide-btns{display:flex;flex-wrap:wrap;gap:6px;margin-top:9px}
+  .kt-gbtn{display:inline-flex;align-items:center;justify-content:center;min-height:34px;padding:6px 12px;border:2px solid #FFF3C4;border-radius:999px;background:transparent;color:#FFF3C4;font-family:inherit;font-size:12px;font-weight:800;line-height:1.2;text-decoration:none;cursor:pointer;touch-action:manipulation}
+  .kt-gbtn.on{background:#FFE27A;border-color:#FFE27A;color:#16263A}
+  .kt-gbtn:active{transform:translateY(1px)}
+  .kt-gclose{position:absolute;top:7px;right:7px;width:26px;height:26px;border-radius:50%;border:1.5px solid rgba(255,255,255,.45);background:transparent;color:#FFF8E7;font-size:11px;line-height:1;cursor:pointer;display:grid;place-items:center}
   .act.gift{background:#FFC6D3}
   .act.arcade{background:#BFA8FF}
   .act.tree{background:#A8E6A0}
@@ -2395,19 +2413,21 @@
       </div>
       <div class="kt-previews">
         <figure>
-          <a href="ktheme/%EC%97%84%ED%83%9C%EA%B5%AC_%EB%8B%A4%ED%81%AC%EB%AA%A8%EB%93%9C.ktheme" download="엄태구_다크모드.ktheme"><img src="ktheme/ktheme_preview_dark.png" alt="엄태구 다크모드 카카오톡 테마 미리보기 — 친구목록, 채팅방, 잠금화면" loading="lazy" width="2000" height="1300"></a>
+          <a href="ktheme/%EC%97%84%ED%83%9C%EA%B5%AC_%EB%8B%A4%ED%81%AC%EB%AA%A8%EB%93%9C.ktheme"><img src="ktheme/ktheme_preview_dark.png" alt="엄태구 다크모드 카카오톡 테마 미리보기 — 친구목록, 채팅방, 잠금화면" loading="lazy" width="2000" height="1300"></a>
           <figcaption>🌙 다크모드</figcaption>
         </figure>
         <figure>
-          <a href="ktheme/%EC%97%84%ED%83%9C%EA%B5%AC_%EC%9D%BC%EB%B0%98%EB%AA%A8%EB%93%9C.ktheme" download="엄태구_일반모드.ktheme"><img src="ktheme/ktheme_preview_light.png" alt="엄태구 일반모드 카카오톡 테마 미리보기 — 친구목록, 채팅방, 잠금화면" loading="lazy" width="2000" height="1300"></a>
+          <a href="ktheme/%EC%97%84%ED%83%9C%EA%B5%AC_%EC%9D%BC%EB%B0%98%EB%AA%A8%EB%93%9C.ktheme"><img src="ktheme/ktheme_preview_light.png" alt="엄태구 일반모드 카카오톡 테마 미리보기 — 친구목록, 채팅방, 잠금화면" loading="lazy" width="2000" height="1300"></a>
           <figcaption>☀️ 일반모드</figcaption>
         </figure>
       </div>
       <p class="gift-desc">엄태구 마을 · @sonyeon_taegoo의 아이폰 카카오톡 테마예요. 친구목록·채팅방·잠금화면 배경과 하단 탭바 얼굴 5종, 🧋 아바라 비밀번호 버튼까지 들어 있어요. <b>(아이폰 전용)</b></p>
       <div class="gift-actions">
-        <a class="btn primary" id="giftKthemeDark" href="ktheme/%EC%97%84%ED%83%9C%EA%B5%AC_%EB%8B%A4%ED%81%AC%EB%AA%A8%EB%93%9C.ktheme" download="엄태구_다크모드.ktheme">🌙 다크모드 받기 (.ktheme)</a>
-        <a class="btn ghost" id="giftKthemeLight" href="ktheme/%EC%97%84%ED%83%9C%EA%B5%AC_%EC%9D%BC%EB%B0%98%EB%AA%A8%EB%93%9C.ktheme" download="엄태구_일반모드.ktheme">☀️ 일반모드 받기 (.ktheme)</a>
+        <a class="btn primary" id="giftKthemeDark" href="ktheme/%EC%97%84%ED%83%9C%EA%B5%AC_%EB%8B%A4%ED%81%AC%EB%AA%A8%EB%93%9C.ktheme">🌙 다크모드 받기 (.ktheme)</a>
+        <a class="btn ghost" id="giftKthemeLight" href="ktheme/%EC%97%84%ED%83%9C%EA%B5%AC_%EC%9D%BC%EB%B0%98%EB%AA%A8%EB%93%9C.ktheme">☀️ 일반모드 받기 (.ktheme)</a>
       </div>
+      <p class="kt-tip">💡 버튼을 누르면 사파리의 <b>"다운로드하시겠습니까?"</b> 창이 떠요. <b>"다운로드"</b>를 누르면 아이폰 <b>'파일' 앱 → 다운로드</b>에 저장돼요.<br>📲 인스타그램·카카오톡 <b>앱 안</b>에서 열었다면 오른쪽 위(또는 아래) <b>··· → 'Safari에서 열기'</b>로 열어 주세요!</p>
+      <p class="kt-share" id="ktShareRow" hidden><b>⬆️ 공유 시트로 카톡에 바로 보내기</b> <button type="button" class="kt-share-btn" data-kt-share="dark">🌙 다크</button> <button type="button" class="kt-share-btn" data-kt-share="light">☀️ 일반</button></p>
       <div class="gift-steps">
         <p class="gift-steps-title">📲 아이폰 설치 방법</p>
         <ol>
@@ -2420,8 +2440,9 @@
       </div>
       <details class="gift-direct">
         <summary>다운로드가 안 될 때 — 직접 링크</summary>
-        <p>🌙 <a href="ktheme/%EC%97%84%ED%83%9C%EA%B5%AC_%EB%8B%A4%ED%81%AC%EB%AA%A8%EB%93%9C.ktheme" download="엄태구_다크모드.ktheme">ktheme/엄태구_다크모드.ktheme</a></p>
-        <p>☀️ <a href="ktheme/%EC%97%84%ED%83%9C%EA%B5%AC_%EC%9D%BC%EB%B0%98%EB%AA%A8%EB%93%9C.ktheme" download="엄태구_일반모드.ktheme">ktheme/엄태구_일반모드.ktheme</a></p>
+        <p>🌙 <a href="ktheme/%EC%97%84%ED%83%9C%EA%B5%AC_%EB%8B%A4%ED%81%AC%EB%AA%A8%EB%93%9C.ktheme">ktheme/엄태구_다크모드.ktheme</a></p>
+        <p>☀️ <a href="ktheme/%EC%97%84%ED%83%9C%EA%B5%AC_%EC%9D%BC%EB%B0%98%EB%AA%A8%EB%93%9C.ktheme">ktheme/엄태구_일반모드.ktheme</a></p>
+        <p>🔤 이름이 안 나오면 영문 파일명으로: <a href="ktheme/umtaegoo_dark.ktheme">umtaegoo_dark.ktheme</a> · <a href="ktheme/umtaegoo_light.ktheme">umtaegoo_light.ktheme</a></p>
       </details>
       <p class="gift-more"><a href="ktheme/">테마 자세히 보기 · 공유용 페이지 →</a></p>
     </section>
@@ -12779,6 +12800,185 @@
   }
 
   boot();
+})();
+</script>
+<div class="kt-toast" id="ktToast" role="status" aria-live="polite" hidden></div>
+<script>
+/* ── ktheme(.ktheme) 다운로드 — iOS Safari 네이티브 다운로드 창 + 인앱 브라우저 안내 ──
+   download 속성이 있으면 iOS 사파리·인앱 웹뷰에서 클릭이 무시될 수 있어 일반 링크로 이동한다.
+   (GitHub Pages가 application/octet-stream 으로 내려줘서 사파리가 "다운로드하시겠습니까?" 창을 띄운다) */
+(function () {
+  var IS_MINI = false;
+  var ua = navigator.userAgent || "";
+  var isIOS = /iPhone|iPad|iPod/.test(ua) || (/Macintosh/.test(ua) && navigator.maxTouchPoints > 1);
+  var isInApp = /Instagram|KAKAOTALK|Twitter|Line\/|FBAN|FBAV|NAVER|DaumApps|KAKAOSTORY|SnapChat|TikTok|BAND/i.test(ua);
+  var toastEl = document.getElementById("ktToast");
+  var timer = null;
+
+  function hideToast() {
+    if (!toastEl) return;
+    clearTimeout(timer);
+    toastEl.classList.remove("show");
+    timer = setTimeout(function () {
+      toastEl.hidden = true;
+      toastEl.className = "kt-toast";
+      toastEl.textContent = "";
+    }, 220);
+  }
+
+  function showToast(msg, ms) {
+    if (!toastEl) return;
+    clearTimeout(timer);
+    toastEl.className = "kt-toast";
+    toastEl.textContent = msg;
+    toastEl.hidden = false;
+    void toastEl.offsetWidth;
+    toastEl.classList.add("show");
+    timer = setTimeout(hideToast, ms || 6000);
+  }
+
+  function copyFallback(text) {
+    return new Promise(function (resolve, reject) {
+      try {
+        var ta = document.createElement("textarea");
+        ta.value = text;
+        ta.setAttribute("readonly", "");
+        ta.style.position = "fixed"; ta.style.top = "-1000px"; ta.style.opacity = "0";
+        document.body.appendChild(ta);
+        ta.select();
+        ta.setSelectionRange(0, text.length);
+        var ok = document.execCommand("copy");
+        document.body.removeChild(ta);
+        if (ok) resolve(); else reject(new Error("copy failed"));
+      } catch (e) { reject(e); }
+    });
+  }
+
+  function copyText(text) {
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      return navigator.clipboard.writeText(text).catch(function () { return copyFallback(text); });
+    }
+    return copyFallback(text);
+  }
+
+  function showInAppGuide(url) {
+    if (!toastEl) return;
+    clearTimeout(timer);
+    toastEl.className = "kt-toast kt-guide";
+    toastEl.textContent = "";
+
+    var closeBtn = document.createElement("button");
+    closeBtn.type = "button"; closeBtn.className = "kt-gclose"; closeBtn.setAttribute("aria-label", "닫기");
+    closeBtn.textContent = "✕";
+    closeBtn.addEventListener("click", hideToast);
+
+    var msg = document.createElement("p");
+    msg.className = "kt-guide-msg";
+    msg.appendChild(document.createTextNode("📲 인스타그램/앱 안에서는 파일 받기가 막힐 수 있어요. "));
+    var b = document.createElement("b");
+    b.textContent = "오른쪽 위(또는 아래) ··· → 'Safari에서 열기'";
+    msg.appendChild(b);
+    msg.appendChild(document.createTextNode("로 열어 주세요!"));
+
+    var row = document.createElement("div");
+    row.className = "kt-guide-btns";
+
+    var copyBtn = document.createElement("button");
+    copyBtn.type = "button"; copyBtn.className = "kt-gbtn on";
+    copyBtn.textContent = "📋 링크 복사";
+    copyBtn.addEventListener("click", function () {
+      copyText(url).then(function () {
+        copyBtn.textContent = "✅ 복사됨 — Safari에 붙여넣기";
+      }, function () {
+        copyBtn.textContent = "복사가 안 돼요";
+      });
+    });
+
+    var openLink = document.createElement("a");
+    openLink.className = "kt-gbtn"; openLink.href = url;
+    openLink.target = "_blank"; openLink.rel = "noopener";
+    openLink.textContent = "그래도 열어 보기 →";
+
+    row.appendChild(copyBtn);
+    row.appendChild(openLink);
+    toastEl.appendChild(closeBtn);
+    toastEl.appendChild(msg);
+    toastEl.appendChild(row);
+    toastEl.hidden = false;
+    void toastEl.offsetWidth;
+    toastEl.classList.add("show");
+  }
+
+  document.addEventListener("click", function (e) {
+    var t = e.target;
+    var a = t && t.closest ? t.closest('a[href$=".ktheme"]') : null;
+    if (!a) return;
+    if (isInApp) {
+      e.preventDefault();
+      showInAppGuide(a.href);
+      return;
+    }
+    if (IS_MINI) {
+      showToast("외부 브라우저가 열리면 '다운로드'를 눌러 주세요! 파일 앱 → 다운로드에 저장돼요", 5000);
+      return;
+    }
+    showToast(isIOS
+      ? "다운로드 창이 뜨면 '다운로드'를 눌러 주세요! (주소창 ↓ 아이콘에서 확인)"
+      : "다운로드를 시작해요! 받은 파일을 확인해 주세요", 6000);
+  });
+
+  /* ⬆️ 공유 시트(navigator.share files) 보조 버튼 — 지원하는 아이폰 사파이에서만 보인다 */
+  var shareBtns = document.querySelectorAll("[data-kt-share]");
+
+  function ktFileFor(kind) {
+    var links = document.querySelectorAll('a[href$=".ktheme"]');
+    for (var i = 0; i < links.length; i++) {
+      var h = links[i].href, dec = h;
+      try { dec = decodeURIComponent(h); } catch (err) {}
+      if (kind === "dark" && dec.indexOf("다크") >= 0) return { url: h, name: "엄태구_다크모드.ktheme" };
+      if (kind === "light" && dec.indexOf("일반") >= 0) return { url: h, name: "엄태구_일반모드.ktheme" };
+    }
+    return null;
+  }
+
+  function canShareFiles() {
+    try {
+      if (typeof navigator.share !== "function" || typeof navigator.canShare !== "function") return false;
+      var f = new File(["ktheme"], "test.ktheme", { type: "application/octet-stream" });
+      return navigator.canShare({ files: [f] });
+    } catch (err) { return false; }
+  }
+
+  if (shareBtns.length && !isInApp && !IS_MINI && canShareFiles()) {
+    var shareRow = document.getElementById("ktShareRow");
+    if (shareRow) shareRow.hidden = false;
+    for (var i = 0; i < shareBtns.length; i++) shareBtns[i].hidden = false;
+  }
+  for (var j = 0; j < shareBtns.length; j++) {
+    shareBtns[j].addEventListener("click", function () {
+      var btn = this;
+      if (btn.disabled) return;
+      var info = ktFileFor(btn.getAttribute("data-kt-share"));
+      if (!info) return;
+      var old = btn.textContent;
+      btn.disabled = true;
+      btn.textContent = "⬆️ 파일 준비 중…";
+      fetch(info.url).then(function (res) {
+        if (!res.ok) throw new Error("HTTP " + res.status);
+        return res.blob();
+      }).then(function (blob) {
+        var file;
+        try { file = new File([blob], info.name, { type: "application/octet-stream" }); }
+        catch (err) { file = new File([blob], info.name); }
+        btn.disabled = false; btn.textContent = old;
+        return navigator.share({ files: [file], title: info.name });
+      }).catch(function (err) {
+        btn.disabled = false; btn.textContent = old;
+        if (err && err.name === "AbortError") return;
+        showToast("공유 시트를 열지 못했어요. '받기' 버튼으로 받아 주세요!", 5000);
+      });
+    });
+  }
 })();
 </script>
 </body>
