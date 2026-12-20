@@ -2320,7 +2320,7 @@
     <button type="button" class="modetgl" id="bgmToggle" aria-label="배경음악 끄기" aria-pressed="true">🔊</button>
     <span id="kbd">WASD · 방향키 이동 / 화면 클릭 = 걸어가기</span>
     <div class="counters">
-      <span class="chip" id="chipHeart" title="보낸 하트" aria-label="보낸 하트">💖 <b id="cntHeart">0</b></span>
+      <span class="chip" id="chipHeart" title="보낸 하트" aria-label="보낸 하트">💖 <b id="cntHeart">0</b><i class="sub" id="cntHeartToday">0/10</i></span>
       <span class="chip" id="chipAbara" title="아바라 조공 잔 수">🧋 <b id="cntAbara">0</b><i class="sub" id="cntAbaraToday">0/5</i></span>
       <span class="chip" id="chipOnline" title="지금 마을에 함께 있는 주민" aria-label="지금 마을에 함께 있는 주민">👥 <b id="cntOnline">1</b></span>
     </div>
@@ -2543,7 +2543,7 @@
       <button type="button" class="x" data-close aria-label="닫기">✕</button>
     </div>
     <div class="vn-body">
-      <div class="vn-marquee"><i></i>태구극장<i></i> 오늘의 추천작 <i></i><b id="vnCount">32편</b><i></i></div>
+      <div class="vn-marquee"><i></i>태구극장<i></i> 오늘의 추천작 <i></i><b id="vnCount">80편</b><i></i></div>
       <div class="vn-window">
         <canvas id="vnPoster" width="360" height="500" aria-label="추천작 포스터"></canvas>
         <div class="vn-glass"></div>
@@ -2560,7 +2560,6 @@
           <p class="tk-kicker">TODAY'S PICK</p>
           <p class="tk-title" id="vnTitle"></p>
           <p class="tk-role" id="vnRole"></p>
-          <p class="tk-line" id="vnLine"></p>
         </div>
       </div>
       <p class="tk-foot"><span>태구극장 · ADMIT ONE</span><span>오늘 하루 유효</span></p>
@@ -3678,7 +3677,156 @@
       bg: ["#0B1A2E", "#2C5F86"], ink: "#CDEBFF", sub: "#9FC8E4", motif: "spark" },
     { id: "p32", title: "북극성", year: "2025", kind: "디즈니+", role: "김한상", img: "assets/posters/poster_p32.jpg",
       line: "사라진 남편을 쫓는 여자, 그 곁에 낯선 남자가 스친다.",
-      bg: ["#0D1A26", "#356074"], ink: "#E4F6FF", sub: "#AFD2E2", motif: "moon" }
+      bg: ["#0D1A26", "#356074"], ink: "#E4F6FF", sub: "#AFD2E2", motif: "moon" },
+
+    /* ── 2026-12-21 전체 필모그래피 추가 (p35~p82 · 48편 · 연도순) ──
+       나무위키 · 위키백과 · KMDb · TEAMHOPE 공식 프로필 참고.
+       기존 p01~p34 의 id·포스터 매핑은 그대로 두고 새 id 로만 덧붙인다. */
+    { id: "p35", title: "계절의 끝", year: "2003", kind: "단편영화", role: "단역", img: null,
+      line: "첫 단편영화 — 가을의 끝자락에 선 스무 살의 풍경.",
+      bg: ["#3A1B12", "#C8672E"], ink: "#FFE9C4", sub: "#FFD0A8", motif: "sun" },
+    { id: "p36", title: "친절한 금자씨", year: "2005", kind: "영화", role: "경찰", img: null,
+      line: "복수극 한복판, 스쳐 가는 경찰 한 컷.",
+      bg: ["#2A0E18", "#7A1F3A"], ink: "#FFE2E8", sub: "#F0B8C8", motif: "moon" },
+    { id: "p37", title: "계절과 같은", year: "2007", kind: "단편영화", role: "인석", img: null,
+      line: "오래된 친구를 향한 서툰 마음 — 대학 시절 주연 단편.",
+      bg: ["#1E2A3A", "#6B8FB5"], ink: "#FFF4E0", sub: "#CFE3F5", motif: "flower" },
+    { id: "p38", title: "마스터피스", year: "2007", kind: "단편영화", role: "Y", img: null,
+      line: "이름 없이 남은 단편 한 편의 미스터리.",
+      bg: ["#141A24", "#3E4E63"], ink: "#F0E6D0", sub: "#C0CEDC", motif: "reel" },
+    { id: "p39", title: "기담", year: "2007", kind: "영화", role: "일본군 1", img: null,
+      line: "엄태구를 배우로 만든 공포 영화 — 데뷔작.",
+      bg: ["#14201A", "#3A4A38"], ink: "#E8F0C8", sub: "#B8C8A8", motif: "lamp" },
+    { id: "p40", title: "유랑시대", year: "2008", kind: "영화", role: "정창", img: null,
+      line: "정처 없이 떠도는 청춘들의 길 위에서.",
+      bg: ["#2A1E2E", "#8A4A5A"], ink: "#FFE0D0", sub: "#E8B8B8", motif: "road" },
+    { id: "p41", title: "나는 행복합니다", year: "2008", kind: "영화", role: "바 종업원", img: null,
+      line: "막걸리 한 잔이 오가는 포장마차의 작은 배역.",
+      bg: ["#2A1A14", "#8A4E2E"], ink: "#FFE8B8", sub: "#E8C098", motif: "glass" },
+    { id: "p42", title: "연애결혼", year: "2008", kind: "KBS2", role: "꽃비서 2", img: null,
+      line: "드라마 첫 스케치 — 알록달록 꽃비서 한 컷.",
+      bg: ["#4A1E38", "#C86A8E"], ink: "#FFF0F6", sub: "#FFD0E0", motif: "flower" },
+    { id: "p43", title: "미스터리 형사", year: "2008", kind: "메가TV·tvN", role: "엄태구", img: null,
+      line: "국내 최초 IPTV 드라마 — 이름이 곧 배역인 사건.",
+      bg: ["#101824", "#2E4468"], ink: "#D8E8FF", sub: "#A8C0E0", motif: "shield" },
+    { id: "p44", title: "빛이 좋은 시간", year: "2009", kind: "영화", role: "원식", img: null,
+      line: "햇살 좋은 날의 첫 주연 — 빛이 좋은 시간.",
+      bg: ["#3A2A12", "#D8A23E"], ink: "#FFF8E0", sub: "#FFE8B0", motif: "sun" },
+    { id: "p45", title: "인사동 스캔들", year: "2009", kind: "영화", role: "룸살롱 매니저", img: null,
+      line: "그림과 비밀이 오가는 골목의 룸살롱 매니저.",
+      bg: ["#16261E", "#5A7A52"], ink: "#F0E8C8", sub: "#C8D8B0", motif: "frame" },
+    { id: "p46", title: "시크릿", year: "2009", kind: "영화", role: "모자남", img: null,
+      line: "밤의 거리, 모자를 눌러쓴 의문의 남자.",
+      bg: ["#1A1226", "#4A3468"], ink: "#EAD8FF", sub: "#C8B0E8", motif: "fog" },
+    { id: "p47", title: "구세주2", year: "2009", kind: "영화", role: "렉카기사", img: null,
+      line: "사고 현장을 누비는 렉카기사 — 웃음의 한 조각.",
+      bg: ["#162A3A", "#3E8AB0"], ink: "#FFF2C8", sub: "#FFD890", motif: "spark" },
+    { id: "p48", title: "무료항공권", year: "2009", kind: "영화", role: "동환", img: null,
+      line: "종이비행기처럼 떠나는 동환의 여행 — 주연작.",
+      bg: ["#10283A", "#3E8AB8"], ink: "#FFF6E0", sub: "#BFE4F5", motif: "plane" },
+    { id: "p49", title: "찬란한 유산", year: "2009", kind: "SBS", role: "시비 거는 손님", img: null,
+      line: "찬란한 유산 한 모퉁이, 시비 걸던 손님.",
+      bg: ["#3A2A10", "#B8862E"], ink: "#FFF4D0", sub: "#FFE0A0", motif: "spark" },
+    { id: "p50", title: "남자이야기", year: "2009", kind: "KBS2", role: "경찰", img: null,
+      line: "형제의 이야기 한복판, 달려오는 경찰.",
+      bg: ["#141C26", "#34495E"], ink: "#E8F0F8", sub: "#B8C8D8", motif: "shield" },
+    { id: "p51", title: "탐나는도다", year: "2009", kind: "MBC", role: "어린 전치용", img: null,
+      line: "탐나는 섬, 어린 전치용의 첫 등장.",
+      bg: ["#0E2A3A", "#2E8AA8"], ink: "#FFF2C8", sub: "#FFD890", motif: "sun" },
+    { id: "p52", title: "방자전", year: "2010", kind: "영화", role: "몽룡 옆 남자", img: null,
+      line: "조선의 밤, 몽룡 곁을 지키는 그림자.",
+      bg: ["#2E1418", "#8A3A42"], ink: "#FFE4C4", sub: "#E8B8A0", motif: "moon" },
+    { id: "p53", title: "악마를 보았다", year: "2010", kind: "영화", role: "형사 4", img: null,
+      line: "괴물을 쫓는 밤, 조명 꺼진 복도 위의 형사.",
+      bg: ["#120C0C", "#4A1414"], ink: "#FFD8C8", sub: "#D8A098", motif: "blade" },
+    { id: "p54", title: "심야의 FM", year: "2010", kind: "영화", role: "엄 형사", img: null,
+      line: "심야 라디오 전파 너머, 사건을 쫓는 엄 형사.",
+      bg: ["#1A1026", "#5A2A6E"], ink: "#FFE0F0", sub: "#E0B0E8", motif: "mic" },
+    { id: "p55", title: "옥희의 영화", year: "2010", kind: "영화", role: "동급생 2", img: null,
+      line: "홍상수 감독의 액자 속, 서툰 대학 시절.",
+      bg: ["#1C2A30", "#6A8A96"], ink: "#FFF6E8", sub: "#CFE0E8", motif: "frame" },
+    { id: "p56", title: "밤을 위한 춤", year: "2010", kind: "영화", role: "미술 선생님", img: null,
+      line: "밤을 위한 춤 한 곡, 미술 선생님으로.",
+      bg: ["#14122A", "#3A3470"], ink: "#E8E4FF", sub: "#B8B0F0", motif: "spark" },
+    { id: "p57", title: "다시 태어나고 싶어요, 안양에", year: "2010", kind: "영화", role: "스탭 3", img: null,
+      line: "안양이라는 도시를 누비는 영화 스태프 3.",
+      bg: ["#1C2028", "#566070"], ink: "#F0E8D0", sub: "#C8C8C0", motif: "tower" },
+    { id: "p58", title: "나쁜 남자", year: "2010", kind: "SBS", role: "김형식", img: null,
+      line: "보육원 출신 김형식 — 어두운 멜로 한가운데.",
+      bg: ["#1A0E14", "#5E1E2E"], ink: "#FFD8D8", sub: "#E0A0A8", motif: "blade" },
+    { id: "p59", title: "남파 트레이더 김철수씨의 근황", year: "2010", kind: "KBS2 드라마 스페셜", role: "사내", img: null,
+      line: "어느 회사의 사내 — 스파이의 근황을 묻다.",
+      bg: ["#1C2018", "#4A5A3A"], ink: "#E8F0D0", sub: "#B8C8A0", motif: "fog" },
+    { id: "p60", title: "여름이야기", year: "2010", kind: "KBS2 드라마 스페셜", role: "조감독", img: null,
+      line: "뜨거운 여름 촬영장의 조감독.",
+      bg: ["#10302A", "#3E9A7A"], ink: "#FFF6C8", sub: "#FFE090", motif: "sun" },
+    { id: "p61", title: "텍사스안타", year: "2010", kind: "KBS2 드라마 스페셜", role: "직원 1", img: null,
+      line: "구장을 울린 한 방 — 텍사스안타!",
+      bg: ["#2A1414", "#8A3434"], ink: "#FFF0DC", sub: "#F0C0A8", motif: "ball" },
+    { id: "p62", title: "오싹한 연애", year: "2011", kind: "영화", role: "마술쇼 피디", img: null,
+      line: "무서운데 설레는 연애 — 마술쇼를 준비하는 피디.",
+      bg: ["#2E1A3A", "#9A5AAE"], ink: "#FFF0FF", sub: "#E8C8F5", motif: "ghost" },
+    { id: "p63", title: "특수본", year: "2011", kind: "영화", role: "마른 옹박", img: null,
+      line: "특수본의 마른 옹박 — 범죄 도시를 뒤쫓다.",
+      bg: ["#1A1E14", "#4A5A32"], ink: "#F0F4C8", sub: "#C8D0A0", motif: "shield" },
+    { id: "p64", title: "촌철살인", year: "2011", kind: "영화", role: "만식", img: null,
+      line: "짧고 날카로운 다섯 편의 옴니버스 — 만식.",
+      bg: ["#241A14", "#6A4630"], ink: "#FFE6C0", sub: "#DCB890", motif: "blade" },
+    { id: "p65", title: "완벽한 스파이", year: "2011", kind: "KBS2 드라마 스페셜", role: "엄태구", img: null,
+      line: "이름 그대로 엄태구 — 완벽한 스파이.",
+      bg: ["#101C22", "#2E5A62"], ink: "#D8F4F0", sub: "#A8D8D0", motif: "fog" },
+    { id: "p66", title: "적도의 남자", year: "2012", kind: "KBS2", role: "조폭 사채업자", img: null,
+      line: "뜨거운 적도의 끝, 조폭 사채업자로.",
+      bg: ["#2E1610", "#9A3E1E"], ink: "#FFE8C8", sub: "#FFC098", motif: "sun" },
+    { id: "p67", title: "습지생태보고서", year: "2012", kind: "KBS2 드라마 스페셜", role: "대학선배", img: null,
+      line: "습지처럼 깊은 마음의 대학 선배.",
+      bg: ["#101E14", "#355E3E"], ink: "#D8F5D0", sub: "#A8D8A8", motif: "moon" },
+    { id: "p68", title: "아트", year: "2012", kind: "KBS2 드라마 스페셜", role: "준감독", img: null,
+      line: "미술과 사랑 사이 — 단막극 첫 주연.",
+      bg: ["#241E28", "#7A6A8A"], ink: "#FFF0E0", sub: "#E0C8D8", motif: "frame" },
+    { id: "p69", title: "마귀", year: "2013", kind: "KBS2 드라마 스페셜", role: "경출", img: null,
+      line: "지옥을 달리는 파발 — 경출.",
+      bg: ["#1E1020", "#5A2450"], ink: "#F5D8FF", sub: "#D0A8E0", motif: "ghost" },
+    { id: "p70", title: "미생 프리퀄", year: "2013", kind: "영화", role: "환영", img: null,
+      line: "웹툰 미생의 시작 — 환영.",
+      bg: ["#1A2028", "#4A5A6A"], ink: "#E8F0F8", sub: "#B8C8D8", motif: "tower" },
+    { id: "p71", title: "감격시대: 투신의 탄생", year: "2014", kind: "KBS2", role: "도꾸", img: null,
+      line: "인상 깊은 악역 도꾸 — 감격시대의 얼굴.",
+      bg: ["#241014", "#7A2A2E"], ink: "#FFE0C0", sub: "#E8B090", motif: "ring" },
+    { id: "p72", title: "18세", year: "2014", kind: "KBS2 드라마 스페셜", role: "종범", img: null,
+      line: "열여덟의 경계에 선 종범.",
+      bg: ["#102A3A", "#3E8AB8"], ink: "#FFF6E0", sub: "#BFE8FF", motif: "spark" },
+    { id: "p73", title: "추한 사랑", year: "2014", kind: "KBS2 드라마 스페셜", role: "회사동기", img: null,
+      line: "추한 사랑 — 우정출연한 회사 동기.",
+      bg: ["#2A1A22", "#8A5A6E"], ink: "#FFE8F0", sub: "#E8BCC8", motif: "heart" },
+    { id: "p74", title: "하녀들", year: "2014", kind: "JTBC", role: "치복", img: null,
+      line: "조선 저택의 비밀 — 하녀들 속 치복.",
+      bg: ["#142420", "#3E6A5A"], ink: "#F0ECD0", sub: "#C8D8C0", motif: "moon" },
+    { id: "p75", title: "살인캠프", year: "2015", kind: "영화", role: "동우", img: null,
+      line: "꺼진 불빛, 살인캠프의 동우.",
+      bg: ["#101E14", "#2E4A32"], ink: "#D8F0D0", sub: "#A8C8A8", motif: "ghost" },
+    { id: "p76", title: "소수의견", year: "2015", kind: "영화", role: "이승준 의경", img: null,
+      line: "묵묵히 자리를 지키는 이승준 의경.",
+      bg: ["#141C2A", "#344A6A"], ink: "#E0ECFF", sub: "#AEC4E0", motif: "shield" },
+    { id: "p77", title: "베테랑", year: "2015", kind: "영화", role: "이종격투 수행원", img: null,
+      line: "베테랑 한 판, 이종격투 수행원.",
+      bg: ["#1A1E28", "#4A4E6A"], ink: "#FFE8C8", sub: "#D0C8E0", motif: "ring" },
+    { id: "p78", title: "채-씨 영화방", year: "2017", kind: "영화", role: "마스터", img: null,
+      line: "당신을 위한 맞춤형 영화 — 필름 마스터.",
+      bg: ["#2A1E12", "#8A5E2E"], ink: "#FFF0D0", sub: "#E8C898", motif: "reel" },
+    { id: "p79", title: "마녀 Part2", year: "2022", kind: "영화", role: "마트 시식코너 행인", img: null,
+      line: "마트 시식코너의 깜짝 행인 — 특별출연.",
+      bg: ["#0E1E1A", "#2E5E52"], ink: "#D8FFF0", sub: "#A8E0D0", motif: "spark" },
+    { id: "p80", title: "FAITH", year: "2023", kind: "단편영화 (12분)", role: "C", img: null,
+      line: "나홍진 감독의 스마트폰 단편 — C.",
+      bg: ["#161014", "#4A1E2A"], ink: "#FFE0D8", sub: "#D8A8B0", motif: "target" },
+    { id: "p81", title: "내가 죄인이오", year: "2027", kind: "디즈니+ (예정)", role: "쌩닭", img: null,
+      line: "1980년대 무법 도시의 느와르 — 조직원 쌩닭.",
+      bg: ["#12141C", "#3E2A3A"], ink: "#FFE0D0", sub: "#E0B0B0", motif: "blade" },
+    { id: "p82", title: "살기 좋은 집", year: "미정", kind: "영화 (개봉 예정)", role: "특별출연", img: null,
+      line: "엄태화 감독의 신작 호러 — 형을 응원하러 깜짝 합류.",
+      bg: ["#141A1E", "#3A4A52"], ink: "#E8F0F0", sub: "#B8C8CC", motif: "tower" }
+
   ];
 
   /* 여자 주민 주접 멘트 */
@@ -5611,6 +5759,206 @@
         g.fill();
       });
       g.restore();
+    } else if (p.motif === "sun") {
+      /* 지는 해 — 노을 */
+      g.fillStyle = "rgba(255,244,200,.26)";
+      for (let i = 0; i < 9; i++) {
+        const a = Math.PI + i * Math.PI / 8;
+        g.beginPath();
+        g.moveTo(0, 2 * s);
+        g.lineTo(Math.cos(a) * 22 * s, 2 * s + Math.sin(a) * 22 * s);
+        g.lineTo(Math.cos(a + 0.16) * 22 * s, 2 * s + Math.sin(a + 0.16) * 22 * s);
+        g.closePath(); g.fill();
+      }
+      g.fillStyle = "rgba(255,255,255,.82)";
+      g.beginPath(); g.arc(0, 2 * s, 8.6 * s, Math.PI, 0); g.closePath(); g.fill();
+      g.fillRect(-19 * s, 2.4 * s, 38 * s, 2 * s);
+      g.fillStyle = "rgba(255,255,255,.34)";
+      g.fillRect(-13 * s, 8.4 * s, 26 * s, 1.5 * s);
+      g.fillRect(-8 * s, 13 * s, 16 * s, 1.3 * s);
+    } else if (p.motif === "road") {
+      /* 끝없이 이어지는 길 */
+      g.fillStyle = "rgba(0,0,0,.38)";
+      g.beginPath();
+      g.moveTo(-3 * s, -18 * s); g.lineTo(3 * s, -18 * s);
+      g.lineTo(19 * s, 24 * s); g.lineTo(-19 * s, 24 * s);
+      g.closePath(); g.fill();
+      g.strokeStyle = "rgba(255,255,255,.5)";
+      g.lineWidth = 1.4 * s;
+      g.beginPath();
+      g.moveTo(-3 * s, -18 * s); g.lineTo(-19 * s, 24 * s);
+      g.moveTo(3 * s, -18 * s); g.lineTo(19 * s, 24 * s);
+      g.stroke();
+      g.strokeStyle = "rgba(255,238,180,.8)";
+      g.lineWidth = 1.8 * s;
+      g.setLineDash([3.6 * s, 3.2 * s]);
+      g.beginPath(); g.moveTo(0, -18 * s); g.lineTo(0, 24 * s); g.stroke();
+      g.setLineDash([]);
+    } else if (p.motif === "glass") {
+      /* 칵테일 잔 */
+      g.strokeStyle = "rgba(255,255,255,.82)";
+      g.lineWidth = 1.6 * s;
+      g.fillStyle = "rgba(255,255,255,.2)";
+      g.beginPath();
+      g.moveTo(-11 * s, -12 * s); g.lineTo(11 * s, -12 * s);
+      g.lineTo(2.6 * s, 3 * s); g.lineTo(-2.6 * s, 3 * s);
+      g.closePath(); g.fill(); g.stroke();
+      g.beginPath(); g.moveTo(0, 3 * s); g.lineTo(0, 15 * s); g.stroke();
+      g.beginPath(); g.moveTo(-8 * s, 16 * s); g.lineTo(8 * s, 16 * s); g.stroke();
+      g.fillStyle = "rgba(255,214,120,.85)";
+      g.beginPath(); g.arc(3 * s, -8 * s, 2.4 * s, 0, TAU); g.fill();
+      g.strokeStyle = "rgba(255,255,255,.5)";
+      g.beginPath(); g.moveTo(1 * s, -10 * s); g.lineTo(10 * s, -18 * s); g.stroke();
+    } else if (p.motif === "frame") {
+      /* 액자 속 풍경 */
+      g.fillStyle = "rgba(0,0,0,.36)";
+      rr(g, -16 * s, -16 * s, 32 * s, 34 * s, 2 * s); g.fill();
+      g.strokeStyle = "rgba(255,255,255,.78)";
+      g.lineWidth = 2 * s;
+      rr(g, -16 * s, -16 * s, 32 * s, 34 * s, 2 * s); g.stroke();
+      g.fillStyle = "rgba(255,255,255,.5)";
+      g.beginPath();
+      g.moveTo(-12 * s, 14 * s); g.lineTo(-5 * s, 1 * s); g.lineTo(1 * s, 9 * s);
+      g.lineTo(6 * s, 3 * s); g.lineTo(12 * s, 14 * s);
+      g.closePath(); g.fill();
+      g.fillStyle = "rgba(255,232,160,.82)";
+      g.beginPath(); g.arc(7 * s, -7 * s, 3 * s, 0, TAU); g.fill();
+    } else if (p.motif === "plane") {
+      /* 종이비행기 — 무료항공권 */
+      g.fillStyle = "rgba(255,255,255,.82)";
+      g.beginPath();
+      g.moveTo(-18 * s, 2 * s); g.lineTo(18 * s, -12 * s); g.lineTo(2 * s, 15 * s);
+      g.lineTo(-2 * s, 5 * s);
+      g.closePath(); g.fill();
+      g.fillStyle = "rgba(0,0,0,.32)";
+      g.beginPath();
+      g.moveTo(-18 * s, 2 * s); g.lineTo(-2 * s, 5 * s); g.lineTo(2 * s, 15 * s);
+      g.closePath(); g.fill();
+      g.strokeStyle = "rgba(255,255,255,.42)";
+      g.lineWidth = 1.4 * s;
+      g.setLineDash([3 * s, 3 * s]);
+      g.beginPath();
+      g.moveTo(-18 * s, 13 * s); g.lineTo(-8 * s, 9 * s);
+      g.moveTo(-14 * s, 19 * s); g.lineTo(-4 * s, 15 * s);
+      g.stroke();
+      g.setLineDash([]);
+    } else if (p.motif === "mic") {
+      /* 라디오 마이크 — 심야의 FM */
+      g.fillStyle = "rgba(255,255,255,.82)";
+      rr(g, -5.4 * s, -17 * s, 10.8 * s, 20 * s, 5.4 * s); g.fill();
+      g.strokeStyle = "rgba(255,255,255,.54)";
+      g.lineWidth = 1.5 * s;
+      g.beginPath(); g.arc(0, -5 * s, 11.6 * s, 0.15 * Math.PI, 0.85 * Math.PI); g.stroke();
+      g.beginPath(); g.moveTo(0, 6.6 * s); g.lineTo(0, 17 * s); g.stroke();
+      g.beginPath(); g.moveTo(-8 * s, 18 * s); g.lineTo(8 * s, 18 * s); g.stroke();
+      g.lineWidth = 1.3 * s;
+      g.strokeStyle = "rgba(255,255,255,.36)";
+      g.beginPath(); g.arc(0, -6 * s, 17 * s, -0.36 * Math.PI, 0.36 * Math.PI); g.stroke();
+      g.beginPath(); g.arc(0, -6 * s, 22 * s, -0.3 * Math.PI, 0.3 * Math.PI); g.stroke();
+    } else if (p.motif === "blade") {
+      /* 날카로운 칼날 */
+      g.save();
+      g.rotate(-0.62);
+      g.fillStyle = "rgba(255,255,255,.82)";
+      g.beginPath();
+      g.moveTo(-17 * s, 0); g.lineTo(4 * s, -3.4 * s); g.lineTo(17 * s, 0); g.lineTo(4 * s, 3.4 * s);
+      g.closePath(); g.fill();
+      g.fillStyle = "rgba(0,0,0,.45)";
+      rr(g, -18 * s, -2.4 * s, 7 * s, 4.8 * s, 2.4 * s); g.fill();
+      g.fillStyle = "rgba(255,232,160,.7)";
+      g.fillRect(-10.4 * s, -4.2 * s, 2 * s, 8.4 * s);
+      g.restore();
+    } else if (p.motif === "ghost") {
+      /* 몽글몽글 유령 */
+      g.fillStyle = "rgba(255,255,255,.8)";
+      g.beginPath();
+      g.arc(0, -4 * s, 10.5 * s, Math.PI, 0);
+      g.lineTo(10.5 * s, 10 * s);
+      g.quadraticCurveTo(7 * s, 15 * s, 3.5 * s, 10 * s);
+      g.quadraticCurveTo(0, 15 * s, -3.5 * s, 10 * s);
+      g.quadraticCurveTo(-7 * s, 15 * s, -10.5 * s, 10 * s);
+      g.closePath(); g.fill();
+      g.fillStyle = p.bg[0];
+      g.beginPath(); g.arc(-3.8 * s, -4.5 * s, 1.7 * s, 0, TAU); g.fill();
+      g.beginPath(); g.arc(3.8 * s, -4.5 * s, 1.7 * s, 0, TAU); g.fill();
+      g.beginPath(); g.ellipse(0, 1 * s, 1.5 * s, 1.1 * s, 0, 0, TAU); g.fill();
+    } else if (p.motif === "shield") {
+      /* 방패와 별 */
+      g.fillStyle = "rgba(0,0,0,.38)";
+      g.beginPath();
+      g.moveTo(0, -18 * s); g.lineTo(14 * s, -12 * s); g.lineTo(14 * s, 4 * s);
+      g.quadraticCurveTo(14 * s, 15 * s, 0, 20 * s);
+      g.quadraticCurveTo(-14 * s, 15 * s, -14 * s, 4 * s);
+      g.lineTo(-14 * s, -12 * s);
+      g.closePath(); g.fill();
+      g.strokeStyle = "rgba(255,255,255,.78)";
+      g.lineWidth = 1.8 * s; g.stroke();
+      g.fillStyle = "rgba(255,238,170,.9)";
+      g.beginPath();
+      for (let i = 0; i < 10; i++) {
+        const a = -Math.PI / 2 + i * Math.PI / 5;
+        const r = (i % 2 ? 2.8 : 6.6) * s;
+        if (i === 0) g.moveTo(Math.cos(a) * r, -1 * s + Math.sin(a) * r);
+        else g.lineTo(Math.cos(a) * r, -1 * s + Math.sin(a) * r);
+      }
+      g.closePath(); g.fill();
+    } else if (p.motif === "flower") {
+      /* 꽃 한 송이 */
+      g.fillStyle = "rgba(255,255,255,.76)";
+      for (let i = 0; i < 5; i++) {
+        const a = -Math.PI / 2 + i * TAU / 5;
+        g.beginPath();
+        g.ellipse(Math.cos(a) * 6.4 * s, -2 * s + Math.sin(a) * 6.4 * s, 4.6 * s, 2.9 * s, a, 0, TAU);
+        g.fill();
+      }
+      g.fillStyle = "rgba(255,224,140,.95)";
+      g.beginPath(); g.arc(0, -2 * s, 3.6 * s, 0, TAU); g.fill();
+      g.strokeStyle = "rgba(255,255,255,.45)";
+      g.lineWidth = 1.4 * s;
+      g.beginPath(); g.moveTo(0, 2 * s); g.lineTo(0, 18 * s); g.stroke();
+      g.beginPath(); g.ellipse(4.6 * s, 11 * s, 4.4 * s, 2 * s, -0.5, 0, TAU); g.stroke();
+    } else if (p.motif === "ball") {
+      /* 야구공 — 텍사스안타 */
+      g.fillStyle = "rgba(255,255,255,.84)";
+      g.beginPath(); g.arc(0, 1 * s, 11.5 * s, 0, TAU); g.fill();
+      g.strokeStyle = p.bg[0];
+      g.lineWidth = 1.4 * s;
+      g.beginPath(); g.arc(-14 * s, 1 * s, 17 * s, -0.62, 0.62); g.stroke();
+      g.beginPath(); g.arc(14 * s, 1 * s, 17 * s, Math.PI - 0.62, Math.PI + 0.62); g.stroke();
+      g.strokeStyle = "rgba(192,50,70,.8)";
+      g.lineWidth = 1.1 * s;
+      g.setLineDash([1.6 * s, 1.6 * s]);
+      g.beginPath(); g.arc(-14 * s, 1 * s, 17 * s, -0.62, 0.62); g.stroke();
+      g.beginPath(); g.arc(14 * s, 1 * s, 17 * s, Math.PI - 0.62, Math.PI + 0.62); g.stroke();
+      g.setLineDash([]);
+    } else if (p.motif === "reel") {
+      /* 필름 릴 */
+      g.fillStyle = "rgba(255,255,255,.78)";
+      g.beginPath(); g.arc(0, 0, 14 * s, 0, TAU); g.fill();
+      g.fillStyle = p.bg[0];
+      g.beginPath(); g.arc(0, 0, 2.6 * s, 0, TAU); g.fill();
+      for (let i = 0; i < 5; i++) {
+        const a = -Math.PI / 2 + i * TAU / 5;
+        g.beginPath();
+        g.arc(Math.cos(a) * 8.2 * s, Math.sin(a) * 8.2 * s, 2.9 * s, 0, TAU);
+        g.fill();
+      }
+      g.strokeStyle = "rgba(255,255,255,.6)";
+      g.lineWidth = 1.6 * s;
+      g.beginPath(); g.moveTo(13 * s, 4 * s); g.quadraticCurveTo(19 * s, 9 * s, 17 * s, 18 * s); g.stroke();
+    } else if (p.motif === "target") {
+      /* 조준경 — FAITH */
+      g.strokeStyle = "rgba(255,255,255,.8)";
+      g.lineWidth = 1.7 * s;
+      g.beginPath(); g.arc(0, 0, 13 * s, 0, TAU); g.stroke();
+      g.beginPath(); g.arc(0, 0, 6.4 * s, 0, TAU); g.stroke();
+      g.fillStyle = "rgba(255,255,255,.86)";
+      g.beginPath(); g.arc(0, 0, 2.2 * s, 0, TAU); g.fill();
+      g.strokeStyle = "rgba(255,255,255,.5)";
+      g.lineWidth = 1.4 * s;
+      [[0, -19, 0, -8], [0, 8, 0, 19], [-19, 0, -8, 0], [8, 0, 19, 0]].forEach(function (l) {
+        g.beginPath(); g.moveTo(l[0] * s, l[1] * s); g.lineTo(l[2] * s, l[3] * s); g.stroke();
+      });
     } else {
       g.fillStyle = "rgba(255,255,255,.6)";
       for (let i = 0; i < 16; i++) {
@@ -5639,7 +5987,15 @@
     const maxW = w * 0.86;
     g.font = '400 ' + fs + 'px Jua, Pretendard, sans-serif';
     if (parts.length > 1 && g.measureText(p.title).width > maxW) {
-      lines = [parts[0], parts.slice(1).join(" ")];
+      // 두 줄로 나눌 때 가장 길이가 고른 띄어쓰기 지점을 고른다
+      let best = null;
+      for (let k = 1; k < parts.length; k++) {
+        const a = parts.slice(0, k).join(" ");
+        const b = parts.slice(k).join(" ");
+        const m = Math.max(g.measureText(a).width, g.measureText(b).width);
+        if (!best || m < best.m) best = { m: m, lines: [a, b] };
+      }
+      if (best) lines = best.lines;
     }
     function widest() {
       let m = 0;
@@ -7212,17 +7568,17 @@
     { key: "pet", label: "반려/이펙트", icon: "🐾" }
   ];
   const WARDROBE_ITEMS = [
-    { slot: "hat", id: "santa", name: "산타 모자", icon: "🎅", price: 20 },
-    { slot: "hat", id: "semaul", name: "새마을 모자", icon: "🧢", price: 30 },
-    { slot: "hat", id: "bunny", name: "토끼 귀", icon: "🐰", price: 40 },
-    { slot: "hat", id: "flower", name: "꽃핀", icon: "🌸", price: 30 },
-    { slot: "hat", id: "crown", name: "왕관", icon: "👑", price: 80 },
-    { slot: "hand", id: "boba", name: "아바라 컵", icon: "🧋", price: 20 },
-    { slot: "hand", id: "heartstick", name: "하트 응원봉", icon: "💖", price: 35 },
-    { slot: "hand", id: "clover", name: "네잎클로버", icon: "🍀", price: 40 },
-    { slot: "hand", id: "wand", name: "별 요술봉", icon: "⭐", price: 70 },
-    { slot: "pet", id: "dog", name: "따라다니는 흰 강아지", icon: "🐶", price: 60 },
-    { slot: "pet", id: "aura", name: "반짝이 별 오라", icon: "✨", price: 50 }
+    { slot: "hat", id: "santa", name: "산타 모자", icon: "🎅", price: 200 },
+    { slot: "hat", id: "semaul", name: "새마을 모자", icon: "🧢", price: 300 },
+    { slot: "hat", id: "bunny", name: "토끼 귀", icon: "🐰", price: 400 },
+    { slot: "hat", id: "flower", name: "꽃핀", icon: "🌸", price: 300 },
+    { slot: "hat", id: "crown", name: "왕관", icon: "👑", price: 800 },
+    { slot: "hand", id: "boba", name: "아바라 컵", icon: "🧋", price: 200 },
+    { slot: "hand", id: "heartstick", name: "하트 응원봉", icon: "💖", price: 350 },
+    { slot: "hand", id: "clover", name: "네잎클로버", icon: "🍀", price: 400 },
+    { slot: "hand", id: "wand", name: "별 요술봉", icon: "⭐", price: 700 },
+    { slot: "pet", id: "dog", name: "따라다니는 흰 강아지", icon: "🐶", price: 600 },
+    { slot: "pet", id: "aura", name: "반짝이 별 오라", icon: "✨", price: 500 }
   ];
   const WARD_IDS = { hat: {}, hand: {}, pet: {} };
   WARDROBE_ITEMS.forEach(function (it) { WARD_IDS[it.slot][it.id] = it; });
@@ -7915,9 +8271,63 @@
   function writeInt(key, v) {
     try { window.localStorage.setItem(key, String(v)); } catch (e) {}
   }
+  /* ── 하트 보내기는 하루 10번까지 (한국 시간 Asia/Seoul 날짜 기준) ──
+     자정이 지나면 자동으로 다시 10번이 채워진다. (각자 브라우저 localStorage 기준)
+     키: taegu-village.heart.day (YYYY-MM-DD) · taegu-village.heart.dayCount (0~10) */
+  const MAX_HEART_PER_DAY = 10;
+  const HEART_DAY_KEY = "taegu-village.heart.day";
+  const HEART_DAY_COUNT_KEY = "taegu-village.heart.dayCount";
+  let heartToday = 0;
+
+  function kstTodayStamp() {
+    try {
+      const parts = new Intl.DateTimeFormat("en-US", {
+        timeZone: "Asia/Seoul", year: "numeric", month: "2-digit", day: "2-digit"
+      }).formatToParts(new Date());
+      const o = {};
+      parts.forEach(function (p) { o[p.type] = p.value; });
+      if (o.year && o.month && o.day) return o.year + "-" + o.month + "-" + o.day;
+    } catch (e) {}
+    const d = new Date(Date.now() + 9 * 3600 * 1000);
+    const p = function (n) { return n < 10 ? "0" + n : String(n); };
+    return d.getUTCFullYear() + "-" + p(d.getUTCMonth() + 1) + "-" + p(d.getUTCDate());
+  }
+  function heartLeft() { return Math.max(0, MAX_HEART_PER_DAY - heartToday); }
+  function rollHeartDay() {
+    let savedDay = "";
+    try { savedDay = window.localStorage.getItem(HEART_DAY_KEY) || ""; } catch (e) {}
+    const today = kstTodayStamp();
+    if (savedDay !== today) {
+      heartToday = 0;
+      try {
+        window.localStorage.setItem(HEART_DAY_KEY, today);
+        window.localStorage.setItem(HEART_DAY_COUNT_KEY, "0");
+      } catch (e) {}
+      return true;
+    }
+    heartToday = Math.min(MAX_HEART_PER_DAY, readInt(HEART_DAY_COUNT_KEY));
+    return false;
+  }
+  function paintHeartQuota() {
+    const todayEl = $("cntHeartToday");
+    if (todayEl) todayEl.textContent = heartToday + "/" + MAX_HEART_PER_DAY;
+    if (chipHeart) {
+      chipHeart.classList.toggle("off", heartLeft() <= 0);
+      chipHeart.title = "오늘 " + heartToday + "/" + MAX_HEART_PER_DAY + "번 · 남은 " + heartLeft() + "번 · 합계 " + hearts + "개";
+      chipHeart.setAttribute("aria-label", chipHeart.title);
+    }
+    if (typeof actLabels !== "undefined" && actLabels.heart) {
+      actLabels.heart.textContent = heartLeft() > 0
+        ? "하트 보내기 (" + heartLeft() + "번 남음)"
+        : "하트 보내기 (오늘 다 보냈어요)";
+    }
+    if (actEls.heart) actEls.heart.classList.toggle("off", heartLeft() <= 0);
+  }
+  rollHeartDay();
   function paintCounts() {
     $("cntHeart").textContent = String(hearts);
     $("cntAbara").textContent = String(abara);
+    paintHeartQuota();
     paintAbaraQuota();
   }
 
@@ -7974,6 +8384,19 @@
   paintCounts();
 
   function doHeart() {
+    /* 하루 10번 제한: 오늘 몫을 다 보냈으면 더 올라가지 않는다 */
+    rollHeartDay();
+    if (heartLeft() <= 0) {
+      paintHeartQuota();
+      bumpChip(chipHeart);
+      mayor.face = player.x < mayor.x ? -1 : 1;
+      mayor.bubble = { text: "오늘은 하트 10번이면 충분해요! 내일 또 보내 주세요 💖", t: 3.6 };
+      toast("💖 오늘 하트 " + MAX_HEART_PER_DAY + "번을 모두 보냈어요! 내일 다시 보낼 수 있어요");
+      return;
+    }
+    heartToday += 1;
+    writeInt(HEART_DAY_COUNT_KEY, heartToday);
+    try { window.localStorage.setItem(HEART_DAY_KEY, kstTodayStamp()); } catch (e) {}
     Sfx.play("heart");
     const after = function () {
       paintCounts();
@@ -7985,7 +8408,7 @@
         const line = HEART_LINES[(Math.random() * HEART_LINES.length) | 0];
         mayor.bubble = { text: line, t: 3.2 };
       }, 640);
-      toast("💖 하트 " + hearts + "개째 보냈어요!");
+      toast("💖 하트 " + hearts + "개째 보냈어요!" + (heartLeft() > 0 ? " (오늘 " + heartToday + "/" + MAX_HEART_PER_DAY + ")" : " · 오늘 몫 다 보냈어요!"));
       vpAward(2);
     };
     if (Cloud.ready && Cloud.online) {
@@ -9178,7 +9601,6 @@
   const vnThumb = $("vnThumb");
   const vnTitle = $("vnTitle");
   const vnRole = $("vnRole");
-  const vnLine = $("vnLine");
   const VN_N = THEATER_POSTERS.length;
   let vnIndex = 0, vnWin = -1, vnState = "idle", vnTimer = null;
 
@@ -9261,7 +9683,6 @@
     vnCaption.textContent = "오늘은 이 작품 어때요?";
     vnTitle.textContent = p.title;
     vnRole.textContent = p.year + " · " + p.kind + " · " + p.role + (/출연$/.test(p.role) ? "" : " 역");
-    vnLine.textContent = p.line;
     vnRefreshThumb();
     vnTicket.hidden = false;
     vnStop.disabled = false;
