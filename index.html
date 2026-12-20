@@ -3130,6 +3130,9 @@
     { key: "conference", src: "assets/mayor-conference.jpg", alt: "기자회견에 참석한 이장님 엄태구",        label: "기자회견",   caption: "느와르 세계관 최강자, 본체는 순둥이" },
     { key: "glasses_v",  src: "assets/mayor_v2_glasses_v.jpg", alt: "안경 쓰고 브이 포즈를 한 이장님 엄태구",   label: "안경 브이",  caption: "오늘은 안경 낀 이장님" },
     { key: "tongue",     src: "assets/mayor_v2_tongue.jpg",    alt: "빅이슈 조끼를 입고 눈 감고 혀를 내민 이장님", label: "빅이슈 조끼", caption: "장난기 가득한 하루" },
+    { key: "joa",        src: "assets/mayor_joa.jpg",         alt: "빨간 조끼를 입고 안경을 쓴 채 부드럽게 웃는 이장님 엄태구", label: "그렇게 좋아?", caption: "빨간 조끼 입은 날의 이장님" },
+    { key: "yeongsang",  src: "assets/mayor_yeongsang.png",   alt: "안경을 쓰고 위를 바라보는 이장님 엄태구", label: "위를 보는 이장님", caption: "내 영상은 그만 보고 내일 출근" },
+    { key: "haha",       src: "assets/mayor_haha.jpg",        alt: "안경을 쓰고 환하게 웃는 이장님 엄태구",   label: "으하하하",   caption: "웃음이 터진 하루" },
     { key: "umxpmuvnm5w", src: "assets/billboard_umxpmuvnm5w.jpg", alt: "생일 축하 현수막 앞에서 선물 상자들을 두고 서 있는 이장님", label: "생일카페", caption: "생일카페에서 인사하는 이장님" },
     { key: "umxpmv5sarw", src: "assets/billboard_umxpmv5sarw.jpg", alt: "무대에서 마이크를 들고 이야기하는 이장님", label: "무대 위", caption: "마이크 잡은 이장님" },
     { key: "umxpmvct3nh", src: "assets/billboard_umxpmvct3nh.jpg", alt: "앉아서 머리를 만지며 카메라를 보는 이장님", label: "촬영장", caption: "머리 만지며 한 컷" },
@@ -3316,13 +3319,16 @@
   };
 
   /* 이장님 실제 목소리가 붙은 인사만 둡니다. 멘트마다 audio 자리에 목소리 파일 경로를 넣으면 그 소리가 같이 납니다.
-     목소리 4종(처음·얼굴·그러게요·계절)을 한 멘트씩만 두어, 열 때와 '한 번 더 인사' 모두 직전 멘트를 뺀 나머지에서 무작위로 나옵니다.
+     목소리 7종(처음·얼굴·그러게요·계절·조아·영상·하하)을 한 멘트씩만 두어, 열 때와 '한 번 더 인사' 모두 직전 멘트를 뺀 나머지에서 무작위로 나옵니다.
      '바닐라라테 좋아합니다'(voice_latte_v1.m4a)는 ☕ 아바라 조공 전용이라 여기 넣지 않습니다. */
   const MENTES = [
     { photo: "peace",      text: "어, 처음 오셨어요? 마을에서 뵙네요.", audio: "assets/voice_cheoeum_v2.m4a" },
     { photo: "tongue",     text: "너 오빠 얼굴 보고 좋아해?", audio: "assets/voice_face_v1.m4a" },
     { photo: "hmm",        text: "그러게요...", audio: "assets/voice_geureoge_v2.m4a" },
-    { photo: "glasses_v",  text: "봄 가을 좋아합니다.", audio: "assets/voice_season_v1.m4a" }
+    { photo: "glasses_v",  text: "봄 가을 좋아합니다.", audio: "assets/voice_season_v1.m4a" },
+    { photo: "joa",        text: "내가 그렇게 좋아?", audio: "assets/voice_joa_v1.m4a" },
+    { photo: "yeongsang",  text: "내 영상 좀 그만 봐. 내일 출근해야지", audio: "assets/voice_yeongsang_v1.m4a" },
+    { photo: "haha",       text: "으하하하하하...", audio: "assets/voice_haha_v1.m4a" }
   ];
 
   const HEART_LINES = [
