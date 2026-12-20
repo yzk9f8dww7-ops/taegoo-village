@@ -3316,7 +3316,7 @@
   };
 
   /* 이장님 실제 목소리가 붙은 인사만 둡니다. 멘트마다 audio 자리에 목소리 파일 경로를 넣으면 그 소리가 같이 납니다.
-     목소리 4종(처음·얼굴·그러게요·계절)을 한 멘트씩만 두어, '한 번 더 인사'로 네 목소리가 차례대로 돌아가며 나옵니다.
+     목소리 4종(처음·얼굴·그러게요·계절)을 한 멘트씩만 두어, 열 때와 '한 번 더 인사' 모두 직전 멘트를 뺀 나머지에서 무작위로 나옵니다.
      '바닐라라테 좋아합니다'(voice_latte_v1.m4a)는 ☕ 아바라 조공 전용이라 여기 넣지 않습니다. */
   const MENTES = [
     { photo: "peace",      text: "어, 처음 오셨어요? 마을에서 뵙네요.", audio: "assets/voice_cheoeum_v2.m4a" },
@@ -7622,9 +7622,18 @@
   const greetPolaroid = $("greetPolaroid");
   let menteIndex = -1;
 
-  function nextMente(advance) {
-    if (advance) menteIndex = (menteIndex + 1) % MENTES.length;
-    else menteIndex = (Math.random() * MENTES.length) | 0;
+  /* 열 때와 '한 번 더 인사' 모두 직전 멘트를 뺀 나머지에서 무작위로 고른다.
+     처음(menteIndex === -1)에는 전체에서 고르고, 멘트가 하나뿐이면 그 하나를 그대로 쓴다. */
+  function nextMente() {
+    const n = MENTES.length;
+    if (n <= 0) return;
+    if (menteIndex < 0 || n === 1) {
+      menteIndex = (Math.random() * n) | 0;
+    } else {
+      let r = (Math.random() * (n - 1)) | 0;
+      if (r >= menteIndex) r += 1;
+      menteIndex = r;
+    }
     const m = MENTES[menteIndex];
     const ph = photo(m.photo);
     greetPhoto.src = ph.src;
@@ -7638,12 +7647,12 @@
   }
 
   function doGreet() {
-    nextMente(true);
+    nextMente();
     openModal(greetModal);
     mayor.face = player.x < mayor.x ? -1 : 1;
     greetPts();
   }
-  $("btnNextGreet").addEventListener("click", function () { nextMente(true); });
+  $("btnNextGreet").addEventListener("click", function () { nextMente(); });
 
   let hearts = readInt("taegu-village.hearts");
   let abara = readInt("taegu-village.abara");
@@ -8344,9 +8353,18 @@
   }
   mgrVoice.addEventListener("ended", function () { unduckBgm(); });
   mgrVoice.addEventListener("error", function () { unduckBgm(); });
-  function nextMgrLine(advance) {
-    if (advance) mgrIndex = (mgrIndex + 1) % MGR_LINES.length;
-    else mgrIndex = (Math.random() * MGR_LINES.length) | 0;
+  /* 열 때와 '한 번 더' 모두 직전 멘트를 뺀 나머지에서 무작위로 고른다.
+     처음(mgrIndex === -1)에는 전체에서 고르고, 멘트가 하나뿐이면 그 하나를 그대로 쓴다. */
+  function nextMgrLine() {
+    const n = MGR_LINES.length;
+    if (n <= 0) return;
+    if (mgrIndex < 0 || n === 1) {
+      mgrIndex = (Math.random() * n) | 0;
+    } else {
+      let r = (Math.random() * (n - 1)) | 0;
+      if (r >= mgrIndex) r += 1;
+      mgrIndex = r;
+    }
     $("mgrLine").textContent = MGR_LINES[mgrIndex];
     const badge = $("mgrBadge");
     badge.classList.remove("pop");
@@ -8355,12 +8373,12 @@
     playMgrVoice(mgrIndex);
   }
   function openManager() {
-    nextMgrLine(true);
+    nextMgrLine();
     manager.face = player.x < manager.x ? -1 : 1;
     manager.bubble = { text: MGR_NEAR[0], t: 2.4 };
     openModal(managerModal);
   }
-  $("btnNextMgr").addEventListener("click", function () { nextMgrLine(true); });
+  $("btnNextMgr").addEventListener("click", function () { nextMgrLine(); });
 
   /* ── 전광판 뷰어 + 관리자 사진 관리 ── */
   const bbPhoto = $("bbPhoto");
