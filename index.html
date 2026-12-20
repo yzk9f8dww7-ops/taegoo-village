@@ -3319,7 +3319,7 @@
   };
 
   /* 이장님 실제 목소리가 붙은 인사만 둡니다. 멘트마다 audio 자리에 목소리 파일 경로를 넣으면 그 소리가 같이 납니다.
-     목소리 7종(처음·얼굴·그러게요·계절·조아·영상·하하)을 한 멘트씩만 두어, 열 때와 '한 번 더 인사' 모두 직전 멘트를 뺀 나머지에서 무작위로 나옵니다.
+     목소리 7종(처음·얼굴·그러게요·계절·조아·영상·하하)을 한 멘트씩만 두어, 열 때와 '한 번 더 인사' 모두 셔플 백(한 바퀴에 모든 멘트를 정확히 한 번씩)에서 꺼냅니다.
      '바닐라라테 좋아합니다'(voice_latte_v1.m4a)는 ☕ 아바라 조공 전용이라 여기 넣지 않습니다. */
   const MENTES = [
     { photo: "peace",      text: "어, 처음 오셨어요? 마을에서 뵙네요.", audio: "assets/voice_cheoeum_v2.m4a" },
@@ -7628,20 +7628,37 @@
   const greetLine = $("greetLine");
   const greetMeta = $("greetMeta");
   const greetPolaroid = $("greetPolaroid");
-  let menteIndex = -1;
+  /* 🎲 셔플 백(Shuffle Bag): 카드 0..n-1을 Fisher-Yates로 섞어 덱을 만들고,
+     덱이 빌 때까지 한 바퀴 안에 모든 멘트를 정확히 한 번씩 꺼낸다.
+     덱이 비면 다시 섞는데, 새 덱의 맨 위(다음에 꺼낼 카드)가 직전에 나온 인덱스와 같으면
+     다른 위치의 카드와 맞바꿔 바퀴 경계에서도 연속 중복이 나오지 않게 한다. */
+  function drawFromShuffleBag(bag, n, last) {
+    if (n <= 0) return -1;
+    if (bag.size !== n) { bag.cards = []; bag.size = n; }
+    if (!bag.cards.length) {
+      const cards = bag.cards;
+      for (let i = 0; i < n; i++) cards.push(i);
+      for (let i = n - 1; i > 0; i--) {
+        const j = (Math.random() * (i + 1)) | 0;
+        const t = cards[i]; cards[i] = cards[j]; cards[j] = t;
+      }
+      if (n > 1 && cards[n - 1] === last) {
+        const k = (Math.random() * (n - 1)) | 0;
+        const t = cards[n - 1]; cards[n - 1] = cards[k]; cards[k] = t;
+      }
+    }
+    return bag.cards.pop();
+  }
 
-  /* 열 때와 '한 번 더 인사' 모두 직전 멘트를 뺀 나머지에서 무작위로 고른다.
-     처음(menteIndex === -1)에는 전체에서 고르고, 멘트가 하나뿐이면 그 하나를 그대로 쓴다. */
+  let menteIndex = -1;
+  const menteBag = { cards: [], size: 0 };
+
+  /* 열 때와 '한 번 더 인사' 모두 셔플 백에서 꺼낸 멘트를 쓴다.
+     한 바퀴(전체 멘트 수) 안에 모든 멘트가 정확히 한 번씩 나오고, 덱이 비면 다시 섞는다. */
   function nextMente() {
     const n = MENTES.length;
     if (n <= 0) return;
-    if (menteIndex < 0 || n === 1) {
-      menteIndex = (Math.random() * n) | 0;
-    } else {
-      let r = (Math.random() * (n - 1)) | 0;
-      if (r >= menteIndex) r += 1;
-      menteIndex = r;
-    }
+    menteIndex = drawFromShuffleBag(menteBag, n, menteIndex);
     const m = MENTES[menteIndex];
     const ph = photo(m.photo);
     greetPhoto.src = ph.src;
@@ -8361,18 +8378,13 @@
   }
   mgrVoice.addEventListener("ended", function () { unduckBgm(); });
   mgrVoice.addEventListener("error", function () { unduckBgm(); });
-  /* 열 때와 '한 번 더' 모두 직전 멘트를 뺀 나머지에서 무작위로 고른다.
-     처음(mgrIndex === -1)에는 전체에서 고르고, 멘트가 하나뿐이면 그 하나를 그대로 쓴다. */
+  const mgrBag = { cards: [], size: 0 };
+  /* 열 때와 '한 번 더' 모두 셔플 백에서 꺼낸 멘트를 쓴다.
+     한 바퀴(6회) 안에 모든 멘트가 정확히 한 번씩 나오고, 덱이 비면 다시 섞는다. */
   function nextMgrLine() {
     const n = MGR_LINES.length;
     if (n <= 0) return;
-    if (mgrIndex < 0 || n === 1) {
-      mgrIndex = (Math.random() * n) | 0;
-    } else {
-      let r = (Math.random() * (n - 1)) | 0;
-      if (r >= mgrIndex) r += 1;
-      mgrIndex = r;
-    }
+    mgrIndex = drawFromShuffleBag(mgrBag, n, mgrIndex);
     $("mgrLine").textContent = MGR_LINES[mgrIndex];
     const badge = $("mgrBadge");
     badge.classList.remove("pop");
