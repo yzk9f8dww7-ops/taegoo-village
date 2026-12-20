@@ -8865,7 +8865,7 @@
     g.setTransform(1, 0, 0, 1, 0, 0);
     g.clearRect(0, 0, thPoster.width, thPoster.height);
     drawPoster(g, p, 0, 0, thPoster.width, thPoster.height);
-    thCaption.textContent = (thIndex + 1) + " / " + THEATER_POSTERS.length + " · " + p.title + " · " + p.year + " · " + p.kind + " · " + p.role + "\n" + p.line;
+    thCaption.textContent = (thIndex + 1) + " / " + THEATER_POSTERS.length + " · " + p.title + " · " + p.year + " · " + p.kind + " · " + p.role;
     thPhotoBadge.hidden = !PosterStore.has(p.id);
     thPaintOwner();
   }
