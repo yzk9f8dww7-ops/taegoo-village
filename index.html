@@ -1265,6 +1265,129 @@
   .post-form .submit:active{transform:translateY(3px);box-shadow:none}
   .form-warn{font-size:12px;color:#B3261E;margin:0;font-weight:600}
 
+  /* ── 📌 게시판 고정 공지 (접기/펼치기) ───── */
+  .board-pin{
+    margin-top:11px;
+    background:#FFF6C9;
+    border:2.5px solid #5A3A18;
+    border-radius:12px;
+    box-shadow:0 3px 0 rgba(60,36,12,.3);
+    overflow:hidden;
+  }
+  .board-pin-head{
+    display:flex;
+    align-items:center;
+    gap:8px;
+    width:100%;
+    min-height:46px;
+    padding:9px 10px 9px 12px;
+    background:transparent;
+    border:0;
+    border-radius:0;
+    color:#3A2410;
+    font-family:Jua, Pretendard, sans-serif;
+    font-size:14.5px;
+    font-weight:400;
+    text-align:left;
+    cursor:pointer;
+    touch-action:manipulation;
+  }
+  .board-pin-head:active{background:rgba(255,210,63,.4)}
+  .board-pin-head:focus-visible{outline:2px solid var(--sky-deep);outline-offset:-3px}
+  .board-pin-title{
+    flex:1;
+    min-width:0;
+    line-height:1.3;
+    word-break:keep-all;
+  }
+  .board-pin-toggle{
+    flex:none;
+    display:inline-flex;
+    align-items:center;
+    gap:3px;
+    font-family:Galmuri11, "Courier New", monospace;
+    font-size:10px;
+    line-height:1;
+    color:#3A2410;
+    background:#FFD23F;
+    border:2px solid #5A3A18;
+    border-radius:8px;
+    padding:5px 7px;
+    white-space:nowrap;
+  }
+  .board-pin-chev{
+    display:inline-block;
+    font-size:9px;
+    line-height:1;
+    transform:translateY(-1px);
+  }
+  .board-pin-body{
+    padding:9px 12px 11px;
+    border-top:1.5px dashed rgba(90,58,24,.35);
+  }
+  .board-pin.collapsed .board-pin-body{display:none}
+  .board-pin-list{
+    list-style:none;
+    margin:0;
+    padding:0;
+    display:grid;
+    gap:5px;
+    font-size:12.5px;
+    line-height:1.5;
+    color:#3A2410;
+    word-break:keep-all;
+  }
+  .board-pin-list li{position:relative;padding-left:12px}
+  .board-pin-list li::before{
+    content:"";
+    position:absolute;
+    left:2px;
+    top:7px;
+    width:5px;
+    height:5px;
+    border-radius:50%;
+    background:#D9882B;
+  }
+  .board-pin-os{
+    display:inline-block;
+    margin-right:2px;
+    padding:1px 5px;
+    font-family:Galmuri11, "Courier New", monospace;
+    font-size:10.5px;
+    line-height:1.35;
+    color:#7A4A10;
+    background:#FFE7A8;
+    border:1.5px solid rgba(90,58,24,.45);
+    border-radius:6px;
+    white-space:nowrap;
+    vertical-align:1px;
+  }
+  .board-pin-list b{color:#1F4E7A;font-weight:700;white-space:nowrap}
+  .pin-kbd{
+    display:inline-block;
+    min-width:17px;
+    padding:0 4px;
+    text-align:center;
+    font-family:Galmuri11, "Courier New", monospace;
+    font-size:11px;
+    line-height:1.3;
+    color:#1B2230;
+    background:#fff;
+    border:1.5px solid rgba(58,36,16,.5);
+    border-radius:5px;
+    box-shadow:0 1.5px 0 rgba(60,36,12,.3);
+  }
+  .board-pin-opt{color:#6B5A44;white-space:nowrap}
+  .board-pin-tip{
+    margin:7px 0 0;
+    padding:6px 8px;
+    background:rgba(255,255,255,.68);
+    border-radius:8px;
+    font-size:11.5px;
+    line-height:1.45;
+    color:#7A4A10;
+    word-break:keep-all;
+  }
   .posts{
     list-style:none;
     margin:12px 0 0;
@@ -2273,6 +2396,20 @@
       <p class="form-warn" id="warn" hidden>닉네임과 마을 소식을 둘 다 적어 주세요.</p>
       <button type="submit" class="submit">📌 글 남기기</button>
     </form>
+    <!-- 📌 고정 공지: 게시판 글 목록 맨 위에 항상 보이고, 삭제 대상이 아니다. 제목 줄(또는 오른쪽 접기 버튼)을 누르면 본문을 접고 펼친다. -->
+    <section class="board-pin" id="boardPin" aria-label="고정 공지">
+      <button type="button" class="board-pin-head" id="boardPinToggle" aria-expanded="true" aria-controls="boardPinBody">
+        <span class="board-pin-title">📌 휴대폰 홈 화면에 앱처럼 추가하기</span>
+        <span class="board-pin-toggle"><span id="boardPinLabel">접기</span><span class="board-pin-chev" id="boardPinChev" aria-hidden="true">▴</span></span>
+      </button>
+      <div class="board-pin-body" id="boardPinBody">
+        <ul class="board-pin-list">
+          <li><span class="board-pin-os">아이폰(Safari)</span> 하단 <span class="pin-kbd">≡</span> 또는 공유 버튼 → <b>홈 화면에 추가</b> → <b>추가</b></li>
+          <li><span class="board-pin-os">안드로이드(Chrome)</span> 오른쪽 위 <span class="pin-kbd">⋮</span> → <b>홈 화면에 추가</b> <span class="board-pin-opt">(또는 앱 설치)</span></li>
+        </ul>
+        <p class="board-pin-tip">💬 카톡·인스타 안에서 열었을 땐 Safari/Chrome으로 먼저 열어 주세요!</p>
+      </div>
+    </section>
     <ul class="posts" id="posts"></ul>
     <p class="board-note">마을 주민 모두가 실시간으로 같이 봐요 · 팬 페이지 @sonyeon_taegoo</p>  </div>
 </div>
@@ -10023,6 +10160,29 @@
       window.localStorage.getItem("taegu-village.nickname");
     if (savedNick) nickInput.value = savedNick;
   } catch (e) {}
+
+  /* 📌 고정 공지 접기/펼치기 — 기본은 펼침, 접은 상태는 이 화면(세션) 동안만 기억한다 */
+  const boardPin = $("boardPin");
+  const boardPinToggle = $("boardPinToggle");
+  const boardPinLabel = $("boardPinLabel");
+  const boardPinChev = $("boardPinChev");
+  function paintBoardPin(collapsed, remember) {
+    boardPin.classList.toggle("collapsed", !!collapsed);
+    boardPinToggle.setAttribute("aria-expanded", collapsed ? "false" : "true");
+    boardPinLabel.textContent = collapsed ? "펼치기" : "접기";
+    boardPinChev.textContent = collapsed ? "▾" : "▴";
+    if (remember) {
+      try { window.sessionStorage.setItem("taegu-village.boardPin.collapsed", collapsed ? "1" : "0"); } catch (e) {}
+    }
+  }
+  boardPinToggle.addEventListener("click", function () {
+    paintBoardPin(!boardPin.classList.contains("collapsed"), true);
+  });
+  (function () {
+    let saved = "0";
+    try { saved = window.sessionStorage.getItem("taegu-village.boardPin.collapsed") || "0"; } catch (e) {}
+    paintBoardPin(saved === "1", false);
+  })();
 
   function openBoard() {
     refreshBoard();
