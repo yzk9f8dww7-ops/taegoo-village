@@ -6938,7 +6938,7 @@
     // 연도 · 구분
     g.fillStyle = p.sub;
     g.font = '600 ' + (5.2 * u) + 'px Galmuri11, "Courier New", monospace';
-    g.fillText(p.year + " · " + pKind, x + w / 2, h - 21 * u);
+    g.fillText(tr(p.year) + " · " + pKind, x + w / 2, h - 21 * u);
 
     // 역할
     g.fillStyle = "rgba(0,0,0,.34)";
@@ -10686,7 +10686,7 @@
     thName.textContent = p.title;
     const thMeta = document.createElement("span");
     thMeta.className = "th-meta";
-    thMeta.textContent = p.year + " · " + tr(p.kind) + " · " + tr(p.role);
+    thMeta.textContent = tr(p.year) + " · " + tr(p.kind) + " · " + tr(p.role);
     thCaption.appendChild(thNum);
     thCaption.appendChild(thName);
     thCaption.appendChild(thMeta);
@@ -11008,7 +11008,7 @@
     vnCaption.textContent = tr("오늘은 이 작품 어때요?");
     vnTitle.textContent = p.title;
     vnRole.textContent = LANG === "en"
-      ? (p.year + " · " + tr(p.kind) + " · " + tr(p.role))
+      ? (tr(p.year) + " · " + tr(p.kind) + " · " + tr(p.role))
       : (p.year + " · " + p.kind + " · " + p.role + (/출연$/.test(p.role) ? "" : " 역"));
     vnRefreshThumb();
     vnTicket.hidden = false;
