@@ -1579,12 +1579,43 @@
   .th-nav:active{background:rgba(255,201,107,.75);color:#2A1408}
   .th-caption{
     margin:0;
-    white-space:pre-line;
-    font-family:Galmuri11, "Courier New", monospace;
-    font-size:11.5px;
-    color:#BEE3D0;
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    gap:3px;
+    padding:8px 12px 9px;
+    border-radius:12px;
+    background:rgba(6,14,20,.55);
+    border:1.5px solid rgba(255,231,168,.22);
     text-align:center;
-    line-height:1.45;
+    line-height:1.3;
+    white-space:normal;
+  }
+  .th-caption .th-num{
+    font-family:Galmuri11, "Courier New", monospace;
+    font-size:11px;
+    line-height:1.2;
+    color:#9FC4BA;
+    letter-spacing:.06em;
+  }
+  .th-caption .th-name{
+    font-family:Jua, Pretendard, sans-serif;
+    font-size:16px;
+    font-weight:400;
+    line-height:1.28;
+    color:#FFE7A8;
+    letter-spacing:.01em;
+    text-shadow:0 1px 0 rgba(0,0,0,.55), 0 0 10px rgba(255,196,120,.4);
+    word-break:keep-all;
+  }
+  .th-caption .th-meta{
+    font-family:Galmuri11, "Courier New", monospace;
+    font-size:13.5px;
+    line-height:1.35;
+    color:#FFF7E4;
+    letter-spacing:-.01em;
+    text-shadow:0 1px 1px rgba(0,0,0,.55);
+    word-break:keep-all;
   }
   @keyframes rollPulse{0%,100%{opacity:.5}50%{opacity:1}}
   .ticket{
@@ -5621,27 +5652,11 @@
     const art = (p.img && !hiddenArt) ? theaterImg(p.img) : null;
     const useArt = !!(art && art.complete && art.naturalWidth);
     if (useSaved || useArt) {
-      // 사진 포스터 — 사진을 그대로 보여 주고, 아래에 작은 이름표만 단다
+      // 사진 포스터 — 하단 제목·연도 오버레이와 암전 그라데이션 없이 사진만 깔끔하게 보여 준다
+      // (제목·연도·배역은 모달 아래 캡션이 크고 선명하게 보여 준다. 지도 간판·자판기도 같은 그림을 쓴다)
       drawCover(g, useSaved ? savedPic : art, x, y, w, h);
       g.fillStyle = "rgba(8,12,20,.18)";
       g.fillRect(x, y, w, h);
-      const barH = 15 * u;
-      const fade = g.createLinearGradient(0, y + h - barH * 2.2, 0, y + h);
-      fade.addColorStop(0, "rgba(0,0,0,0)");
-      fade.addColorStop(1, "rgba(0,0,0,.66)");
-      g.fillStyle = fade;
-      g.fillRect(x, y + h - barH * 2.2, w, barH * 2.2);
-      let cfs = 6 * u;
-      const ctext = p.title + " · " + p.year;
-      g.font = '600 ' + cfs + 'px Galmuri11, "Courier New", monospace';
-      g.textAlign = "center";
-      g.textBaseline = "middle";
-      while (cfs > 3.4 * u && g.measureText(ctext).width > w * 0.9) {
-        cfs -= 0.3 * u;
-        g.font = '600 ' + cfs + 'px Galmuri11, "Courier New", monospace';
-      }
-      g.fillStyle = "#FFF7E4";
-      g.fillText(ctext, x + w / 2, y + h - barH * 0.62);
       g.restore();
       return;
     } else {
@@ -9402,7 +9417,20 @@
     g.setTransform(1, 0, 0, 1, 0, 0);
     g.clearRect(0, 0, thPoster.width, thPoster.height);
     drawPoster(g, p, 0, 0, thPoster.width, thPoster.height);
-    thCaption.textContent = (thIndex + 1) + " / " + THEATER_POSTERS.length + " · " + p.title + " · " + p.year + " · " + p.kind + " · " + p.role;
+    /* 캡션: 번호(보조) · 작품 제목(금색 크게) · 연도·유형·배역(아이보리 선명하게) */
+    thCaption.textContent = "";
+    const thNum = document.createElement("span");
+    thNum.className = "th-num";
+    thNum.textContent = (thIndex + 1) + " / " + THEATER_POSTERS.length;
+    const thName = document.createElement("strong");
+    thName.className = "th-name";
+    thName.textContent = p.title;
+    const thMeta = document.createElement("span");
+    thMeta.className = "th-meta";
+    thMeta.textContent = p.year + " · " + p.kind + " · " + p.role;
+    thCaption.appendChild(thNum);
+    thCaption.appendChild(thName);
+    thCaption.appendChild(thMeta);
     thPhotoBadge.hidden = !PosterStore.has(p.id);
     thPaintOwner();
   }
