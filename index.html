@@ -3124,7 +3124,7 @@
   /* ══════════════════════════════════════════════════════════
      0-b. ☁️ Firebase 실시간 DB (마을 공유)
      - 무료 Spark 요금제 · Realtime Database (asia-southeast1)
-     - village/ 아래 stats · board · letters · presence 만 쓴다
+     - village/ 아래 stats · board · letters · presence · posters 만 쓴다
      - 연결이 안 되면 이 브라우저에만(localStorage) 조용히 대신한다
      ══════════════════════════════════════════════════════════ */
   const FIREBASE_CONFIG = {
@@ -3147,9 +3147,11 @@
     letters: [],           // 서버 기준 편지
     rankings: { dodge: [], whack: [], card_4x4: [], card_4x8: [] },   // 🏆 오락실 실시간 랭킹
     wishes: [],            // 🎄 응원 트리 · 소원등
+    posters: {},           // 🎬 태구극장 포스터 { id: dataURL | "__NONE__" }
+    postersLoaded: false,  // village/posters 첫 값이 도착했는가
     stats: { hearts: 0, abara: 0 },
     others: {},            // 다른 접속자: sessionId -> { x, y, face, walking, nick, seen }
-    onBoard: null, onLetters: null, onStats: null, onPresenceChange: null, onRankings: null, onWishes: null,
+    onBoard: null, onLetters: null, onStats: null, onPresenceChange: null, onRankings: null, onWishes: null, onPosters: null,
 
     start: function () {
       if (this.ready) return true;
@@ -3175,6 +3177,7 @@
             if (self.onStats) self.onStats();
             if (self.onRankings) self.onRankings();
             if (self.onWishes) self.onWishes();
+            if (self.onPosters) self.onPosters();
           }
           if (self.onPresenceChange) self.onPresenceChange();
         });
@@ -3209,6 +3212,13 @@
         db.ref("village/wishTree").on("value", function (snap) {
           self.wishes = self._wishes(snap.val());
           if (self.onWishes) self.onWishes();
+        });
+
+        // 🎬 태구극장 포스터 (관리자가 올린 포스터 사진 · 숨김 "__NONE__")
+        db.ref("village/posters").on("value", function (snap) {
+          self.posters = self._posters(snap.val());
+          self.postersLoaded = true;
+          if (self.onPosters) self.onPosters();
         });
 
         // 지금 접속한 주민들 (창을 닫으면 서버에서 지워진다)
@@ -3415,6 +3425,24 @@
     },
     removeWish: function (id) {
       return this.db.ref("village/wishTree/" + id).remove();
+    },
+
+    /* ── 🎬 태구극장 포스터 ─────────────────────────────── */
+    _posters: function (val) {
+      const out = {};
+      if (!val || typeof val !== "object") return out;
+      Object.keys(val).forEach(function (id) {
+        const v = val[id];
+        if (typeof v === "string" && v) out[id] = v;
+        else if (v && typeof v === "object" && typeof v.src === "string" && v.src) out[id] = v.src;
+      });
+      return out;
+    },
+    setPoster: function (id, value) {
+      return this.db.ref("village/posters/" + id).set(value);
+    },
+    removePoster: function (id) {
+      return this.db.ref("village/posters/" + id).remove();
     },
 
     /* ── 누적 카운트: 동시에 눌러도 하나도 안 빠지게 transaction ── */
@@ -5342,14 +5370,17 @@
     // 투입구
     g.fillStyle = "#2A1418";
     rr(g, x - 17, y - 86, 34, 7, 3.5); g.fill();
-    // 라벳
-    g.fillStyle = "#FFF3E2";
-    rr(g, x - 20, y - 68, 40, 17, 6); g.fill();
+    // 명찰 (2026-12-21: '통' 자 ㅇ이 뭉개져 '우체든'처럼 보이던 문제 — 판을 키우고 또렷한 크기로)
+    g.fillStyle = "#FFF6E8";
+    rr(g, x - 23, y - 73, 46, 25, 7.5); g.fill();
+    g.strokeStyle = "rgba(126,30,39,.22)";
+    g.lineWidth = 1;
+    rr(g, x - 23, y - 73, 46, 25, 7.5); g.stroke();
     g.fillStyle = "#8A2B34";
-    g.font = '10px Jua, Pretendard, sans-serif';
+    g.font = '13px Jua, "Apple SD Gothic Neo", Pretendard, sans-serif';
     g.textAlign = "center";
     g.textBaseline = "middle";
-    g.fillText("우체통", x, y - 59);
+    g.fillText("우체통", x, y - 60);
     // 깃발
     const wave = Math.sin(t * 2) * 0.12;
     g.save();
@@ -5668,8 +5699,31 @@
 
   /* 남쪽 길목의 마을 표지판 (옛 빨간 우체통 자리로 이동 · 길과 체리나무 사이에 팻말이 들어가게 폭을 줄여 오른쪽으로 올림) */
   const VILLAGE_SIGN = { x: 942, y: 1082 };
+  /* 반짝이 별 (4갈래) — k: 0..1 반짝임 세기 */
+  function drawSparkStar(g, cx, cy, r, k, rgb) {
+    if (!(k > 0.06)) return;
+    const s = r * (0.55 + 0.45 * k);
+    g.save();
+    g.globalAlpha = Math.max(0, Math.min(1, k));
+    g.fillStyle = "rgb(" + rgb + ")";
+    g.beginPath();
+    g.moveTo(cx, cy - s);
+    g.quadraticCurveTo(cx, cy, cx + s, cy);
+    g.quadraticCurveTo(cx, cy, cx, cy + s);
+    g.quadraticCurveTo(cx, cy, cx - s, cy);
+    g.quadraticCurveTo(cx, cy, cx, cy - s);
+    g.closePath();
+    g.fill();
+    g.restore();
+  }
+  /* 2026-12-21: '엄태구 마을' 표지판 테두리 꼬마전구 — 위·아래 가장자리에 번갈아 반짝인다 (낮·밤 공용) */
+  const SIGN_BULBS = [];
+  (function () {
+    for (let i = 0; i < 6; i++) SIGN_BULBS.push({ dx: -40 + i * 16, dy: -90.5, c: "255,226,120", ph: i * 1.07 });
+    for (let i = 0; i < 5; i++) SIGN_BULBS.push({ dx: -32 + i * 16, dy: -59.5, c: "255,244,200", ph: 2.1 + i * 1.23 });
+  })();
   block(VILLAGE_SIGN.x, VILLAGE_SIGN.y, 16);
-  addProp(VILLAGE_SIGN.y, function () {
+  addProp(VILLAGE_SIGN.y, function (t) {
     const g = ctx;
     const x = VILLAGE_SIGN.x, y = VILLAGE_SIGN.y;
     const bx = x + 36;   // 기둥은 옛 우체통 자리(942)에, 팻말은 길(922)과 체리나무(1034) 사이로
@@ -5688,6 +5742,28 @@
     g.fillStyle = "#FFD23F";
     g.beginPath(); g.arc(bx - 44, y - 74, 2.6, 0, TAU); g.fill();
     g.beginPath(); g.arc(bx + 44, y - 74, 2.6, 0, TAU); g.fill();
+    // ✨ 테두리 꼬마전구 반짝임 (낮에도 은은하게)
+    const tt = (typeof t === "number" && isFinite(t)) ? t : elapsed;
+    for (let i = 0; i < SIGN_BULBS.length; i++) {
+      const b = SIGN_BULBS[i];
+      const k = (Math.sin(tt * 2.8 + b.ph) + 1) / 2;      // 0..1
+      const px = bx + b.dx, py = y + b.dy;
+      g.save();
+      g.globalAlpha = 0.45 + 0.55 * k;
+      g.fillStyle = "rgb(" + b.c + ")";
+      g.beginPath(); g.arc(px, py, 1.8, 0, TAU); g.fill();
+      if (k > 0.55) {
+        const gr = g.createRadialGradient(px, py, 0, px, py, 6);
+        gr.addColorStop(0, "rgba(" + b.c + "," + (0.55 * k).toFixed(3) + ")");
+        gr.addColorStop(1, "rgba(" + b.c + ",0)");
+        g.fillStyle = gr;
+        g.beginPath(); g.arc(px, py, 6, 0, TAU); g.fill();
+      }
+      g.restore();
+    }
+    // ✨ 모서리 별빛 두 개가 번갈아 반짝
+    drawSparkStar(g, bx - 43, y - 89, 4.2, (Math.sin(tt * 2.2 + 0.4) + 1) / 2, "255,240,170");
+    drawSparkStar(g, bx + 43, y - 61, 3.8, (Math.sin(tt * 2.5 + 2.4) + 1) / 2, "255,246,210");
   });
 
   /* 지금이 밤인지 (18:00 ~ 05:59) */
@@ -5877,38 +5953,166 @@
   /* ══════════════════════════════════════════════════════════
      필모 포스터 이미지 저장소 (PosterStore)
      ──────────────────────────────────────────────────────────
-     지금은 이 기기의 localStorage 에만 저장한다.
-     나중에 외부 웹페이지(DB·구글시트)로 옮길 때는
-     get / set / remove / has / src · image 만 바꾸면 된다.
+     · 외부 웹: Firebase RTDB `village/posters/{id}` 와 실시간 동기화한다.
+       (연결이 없거나 Cloud 가 없는 미니앱에서는 이 기기의 localStorage 만 쓴다)
+     · 이 기기의 localStorage 는 캐시 — 서버 값이 우선이다.
+     · 예전에 관리자 모드로 이 기기에만 올려 둔 포스터(localStorage 에만 있는 값)는
+       관리자 인증 기기에서 페이지를 열거나 관리자 모드로 들어갈 때 자동으로 서버에 올린다.
      ══════════════════════════════════════════════════════════ */
   /* 기본 내장 포스터(p.img)를 관리자가 지웠을 때 저장하는 표시값 */
   const POSTER_NONE = "__NONE__";
   const PosterStore = {
     NONE: POSTER_NONE,
     prefix: "taegu-village.poster.",
+    syncedKey: "taegu-village.posterSynced",      // 서버에서 받아 캐시 중인 id 목록 (서버에서 지워진 것과 이 기기 전용 값을 구분)
+    pendingKey: "taegu-village.posterPending",    // 연결이 끊겼을 때 미뤄 둔 변경 { id: "set" | "remove" }
+    adminDeviceKey: "taegu-village.adminDevice",  // 관리자 인증된 기기 표시("1")
     _srcCache: {},
     _imgs: {},
+    _pendingMem: null,
+    _syncedMem: null,
+    _hasLocalOnly: false,
+    _syncing: false,
+    _syncPromise: null,
     key: function (id) { return this.prefix + id; },
 
-    /* 저장된 포스터 dataURL (없으면 null · 숨김 표시값 "__NONE__" 은 그대로 돌려준다) */
-    get: function (id) {
-      if (!id) return null;
+    /* ── Firebase 를 쓸 수 있는 상태인가 (미니앱처럼 Cloud 가 없으면 항상 false) ── */
+    _cloudReady: function () {
+      return (typeof Cloud !== "undefined") && !!(Cloud && Cloud.ready && Cloud.online && Cloud.postersLoaded && Cloud.db);
+    },
+    _isAdminDevice: function () {
+      try { return window.localStorage.getItem(this.adminDeviceKey) === "1"; } catch (e) { return false; }
+    },
+    _markAdminDevice: function () {
+      try { window.localStorage.setItem(this.adminDeviceKey, "1"); } catch (e) {}
+    },
+    /* 이 기기 전용 포스터를 서버로 올려도 되는가 (관리자 모드 · 관리자 인증 기기 · 이 기기에만 있는 포스터 보유) */
+    _canPushLocal: function () {
+      return !!(adminMode || this._isAdminDevice() || this._hasLocalOnly);
+    },
+
+    _localGet: function (id) {
       try { return window.localStorage.getItem(this.key(id)) || null; } catch (e) { return null; }
     },
-    /* 포스터 저장 — 성공하면 true (값이 "__NONE__" 이면 기본 내장 포스터를 숨긴다) */
+    _localSet: function (id, v) {
+      try { window.localStorage.setItem(this.key(id), v); return true; } catch (e) { return false; }
+    },
+    _localRemove: function (id) {
+      try { window.localStorage.removeItem(this.key(id)); return true; } catch (e) { return false; }
+    },
+    _localIds: function () {
+      const out = [];
+      try {
+        for (let i = 0; i < window.localStorage.length; i++) {
+          const k = window.localStorage.key(i);
+          if (k && k.indexOf(this.prefix) === 0) {
+            const id = k.slice(this.prefix.length);
+            if (id) out.push(id);
+          }
+        }
+      } catch (e) {}
+      return out;
+    },
+
+    _pending: function () {
+      if (this._pendingMem) return this._pendingMem;
+      let o = null;
+      try { o = JSON.parse(window.localStorage.getItem(this.pendingKey) || "null"); } catch (e) { o = null; }
+      this._pendingMem = (o && typeof o === "object") ? o : {};
+      return this._pendingMem;
+    },
+    _setPending: function (id, act) {
+      const p = this._pending();
+      if (act) p[id] = act; else delete p[id];
+      try {
+        if (Object.keys(p).length) window.localStorage.setItem(this.pendingKey, JSON.stringify(p));
+        else window.localStorage.removeItem(this.pendingKey);
+      } catch (e) {}
+    },
+    _synced: function () {
+      if (this._syncedMem) return this._syncedMem;
+      let a = null;
+      try { a = JSON.parse(window.localStorage.getItem(this.syncedKey) || "null"); } catch (e) { a = null; }
+      const m = {};
+      if (Array.isArray(a)) a.forEach(function (id) { if (id) m[id] = true; });
+      this._syncedMem = m;
+      return m;
+    },
+    _writeSynced: function () {
+      try { window.localStorage.setItem(this.syncedKey, JSON.stringify(Object.keys(this._synced()))); } catch (e) {}
+    },
+    _markSynced: function (id, on) {
+      const m = this._synced();
+      if (on) { if (m[id]) return; m[id] = true; } else { if (!m[id]) return; delete m[id]; }
+      this._writeSynced();
+    },
+
+    /* 저장된 포스터 dataURL (없으면 null · 숨김 표시값 "__NONE__" 은 그대로 돌려준다)
+       서버에 연결돼 있으면 서버 값이 우선이다 */
+    get: function (id) {
+      if (!id) return null;
+      const local = this._localGet(id);
+      if (this._cloudReady()) {
+        const pending = this._pending();
+        if (pending[id] === "remove") return null;
+        if (pending[id] === "set" && local) return local;
+        if (Object.prototype.hasOwnProperty.call(Cloud.posters, id)) return Cloud.posters[id] || null;
+        /* 서버에 아직 없는 이 기기 전용 포스터는 관리자 인증 기기/모드에서만 보여 준다(곧 마이그레이션) */
+        if (local && this._canPushLocal()) return local;
+        return null;
+      }
+      return local;
+    },
+    /* 포스터 저장 — 성공하면 true (값이 "__NONE__" 이면 기본 내장 포스터를 숨긴다)
+       localStorage 와 Firebase 양쪽에 저장한다 */
     set: function (id, dataUrl) {
       if (!id || !dataUrl) return false;
-      try { window.localStorage.setItem(this.key(id), dataUrl); }
-      catch (e) { return false; }
-      this._changed(id);
+      let ok = this._localSet(id, dataUrl);
+      if (this._cloudReady()) {
+        const self = this;
+        if (Cloud.posters) Cloud.posters[id] = dataUrl;
+        try {
+          Cloud.setPoster(id, dataUrl).then(function () {
+            self._setPending(id, null);
+            self._markSynced(id, true);
+          }, function () {
+            if (self._localGet(id) === dataUrl) self._setPending(id, "set");
+          });
+          ok = true;
+        } catch (e) {
+          if (this._localGet(id) === dataUrl) this._setPending(id, "set");
+        }
+      } else if (ok) {
+        this._setPending(id, "set");
+      }
+      if (!ok) return false;
+      delete this._srcCache[id];
+      onPosterChanged(id);
       return true;
     },
-    /* 포스터 지우기 — 성공하면 true */
+    /* 포스터 지우기 — 성공하면 true. localStorage 와 Firebase 양쪽에서 지운다 */
     remove: function (id) {
       if (!id) return false;
       let ok = true;
       try { window.localStorage.removeItem(this.key(id)); } catch (e) { ok = false; }
-      this._changed(id);
+      if (this._cloudReady()) {
+        const self = this;
+        if (Cloud.posters) delete Cloud.posters[id];
+        try {
+          Cloud.removePoster(id).then(function () {
+            self._setPending(id, null);
+            self._markSynced(id, false);
+          }, function () {
+            self._setPending(id, "remove");
+          });
+          ok = true;
+        } catch (e) { this._setPending(id, "remove"); }
+      } else {
+        this._setPending(id, "remove");
+      }
+      if (!ok) return false;
+      delete this._srcCache[id];
+      onPosterChanged(id);
       return ok;
     },
     /* 관리자가 올린 실제 사진이 있는지 (숨김 표시값 "__NONE__" 은 없는 것으로 본다) */
@@ -5939,6 +6143,124 @@
     _changed: function (id) {
       delete this._srcCache[id];
       onPosterChanged(id);
+    },
+
+    /* ── Firebase 실시간 동기화 ───────────────────────────── */
+
+    /* 서버 `village/posters` 값을 이 기기 캐시에 반영하고, 관리자 기기면 마이그레이션·보류 변경을 서버로 보낸다 */
+    _applyCloud: function () {
+      if (!this._cloudReady()) return;
+      const self = this;
+      const cp = Cloud.posters || {};
+      const pending = this._pending();
+      const synced = this._synced();
+      const changed = {};
+      let syncedDirty = false;
+
+      // 1) 서버 포스터 → 이 기기 캐시 (서버 우선, 미뤄 둔 이 기기 변경은 예외)
+      Object.keys(cp).forEach(function (id) {
+        const v = cp[id];
+        if (!v) return;
+        if (pending[id] === "remove") return;
+        if (pending[id] === "set" && self._localGet(id)) return;
+        if (self._localGet(id) !== v) { self._localSet(id, v); changed[id] = true; }
+        if (!synced[id]) { synced[id] = true; syncedDirty = true; }
+      });
+      // 2) 서버에서 지워진 포스터(서버에서 받아 캐시하던 것)는 이 기기에서도 지운다 — 다시 올리지 않는다
+      Object.keys(synced).forEach(function (id) {
+        if (Object.prototype.hasOwnProperty.call(cp, id)) return;
+        if (pending[id]) return;
+        if (self._localGet(id) !== null) { self._localRemove(id); changed[id] = true; }
+        delete synced[id]; syncedDirty = true;
+      });
+      if (syncedDirty) this._writeSynced();
+
+      // 3) 서버에도 동기화 기록에도 없는 이 기기 전용 포스터 = 예전에 이 기기에만 올려 둔 포스터 → 마이그레이션 대상
+      let localOnly = 0;
+      this._localIds().forEach(function (id) {
+        if (Object.prototype.hasOwnProperty.call(cp, id)) return;
+        if (synced[id] || pending[id]) return;
+        localOnly++;
+      });
+      this._hasLocalOnly = localOnly > 0;
+
+      if (Object.keys(changed).length) {
+        Object.keys(changed).forEach(function (id) { delete self._srcCache[id]; });
+        onPosterChanged();
+      }
+
+      // 4) 관리자 인증 기기면 이 기기 전용 포스터·보류 변경을 서버로 올린다
+      if (this._canPushLocal()) this.syncUp();
+    },
+
+    /* 이 기기에만 있던 포스터(예전 사파리 업로드 등)와 연결이 끊길 때 미뤄 둔 변경을 Firebase 로 올린다 */
+    syncUp: function () {
+      const self = this;
+      if (!this._cloudReady() || !this._canPushLocal()) return Promise.resolve(0);
+      if (this._syncing) return this._syncPromise || Promise.resolve(0);
+      const cp = Cloud.posters || {};
+      const pending = this._pending();
+      const synced = this._synced();
+      const jobs = [];
+      let migrated = 0, done = 0;
+
+      // 1) 미뤄 둔 변경부터 반영
+      Object.keys(pending).forEach(function (id) {
+        const act = pending[id];
+        if (act === "remove") {
+          if (Object.prototype.hasOwnProperty.call(cp, id)) {
+            delete cp[id];
+            jobs.push(Cloud.removePoster(id).then(function () {
+              self._setPending(id, null);
+              self._markSynced(id, false);
+            }, function () {}));
+          } else self._setPending(id, null);
+        } else if (act === "set") {
+          const v = self._localGet(id);
+          if (!v) { self._setPending(id, null); return; }
+          if (cp[id] === v) { self._setPending(id, null); self._markSynced(id, true); return; }
+          cp[id] = v;
+          jobs.push(Cloud.setPoster(id, v).then(function () {
+            self._setPending(id, null);
+            self._markSynced(id, true);
+          }, function () {}));
+        }
+      });
+
+      // 2) 이 기기에만 있던 포스터를 서버로 올린다 (기존 포스터 자동 마이그레이션)
+      this._localIds().forEach(function (id) {
+        if (Object.prototype.hasOwnProperty.call(cp, id)) return;
+        if (synced[id] || pending[id]) return;
+        const v = self._localGet(id);
+        if (!v) return;
+        cp[id] = v;
+        migrated++;
+        jobs.push(Cloud.setPoster(id, v).then(function () {
+          done++;
+          self._markSynced(id, true);
+        }, function () {
+          self._setPending(id, "set");
+        }));
+      });
+
+      if (!jobs.length) return Promise.resolve(0);
+      this._syncing = true;
+      this._syncPromise = Promise.all(jobs).then(function () {
+        self._syncing = false;
+        self._syncPromise = null;
+        let rest = 0;
+        self._localIds().forEach(function (id) {
+          if (Object.prototype.hasOwnProperty.call(cp, id)) return;
+          if (synced[id] || self._pending()[id]) return;
+          rest++;
+        });
+        self._hasLocalOnly = rest > 0;
+        if (migrated > 0 && done > 0) {
+          toast("☁️ 기존 포스터 " + done + "개를 서버에 동기화했어요");
+        }
+        return done;
+      });
+      return this._syncPromise;
     }
   };
 
@@ -7689,7 +8011,8 @@
     { x: ARCADE.x - 22, y: ARCADE.y - 96, r: 120, rgb: "255,110,210", a: 0.26 },
     { x: BOARD.x, y: BOARD.y - 100, r: 115, rgb: "255,214,140", a: 0.22 },
     { x: BOARD.x, y: BOARD.y - 184, r: 92, rgb: "255,200,104", a: 0.24 },       // 2026-12-21 밤에도 밝은 마을 게시판 머리판
-    { x: MAILBOX.x, y: MAILBOX.y - 59, r: 58, rgb: "255,196,160", a: 0.2 }      // 2026-12-21 밤에도 밝은 우체통 앞면 라벨
+    { x: MAILBOX.x, y: MAILBOX.y - 59, r: 58, rgb: "255,196,160", a: 0.2 },     // 2026-12-21 밤에도 밝은 우체통 앞면 라벨
+    { x: VILLAGE_SIGN.x + 36, y: VILLAGE_SIGN.y - 74, r: 86, rgb: "255,214,140", a: 0.13 }   // 2026-12-21 밤에도 반짝이는 '엄태구 마을' 표지판
   ].concat(LAMP_POS.map(function (l) {
     return { x: l[0], y: l[1] - 52, r: 120, rgb: "255,214,130", a: 0.26 };
   }));
@@ -7826,22 +8149,68 @@
       g.restore();
     })();
 
-    // ④ 우체통 앞면 라벨 (밝은 판은 덧셈으로, 어두운 붉은 글씨는 덮어써서 또렷하게)
+    // ④ 우체통 앞면 명찰 — 판은 은은하게만 덧셈으로 밝히고(번짐 없이), 글씨는 선명하게 덮어쓴다
     (function () {
       const x = MAILBOX.x, y = MAILBOX.y;
       g.save();
-      g.fillStyle = "rgba(255,232,200,.44)";
-      rr(g, x - 20, y - 68, 40, 17, 6); g.fill();
-      g.strokeStyle = "rgba(255,190,150,.45)";
-      g.lineWidth = 1.4;
-      rr(g, x - 20, y - 68, 40, 17, 6); g.stroke();
+      g.fillStyle = "rgba(255,236,214,.30)";
+      rr(g, x - 23, y - 73, 46, 25, 7.5); g.fill();
       g.restore();
       g.save();
       g.globalCompositeOperation = "source-over";
       g.fillStyle = "#7E1E27";
-      g.font = '10px Jua, Pretendard, sans-serif';
-      g.fillText("우체통", x, y - 59);
+      g.font = '13px Jua, "Apple SD Gothic Neo", Pretendard, sans-serif';
+      g.fillText("우체통", x, y - 60);
       g.restore();
+    })();
+
+    // ⑤ 남쪽 입구 '엄태구 마을' 표지판 — 판을 은은히 밝히고 글씨·꼬마전구·별빛이 반짝반짝
+    (function () {
+      const x = VILLAGE_SIGN.x, y = VILLAGE_SIGN.y;
+      const bx = x + 36;
+      // 나무 판 은은한 밝힘 (덧셈)
+      g.save();
+      g.fillStyle = "rgba(255,222,150,.14)";
+      rr(g, bx - 52, y - 92, 104, 34, 8); g.fill();
+      g.fillStyle = "rgba(255,232,170,.32)";
+      rr(g, bx - 48, y - 89, 96, 28, 6); g.fill();
+      g.restore();
+      // 글씨는 번지지 않게 덮어써서 또렷하게 (밝아진 판 위 짙은 갈색 글씨)
+      g.save();
+      g.globalCompositeOperation = "source-over";
+      g.fillStyle = "#3A2510";
+      g.font = '14.5px Jua, Pretendard, sans-serif';
+      g.fillText("엄태구 마을", bx, y - 74);
+      g.fillStyle = "#FFD23F";
+      g.beginPath(); g.arc(bx - 44, y - 74, 2.6, 0, TAU); g.fill();
+      g.beginPath(); g.arc(bx + 44, y - 74, 2.6, 0, TAU); g.fill();
+      g.restore();
+      // 글씨 위 은은한 반짝임 (덧셈 합성)
+      const tp = 0.5 + 0.5 * Math.sin(t * 2.4 + 1.1);
+      g.save();
+      g.fillStyle = "rgba(255,216,124," + (0.06 + 0.10 * tp).toFixed(3) + ")";
+      g.fillText("엄태구 마을", bx, y - 74);
+      g.restore();
+      // 테두리 꼬마전구 반짝임 (사인파 깜빡임 + 작은 빛무리)
+      for (let i = 0; i < SIGN_BULBS.length; i++) {
+        const b = SIGN_BULBS[i];
+        const k = (Math.sin(t * 2.8 + b.ph) + 1) / 2;
+        const px = bx + b.dx, py = y + b.dy;
+        g.save();
+        g.globalAlpha = 0.32 + 0.68 * k;
+        g.fillStyle = "rgb(" + b.c + ")";
+        g.beginPath(); g.arc(px, py, 1.9, 0, TAU); g.fill();
+        const gr = g.createRadialGradient(px, py, 0, px, py, 8);
+        gr.addColorStop(0, "rgba(" + b.c + "," + (0.5 * k).toFixed(3) + ")");
+        gr.addColorStop(1, "rgba(" + b.c + ",0)");
+        g.fillStyle = gr;
+        g.beginPath(); g.arc(px, py, 8, 0, TAU); g.fill();
+        g.restore();
+      }
+      // 작은 별빛 세 개가 번갈아 반짝
+      drawSparkStar(g, bx - 43, y - 89, 5.2, (Math.sin(t * 2.2 + 0.4) + 1) / 2, "255,240,170");
+      drawSparkStar(g, bx + 43, y - 61, 4.6, (Math.sin(t * 2.5 + 2.4) + 1) / 2, "255,246,210");
+      drawSparkStar(g, bx + 22, y - 92, 3.4, (Math.sin(t * 3.1 + 4.1) + 1) / 2, "255,250,220");
     })();
 
     // 🔮 별자리 운세 명패 (부스 앞판)
@@ -10919,6 +11288,8 @@
       adminPw.value = "";
       adminMsg.hidden = true;
       toast("🔓 관리자 모드 · 글·댓글·포스터·편지를 관리할 수 있어요");
+      PosterStore._markAdminDevice();   /* 관리자 인증된 기기로 기억 */
+      PosterStore.syncUp();             /* 예전에 이 기기에만 올려 둔 포스터를 Firebase 로 올린다 */
     }
     paintTheaterAdmin();
     paintMailAdmin();
@@ -14560,6 +14931,7 @@
   Cloud.onLetters = function () { if (useCloud()) renderLetters(Cloud.letters); };
   Cloud.onRankings = function () { if (useCloud()) applyRankings(Cloud.rankings); };
   Cloud.onWishes = function () { if (useCloud()) applyWishes(Cloud.wishes || []); };
+  Cloud.onPosters = function () { PosterStore._applyCloud(); };
   Cloud.onStats = function () {
     if (!useCloud()) return;
     hearts = Cloud.stats.hearts;
@@ -14596,7 +14968,7 @@
   }
 
   if (Cloud.start()) {
-    Cloud.db.ref(".info/connected").on("value", function () { mergeLocalStatsOnce(); });
+    Cloud.db.ref(".info/connected").on("value", function () { mergeLocalStatsOnce(); PosterStore.syncUp(); });
     window.__cloudStarted = true;
     // 첫 데이터가 도착하면 한 번 그려 둔다 (모달을 열기 전에도 준비)
     setTimeout(function () {
