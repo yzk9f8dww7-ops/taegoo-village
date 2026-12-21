@@ -806,12 +806,17 @@
     gap:var(--gap,7px);
     justify-content:center;align-content:center;
   }
-  /* 2026-12-21: 4×8 처럼 카드가 많은 모드에서 모달 여백을 최대한 쓰도록 — 안쪽 여백을 살짝 줄여 카드를 더 크게 */
+  /* 2026-12-21: 카드 짝 맞추기 — 모달 여백을 최대한 쓰도록 안쪽 여백을 줄여 카드를 더 크게.
+     전체 모드(5×6·30장)는 6줄뿐이라 세로 여유가 커서, 모바일에서는 좌우 여백을 줄여 판을 넓혔다. */
   #arcadeGame .ac-modes{margin-top:5px}
   #arcadeGame .ac-stats{margin-top:5px}
   #arcadeGame .ac-stats span{padding:2px 2px}
   #arcadeGame .ac-boardwrap{margin-top:5px}
   #arcadeGame .ac-hint{margin-top:4px}
+  @media (max-width:520px){
+    #arcadeModal.card-mode{padding-left:8px;padding-right:8px}
+    #arcadeModal.card-mode .arcade-sheet{max-width:100%;padding-left:5px;padding-right:5px}
+  }
   .ac-card{
     position:relative;width:var(--cw,64px);height:var(--ch,80px);
     padding:0;border:0;background:none;cursor:pointer;
@@ -2885,7 +2890,7 @@
         <button type="button" class="rk-tab on" data-rk="dodge" role="tab" aria-selected="true">아바라 받기</button>
         <button type="button" class="rk-tab" data-rk="whack" role="tab" aria-selected="false">뿅뿅 이장님</button>
         <button type="button" class="rk-tab" data-rk="card_4x4" role="tab" aria-selected="false">짝 맞추기 4×4</button>
-        <button type="button" class="rk-tab" data-rk="card_4x8" role="tab" aria-selected="false">짝 맞추기 4×8</button>
+        <button type="button" class="rk-tab" data-rk="card_4x8" role="tab" aria-selected="false">짝 맞추기 5×6</button>
       </div>
       <ol class="rk-list" id="rkList"></ol>
       <p class="rk-note" id="rkNote">아바라 받기·뿅뿅 이장님은 점수 높은 순, 짝 맞추기는 시간 짧은 순(동률이면 시도 적은 순) TOP 10이에요 · 마을 주민 모두가 실시간으로 같이 봐요</p>
@@ -2899,7 +2904,7 @@
       </div>
       <div class="ac-modes" role="tablist" aria-label="난이도 선택">
         <button type="button" class="ac-mode on" data-mode="4x4" role="tab" aria-selected="true">4×4 기본<small>16장 · 8쌍</small></button>
-        <button type="button" class="ac-mode" data-mode="4x8" role="tab" aria-selected="false">4×8 전체<small>32장 · 16쌍</small></button>
+        <button type="button" class="ac-mode" data-mode="4x8" role="tab" aria-selected="false">5×6 전체<small>30장 · 15쌍</small></button>
       </div>
       <div class="ac-stats">
         <span>⏱ 경과 시간<b id="acTime">0:00</b></span>
@@ -11749,19 +11754,20 @@
   }
 
   function acLayout() {
-    const total = acState.cards.length || (acState.mode === "4x8" ? 32 : 16);
+    const full = acState.mode === "4x8";   // 내부 id "4x8" 은 32장 시절의 랭킹(card_4x8)·최고 기록(.4x8) 키를 그대로 잇기 위해 유지 (화면에는 5×6·30장으로 표시)
+    const total = acState.cards.length || (full ? 30 : 16);
     const ratio = 0.80; // 카드 가로/세로 (사진 비율 4:5)
     const wrapW = Math.max(150, acBoardWrap.clientWidth || 0);
     const wrapH = Math.max(150, acBoardWrap.clientHeight || 0);
-    // 2026-12-21: 4×8 은 화면 모양에 맞춰 열 수(4~8)를 골라 카드를 최대한 크게.
-    // 390×844 세로 폰에서는 5열×7줄로 모달 너비를 꽉 채우고(예전 4열은 좌우 여백이 크고 카드가 작았다),
-    // 가로가 넓은 화면에서는 8열×4줄로 눕혀 한눈에 들어온다.
-    const cands = (acState.mode === "4x8") ? [4, 5, 6, 7, 8] : [4];
+    // 2026-12-21: 전체 모드는 30장(15쌍) 5×6 — 화면 모양에 맞춰 열 수(5 또는 6)를 골라 카드를 최대한 크게.
+    // 390×844 세로 폰에서는 5열×6줄로 모달 너비를 꽉 채우고, 가로가 넓은 화면에서는 6열×5줄로 눕혀 한눈에 들어온다.
+    // 30장은 5와 6으로 나누어떨어져 맨 아래에 남는 카드가 없다.
+    const cands = full ? [5, 6] : [4];
     let best = null;
     for (let ci = 0; ci < cands.length; ci++) {
       const cols = cands[ci];
       const rows = Math.ceil(total / cols);
-      const gap = cols >= 8 ? 6 : (cols >= 5 ? 4 : 7);
+      const gap = cols >= 6 ? 5 : (cols >= 5 ? 4 : 7);
       const cw = Math.floor((wrapW - gap * (cols - 1)) / cols);
       const ch = Math.floor((wrapH - gap * (rows - 1)) / rows);
       let w = Math.min(cw, 118, Math.floor(ch * ratio));
@@ -11818,17 +11824,17 @@
     acState.lastMode = acState.mode;
     const m = acState.mode;
     acClearField();
-    acState.pairs = m === "4x8" ? 16 : 8;
+    acState.pairs = m === "4x8" ? 15 : 8;   // 전체 모드는 30장(15쌍)
     document.querySelectorAll(".ac-mode").forEach(function (b) {
       const on = b.getAttribute("data-mode") === m;
       b.classList.toggle("on", on);
       b.setAttribute("aria-selected", on ? "true" : "false");
     });
-    // 사진 고르기: 4×4 는 16장 중 8장 랜덤, 4×8 은 16장 전부
+    // 사진 고르기: 4×4 는 16장 중 8장 랜덤, 전체(5×6)는 16장 중 15장 랜덤(한 장은 빠짐)
     const idx = [];
     for (let i = 0; i < ACARD_COUNT; i++) idx.push(i);
     acShuffle(idx);
-    const picked = m === "4x8" ? idx.slice() : idx.slice(0, 8);
+    const picked = m === "4x8" ? idx.slice(0, 15) : idx.slice(0, 8);
     const deck = picked.concat(picked).map(function (k) { return { key: k, matched: false, flipped: false, el: null }; });
     acShuffle(deck);
     deck.forEach(function (card) {
@@ -11935,7 +11941,7 @@
       id: "cardmatch",
       icon: "🃏",
       title: "엄태구 카드 짝 맞추기",
-      desc: "사진 카드를 뒤집어 같은 사진 두 장을 찾아요 · 4×4(16장) / 4×8(32장)",
+      desc: "사진 카드를 뒤집어 같은 사진 두 장을 찾아요 · 4×4(16장) / 5×6(30장)",
       start: function () { acOpenGame(acState.lastMode || "4x4"); }
     },
     {
@@ -11956,7 +11962,7 @@
 
   function acRefreshMenuBest() {
     const el = document.getElementById("agBest-cardmatch");
-    if (el) el.textContent = "BEST 4×4 " + acBestText("4x4") + " · 4×8 " + acBestText("4x8");
+    if (el) el.textContent = "BEST 4×4 " + acBestText("4x4") + " · 5×6 " + acBestText("4x8");
     const el2 = document.getElementById("agBest-abara");
     if (el2) el2.textContent = "BEST " + adBestText();
     const el3 = document.getElementById("agBest-whack");
@@ -11994,6 +12000,7 @@
     arcadeRank.hidden = true;
     arcadeMenu.hidden = true;
     arcadeGame.hidden = false;
+    arcadeModal.classList.add("card-mode");
     arcadeSheet.classList.remove("menu-mode");
     acStartGame(acState.lastMode || "4x4");
     try { requestAnimationFrame(acLayout); } catch (e) {}
@@ -12006,6 +12013,7 @@
     acState.busy = false;
     acGen++;
     arcadeGame.hidden = true;
+    arcadeModal.classList.remove("card-mode");
     arcadeDodge.hidden = true;
     arcadeWhack.hidden = true;
     arcadeRank.hidden = true;
@@ -12024,6 +12032,7 @@
     arcadeGame.hidden = true;
     arcadeDodge.hidden = true;
     arcadeWhack.hidden = true;
+    arcadeModal.classList.remove("card-mode");
     arcadeSheet.classList.add("menu-mode");
     openModal(arcadeModal);
   }
@@ -12160,6 +12169,7 @@
     arcadeRank.hidden = true;
     arcadeMenu.hidden = true;
     arcadeGame.hidden = true;
+    arcadeModal.classList.remove("card-mode");
     arcadeWhack.hidden = true;
     arcadeDodge.hidden = false;
     arcadeSheet.classList.remove("menu-mode");
@@ -12803,6 +12813,7 @@
     arcadeRank.hidden = true;
     arcadeMenu.hidden = true;
     arcadeGame.hidden = true;
+    arcadeModal.classList.remove("card-mode");
     arcadeDodge.hidden = true;
     arcadeWhack.hidden = false;
     arcadeSheet.classList.remove("menu-mode");
@@ -13503,6 +13514,7 @@
     acState.busy = false;
     arcadeMenu.hidden = true;
     arcadeGame.hidden = true;
+    arcadeModal.classList.remove("card-mode");
     arcadeDodge.hidden = true;
     arcadeWhack.hidden = true;
     arcadeRank.hidden = false;
