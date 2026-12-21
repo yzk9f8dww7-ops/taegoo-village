@@ -1083,6 +1083,8 @@
     margin-top:2px;
   }
   .mgr-sheet .greet-line{border-color:#2E8B57;box-shadow:0 4px 0 rgba(20,80,50,.45)}
+  .mgr-sheet .voice-replay{border-color:#2E8B57;box-shadow:0 3px 0 rgba(20,80,50,.55)}
+  .mgr-sheet .voice-replay:active{box-shadow:none}
 
   /* ── 전광판 모달 ────────────────────────── */
   #billboardModal{background:rgba(6,12,20,.82)}
@@ -2589,6 +2591,9 @@
     </div>
     <p class="mgr-name">소년태구<small>@sonyeon_taegoo</small></p>
     <p class="greet-line" id="mgrLine">안녕하세요!</p>
+    <button type="button" class="voice-replay" id="btnReplayMgr">
+      <span class="vr-ic" aria-hidden="true">🔊</span><span>다시 듣기</span>
+    </button>
     <div class="greet-actions">
       <button type="button" class="btn ghost" id="btnNextMgr">한 번 더</button>
       <button type="button" class="btn primary" data-close>고마워요</button>
@@ -2597,7 +2602,7 @@
 </div>
 
 <audio id="voice" preload="none"></audio>
-<audio id="mgrVoice" preload="none"></audio>
+<audio id="mgrVoice" preload="auto"></audio>
 <audio id="bgmAudio" src="assets/village_bgm_v4.mp3" loop preload="auto"></audio>
 
 <!-- 태구극장 모달 (필모 포스터 전시 · 관리자 사진 등록) -->
@@ -3759,12 +3764,12 @@
   ];
   /* MGR_LINES[i] 와 1:1 짝을 이루는 소년태구 목소리 (사용자가 직접 만든 최종 음성 6개) */
   const MGR_VOICES = [
-    "assets/mgr_voice_01.mp3",
-    "assets/mgr_voice_02.mp3",
-    "assets/mgr_voice_03.mp3",
-    "assets/mgr_voice_04.mp3",
-    "assets/mgr_voice_05.mp3",
-    "assets/mgr_voice_06.mp3"
+    "assets/mgr_voice_01.mp3?v=2",
+    "assets/mgr_voice_02.mp3?v=2",
+    "assets/mgr_voice_03.mp3?v=2",
+    "assets/mgr_voice_04.mp3?v=2",
+    "assets/mgr_voice_05.mp3?v=2",
+    "assets/mgr_voice_06.mp3?v=2"
   ];
   const MGR_NEAR = [
     "안녕하세요! 마을 관리인입니다 🧢",
@@ -9927,38 +9932,188 @@
   /* ── 관리인 인사 ── */
   let mgrIndex = -1;
   const mgrVoice = $("mgrVoice");
+  const mgrReplayBtn = $("btnReplayMgr");
   let mgrVoiceSafetyTimer = null;
-  /* 소년태구 음성 정지 · 모달을 닫으면 여기서 멈춘다. 이장님 인사 음성처럼 배경음악도 되돌린다. */
-  function stopMgrVoice() {
-    try { mgrVoice.pause(); mgrVoice.currentTime = 0; } catch (e) {}
-    if (mgrVoiceSafetyTimer) { clearTimeout(mgrVoiceSafetyTimer); mgrVoiceSafetyTimer = null; }
-    unduckBgm();
-  }
-  /* 지금 표시한 멘트(MGR_LINES[idx])와 1:1 짝인 목소리를 처음부터 재생한다.
-     음소거(🔇, bgmOn=false) 상태에서는 재생하지 않고,
-     이전 소년태구 음성이 재생 중이면 멈춘 뒤 새 음성을 처음부터 튼다. */
-  function playMgrVoice(idx) {
-    try { mgrVoice.pause(); } catch (e) {}
-    try { mgrVoice.currentTime = 0; } catch (e) {}
-    if (mgrVoiceSafetyTimer) { clearTimeout(mgrVoiceSafetyTimer); mgrVoiceSafetyTimer = null; }
-    const src = MGR_VOICES[idx];
-    if (!src || !bgmOn) { unduckBgm(); return; }
+  let mgrPlaySeq = 0;
+  /* 6개 소년태구 음성을 미리 받아 Blob URL 로 캐시해 둔다.
+     - 외부 웹: assets/mgr_voice_0N.mp3?v=2 를 백그라운드로 fetch 해서 Blob URL 로.
+     - 미니앱: MGR_VOICES 가 이미 data URL 이라 그것을 Blob URL 로 바꿔 둔다(재생 때마다 base64 해석을 피한다).
+     아직 받지 못한 소리는 원본 주소로 바로 재생하고, 받는 즉시 다음부터 Blob URL 을 쓴다. */
+  const mgrVoiceCache = [];
+  const mgrVoiceFetching = [];
+  function mgrDataUrlToBlobUrl(dataUrl) {
     try {
-      mgrVoice.src = src;
-      try { mgrVoice.volume = 1; } catch (e) {}
-      duckBgmForVoice();
-      mgrVoiceSafetyTimer = setTimeout(function () {
-        mgrVoiceSafetyTimer = null;
-        if (mgrVoice.paused || mgrVoice.ended) unduckBgm();
-      }, 8000);
-      const p = mgrVoice.play();
-      if (p && p.catch) p.catch(function () { unduckBgm(); });
-    } catch (e) {
-      unduckBgm();
+      const comma = dataUrl.indexOf(",");
+      if (comma < 0) return null;
+      const head = dataUrl.slice(0, comma);
+      const body = dataUrl.slice(comma + 1);
+      const mime = (head.match(/^data:([^;,]+)/) || [])[1] || "audio/mpeg";
+      if (!/;base64/i.test(head) || typeof atob !== "function" || !window.URL || !URL.createObjectURL) return null;
+      const raw = atob(body);
+      const bytes = new Uint8Array(raw.length);
+      for (let i = 0; i < raw.length; i++) bytes[i] = raw.charCodeAt(i);
+      return URL.createObjectURL(new Blob([bytes], { type: mime }));
+    } catch (e) { return null; }
+  }
+  function primeMgrVoices() {
+    for (let i = 0; i < MGR_VOICES.length; i++) {
+      const raw = MGR_VOICES[i];
+      if (!raw || mgrVoiceCache[i] || mgrVoiceFetching[i]) continue;
+      if (/^data:/i.test(raw)) {
+        const u = mgrDataUrlToBlobUrl(raw);
+        if (u) mgrVoiceCache[i] = u;
+        continue;
+      }
+      if (typeof fetch === "function" && window.URL && URL.createObjectURL) {
+        mgrVoiceFetching[i] = true;
+        try {
+          fetch(raw)
+            .then(function (r) { if (!r.ok) throw new Error("HTTP " + r.status); return r.blob(); })
+            .then(function (b) {
+              mgrVoiceFetching[i] = false;
+              if (b && b.size > 0) mgrVoiceCache[i] = URL.createObjectURL(b);
+            })
+            .catch(function () { mgrVoiceFetching[i] = false; });
+        } catch (e) { mgrVoiceFetching[i] = false; }
+      }
     }
   }
-  mgrVoice.addEventListener("ended", function () { unduckBgm(); });
-  mgrVoice.addEventListener("error", function () { unduckBgm(); });
+  primeMgrVoices();
+
+  /* 아이폰 사파리는 사용자 첫 터치 안에서 재생한 <audio> 만 그 뒤에 프로그램으로 play() 를 허용한다.
+     첫 터치·키 입력 때 mgrVoice 를 소리 없이(음소거·볼륨 0) 한 번 재생했다 바로 멈춰 잠금을 풀어 둔다. */
+  let mgrVoiceUnlocked = false;
+  let mgrVoiceWarmPending = false;
+  let mgrVoiceWarmSeq = 0;
+  function cancelMgrWarmup() {
+    if (!mgrVoiceWarmPending) return;
+    mgrVoiceWarmPending = false;
+    mgrVoiceWarmSeq++;
+    try { mgrVoice.muted = false; mgrVoice.volume = 1; } catch (e) {}
+  }
+  function warmupMgrVoice() {
+    if (mgrVoiceUnlocked || mgrVoiceWarmPending) return;
+    const src = mgrVoiceCache[0] || MGR_VOICES[0];
+    if (!src) return;
+    mgrVoiceWarmPending = true;
+    const seq = ++mgrVoiceWarmSeq;
+    try {
+      if (mgrVoice.getAttribute("src") !== src) mgrVoice.src = src;
+      try { mgrVoice.muted = true; mgrVoice.volume = 0; } catch (e) {}
+      const p = mgrVoice.play();
+      const done = function () {
+        if (seq !== mgrVoiceWarmSeq) return;   /* 그사이 실제 인사 음성이 재생되기 시작함 */
+        mgrVoiceWarmPending = false;
+        mgrVoiceUnlocked = true;
+        try { mgrVoice.pause(); } catch (e) {}
+        try { if (mgrVoice.readyState > 0) mgrVoice.currentTime = 0; } catch (e) {}
+        try { mgrVoice.muted = false; mgrVoice.volume = 1; } catch (e) {}
+      };
+      if (p && p.then) p.then(done).catch(function () {
+        if (seq === mgrVoiceWarmSeq) {
+          mgrVoiceWarmPending = false;
+          try { mgrVoice.muted = false; mgrVoice.volume = 1; } catch (e) {}
+        }
+      });
+      else setTimeout(done, 80);
+    } catch (e) {
+      mgrVoiceWarmPending = false;
+      try { mgrVoice.muted = false; mgrVoice.volume = 1; } catch (e2) {}
+    }
+  }
+  ["pointerdown", "touchstart", "click", "keydown"].forEach(function (ev) {
+    window.addEventListener(ev, function () { primeMgrVoices(); warmupMgrVoice(); }, { passive: true, capture: true });
+  });
+
+  function paintMgrReplay(playing) {
+    if (mgrReplayBtn) mgrReplayBtn.classList.toggle("playing", !!playing);
+  }
+  function finishMgrVoice() {
+    paintMgrReplay(false);
+    unduckBgm();
+  }
+  /* 소년태구 음성 정지 · 모달을 닫으면 여기서 멈춘다. 이장님 인사 음성처럼 배경음악도 되돌린다. */
+  function stopMgrVoice() {
+    mgrPlaySeq++;
+    cancelMgrWarmup();
+    try { mgrVoice.pause(); } catch (e) {}
+    try { if (mgrVoice.readyState > 0 && mgrVoice.currentTime > 0) mgrVoice.currentTime = 0; } catch (e) {}
+    if (mgrVoiceSafetyTimer) { clearTimeout(mgrVoiceSafetyTimer); mgrVoiceSafetyTimer = null; }
+    finishMgrVoice();
+  }
+  /* 지금 표시한 멘트(MGR_LINES[idx])와 1:1 짝인 목소리를 처음부터 재생한다.
+     배경음악(🔇, bgmOn=false)을 꺼 두어도 이장님 목소리처럼 소년태구 목소리는 항상 나온다.
+     미리 받아 둔 Blob URL 로 바로 틀고, 아직 받기 전이면 원본 주소로 바로 튼다. */
+  function playMgrVoice(idx) {
+    const raw = MGR_VOICES[idx];
+    if (!raw) { stopMgrVoice(); return; }
+    const seq = ++mgrPlaySeq;
+    cancelMgrWarmup();
+    if (mgrVoiceSafetyTimer) { clearTimeout(mgrVoiceSafetyTimer); mgrVoiceSafetyTimer = null; }
+    primeMgrVoices();
+    const src = mgrVoiceCache[idx] || raw;
+    try { mgrVoice.pause(); } catch (e) {}
+    try {
+      mgrVoice.muted = false;
+      mgrVoice.volume = 1;
+      /* src 를 바꿀 때는 load() 를 따로 부르지 않는다(대입만으로 로드가 시작된다).
+         같은 소리를 다시 들을 때만 준비된 경우 처음으로 되감는다.
+         준비 전(readyState 0)에 currentTime 을 건드리면 에러가 나므로 건드리지 않는다. */
+      if (mgrVoice.getAttribute("src") !== src) mgrVoice.src = src;
+      else if (mgrVoice.readyState > 0) mgrVoice.currentTime = 0;
+    } catch (e) {}
+    duckBgmForVoice();
+    paintMgrReplay(true);
+    mgrVoiceSafetyTimer = setTimeout(function () {
+      mgrVoiceSafetyTimer = null;
+      if (mgrVoice.paused || mgrVoice.ended) finishMgrVoice();
+    }, 8000);
+    try {
+      const p = mgrVoice.play();
+      if (p && p.then) {
+        p.then(function () {
+          if (seq !== mgrPlaySeq) return;
+          mgrVoiceUnlocked = true;
+          mgrVoiceWarmPending = false;
+        }).catch(function () {
+          if (seq !== mgrPlaySeq) return;
+          finishMgrVoice();
+        });
+      } else {
+        mgrVoiceUnlocked = true;
+      }
+    } catch (e) {
+      if (seq === mgrPlaySeq) finishMgrVoice();
+    }
+  }
+  mgrVoice.addEventListener("ended", function () { finishMgrVoice(); });
+  mgrVoice.addEventListener("error", function () { finishMgrVoice(); });
+  if (mgrReplayBtn) {
+    mgrReplayBtn.addEventListener("click", function () {
+      if (mgrIndex < 0 || !MGR_VOICES[mgrIndex]) { nextMgrLine(); return; }
+      playMgrVoice(mgrIndex);
+    });
+  }
+  /* 검증용 상태 노출(window.__village.mgrVoiceState) */
+  function mgrVoiceState() {
+    const attr = mgrVoice.getAttribute("src") || "";
+    return {
+      index: mgrIndex,
+      line: (mgrIndex >= 0 && MGR_LINES[mgrIndex]) || "",
+      srcKind: /^blob:/.test(attr) ? "blob" : (/^data:/.test(attr) ? "data" : (attr ? "url" : "none")),
+      paused: mgrVoice.paused,
+      ended: mgrVoice.ended,
+      error: mgrVoice.error ? mgrVoice.error.code : null,
+      currentTime: mgrVoice.currentTime,
+      duration: isFinite(mgrVoice.duration) ? mgrVoice.duration : null,
+      readyState: mgrVoice.readyState,
+      muted: mgrVoice.muted,
+      volume: mgrVoice.volume,
+      cached: MGR_VOICES.map(function (_, i) { return !!mgrVoiceCache[i]; }),
+      unlocked: mgrVoiceUnlocked,
+      replayPlaying: !!(mgrReplayBtn && mgrReplayBtn.classList.contains("playing"))
+    };
+  }
   const mgrBag = { cards: [], size: 0 };
   /* 열 때와 '한 번 더' 모두 셔플 백에서 꺼낸 멘트를 쓴다.
      한 바퀴(6회) 안에 모든 멘트가 정확히 한 번씩 나오고, 덱이 비면 다시 섞는다. */
@@ -14851,6 +15006,7 @@
     bgmState: function () { return { on: bgmOn, started: bgmStarted, paused: bgmAudio.paused, time: bgmAudio.currentTime, volume: bgmAudio.volume }; },
     sfxState: Sfx.state, sfxNames: Sfx.names, sfx: function (name, opts) { return Sfx.play(name, opts); },
     openTheater: openTheater, openVending: openVending, openIdCard: openIdCard, openBoard: openBoard,
+    openManager: openManager, mgrVoiceState: mgrVoiceState,
     openBillboard: openBillboard, gift: GIFT, openGift: openGift,
     fortune: FORTUNE, openFortune: openFortune, fortuneState: frtState,
     fortuneFor: function (id, date) { const i = frtSignIndex(id); return i < 0 ? null : frtCompute(i, date || kstTodayStamp()); },
