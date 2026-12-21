@@ -802,11 +802,16 @@
     display:flex;align-items:center;justify-content:center;overflow:hidden;
   }
   .ac-board{
-    display:grid;
-    grid-template-columns:repeat(var(--cols,4), var(--cw,64px));
+    display:flex;flex-wrap:wrap;
     gap:var(--gap,7px);
     justify-content:center;align-content:center;
   }
+  /* 2026-12-21: 4×8 처럼 카드가 많은 모드에서 모달 여백을 최대한 쓰도록 — 안쪽 여백을 살짝 줄여 카드를 더 크게 */
+  #arcadeGame .ac-modes{margin-top:5px}
+  #arcadeGame .ac-stats{margin-top:5px}
+  #arcadeGame .ac-stats span{padding:2px 2px}
+  #arcadeGame .ac-boardwrap{margin-top:5px}
+  #arcadeGame .ac-hint{margin-top:4px}
   .ac-card{
     position:relative;width:var(--cw,64px);height:var(--ch,80px);
     padding:0;border:0;background:none;cursor:pointer;
@@ -11745,26 +11750,34 @@
 
   function acLayout() {
     const total = acState.cards.length || (acState.mode === "4x8" ? 32 : 16);
-    // 4×8 은 가로가 넓은 화면에서 8열 × 4줄로 눕혀 한눈에 들어오게 한다
-    const wide = window.innerWidth >= 760;
-    const cols = (acState.mode === "4x8" && wide) ? 8 : 4;
-    const rows = Math.ceil(total / cols);
+    const ratio = 0.80; // 카드 가로/세로 (사진 비율 4:5)
     const wrapW = Math.max(150, acBoardWrap.clientWidth || 0);
     const wrapH = Math.max(150, acBoardWrap.clientHeight || 0);
-    const gap = cols >= 8 ? 6 : 7;
-    const cw = Math.floor((wrapW - gap * (cols - 1)) / cols);
-    const ch = Math.floor((wrapH - gap * (rows - 1)) / rows);
-    const ratio = 0.80; // 카드 가로/세로 (사진 비율 4:5)
-    let w = Math.min(cw, 118, Math.floor(ch * ratio));
-    let h = Math.floor(w / ratio);
-    if (h > ch) { h = ch; w = Math.floor(h * ratio); }
-    w = Math.max(28, w); h = Math.max(35, h);
-    acBoard.style.setProperty("--cols", String(cols));
-    acBoard.style.setProperty("--cw", w + "px");
-    acBoard.style.setProperty("--ch", h + "px");
-    acBoard.style.setProperty("--gap", gap + "px");
-    acState.cols = cols;
-    acState.rows = rows;
+    // 2026-12-21: 4×8 은 화면 모양에 맞춰 열 수(4~8)를 골라 카드를 최대한 크게.
+    // 390×844 세로 폰에서는 5열×7줄로 모달 너비를 꽉 채우고(예전 4열은 좌우 여백이 크고 카드가 작았다),
+    // 가로가 넓은 화면에서는 8열×4줄로 눕혀 한눈에 들어온다.
+    const cands = (acState.mode === "4x8") ? [4, 5, 6, 7, 8] : [4];
+    let best = null;
+    for (let ci = 0; ci < cands.length; ci++) {
+      const cols = cands[ci];
+      const rows = Math.ceil(total / cols);
+      const gap = cols >= 8 ? 6 : (cols >= 5 ? 4 : 7);
+      const cw = Math.floor((wrapW - gap * (cols - 1)) / cols);
+      const ch = Math.floor((wrapH - gap * (rows - 1)) / rows);
+      let w = Math.min(cw, 118, Math.floor(ch * ratio));
+      let h = Math.floor(w / ratio);
+      if (h > ch) { h = ch; w = Math.floor(h * ratio); }
+      w = Math.max(28, w); h = Math.max(35, h);
+      const score = w * h;
+      if (!best || score > best.score) best = { cols: cols, rows: rows, gap: gap, w: w, h: h, score: score };
+    }
+    acBoard.style.setProperty("--cols", String(best.cols));
+    acBoard.style.setProperty("--cw", best.w + "px");
+    acBoard.style.setProperty("--ch", best.h + "px");
+    acBoard.style.setProperty("--gap", best.gap + "px");
+    acBoard.style.width = (best.cols * best.w + (best.cols - 1) * best.gap) + "px";
+    acState.cols = best.cols;
+    acState.rows = best.rows;
   }
 
   function acClearField() {
