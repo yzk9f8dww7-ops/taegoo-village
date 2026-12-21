@@ -4723,15 +4723,57 @@
       g.beginPath(); g.arc(x + dx, y - 8, 4.4, 0, TAU); g.fill();
     });
 
-    // ── 카운터 (앞판) ──
+    // ── 카운터 (앞판) + 🔮 별자리 운세 명패 (2026-12-21: 떠 있던 pill 라벨을 앞판 명패로 옮김) ──
     g.fillStyle = "#3B246B";
-    rr(g, x - 40, y - 40, 80, 30, 8); g.fill();
+    rr(g, x - 43, y - 40, 86, 32, 8); g.fill();
     g.strokeStyle = "#1B1038"; g.lineWidth = 2.2;
-    rr(g, x - 40, y - 40, 80, 30, 8); g.stroke();
-    g.fillStyle = "rgba(255,228,120,.85)";
-    [[-26, -24], [-12, -30], [0, -22], [12, -30], [26, -24]].forEach(function (s) {
-      g.beginPath(); g.arc(x + s[0], y + s[1], 1.9, 0, TAU); g.fill();
+    rr(g, x - 43, y - 40, 86, 32, 8); g.stroke();
+    // 명패 판 (짙은 남보라 + 금테)
+    const frpGrad = g.createLinearGradient(x, y - 34, x, y - 11);
+    frpGrad.addColorStop(0, "#321E70");
+    frpGrad.addColorStop(0.55, "#241457");
+    frpGrad.addColorStop(1, "#1A0E42");
+    g.fillStyle = frpGrad;
+    rr(g, x - 40, y - 34, 80, 23, 6.5); g.fill();
+    g.save();
+    g.strokeStyle = "#FFD86B"; g.lineWidth = 1.5;
+    g.shadowColor = "rgba(255,214,107,.9)"; g.shadowBlur = night ? 7 : 3;
+    rr(g, x - 40, y - 34, 80, 23, 6.5); g.stroke();
+    g.restore();
+    // 금빛 별 반짝 (명패 양 끝 모서리)
+    [[-35, -32], [35, -13]].forEach(function (sp, i) {
+      const tw = 0.55 + 0.45 * Math.sin(t * 3 + i * 1.9);
+      g.save();
+      g.globalAlpha = tw;
+      g.fillStyle = "#FFE98A";
+      if (night) { g.shadowColor = "#FFE45C"; g.shadowBlur = 6; }
+      const fsx = x + sp[0], fsy = y + sp[1], fsr = 2.4;
+      g.beginPath();
+      g.moveTo(fsx, fsy - fsr); g.lineTo(fsx + fsr * 0.34, fsy - fsr * 0.34); g.lineTo(fsx + fsr, fsy);
+      g.lineTo(fsx + fsr * 0.34, fsy + fsr * 0.34); g.lineTo(fsx, fsy + fsr); g.lineTo(fsx - fsr * 0.34, fsy + fsr * 0.34);
+      g.lineTo(fsx - fsr, fsy); g.lineTo(fsx - fsr * 0.34, fsy - fsr * 0.34);
+      g.closePath(); g.fill();
+      g.restore();
     });
+    // 명패 글씨 — 판 폭에 맞춰 자동 크기 조절 (금빛 → 연보라 그라데이션)
+    g.save();
+    g.textAlign = "center";
+    g.textBaseline = "middle";
+    const frLabel = "🔮 별자리 운세";
+    let frFs = 11.5;
+    g.font = frFs + "px Jua, Pretendard, sans-serif";
+    const frTw = g.measureText(frLabel).width;
+    if (frTw > 68) frFs = Math.max(8, Math.floor((frFs * 68 / frTw) * 10) / 10);
+    g.font = frFs + "px Jua, Pretendard, sans-serif";
+    const frTg = g.createLinearGradient(x - 34, 0, x + 34, 0);
+    frTg.addColorStop(0, "#FFF7D6");
+    frTg.addColorStop(0.5, "#FFDD7A");
+    frTg.addColorStop(1, "#E2CDFF");
+    g.fillStyle = frTg;
+    g.shadowColor = night ? "#FFD86B" : "rgba(255,214,107,.6)";
+    g.shadowBlur = night ? 8 : 3;
+    g.fillText(frLabel, x, y - 22.5);
+    g.restore();
     g.fillStyle = "#FFD86B";
     rr(g, x - 44, y - 46, 88, 9, 4.5); g.fill();
     g.strokeStyle = "rgba(80,50,10,.45)"; g.lineWidth = 1.4;
@@ -6773,17 +6815,8 @@
       bg: "#FF8FA3", color: "#FFFFFF", h: 20, padX: 9
     });
 
-    // 🔮 별자리 운세 이름표
-    pill(g, "🔮 별자리 운세", FORTUNE.x, FORTUNE.y - 168 - Math.sin(t * 2.2) * 1.4, {
-      font: 'bold 11.5px Jua, Pretendard, sans-serif',
-      bg: "#3A2478", color: "#FFF3C4", border: "#FFD86B", h: 20, padX: 9
-    });
-
-    // 🕹️ 태구 오락실 이름표
-    pill(g, "🕹️ 태구 오락실", ARCADE.x, ARCADE.y - ARCADE_H - 40 - Math.sin(t * 2.2) * 1.2, {
-      font: 'bold 11.5px Jua, Pretendard, sans-serif',
-      bg: "#2A1B5E", color: "#7DF9FF", border: "#7DF9FF", h: 20, padX: 9
-    });
+    // 2026-12-21: 🔮 별자리 운세 pill 은 부스 앞판 명패로 옮기고, 🕹️ 태구 오락실 pill 은 제거
+    // (건물 간판·명패가 그 역할을 한다. 클릭·근접 상호작용은 그대로)
 
     // 🎄 응원 트리 이름표 · 켜진 불빛 배지
     (function () {
@@ -7646,13 +7679,17 @@
     { x: TREE.x - 26, y: TREE.y - 112, r: 118, rgb: "255,140,200", a: 0.26 },
     { x: TREE.x + 28, y: TREE.y - 54, r: 112, rgb: "130,200,255", a: 0.24 },
     { x: THEATER.x, y: THEATER.y - 110, r: 215, rgb: "255,180,120", a: 0.34 },
+    { x: THEATER.x, y: THEATER.y - 206, r: 150, rgb: "255,214,130", a: 0.12 },  // 2026-12-21 밤에도 밝은 태구극장 상단 간판
     { x: VENDING.x, y: VENDING.y - 52, r: 104, rgb: "255,200,130", a: 0.24 },
+    { x: VENDING.x, y: VENDING.y - 114, r: 64, rgb: "255,170,136", a: 0.12 },   // 2026-12-21 밤에도 밝은 오늘의 추천작 간판
     { x: GIFT.x, y: GIFT.y - 44, r: 118, rgb: "255,186,170", a: 0.28 },
     { x: FORTUNE.x, y: FORTUNE.y - 64, r: 132, rgb: "188,150,255", a: 0.34 },
-    { x: FORTUNE.x, y: FORTUNE.y - 30, r: 84, rgb: "255,214,130", a: 0.22 },
+    { x: FORTUNE.x, y: FORTUNE.y - 23, r: 64, rgb: "255,222,150", a: 0.08 },    // 2026-12-21 앞판 🔮 별자리 운세 명패
     { x: ARCADE.x, y: ARCADE.y - 62, r: 200, rgb: "150,130,255", a: 0.3 },
     { x: ARCADE.x - 22, y: ARCADE.y - 96, r: 120, rgb: "255,110,210", a: 0.26 },
-    { x: BOARD.x, y: BOARD.y - 100, r: 115, rgb: "255,214,140", a: 0.2 }
+    { x: BOARD.x, y: BOARD.y - 100, r: 115, rgb: "255,214,140", a: 0.22 },
+    { x: BOARD.x, y: BOARD.y - 184, r: 92, rgb: "255,200,104", a: 0.24 },       // 2026-12-21 밤에도 밝은 마을 게시판 머리판
+    { x: MAILBOX.x, y: MAILBOX.y - 59, r: 58, rgb: "255,196,160", a: 0.2 }      // 2026-12-21 밤에도 밝은 우체통 앞면 라벨
   ].concat(LAMP_POS.map(function (l) {
     return { x: l[0], y: l[1] - 52, r: 120, rgb: "255,214,130", a: 0.26 };
   }));
@@ -7685,6 +7722,8 @@
       g.arc(sx, sy, rad, 0, TAU);
       g.fill();
     }
+    // 2026-12-21: 밤에도 4곳 간판과 🔮 별자리 운세 명패가 또렷하게 빛나도록 밤 레이어 위에서 한 번 더 밝힌다
+    drawNightSignGlow(g, ox, oy);
     // 반딧불
     for (let i = 0; i < fireflies.length; i++) {
       const f = fireflies[i];
@@ -7701,6 +7740,156 @@
       g.arc(fx, fy, f.r * 5, 0, TAU);
       g.fill();
     }
+    g.restore();
+  }
+
+  /* 2026-12-21: 밤 발광 — 밤 레이어(어둠) 위에서 간판·명패를 덧셈 합성(lighter)으로 다시 밝힌다.
+     불투명하게 덮지 않으므로 앞을 지나는 캐릭터를 가리지 않고, 빛만 더해져 은은하게 빛난다. */
+  function drawNightSignGlow(g, ox, oy) {
+    const t = elapsed;
+    g.save();
+    g.translate(-ox, -oy);
+    g.globalCompositeOperation = "lighter";
+    g.textAlign = "center";
+    g.textBaseline = "middle";
+
+    // ① 마을 게시판 머리판
+    (function () {
+      const x = BOARD.x, top = BOARD.y - 44 - 120;
+      g.save();
+      g.fillStyle = "rgba(255,188,96,.12)";
+      rr(g, x - 62, top - 34, 124, 26, 8); g.fill();
+      g.strokeStyle = "rgba(255,214,110,.5)";
+      g.lineWidth = 1.6;
+      rr(g, x - 62, top - 34, 124, 26, 8); g.stroke();
+      g.shadowColor = "rgba(255,186,70,.85)";
+      g.shadowBlur = 10;
+      g.fillStyle = "rgba(255,232,138,.25)";
+      g.font = '14px Jua, Pretendard, sans-serif';
+      g.fillText("마을 게시판", x, top - 20);
+      g.restore();
+    })();
+
+    // ② 오늘의 추천작 자판기 상단 간판
+    (function () {
+      const x = VENDING.x, top = VENDING.y - 104, W = 64;
+      g.save();
+      g.fillStyle = "rgba(220,92,108,.12)";
+      rr(g, x - W / 2 - 2, top - 22, W + 4, 21, 6); g.fill();
+      g.strokeStyle = "rgba(255,214,122,.5)";
+      g.lineWidth = 1.6;
+      rr(g, x - W / 2 - 2, top - 22, W + 4, 21, 6); g.stroke();
+      for (let i = 0; i < 5; i++) {
+        const bx = x - 24 + i * 12;
+        const on = ((Math.sin(t * 3.4 + i * 1.1) + 1) / 2) > 0.4;
+        if (!on) continue;
+        const bgl = g.createRadialGradient(bx, top - 19, 0, bx, top - 19, 6);
+        bgl.addColorStop(0, "rgba(255,236,150,.6)");
+        bgl.addColorStop(1, "rgba(255,220,120,0)");
+        g.fillStyle = bgl;
+        g.beginPath(); g.arc(bx, top - 19, 6, 0, TAU); g.fill();
+      }
+      g.shadowColor = "rgba(255,200,110,.8)";
+      g.shadowBlur = 5;
+      g.fillStyle = "rgba(255,232,150,.26)";
+      g.font = '8px Jua, Pretendard, sans-serif';
+      g.fillText("오늘의 추천작", x, top - 10);
+      g.restore();
+    })();
+
+    // ③ 태구극장 상단 간판
+    (function () {
+      const x = THEATER.x, top = THEATER.y - 190, W = 252;
+      g.save();
+      g.fillStyle = "rgba(70,140,170,.1)";
+      rr(g, x - W / 2 - 10, top - 34, W + 20, 36, 9); g.fill();
+      g.strokeStyle = "rgba(255,214,120,.46)";
+      g.lineWidth = 2;
+      rr(g, x - W / 2 - 10, top - 34, W + 20, 36, 9); g.stroke();
+      for (let i = 0; i < 12; i++) {
+        const bx = x - W / 2 + 4 + (i / 11) * (W - 8);
+        const on = ((Math.sin(t * 2.6 + i * 0.8) + 1) / 2) > 0.38;
+        if (!on) continue;
+        const bgl = g.createRadialGradient(bx, top + 2.6, 0, bx, top + 2.6, 7);
+        bgl.addColorStop(0, "rgba(255,236,150,.62)");
+        bgl.addColorStop(1, "rgba(255,220,120,0)");
+        g.fillStyle = bgl;
+        g.beginPath(); g.arc(bx, top + 2.6, 7, 0, TAU); g.fill();
+        g.fillStyle = "rgba(255,240,170,.62)";
+        g.beginPath(); g.arc(bx, top + 2.6, 2.6, 0, TAU); g.fill();
+      }
+      g.shadowColor = "rgba(255,190,90,.85)";
+      g.shadowBlur = 10;
+      g.fillStyle = "rgba(255,236,176,.27)";
+      g.font = '17px Jua, Pretendard, sans-serif';
+      g.fillText("🎬 태구극장", x, top - 15);
+      g.restore();
+    })();
+
+    // ④ 우체통 앞면 라벨 (밝은 판은 덧셈으로, 어두운 붉은 글씨는 덮어써서 또렷하게)
+    (function () {
+      const x = MAILBOX.x, y = MAILBOX.y;
+      g.save();
+      g.fillStyle = "rgba(255,232,200,.44)";
+      rr(g, x - 20, y - 68, 40, 17, 6); g.fill();
+      g.strokeStyle = "rgba(255,190,150,.45)";
+      g.lineWidth = 1.4;
+      rr(g, x - 20, y - 68, 40, 17, 6); g.stroke();
+      g.restore();
+      g.save();
+      g.globalCompositeOperation = "source-over";
+      g.fillStyle = "#7E1E27";
+      g.font = '10px Jua, Pretendard, sans-serif';
+      g.fillText("우체통", x, y - 59);
+      g.restore();
+    })();
+
+    // 🔮 별자리 운세 명패 (부스 앞판)
+    (function () {
+      const x = FORTUNE.x, y = FORTUNE.y;
+      g.save();
+      g.fillStyle = "rgba(150,110,230,.12)";
+      rr(g, x - 40, y - 34, 80, 23, 6.5); g.fill();
+      g.strokeStyle = "rgba(255,216,107,.32)";
+      g.lineWidth = 1.5;
+      g.shadowColor = "rgba(200,160,255,.38)";
+      g.shadowBlur = 4;
+      rr(g, x - 40, y - 34, 80, 23, 6.5); g.stroke();
+      g.shadowBlur = 0;
+      [[-35, -32], [35, -13]].forEach(function (sp, i) {
+        const tw = 0.55 + 0.45 * Math.sin(t * 3 + i * 1.9);
+        g.save();
+        g.globalAlpha = tw;
+        g.fillStyle = "rgba(255,233,138,.5)";
+        const fsx = x + sp[0], fsy = y + sp[1], fsr = 2.4;
+        g.beginPath();
+        g.moveTo(fsx, fsy - fsr); g.lineTo(fsx + fsr * 0.34, fsy - fsr * 0.34); g.lineTo(fsx + fsr, fsy);
+        g.lineTo(fsx + fsr * 0.34, fsy + fsr * 0.34); g.lineTo(fsx, fsy + fsr); g.lineTo(fsx - fsr * 0.34, fsy + fsr * 0.34);
+        g.lineTo(fsx - fsr, fsy); g.lineTo(fsx - fsr * 0.34, fsy - fsr * 0.34);
+        g.closePath(); g.fill();
+        g.restore();
+      });
+      const frLabel = "🔮 별자리 운세";
+      const frPlain = "별자리 운세";
+      let frFs = 11.5;
+      g.font = frFs + "px Jua, Pretendard, sans-serif";
+      const frTw = g.measureText(frLabel).width;
+      if (frTw > 68) frFs = Math.max(8, Math.floor((frFs * 68 / frTw) * 10) / 10);
+      g.font = frFs + "px Jua, Pretendard, sans-serif";
+      const frFullW = g.measureText(frLabel).width;
+      const frTg = g.createLinearGradient(x - 34, 0, x + 34, 0);
+      frTg.addColorStop(0, "rgba(255,244,196,.2)");
+      frTg.addColorStop(0.5, "rgba(255,216,116,.2)");
+      frTg.addColorStop(1, "rgba(222,198,255,.2)");
+      g.fillStyle = frTg;
+      g.shadowColor = "rgba(255,214,107,.55)";
+      g.shadowBlur = 4;
+      // 🔮 이모지는 덧셈으로 덮지 않고 글씨만 밝혀 — 밤에도 수정구슬 색이 살아 있게
+      g.textAlign = "right";
+      g.fillText(frPlain, x + frFullW / 2, y - 22.5);
+      g.restore();
+    })();
+
     g.restore();
   }
 
