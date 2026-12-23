@@ -12616,7 +12616,13 @@
 
   const ACARD_COUNT = 16;
   const ACARD_BEST_KEY = "taegu-village.arcade.best.v1.";
-  function acardSrc(i) { return "assets/arcade_cards/card_" + (i < 9 ? "0" : "") + (i + 1) + ".jpg"; }
+  /* 2026-12-23: 카드 16장을 4×4 스프라이트 시트(card_sheet.jpg, 칸 340×425·object-fit cover center top)로 합쳤다 (미니앱 파일 수 제한 대응) */
+  const ACARD_SHEET = "assets/arcade_cards/card_sheet.jpg";
+  function acardSheetStyle(el, i) {
+    el.style.backgroundImage = "url(" + ACARD_SHEET + ")";
+    el.style.backgroundSize = "400% 400%";
+    el.style.backgroundPosition = ((i % 4) * 100 / 3).toFixed(4) + "% " + (Math.floor(i / 4) * 100 / 3).toFixed(4) + "%";
+  }
 
   function acReadBest(mode) {
     try {
@@ -12775,12 +12781,7 @@
       back.appendChild(tg);
       const front = document.createElement("span");
       front.className = "ac-face ac-front";
-      const im = document.createElement("img");
-      im.src = acardSrc(card.key);
-      im.alt = "";
-      im.draggable = false;
-      im.decoding = "async";
-      front.appendChild(im);
+      acardSheetStyle(front, card.key);
       inner.appendChild(back);
       inner.appendChild(front);
       b.appendChild(inner);
@@ -13025,21 +13026,14 @@
   const adCtx = adCanvas.getContext("2d");
 
   const AD_BEST_KEY = "taegu-village.arcade.best.v1.dodge";
-  const AD_FRAME_SRC = {
-    stand: "assets/arcade_dodge/mincheol_stand.png",
-    walk1: "assets/arcade_dodge/mincheol_walk1.png",
-    walk2: "assets/arcade_dodge/mincheol_walk2.png",
-    happy: "assets/arcade_dodge/mincheol_happy.png",
-    cheer: "assets/arcade_dodge/mincheol_cheer.png",
-    hit: "assets/arcade_dodge/mincheol_hit.png",
-    worry: "assets/arcade_dodge/mincheol_worry.png"
-  };
+  /* 2026-12-23: 프레임 7장을 스프라이트 시트(512×256, 128px 칸)로 합쳤다 (미니앱 파일 수 제한 대응) */
+  const AD_SHEET_SRC = "assets/arcade_dodge/dodge_sheet.png";
+  const AD_CELLS = { stand: [0, 0], walk1: [128, 0], walk2: [256, 0], happy: [384, 0], cheer: [0, 128], hit: [128, 128], worry: [256, 128] };
+  const AD_FRAME_SRC = AD_CELLS;
+  const adSheet = new Image();
+  adSheet.src = AD_SHEET_SRC;
   const adImg = {};
-  Object.keys(AD_FRAME_SRC).forEach(function (k) {
-    const im = new Image();
-    im.src = AD_FRAME_SRC[k];
-    adImg[k] = im;
-  });
+  Object.keys(AD_CELLS).forEach(function (k) { adImg[k] = adSheet; });
 
   function adReadBest() {
     try {
@@ -13460,7 +13454,8 @@
     g.translate(0, bob);
     if (p.face < 0) g.scale(-1, 1);
     if (im.complete && im.naturalWidth > 0) {
-      g.drawImage(im, -size / 2, -size, size, size);
+      const cell = AD_CELLS[key] || AD_CELLS.stand;
+      g.drawImage(im, cell[0], cell[1], 128, 128, -size / 2, -size, size, size);
     } else {
       g.fillStyle = "#3A6FB0";
       rr(g, -size * 0.16, -size * 0.72, size * 0.32, size * 0.72, size * 0.1); g.fill();
@@ -13670,18 +13665,14 @@
 
   const WH_BEST_KEY = "taegu-village.arcade.best.v1.whack";
   const WH_TIME = 30;
-  const WH_FRAME_SRC = {
-    stand: "assets/arcade_whack/mayor_stand.png",
-    happy: "assets/arcade_whack/mayor_happy.png",
-    gold: "assets/arcade_whack/mayor_gold.png",
-    hit: "assets/arcade_whack/mayor_hit.png"
-  };
+  /* 2026-12-23: 4프레임을 스프라이트 시트(256×256, 128px 칸)로 합쳤다 (미니앱 파일 수 제한 대응) */
+  const WH_SHEET_SRC = "assets/arcade_whack/whack_sheet.png";
+  const WH_CELLS = { stand: [0, 0], happy: [128, 0], gold: [0, 128], hit: [128, 128] };
+  const WH_FRAME_SRC = WH_CELLS;
+  const whSheet = new Image();
+  whSheet.src = WH_SHEET_SRC;
   const whImg = {};
-  Object.keys(WH_FRAME_SRC).forEach(function (k) {
-    const im = new Image();
-    im.src = WH_FRAME_SRC[k];
-    whImg[k] = im;
-  });
+  Object.keys(WH_CELLS).forEach(function (k) { whImg[k] = whSheet; });
 
   function whReadBest() {
     try {
@@ -14164,7 +14155,8 @@
       g.scale(sc, sc);
     }
     if (im.complete && im.naturalWidth > 0) {
-      g.drawImage(im, -size / 2, -size, size, size);
+      const cell = WH_CELLS[key] || WH_CELLS.stand;
+      g.drawImage(im, cell[0], cell[1], 128, 128, -size / 2, -size, size, size);
     } else {
       g.fillStyle = "#D63A4C";
       rr(g, -size * 0.2, -size * 0.8, size * 0.4, size * 0.8, size * 0.1); g.fill();
@@ -14290,108 +14282,107 @@
   }
 
   const SP_PHOTOS = [
-    { id: 1, src: "assets/arcade_spot/spot_01.jpg", w: 622, h: 784, patches: [
-      { x: 186, y: 328, w: 66, h: 76, src: "assets/arcade_spot/spot_01_p01.png", cx: 219, cy: 366, r: 30 },
-      { x: 366, y: 448, w: 52, h: 64, src: "assets/arcade_spot/spot_01_p02.png", cx: 391, cy: 480, r: 30 },
-      { x: 186, y: 584, w: 56, h: 62, src: "assets/arcade_spot/spot_01_p03.png", cx: 214, cy: 615, r: 30 },
-      { x: 80, y: 508, w: 50, h: 56, src: "assets/arcade_spot/spot_01_p04.png", cx: 104, cy: 536, r: 26 },
-      { x: 520, y: 168, w: 80, h: 84, src: "assets/arcade_spot/spot_01_p05.png", cx: 558, cy: 210, r: 38 },
-      { x: 282, y: 726, w: 50, h: 56, src: "assets/arcade_spot/spot_01_p06.png", cx: 305, cy: 753, r: 24 },
-      { x: 448, y: 588, w: 88, h: 84, src: "assets/arcade_spot/spot_01_p07.png", cx: 489, cy: 628, r: 36 },
-      { x: 222, y: 42, w: 70, h: 64, src: "assets/arcade_spot/spot_01_p08.png", cx: 256, cy: 73, r: 30 }
+    { id: 1, src: "assets/arcade_spot/spot_01.jpg", sheet: "assets/arcade_spot/spot_01_sheet.png", w: 622, h: 784, patches: [
+      { x: 186, y: 328, w: 66, h: 76, sx: 0, sy: 88, cx: 219, cy: 366, r: 30 },
+      { x: 366, y: 448, w: 52, h: 64, sx: 84, sy: 88, cx: 391, cy: 480, r: 30 },
+      { x: 186, y: 584, w: 56, h: 62, sx: 0, sy: 168, cx: 214, cy: 615, r: 30 },
+      { x: 80, y: 508, w: 50, h: 56, sx: 84, sy: 224, cx: 104, cy: 536, r: 26 },
+      { x: 520, y: 168, w: 80, h: 84, sx: 0, sy: 0, cx: 558, cy: 210, r: 38 },
+      { x: 282, y: 726, w: 50, h: 56, sx: 0, sy: 234, cx: 305, cy: 753, r: 24 },
+      { x: 448, y: 588, w: 88, h: 84, sx: 84, sy: 0, cx: 489, cy: 628, r: 36 },
+      { x: 222, y: 42, w: 70, h: 64, sx: 84, sy: 156, cx: 256, cy: 73, r: 30 }
     ] },
-    { id: 2, src: "assets/arcade_spot/spot_02.jpg", w: 680, h: 850, patches: [
-      { x: 308, y: 274, w: 164, h: 148, src: "assets/arcade_spot/spot_02_p01.png", cx: 390, cy: 380, r: 52 },
-      { x: 10, y: 790, w: 152, h: 52, src: "assets/arcade_spot/spot_02_p02.png", cx: 86, cy: 816, r: 64 },
-      { x: 388, y: 558, w: 78, h: 96, src: "assets/arcade_spot/spot_02_p03.png", cx: 427, cy: 606, r: 38 },
-      { x: 560, y: 480, w: 100, h: 116, src: "assets/arcade_spot/spot_02_p04.png", cx: 609, cy: 537, r: 44 },
-      { x: 258, y: 304, w: 60, h: 62, src: "assets/arcade_spot/spot_02_p05.png", cx: 288, cy: 335, r: 28 },
-      { x: 325, y: 24, w: 62, h: 62, src: "assets/arcade_spot/spot_02_p06.png", cx: 355, cy: 55, r: 28 },
-      { x: 135, y: 470, w: 60, h: 60, src: "assets/arcade_spot/spot_02_p07.png", cx: 165, cy: 500, r: 28 },
-      { x: 478, y: 392, w: 54, h: 54, src: "assets/arcade_spot/spot_02_p08.png", cx: 504, cy: 420, r: 26 }
+    { id: 2, src: "assets/arcade_spot/spot_02.jpg", sheet: "assets/arcade_spot/spot_02_sheet.png", w: 680, h: 850, patches: [
+      { x: 308, y: 274, w: 164, h: 148, sx: 0, sy: 0, cx: 390, cy: 380, r: 52 },
+      { x: 10, y: 790, w: 152, h: 52, sx: 168, sy: 284, cx: 86, cy: 816, r: 64 },
+      { x: 388, y: 558, w: 78, h: 96, sx: 168, sy: 120, cx: 427, cy: 606, r: 38 },
+      { x: 560, y: 480, w: 100, h: 116, sx: 168, sy: 0, cx: 609, cy: 537, r: 44 },
+      { x: 258, y: 304, w: 60, h: 62, sx: 0, sy: 152, cx: 288, cy: 335, r: 28 },
+      { x: 325, y: 24, w: 62, h: 62, sx: 0, sy: 218, cx: 355, cy: 55, r: 28 },
+      { x: 135, y: 470, w: 60, h: 60, sx: 168, sy: 220, cx: 165, cy: 500, r: 28 },
+      { x: 478, y: 392, w: 54, h: 54, sx: 0, sy: 284, cx: 504, cy: 420, r: 26 }
     ] },
-    { id: 3, src: "assets/arcade_spot/spot_03.jpg", w: 680, h: 1022, patches: [
-      { x: 328, y: 418, w: 50, h: 48, src: "assets/arcade_spot/spot_03_p01.png", cx: 352, cy: 441, r: 24 },
-      { x: 356, y: 286, w: 62, h: 66, src: "assets/arcade_spot/spot_03_p02.png", cx: 388, cy: 320, r: 26 },
-      { x: 482, y: 720, w: 126, h: 104, src: "assets/arcade_spot/spot_03_p03.png", cx: 545, cy: 772, r: 58 },
-      { x: 26, y: 200, w: 140, h: 106, src: "assets/arcade_spot/spot_03_p04.png", cx: 96, cy: 252, r: 72 },
-      { x: 496, y: 446, w: 66, h: 68, src: "assets/arcade_spot/spot_03_p05.png", cx: 528, cy: 480, r: 36 },
-      { x: 428, y: 612, w: 54, h: 56, src: "assets/arcade_spot/spot_03_p06.png", cx: 455, cy: 640, r: 28 },
-      { x: 176, y: 408, w: 56, h: 56, src: "assets/arcade_spot/spot_03_p07.png", cx: 204, cy: 436, r: 30 },
-      { x: 52, y: 62, w: 66, h: 66, src: "assets/arcade_spot/spot_03_p08.png", cx: 85, cy: 95, r: 34 }
+    { id: 3, src: "assets/arcade_spot/spot_03.jpg", sheet: "assets/arcade_spot/spot_03_sheet.png", w: 680, h: 1022, patches: [
+      { x: 328, y: 418, w: 50, h: 48, sx: 0, sy: 250, cx: 352, cy: 441, r: 24 },
+      { x: 356, y: 286, w: 62, h: 66, sx: 0, sy: 110, cx: 388, cy: 320, r: 26 },
+      { x: 482, y: 720, w: 126, h: 104, sx: 144, sy: 0, cx: 545, cy: 772, r: 58 },
+      { x: 26, y: 200, w: 140, h: 106, sx: 0, sy: 0, cx: 96, cy: 252, r: 72 },
+      { x: 496, y: 446, w: 66, h: 68, sx: 144, sy: 108, cx: 528, cy: 480, r: 36 },
+      { x: 428, y: 612, w: 54, h: 56, sx: 144, sy: 180, cx: 455, cy: 640, r: 28 },
+      { x: 176, y: 408, w: 56, h: 56, sx: 144, sy: 240, cx: 204, cy: 436, r: 30 },
+      { x: 52, y: 62, w: 66, h: 66, sx: 0, sy: 180, cx: 85, cy: 95, r: 34 }
     ] },
-    { id: 4, src: "assets/arcade_spot/spot_04.jpg", w: 680, h: 680, patches: [
-      { x: 364, y: 354, w: 56, h: 60, src: "assets/arcade_spot/spot_04_p01.png", cx: 392, cy: 384, r: 28 },
-      { x: 462, y: 152, w: 100, h: 114, src: "assets/arcade_spot/spot_04_p02.png", cx: 508, cy: 224, r: 46 },
-      { x: 8, y: 610, w: 156, h: 60, src: "assets/arcade_spot/spot_04_p03.png", cx: 86, cy: 640, r: 62 },
-      { x: 554, y: 130, w: 56, h: 60, src: "assets/arcade_spot/spot_04_p04.png", cx: 580, cy: 158, r: 24 },
-      { x: 62, y: 140, w: 66, h: 60, src: "assets/arcade_spot/spot_04_p05.png", cx: 94, cy: 170, r: 26 },
-      { x: 2, y: 252, w: 94, h: 110, src: "assets/arcade_spot/spot_04_p06.png", cx: 48, cy: 306, r: 52 },
-      { x: 526, y: 300, w: 60, h: 60, src: "assets/arcade_spot/spot_04_p07.png", cx: 556, cy: 330, r: 26 },
-      { x: 456, y: 276, w: 52, h: 52, src: "assets/arcade_spot/spot_04_p08.png", cx: 482, cy: 302, r: 26 }
+    { id: 4, src: "assets/arcade_spot/spot_04.jpg", sheet: "assets/arcade_spot/spot_04_sheet.png", w: 680, h: 680, patches: [
+      { x: 364, y: 354, w: 56, h: 60, sx: 160, sy: 114, cx: 392, cy: 384, r: 28 },
+      { x: 462, y: 152, w: 100, h: 114, sx: 0, sy: 0, cx: 508, cy: 224, r: 46 },
+      { x: 8, y: 610, w: 156, h: 60, sx: 0, sy: 118, cx: 86, cy: 640, r: 62 },
+      { x: 554, y: 130, w: 56, h: 60, sx: 160, sy: 178, cx: 580, cy: 158, r: 24 },
+      { x: 62, y: 140, w: 66, h: 60, sx: 0, sy: 182, cx: 94, cy: 170, r: 26 },
+      { x: 2, y: 252, w: 94, h: 110, sx: 160, sy: 0, cx: 48, cy: 306, r: 52 },
+      { x: 526, y: 300, w: 60, h: 60, sx: 160, sy: 242, cx: 556, cy: 330, r: 26 },
+      { x: 456, y: 276, w: 52, h: 52, sx: 0, sy: 246, cx: 482, cy: 302, r: 26 }
     ] },
-    { id: 5, src: "assets/arcade_spot/spot_05.jpg", w: 680, h: 850, patches: [
-      { x: 256, y: 300, w: 60, h: 72, src: "assets/arcade_spot/spot_05_p01.png", cx: 286, cy: 336, r: 26 },
-      { x: 268, y: 790, w: 168, h: 38, src: "assets/arcade_spot/spot_05_p02.png", cx: 352, cy: 808, r: 74 },
-      { x: 360, y: 444, w: 58, h: 56, src: "assets/arcade_spot/spot_05_p03.png", cx: 389, cy: 472, r: 26 },
-      { x: 296, y: 504, w: 52, h: 52, src: "assets/arcade_spot/spot_05_p04.png", cx: 322, cy: 530, r: 24 },
-      { x: 36, y: 300, w: 60, h: 60, src: "assets/arcade_spot/spot_05_p05.png", cx: 66, cy: 330, r: 28 },
-      { x: 562, y: 52, w: 56, h: 58, src: "assets/arcade_spot/spot_05_p06.png", cx: 590, cy: 82, r: 26 },
-      { x: 500, y: 400, w: 84, h: 72, src: "assets/arcade_spot/spot_05_p07.png", cx: 542, cy: 436, r: 32 },
-      { x: 630, y: 276, w: 50, h: 54, src: "assets/arcade_spot/spot_05_p08.png", cx: 653, cy: 303, r: 24 }
+    { id: 5, src: "assets/arcade_spot/spot_05.jpg", sheet: "assets/arcade_spot/spot_05_sheet.png", w: 680, h: 850, patches: [
+      { x: 256, y: 300, w: 60, h: 72, sx: 0, sy: 0, cx: 286, cy: 336, r: 26 },
+      { x: 268, y: 790, w: 168, h: 38, sx: 64, sy: 198, cx: 352, cy: 808, r: 74 },
+      { x: 360, y: 444, w: 58, h: 56, sx: 64, sy: 138, cx: 389, cy: 472, r: 26 },
+      { x: 296, y: 504, w: 52, h: 52, sx: 0, sy: 198, cx: 322, cy: 530, r: 24 },
+      { x: 36, y: 300, w: 60, h: 60, sx: 0, sy: 76, cx: 66, cy: 330, r: 28 },
+      { x: 562, y: 52, w: 56, h: 58, sx: 64, sy: 76, cx: 590, cy: 82, r: 26 },
+      { x: 500, y: 400, w: 84, h: 72, sx: 64, sy: 0, cx: 542, cy: 436, r: 32 },
+      { x: 630, y: 276, w: 50, h: 54, sx: 0, sy: 140, cx: 653, cy: 303, r: 24 }
     ] },
-    { id: 6, src: "assets/arcade_spot/spot_06.jpg", w: 680, h: 850, patches: [
-      { x: 12, y: 14, w: 214, h: 64, src: "assets/arcade_spot/spot_06_p01.png", cx: 118, cy: 45, r: 78 },
-      { x: 242, y: 242, w: 68, h: 40, src: "assets/arcade_spot/spot_06_p02.png", cx: 276, cy: 261, r: 30 },
-      { x: 436, y: 532, w: 72, h: 74, src: "assets/arcade_spot/spot_06_p03.png", cx: 472, cy: 568, r: 30 },
-      { x: 356, y: 592, w: 64, h: 62, src: "assets/arcade_spot/spot_06_p04.png", cx: 388, cy: 622, r: 28 },
-      { x: 100, y: 112, w: 60, h: 90, src: "assets/arcade_spot/spot_06_p05.png", cx: 130, cy: 156, r: 34 },
-      { x: 204, y: 426, w: 64, h: 64, src: "assets/arcade_spot/spot_06_p06.png", cx: 236, cy: 458, r: 32 },
-      { x: 588, y: 102, w: 92, h: 228, src: "assets/arcade_spot/spot_06_p07.png", cx: 640, cy: 196, r: 66 },
-      { x: 2, y: 536, w: 82, h: 76, src: "assets/arcade_spot/spot_06_p08.png", cx: 41, cy: 574, r: 36 }
+    { id: 6, src: "assets/arcade_spot/spot_06.jpg", sheet: "assets/arcade_spot/spot_06_sheet.png", w: 680, h: 850, patches: [
+      { x: 12, y: 14, w: 214, h: 64, sx: 0, sy: 232, cx: 118, cy: 45, r: 78 },
+      { x: 242, y: 242, w: 68, h: 40, sx: 218, sy: 320, cx: 276, cy: 261, r: 30 },
+      { x: 436, y: 532, w: 72, h: 74, sx: 218, sy: 174, cx: 472, cy: 568, r: 30 },
+      { x: 356, y: 592, w: 64, h: 62, sx: 0, sy: 300, cx: 388, cy: 622, r: 28 },
+      { x: 100, y: 112, w: 60, h: 90, sx: 218, sy: 0, cx: 130, cy: 156, r: 34 },
+      { x: 204, y: 426, w: 64, h: 64, sx: 218, sy: 252, cx: 236, cy: 458, r: 32 },
+      { x: 588, y: 102, w: 92, h: 228, sx: 0, sy: 0, cx: 640, cy: 196, r: 66 },
+      { x: 2, y: 536, w: 82, h: 76, sx: 218, sy: 94, cx: 41, cy: 574, r: 36 }
     ] },
-    { id: 7, src: "assets/arcade_spot/spot_07.jpg", w: 680, h: 906, patches: [
-      { x: 8, y: 14, w: 232, h: 86, src: "assets/arcade_spot/spot_07_p01.png", cx: 124, cy: 57, r: 88 },
-      { x: 272, y: 578, w: 58, h: 62, src: "assets/arcade_spot/spot_07_p02.png", cx: 300, cy: 606, r: 30 },
-      { x: 150, y: 770, w: 78, h: 76, src: "assets/arcade_spot/spot_07_p03.png", cx: 189, cy: 808, r: 38 },
-      { x: 416, y: 226, w: 58, h: 58, src: "assets/arcade_spot/spot_07_p04.png", cx: 445, cy: 255, r: 28 },
-      { x: 272, y: 96, w: 100, h: 82, src: "assets/arcade_spot/spot_07_p05.png", cx: 322, cy: 136, r: 52 },
-      { x: 402, y: 378, w: 60, h: 58, src: "assets/arcade_spot/spot_07_p06.png", cx: 430, cy: 406, r: 28 },
-      { x: 56, y: 508, w: 72, h: 76, src: "assets/arcade_spot/spot_07_p07.png", cx: 92, cy: 548, r: 34 },
-      { x: 360, y: 374, w: 42, h: 40, src: "assets/arcade_spot/spot_07_p08.png", cx: 381, cy: 393, r: 21 }
+    { id: 7, src: "assets/arcade_spot/spot_07.jpg", sheet: "assets/arcade_spot/spot_07_sheet.png", w: 680, h: 906, patches: [
+      { x: 8, y: 14, w: 232, h: 86, sx: 0, sy: 0, cx: 124, cy: 57, r: 88 },
+      { x: 272, y: 578, w: 58, h: 62, sx: 236, sy: 166, cx: 300, cy: 606, r: 30 },
+      { x: 150, y: 770, w: 78, h: 76, sx: 236, sy: 86, cx: 189, cy: 808, r: 38 },
+      { x: 416, y: 226, w: 58, h: 58, sx: 0, sy: 170, cx: 445, cy: 255, r: 28 },
+      { x: 272, y: 96, w: 100, h: 82, sx: 236, sy: 0, cx: 322, cy: 136, r: 52 },
+      { x: 402, y: 378, w: 60, h: 58, sx: 0, sy: 232, cx: 430, cy: 406, r: 28 },
+      { x: 56, y: 508, w: 72, h: 76, sx: 0, sy: 90, cx: 92, cy: 548, r: 34 },
+      { x: 360, y: 374, w: 42, h: 40, sx: 236, sy: 232, cx: 381, cy: 393, r: 21 }
     ] },
-    { id: 8, src: "assets/arcade_spot/spot_08.jpg", w: 680, h: 850, patches: [
-      { x: 294, y: 278, w: 44, h: 44, src: "assets/arcade_spot/spot_08_p01.png", cx: 316, cy: 300, r: 24 },
-      { x: 158, y: 392, w: 58, h: 58, src: "assets/arcade_spot/spot_08_p02.png", cx: 187, cy: 421, r: 30 },
-      { x: 310, y: 320, w: 40, h: 46, src: "assets/arcade_spot/spot_08_p03.png", cx: 330, cy: 343, r: 22 },
-      { x: 532, y: 768, w: 142, h: 80, src: "assets/arcade_spot/spot_08_p04.png", cx: 603, cy: 806, r: 78 },
-      { x: 232, y: 708, w: 250, h: 142, src: "assets/arcade_spot/spot_08_p05.png", cx: 350, cy: 784, r: 80 },
-      { x: 38, y: 86, w: 70, h: 70, src: "assets/arcade_spot/spot_08_p06.png", cx: 73, cy: 121, r: 34 },
-      { x: 350, y: 430, w: 46, h: 44, src: "assets/arcade_spot/spot_08_p07.png", cx: 371, cy: 452, r: 21 },
-      { x: 246, y: 124, w: 52, h: 58, src: "assets/arcade_spot/spot_08_p08.png", cx: 271, cy: 152, r: 26 }
+    { id: 8, src: "assets/arcade_spot/spot_08.jpg", sheet: "assets/arcade_spot/spot_08_sheet.png", w: 680, h: 850, patches: [
+      { x: 294, y: 278, w: 44, h: 44, sx: 254, sy: 220, cx: 316, cy: 300, r: 24 },
+      { x: 158, y: 392, w: 58, h: 58, sx: 0, sy: 146, cx: 187, cy: 421, r: 30 },
+      { x: 310, y: 320, w: 40, h: 46, sx: 0, sy: 208, cx: 330, cy: 343, r: 22 },
+      { x: 532, y: 768, w: 142, h: 80, sx: 254, sy: 0, cx: 603, cy: 806, r: 78 },
+      { x: 232, y: 708, w: 250, h: 142, sx: 0, sy: 0, cx: 350, cy: 784, r: 80 },
+      { x: 38, y: 86, w: 70, h: 70, sx: 254, sy: 84, cx: 73, cy: 121, r: 34 },
+      { x: 350, y: 430, w: 46, h: 44, sx: 0, sy: 258, cx: 371, cy: 452, r: 21 },
+      { x: 246, y: 124, w: 52, h: 58, sx: 254, sy: 158, cx: 271, cy: 152, r: 26 }
     ] },
-    { id: 9, src: "assets/arcade_spot/spot_09.jpg", w: 680, h: 1020, patches: [
-      { x: 102, y: 900, w: 78, h: 46, src: "assets/arcade_spot/spot_09_p01.png", cx: 141, cy: 922, r: 34 },
-      { x: 420, y: 396, w: 132, h: 78, src: "assets/arcade_spot/spot_09_p02.png", cx: 486, cy: 435, r: 56 },
-      { x: 226, y: 696, w: 62, h: 62, src: "assets/arcade_spot/spot_09_p03.png", cx: 257, cy: 727, r: 28 },
-      { x: 492, y: 732, w: 60, h: 60, src: "assets/arcade_spot/spot_09_p04.png", cx: 522, cy: 762, r: 30 },
-      { x: 246, y: 294, w: 56, h: 62, src: "assets/arcade_spot/spot_09_p05.png", cx: 274, cy: 326, r: 24 },
-      { x: 564, y: 84, w: 76, h: 74, src: "assets/arcade_spot/spot_09_p06.png", cx: 601, cy: 121, r: 36 },
-      { x: 144, y: 184, w: 54, h: 54, src: "assets/arcade_spot/spot_09_p07.png", cx: 171, cy: 211, r: 26 },
-      { x: 588, y: 850, w: 68, h: 68, src: "assets/arcade_spot/spot_09_p08.png", cx: 622, cy: 884, r: 34 }
+    { id: 9, src: "assets/arcade_spot/spot_09.jpg", sheet: "assets/arcade_spot/spot_09_sheet.png", w: 680, h: 1020, patches: [
+      { x: 102, y: 900, w: 78, h: 46, sx: 136, sy: 214, cx: 141, cy: 922, r: 34 },
+      { x: 420, y: 396, w: 132, h: 78, sx: 0, sy: 0, cx: 486, cy: 435, r: 56 },
+      { x: 226, y: 696, w: 62, h: 62, sx: 0, sy: 82, cx: 257, cy: 727, r: 28 },
+      { x: 492, y: 732, w: 60, h: 60, sx: 136, sy: 150, cx: 522, cy: 762, r: 30 },
+      { x: 246, y: 294, w: 56, h: 62, sx: 0, sy: 148, cx: 274, cy: 326, r: 24 },
+      { x: 564, y: 84, w: 76, h: 74, sx: 136, sy: 0, cx: 601, cy: 121, r: 36 },
+      { x: 144, y: 184, w: 54, h: 54, sx: 0, sy: 214, cx: 171, cy: 211, r: 26 },
+      { x: 588, y: 850, w: 68, h: 68, sx: 136, sy: 78, cx: 622, cy: 884, r: 34 }
     ] },
-    { id: 10, src: "assets/arcade_spot/spot_10.jpg", w: 680, h: 850, patches: [
-      { x: 372, y: 786, w: 308, h: 62, src: "assets/arcade_spot/spot_10_p01.png", cx: 526, cy: 817, r: 92 },
-      { x: 186, y: 126, w: 54, h: 64, src: "assets/arcade_spot/spot_10_p02.png", cx: 212, cy: 158, r: 26 },
-      { x: 278, y: 6, w: 54, h: 54, src: "assets/arcade_spot/spot_10_p03.png", cx: 305, cy: 32, r: 24 },
-      { x: 618, y: 206, w: 60, h: 60, src: "assets/arcade_spot/spot_10_p04.png", cx: 648, cy: 236, r: 28 },
-      { x: 156, y: 312, w: 48, h: 42, src: "assets/arcade_spot/spot_10_p05.png", cx: 180, cy: 333, r: 20 },
-      { x: 318, y: 276, w: 54, h: 54, src: "assets/arcade_spot/spot_10_p06.png", cx: 345, cy: 303, r: 24 },
-      { x: 4, y: 760, w: 58, h: 64, src: "assets/arcade_spot/spot_10_p07.png", cx: 33, cy: 792, r: 26 },
-      { x: 374, y: 706, w: 50, h: 42, src: "assets/arcade_spot/spot_10_p08.png", cx: 399, cy: 727, r: 20 }
+    { id: 10, src: "assets/arcade_spot/spot_10.jpg", sheet: "assets/arcade_spot/spot_10_sheet.png", w: 680, h: 850, patches: [
+      { x: 372, y: 786, w: 308, h: 62, sx: 0, sy: 68, cx: 526, cy: 817, r: 92 },
+      { x: 186, y: 126, w: 54, h: 64, sx: 0, sy: 0, cx: 212, cy: 158, r: 26 },
+      { x: 278, y: 6, w: 54, h: 54, sx: 312, sy: 132, cx: 305, cy: 32, r: 24 },
+      { x: 618, y: 206, w: 60, h: 60, sx: 312, sy: 68, cx: 648, cy: 236, r: 28 },
+      { x: 156, y: 312, w: 48, h: 42, sx: 312, sy: 190, cx: 180, cy: 333, r: 20 },
+      { x: 318, y: 276, w: 54, h: 54, sx: 0, sy: 134, cx: 345, cy: 303, r: 24 },
+      { x: 4, y: 760, w: 58, h: 64, sx: 312, sy: 0, cx: 33, cy: 792, r: 26 },
+      { x: 374, y: 706, w: 50, h: 42, sx: 0, sy: 192, cx: 399, cy: 727, r: 20 }
     ] }
   ];
-
   const arcadeSpot = $("arcadeSpot");
   const spWrap = $("spWrap");
   const spCanvasBase = $("spBase");
@@ -14465,10 +14456,11 @@
       acShuffle(idx);
       const want = 4 + (Math.random() < 0.55 ? 1 : 0);   // 매 라운드 4~5곳
       const chosen = idx.slice(0, Math.min(want, idx.length)).map(function (i) { return ph.patches[i]; });
+      const sheetImg = spImg(ph.sheet);
       return {
-        photo: ph, found: 0,
+        photo: ph, found: 0, sheetImg: sheetImg,
         targets: chosen.map(function (pt) {
-          return { x: pt.x, y: pt.y, w: pt.w, h: pt.h, src: pt.src, cx: pt.cx, cy: pt.cy, r: pt.r, found: false, img: null };
+          return { x: pt.x, y: pt.y, w: pt.w, h: pt.h, sx: pt.sx, sy: pt.sy, cx: pt.cx, cy: pt.cy, r: pt.r, found: false, img: sheetImg };
         })
       };
     });
@@ -14549,7 +14541,7 @@
     }
     // 선택된 패치만 바뀐 그림 캔버스에 합성 (패치 밖 픽셀은 원본과 100% 동일)
     rd.targets.forEach(function (t) {
-      if (t.img && t.img.complete && t.img.naturalWidth) spCtxDiff.drawImage(t.img, t.x, t.y, t.w, t.h);
+      if (t.img && t.img.complete && t.img.naturalWidth) spCtxDiff.drawImage(t.img, t.sx, t.sy, t.w, t.h, t.x, t.y, t.w, t.h);
     });
     const tnow = (now == null) ? performance.now() : now;
     [spCtxBase, spCtxDiff].forEach(function (ctx) {
@@ -14651,15 +14643,8 @@
     sp.round = i;
     const rd = sp.rounds[i];
     rd.found = 0;
-    rd.targets.forEach(function (t) {
-      t.found = false;
-      if (!t.img) {
-        const im = new Image();
-        im.onload = function () { try { spDraw(); } catch (e) {} };
-        im.src = t.src;
-        t.img = im;
-      }
-    });
+    rd.sheetImg = spImg(rd.photo.sheet);
+    rd.targets.forEach(function (t) { t.found = false; t.img = rd.sheetImg; });
     sp.photoImg = spImg(rd.photo.src);
     spCanvasBase.width = rd.photo.w; spCanvasBase.height = rd.photo.h;
     spCanvasDiff.width = rd.photo.w; spCanvasDiff.height = rd.photo.h;
@@ -16683,8 +16668,8 @@
                   invincible: ad.t < p.invUntil, happyT: p.happyT, hitT: p.hitT },
         items: ad.items.map(function (it) { return { type: it.type, x: it.x, y: it.y, r: it.r }; }),
         say: ad.say.text, sayT: ad.say.t,
-        sprites: Object.keys(adImg).map(function (k) {
-          return { key: k, src: AD_FRAME_SRC[k], ok: adImg[k].complete && adImg[k].naturalWidth > 0, w: adImg[k].naturalWidth, h: adImg[k].naturalHeight };
+        sprites: Object.keys(AD_CELLS).map(function (k) {
+          return { key: k, src: AD_SHEET_SRC, cell: AD_CELLS[k], ok: adSheet.complete && adSheet.naturalWidth > 0, w: 128, h: 128 };
         })
       };
     },
@@ -16725,8 +16710,8 @@
           return { i: h.i, x: h.x, y: h.y, rx: h.rx, ry: h.ry, size: h.size, active: h.active, type: h.type, upT: h.upT, hitT: h.hitT, hold: h.hold, t: h.t };
         }),
         pops: wh.pops.map(function (p) { return { text: p.text, x: p.x, y: p.y }; }),
-        sprites: Object.keys(whImg).map(function (k) {
-          return { key: k, src: WH_FRAME_SRC[k], ok: whImg[k].complete && whImg[k].naturalWidth > 0, w: whImg[k].naturalWidth, h: whImg[k].naturalHeight };
+        sprites: Object.keys(WH_CELLS).map(function (k) {
+          return { key: k, src: WH_SHEET_SRC, cell: WH_CELLS[k], ok: whSheet.complete && whSheet.naturalWidth > 0, w: 128, h: 128 };
         })
       };
     },
