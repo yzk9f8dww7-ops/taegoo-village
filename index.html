@@ -5928,75 +5928,6 @@
   const ARCADE = { x: 1130, y: 824 };
   const ARCADE_W = 196, ARCADE_H = 150;
   const ARCADE_ROOF = 68;                 // 꼭대기(apex) ~ 처마 높이
-  const ARCADE_PLAQUE = { dx: -52, dy: -27, w: 104, h: 23 };
-
-  /* 🏆 오락실 명예의 전당 명패 — 천막 출입구 아래 기단 앞판, 지난주 게임별 1위가 4초마다 돌아가며 보인다 */
-  function rkHallChampionList(nowMs) {
-    try {
-      const out = [];
-      ARCADE_RANK_MODES.forEach(function (m) {
-        const rows = rkLastWeekHall(m, nowMs, 1);
-        if (rows.length) out.push({ mode: m, nick: rows[0].nick || tr("엄공") });
-      });
-      return out;
-    } catch (e) { return []; }
-  }
-  function drawArcadeHallPlaque(g, t, glow) {
-    const x = ARCADE.x, y = ARCADE.y;
-    const px = x + ARCADE_PLAQUE.dx, py = y + ARCADE_PLAQUE.dy, pw = ARCADE_PLAQUE.w, ph = ARCADE_PLAQUE.h;
-    g.save();
-    if (glow) {
-      g.save();
-      g.globalCompositeOperation = "lighter";
-      g.fillStyle = "rgba(255,214,107,.12)";
-      rr(g, px, py, pw, ph, 6); g.fill();
-      g.strokeStyle = "rgba(255,216,107,.42)";
-      g.lineWidth = 1.5;
-      rr(g, px, py, pw, ph, 6); g.stroke();
-      g.restore();
-      g.globalCompositeOperation = "source-over";
-    } else {
-      const pgr = g.createLinearGradient(x, py, x, py + ph);
-      pgr.addColorStop(0, "#4A3410");
-      pgr.addColorStop(0.55, "#2E1E0C");
-      pgr.addColorStop(1, "#1B1240");
-      g.fillStyle = pgr;
-      rr(g, px, py, pw, ph, 6); g.fill();
-      g.strokeStyle = "#FFD86B";
-      g.lineWidth = 1.6;
-      g.shadowColor = "rgba(255,214,107,.85)";
-      g.shadowBlur = nightMode ? 7 : 3;
-      rr(g, px, py, pw, ph, 6); g.stroke();
-      g.shadowBlur = 0;
-    }
-    g.textAlign = "center";
-    g.textBaseline = "middle";
-    const label = "🏆 " + tr("명예의 전당");
-    let fs = 9.6;
-    g.font = fs + "px Jua, Pretendard, sans-serif";
-    const tw = g.measureText(label).width;
-    if (tw > pw - 8) { fs = Math.max(6.5, Math.floor(fs * (pw - 8) / tw * 10) / 10); g.font = fs + "px Jua, Pretendard, sans-serif"; }
-    g.fillStyle = "#FFE98A";
-    if (!glow && nightMode) { g.shadowColor = "rgba(255,214,107,.8)"; g.shadowBlur = 5; }
-    g.fillText(label, px + pw / 2, py + 7.6);
-    g.shadowBlur = 0;
-    const champs = rkHallChampionList();
-    let line2;
-    if (champs.length) {
-      const c = champs[Math.floor((t || 0) / 4) % champs.length];
-      line2 = RK_GAME_INFO[c.mode].icon + " " + c.nick;
-    } else {
-      line2 = tr("지난주 기록 없음");
-    }
-    let fs2 = 7.4;
-    g.font = fs2 + 'px Galmuri11, "Courier New", monospace';
-    const w2 = g.measureText(line2).width;
-    const maxW = pw - 10;
-    if (w2 > maxW) { fs2 = Math.max(5.2, Math.floor(fs2 * maxW / w2 * 10) / 10); g.font = fs2 + 'px Galmuri11, "Courier New", monospace'; }
-    g.fillStyle = "#FFF6D6";
-    g.fillText(line2, px + pw / 2, py + 16.8);
-    g.restore();
-  }
   block(ARCADE.x - 54, ARCADE.y - 16, 48);
   block(ARCADE.x + 54, ARCADE.y - 16, 48);
   block(ARCADE.x - 94, ARCADE.y - 14, 26);
@@ -6077,7 +6008,7 @@
     tentWindow(x + 68, "#FF6EC7", "SPOT", "DIFF");
 
     // ── 아치형 출입구 (가운데) ──
-    const dw = 54, dx0 = x - dw / 2, doorBotY = y - 26, doorCy = y - 54;   // 반원 중심
+    const dw = 54, dx0 = x - dw / 2, doorBotY = y - 10, doorCy = y - 54;   // 반원 중심 · 입구가 기단 위에 닿도록 y-10 (2026-12-23)
     g.save();
     g.beginPath();
     g.moveTo(dx0, doorBotY);
@@ -6126,9 +6057,6 @@
         g.restore();
       }
     }
-
-    // 🏆 명예의 전당 명패 — 출입구 아래 기단 앞판
-    drawArcadeHallPlaque(g, t, false);
 
     // ── 천막 지붕 (빅탑): 꼭대기 → 처마, 빨강·크림 부채꼴 줄무늬 ──
     const apexY = top, eaveL = x - halfW - 7, eaveR = x + halfW + 7;
@@ -8998,9 +8926,6 @@
       // 꼭대기 별빛
       drawSparkStar(g, x, top - 46, 13, 0.55 + 0.45 * Math.sin(t * 3.0), "255,236,150");
     })();
-
-    // 🏆 오락실 명예의 전당 명패 (2026-12-23)
-    drawArcadeHallPlaque(g, t, true);
 
     g.restore();
   }
