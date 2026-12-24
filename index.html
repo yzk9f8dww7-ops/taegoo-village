@@ -17225,6 +17225,22 @@
       bgm: { on: bgmOn, paused: bgmAudio.paused, volume: bgmAudio.volume, ducked: xmasSpotDucked }
     };
   }
+  /* 검증용: 이번 접속의 송출 상태를 처음으로 되돌린다(다음 제스처에서 다시 시작) */
+  function xmasSpotReset() {
+    if (xmasSpotSafetyTimer) { clearTimeout(xmasSpotSafetyTimer); xmasSpotSafetyTimer = null; }
+    if (xmasSpotGapTimer) { clearTimeout(xmasSpotGapTimer); xmasSpotGapTimer = null; }
+    xmasSpotToken++;
+    try { xmasSpotAudio.pause(); } catch (e) {}
+    try { if (xmasSpotAudio.readyState > 0) xmasSpotAudio.currentTime = 0; } catch (e) {}
+    sessionPlayed = false;
+    xmasSpotPlaying = false;
+    xmasSpotPlayIndex = 0;
+    xmasSpotRoundActive = false;
+    xmasSpotWaitGesture = false;
+    xmasSpotDeferredForVoice = false;
+    xmasSpotRoundsStarted = 0;
+    unduckBgmForXmasSpot();
+  }
   function initXmasSpot() {
     if (!xmasSpotAudio) return;
     if (!xmasSpotIsActive()) return;   /* 12-26 00:00 KST 이후에는 아무것도 하지 않는다 */
@@ -17313,7 +17329,7 @@
     isAdmin: function () { return adminMode; },
     setAdmin: setAdmin,
     bgmState: function () { return { on: bgmOn, started: bgmStarted, paused: bgmAudio.paused, time: bgmAudio.currentTime, volume: bgmAudio.volume }; },
-    xmasSpotState: xmasSpotState, xmasSpotActive: xmasSpotIsActive, xmasSpotKstDate: xmasSpotDateKst,
+    xmasSpotState: xmasSpotState, xmasSpotActive: xmasSpotIsActive, xmasSpotKstDate: xmasSpotDateKst, xmasSpotReset: xmasSpotReset,
     sfxState: Sfx.state, sfxNames: Sfx.names, sfx: function (name, opts) { return Sfx.play(name, opts); },
     openTheater: openTheater, openVending: openVending, openIdCard: openIdCard, openBoard: openBoard,
     openManager: openManager, mgrVoiceState: mgrVoiceState,
