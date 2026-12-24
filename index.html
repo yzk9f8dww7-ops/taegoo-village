@@ -8869,6 +8869,134 @@
     });
   }
 
+  /* ══════════════════════════════════════════════════════════
+     ❄️ 눈 내리기 (2026-12-24 ~ 2026-12-27 KST 한정)
+     ──────────────────────────────────────────────────────────
+     · KST 날짜가 2026-12-24 ~ 2026-12-27(일) 사이일 때만 내린다.
+       2026-12-28 00:00:00 KST 부터는 자동으로 멈춘다.
+     · 기존 무대 캔버스(stage) 위, 화면 기준(screen space)으로 그린다.
+       HUD·조이스틱·모달은 캔버스보다 위(z-index)라 터치를 가로채지 않고,
+       모달이 열리면 반투명 배경 뒤로 은은하게 비친다.
+     · 밤 레이어(어둠) 위, 이름표·말풍선 아래에 그려 낮/밤 모두 예쁘고
+       글씨 가독성은 그대로 둔다.
+     ══════════════════════════════════════════════════════════ */
+  const SNOW_START_KST = "2026-12-24";
+  const SNOW_END_KST = "2026-12-27";
+  const SNOW_COUNT = 52;          /* 눈송이 40~60개 */
+  const SNOW_WIND = 18;           /* 대각선 바람(오른쪽 아래로) px/s */
+
+  /* KST 날짜(YYYY-MM-DD) — Date.now() + 9시간을 UTC 필드로 읽는다 (크리스마스 스팟과 같은 방식) */
+  function snowDateKst(nowMs) {
+    const t = (nowMs == null ? Date.now() : Number(nowMs)) + 9 * 3600 * 1000;
+    const d = new Date(t);
+    const mo = d.getUTCMonth() + 1;
+    const da = d.getUTCDate();
+    return d.getUTCFullYear() + "-" + (mo < 10 ? "0" + mo : mo) + "-" + (da < 10 ? "0" + da : da);
+  }
+  /* KST 기준 2026-12-24 ~ 2026-12-27 23:59:59.999 일 때만 true (2026-12-28 00:00 KST 부터 false) */
+  function snowIsActive(nowMs) {
+    const stamp = snowDateKst(nowMs);
+    return stamp >= SNOW_START_KST && stamp <= SNOW_END_KST;
+  }
+
+  const snowFlakes = [];
+  const snowInfo = { on: false, checkedKst: "", frames: 0, lastDrawAt: 0 };
+  let snowSprite = null, snowSpriteDay = null;
+  let snowCheckAcc = 0;
+
+  function snowBuildSprite() {
+    /* 밤: 부드러운 흰빛 발광 / 낮: 밝은 바닥에서도 보이도록 연한 하늘빛 테두리 */
+    function make(stops) {
+      const c = document.createElement("canvas");
+      c.width = 64; c.height = 64;
+      const s = c.getContext("2d");
+      const gr = s.createRadialGradient(32, 32, 0, 32, 32, 32);
+      stops.forEach(function (st) { gr.addColorStop(st[0], st[1]); });
+      s.fillStyle = gr;
+      s.beginPath(); s.arc(32, 32, 32, 0, TAU); s.fill();
+      return c;
+    }
+    snowSprite = make([
+      [0, "rgba(255,255,255,1)"],
+      [0.34, "rgba(255,255,255,0.96)"],
+      [0.62, "rgba(236,246,255,0.5)"],
+      [1, "rgba(228,242,255,0)"]
+    ]);
+    snowSpriteDay = make([
+      [0, "rgba(255,255,255,1)"],
+      [0.30, "rgba(255,255,255,1)"],
+      [0.48, "rgba(168,202,232,0.62)"],
+      [0.68, "rgba(118,158,198,0.3)"],
+      [1, "rgba(118,158,198,0)"]
+    ]);
+  }
+
+  function snowInit() {
+    snowInfo.on = snowIsActive();
+    snowInfo.checkedKst = snowDateKst();
+    snowInfo.frames = 0;
+    if (!snowFlakes.length) {
+      for (let i = 0; i < SNOW_COUNT; i++) {
+        const depth = Math.random();          /* 0 = 멀리(작고 흐림) ~ 1 = 가까이(크고 또렷) */
+        snowFlakes.push({
+          x: Math.random() * (VW + 60) - 30,
+          y: Math.random() * (VH + 40) - 40,
+          r: 1.0 + depth * depth * 2.3,       /* 반지름 1.0 ~ 3.3px */
+          vy: 24 + depth * 30 + Math.random() * 18,   /* 낙하 속도 24 ~ 72px/s */
+          wind: 0.65 + Math.random() * 0.5,   /* 개인 바람 계수 */
+          sway: 8 + Math.random() * 18,       /* 살랑 진폭 */
+          sf: 0.5 + Math.random() * 0.9,      /* 살랑 주기 */
+          ph: Math.random() * TAU,            /* 시작 위상 */
+          a: 0.42 + depth * 0.4 + Math.random() * 0.08,  /* 투명도 0.42 ~ 0.90 */
+          twF: 0.7 + Math.random() * 1.3,     /* 반짝임 주기 */
+          twP: Math.random() * TAU
+        });
+      }
+    }
+  }
+
+  /* 매 프레임: 1초에 한 번 KST 날짜를 다시 확인해 자정이 지나면 스스로 끈다 */
+  function updateSnow(dt) {
+    snowCheckAcc += dt;
+    if (snowCheckAcc >= 1) {
+      snowCheckAcc = 0;
+      const k = snowDateKst();
+      if (k !== snowInfo.checkedKst) {
+        snowInfo.checkedKst = k;
+        snowInfo.on = snowIsActive();
+      }
+    }
+    if (!snowInfo.on) { snowInfo.frames = 0; return; }
+    if (!snowSprite) snowBuildSprite();
+    if (!snowFlakes.length) snowInit();
+    const t = elapsed;
+    for (let i = 0; i < snowFlakes.length; i++) {
+      const f = snowFlakes[i];
+      f.y += f.vy * dt;
+      f.x += (SNOW_WIND * f.wind + Math.sin(t * f.sf + f.ph) * f.sway) * dt;
+      if (f.y > VH + 16) { f.y = -16; f.x = Math.random() * (VW + 120) - 60; }
+      if (f.x > VW + 16) { f.x = -16; f.y = Math.random() * VH * 0.85; }
+    }
+  }
+
+  /* 무대 캔버스에 눈송이를 그린다 (화면 기준 · 캔버스는 HUD·모달보다 아래라 터치 방해 없음) */
+  function drawSnow(g) {
+    if (!snowInfo.on || !snowSprite) return;
+    g.save();
+    const night = nightMode;
+    const spr = night ? snowSprite : snowSpriteDay;
+    for (let i = 0; i < snowFlakes.length; i++) {
+      const f = snowFlakes[i];
+      const tw = 0.86 + 0.14 * Math.sin(elapsed * f.twF + f.twP);
+      const size = f.r * 5.6;
+      g.globalAlpha = Math.min(1, f.a * tw * (night ? 1 : 0.98));
+      g.drawImage(spr, f.x - size / 2, f.y - size / 2, size, size);
+    }
+    g.restore();
+    snowInfo.frames++;
+    snowInfo.lastDrawAt = Date.now();
+  }
+
   let lastT = 0, elapsed = 0;
   function frame(ts) {
     if (!lastT) lastT = ts;
@@ -8896,6 +9024,7 @@
     cam.y = lerp(cam.y, player.y, k);
     camClamp();
 
+    updateSnow(dt);
     render(t);
     requestAnimationFrame(frame);
   }
@@ -8959,6 +9088,9 @@
     g.restore();
 
     if (nightMode) drawNightLayer(g, ox, oy);
+
+    // ❄️ 눈송이 (2026-12-24 ~ 12-27 KST) — 밤 레이어 위, 이름표 아래
+    drawSnow(g);
 
     // 이름표·말풍선은 어둠 위에 한 번 더 (항상 또렷하게)
     g.save();
@@ -17276,6 +17408,7 @@
     refreshBoard();
     initBgm();
     initXmasSpot();
+    snowInit();
     requestAnimationFrame(frame);
 
     setInterval(function () {
@@ -17330,6 +17463,8 @@
     setAdmin: setAdmin,
     bgmState: function () { return { on: bgmOn, started: bgmStarted, paused: bgmAudio.paused, time: bgmAudio.currentTime, volume: bgmAudio.volume }; },
     xmasSpotState: xmasSpotState, xmasSpotActive: xmasSpotIsActive, xmasSpotKstDate: xmasSpotDateKst, xmasSpotReset: xmasSpotReset,
+    snowActive: snowIsActive, snowKstDate: snowDateKst,
+    snowState: function () { return { active: snowIsActive(), on: snowInfo.on, kst: snowDateKst(), checkedKst: snowInfo.checkedKst, count: snowFlakes.length, frames: snowInfo.frames, lastDrawAt: snowInfo.lastDrawAt }; },
     sfxState: Sfx.state, sfxNames: Sfx.names, sfx: function (name, opts) { return Sfx.play(name, opts); },
     openTheater: openTheater, openVending: openVending, openIdCard: openIdCard, openBoard: openBoard,
     openManager: openManager, mgrVoiceState: mgrVoiceState,
