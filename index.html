@@ -2910,6 +2910,7 @@
 <audio id="bgmAudio" src="assets/village_bgm_v4.mp3" loop preload="auto"></audio>
 <audio id="infpRainAudio" src="assets/rain.m4a" loop preload="auto"></audio>
 <audio id="infpFireAudio" src="assets/fire.m4a" loop preload="auto"></audio>
+<audio id="xmasSpotAudio" preload="none"></audio>
 
 <!-- 태구극장 모달 (필모 포스터 전시 · 관리자 사진 등록) -->
 <div class="modal" id="theaterModal" hidden>
@@ -10053,6 +10054,7 @@
         if (p && p.catch) p.catch(function () {});
       } catch (e) {}
     }
+    xmasSpotAfterVoice();
   }
   function paintReplay(mente) {
     if (!replayBtn) return;
@@ -10069,6 +10071,7 @@
   function playVoice(mente) {
     paintReplay(mente);
     if (!mente || !mente.audio) { stopVoice(); return; }
+    xmasSpotYieldToVoice();
     try {
       try { voice.pause(); } catch (e) {}
       try { voice.currentTime = 0; } catch (e) {}
@@ -11095,6 +11098,7 @@
   function playMgrVoice(idx) {
     const raw = MGR_VOICES[idx];
     if (!raw) { stopMgrVoice(); return; }
+    xmasSpotYieldToVoice();
     const seq = ++mgrPlaySeq;
     cancelMgrWarmup();
     if (mgrVoiceSafetyTimer) { clearTimeout(mgrVoiceSafetyTimer); mgrVoiceSafetyTimer = null; }
@@ -16972,7 +16976,7 @@
   }
   function playBgm() {
     if (!bgmOn) return;
-    try { bgmAudio.volume = voiceDuckOn ? Math.min(BGM_VOLUME, VOICE_DUCK_VOLUME) : BGM_VOLUME; } catch (e) {}
+    try { bgmAudio.volume = voiceDuckOn ? Math.min(BGM_VOLUME, VOICE_DUCK_VOLUME) : (xmasSpotDucked ? Math.min(BGM_VOLUME, XMAS_SPOT_DUCK_VOLUME) : BGM_VOLUME); } catch (e) {}
     try {
       const p = bgmAudio.play();
       if (p && p.catch) {
@@ -17008,6 +17012,239 @@
     }
   });
 
+  /* ══════════════════════════════════════════════════════════
+     🎄 크리스마스 스팟 (2026-12-24 ~ 12-25 KST) — 접속 시 2회 연속 송출
+     ──────────────────────────────────────────────────────────
+     · KST 기준 2026-12-24 00:00:00 ~ 2026-12-25 23:59:59 에만 동작
+       (12-26 00:00:00 KST 부터는 자동으로 꺼진다)
+     · 페이지 접속(로드)당 1회 세션(sessionPlayed)에서 2회 연속 재생
+     · 로드 직후 자동 재생을 시도하고, 브라우저가 NotAllowedError 로 막으면
+       첫 사용자 제스처(pointerdown·touchstart·click·keydown — 닉네임 모달 확인 포함)에서 시작
+     · 재생 중 BGM 은 0.15 로 낮추거나(볼륨 조절이 안 되는 아이폰은 잠시 멈춤)
+       2회가 모두 끝나면 원래 볼륨으로 되돌린다
+     · 이장님·소년태구 인사 음성과 겹치지 않게 그 음성이 끝난 뒤 이어서 재생한다
+     ══════════════════════════════════════════════════════════ */
+  const xmasSpotAudio = $("xmasSpotAudio");
+  const XMAS_SPOT_SRC = "assets/christmas_spot_2026.m4a";
+  const XMAS_SPOT_PLAYS = 2;
+  const XMAS_SPOT_GAP_MS = 350;
+  const XMAS_SPOT_DUCK_VOLUME = 0.15;
+
+  let sessionPlayed = false;        /* 이번 페이지 접속에서 2회 송출을 시작했는지 */
+  let xmasSpotPlaying = false;      /* 지금 2회 송출 시퀀스가 진행 중인지 */
+  let xmasSpotPlayIndex = 0;        /* 지금 재생 중인 회차 (0 → 1회차, 1 → 2회차) */
+  let xmasSpotRoundsStarted = 0;    /* 실제로 play() 를 시도한 횟수(검증용) */
+  let xmasSpotRoundActive = false;  /* 지금 회차의 ended/오류를 아직 처리하지 않았는지 */
+  let xmasSpotWaitGesture = false;  /* 자동 재생이 막혀 첫 사용자 제스처를 기다리는지 */
+  let xmasSpotDeferredForVoice = false; /* 인사 음성 때문에 잠시 멈춰 둔 상태 */
+  let xmasSpotToken = 0;            /* 중단·재개 때 이전 타이머·콜백을 무효화하는 토큰 */
+  let xmasSpotSafetyTimer = null;
+  let xmasSpotGapTimer = null;
+  let xmasSpotDucked = false;
+  let xmasSpotDuckSavedVol = null;
+  let xmasSpotDuckPausedBgm = false;
+
+  /* KST 날짜(YYYY-MM-DD) — Date.now() + 9시간을 UTC 필드로 읽는다 */
+  function xmasSpotDateKst(nowMs) {
+    const t = (nowMs == null ? Date.now() : Number(nowMs)) + 9 * 3600 * 1000;
+    const d = new Date(t);
+    const mo = d.getUTCMonth() + 1;
+    const da = d.getUTCDate();
+    return d.getUTCFullYear() + "-" + (mo < 10 ? "0" + mo : mo) + "-" + (da < 10 ? "0" + da : da);
+  }
+  /* KST 기준 2026-12-24 또는 2026-12-25 일 때만 true */
+  function xmasSpotIsActive(nowMs) {
+    const stamp = xmasSpotDateKst(nowMs);
+    return stamp === "2026-12-24" || stamp === "2026-12-25";
+  }
+  /* 이장님·소년태구 인사 음성이 실제로 들리고 있는지 (muted 워밍업 재생은 제외) */
+  function xmasSpotVoiceBusy() {
+    if (voice && !voice.paused && !voice.ended && !voice.muted) return true;
+    if (mgrVoice && !mgrVoice.paused && !mgrVoice.ended && !mgrVoice.muted && !mgrVoiceWarmPending) return true;
+    return false;
+  }
+  function xmasSpotPrepareAudio() {
+    try {
+      xmasSpotAudio.preload = "auto";
+      xmasSpotAudio.muted = false;
+      xmasSpotAudio.volume = 1;
+      if (xmasSpotAudio.getAttribute("src") !== XMAS_SPOT_SRC) xmasSpotAudio.src = XMAS_SPOT_SRC;
+    } catch (e) {}
+  }
+  function duckBgmForXmasSpot() {
+    const b = bgmAudio;
+    if (!b || !bgmOn) return;
+    if (voiceDuckOn || xmasSpotDucked) return;
+    xmasSpotDucked = true;
+    xmasSpotDuckPausedBgm = false;
+    xmasSpotDuckSavedVol = bgmStarted ? b.volume : BGM_VOLUME;
+    let applied = false;
+    try {
+      b.volume = Math.min(xmasSpotDuckSavedVol, XMAS_SPOT_DUCK_VOLUME);
+      applied = Math.abs(b.volume - XMAS_SPOT_DUCK_VOLUME) < 0.02;
+    } catch (e) { applied = false; }
+    /* 아이폰은 <audio>.volume 변경을 무시하므로, 켜져 있던 BGM 은 잠시 멈춰 둔다 */
+    if (!applied && !b.paused) {
+      xmasSpotDuckPausedBgm = true;
+      try { b.pause(); } catch (e) {}
+    }
+  }
+  function unduckBgmForXmasSpot() {
+    if (!xmasSpotDucked) return;
+    xmasSpotDucked = false;
+    const b = bgmAudio;
+    const v = xmasSpotDuckSavedVol == null ? BGM_VOLUME : xmasSpotDuckSavedVol;
+    const resume = xmasSpotDuckPausedBgm;
+    xmasSpotDuckPausedBgm = false;
+    xmasSpotDuckSavedVol = null;
+    try { if (b) b.volume = voiceDuckOn ? Math.min(v, VOICE_DUCK_VOLUME) : v; } catch (e) {}
+    if (resume && b && b.paused && bgmOn) {
+      try {
+        const p = b.play();
+        if (p && p.catch) p.catch(function () {});
+      } catch (e) {}
+    }
+  }
+  function xmasSpotEnd(token) {
+    if (token != null && token !== xmasSpotToken) return;
+    if (xmasSpotSafetyTimer) { clearTimeout(xmasSpotSafetyTimer); xmasSpotSafetyTimer = null; }
+    if (xmasSpotGapTimer) { clearTimeout(xmasSpotGapTimer); xmasSpotGapTimer = null; }
+    xmasSpotPlaying = false;
+    xmasSpotRoundActive = false;
+    xmasSpotDeferredForVoice = false;
+    xmasSpotPlayIndex = XMAS_SPOT_PLAYS;
+    unduckBgmForXmasSpot();
+  }
+  function xmasSpotAfterRound(token) {
+    if (token !== xmasSpotToken || !xmasSpotPlaying) return;
+    if (!xmasSpotRoundActive) return;
+    xmasSpotRoundActive = false;
+    if (xmasSpotSafetyTimer) { clearTimeout(xmasSpotSafetyTimer); xmasSpotSafetyTimer = null; }
+    xmasSpotPlayIndex++;
+    if (xmasSpotPlayIndex >= XMAS_SPOT_PLAYS) { xmasSpotEnd(token); return; }
+    /* 1회차가 끝나고 약 0.35초 뒤 2회차 */
+    if (xmasSpotGapTimer) clearTimeout(xmasSpotGapTimer);
+    xmasSpotGapTimer = setTimeout(function () {
+      xmasSpotGapTimer = null;
+      if (token !== xmasSpotToken || !xmasSpotPlaying) return;
+      xmasSpotPlayRound(token);
+    }, XMAS_SPOT_GAP_MS);
+  }
+  function xmasSpotPlayRound(token) {
+    if (token !== xmasSpotToken || !xmasSpotPlaying) return;
+    if (!xmasSpotIsActive()) { xmasSpotEnd(token); return; }
+    if (xmasSpotVoiceBusy()) { xmasSpotDeferredForVoice = true; return; }
+    if (xmasSpotSafetyTimer) { clearTimeout(xmasSpotSafetyTimer); xmasSpotSafetyTimer = null; }
+    try {
+      xmasSpotAudio.muted = false;
+      xmasSpotAudio.volume = 1;
+      if (xmasSpotAudio.readyState > 0) xmasSpotAudio.currentTime = 0;
+    } catch (e) {}
+    xmasSpotRoundActive = true;
+    xmasSpotRoundsStarted++;
+    let playPromise = null;
+    try { playPromise = xmasSpotAudio.play(); } catch (e) { xmasSpotAfterRound(token); return; }
+    if (playPromise && playPromise.then) {
+      playPromise.then(function () {
+        if (token !== xmasSpotToken) return;
+        xmasSpotDeferredForVoice = false;
+      }).catch(function (err) {
+        if (token !== xmasSpotToken) return;
+        if (err && err.name === "NotAllowedError") {
+          /* 자동 재생이 막혔다 → 첫 사용자 제스처를 기다린다 */
+          sessionPlayed = false;
+          xmasSpotPlaying = false;
+          xmasSpotRoundActive = false;
+          xmasSpotPlayIndex = 0;
+          xmasSpotWaitGesture = true;
+          if (xmasSpotSafetyTimer) { clearTimeout(xmasSpotSafetyTimer); xmasSpotSafetyTimer = null; }
+          unduckBgmForXmasSpot();
+        } else {
+          xmasSpotAfterRound(token);
+        }
+      });
+    }
+    /* ended 이벤트가 오지 않더라도 다음 회차·종료로 넘어가게 하는 안전장치 */
+    xmasSpotSafetyTimer = setTimeout(function () {
+      xmasSpotSafetyTimer = null;
+      if (token !== xmasSpotToken) return;
+      xmasSpotAfterRound(token);
+    }, 5000);
+  }
+  function xmasSpotTryStart() {
+    if (sessionPlayed || xmasSpotPlaying) return;
+    if (!xmasSpotIsActive()) return;
+    if (xmasSpotVoiceBusy()) { xmasSpotWaitGesture = true; return; }
+    sessionPlayed = true;
+    xmasSpotWaitGesture = false;
+    xmasSpotDeferredForVoice = false;
+    xmasSpotPlaying = true;
+    xmasSpotPlayIndex = 0;
+    xmasSpotToken++;
+    xmasSpotPrepareAudio();
+    duckBgmForXmasSpot();
+    xmasSpotPlayRound(xmasSpotToken);
+  }
+  /* 인사 음성이 시작될 때: 스팟이 재생 중이면 잠시 멈춰 두고 끝나면 이어서 튼다 */
+  function xmasSpotYieldToVoice() {
+    if (!xmasSpotPlaying) return;
+    xmasSpotDeferredForVoice = true;
+    if (xmasSpotGapTimer) { clearTimeout(xmasSpotGapTimer); xmasSpotGapTimer = null; }
+    if (xmasSpotSafetyTimer) { clearTimeout(xmasSpotSafetyTimer); xmasSpotSafetyTimer = null; }
+    try { xmasSpotAudio.pause(); } catch (e) {}
+  }
+  /* 인사 음성이 끝났을 때(unduckBgm 끝) — 멈춰 둔 스팟을 이어서 튼다 */
+  function xmasSpotAfterVoice() {
+    if (!xmasSpotIsActive()) return;
+    if (xmasSpotVoiceBusy()) return;
+    if (xmasSpotPlaying) {
+      if (xmasSpotDeferredForVoice) {
+        xmasSpotDeferredForVoice = false;
+        xmasSpotPlayRound(xmasSpotToken);
+      }
+    } else if (!sessionPlayed && xmasSpotWaitGesture) {
+      xmasSpotTryStart();
+    }
+  }
+  function xmasSpotGesture() {
+    if (!xmasSpotIsActive()) return;
+    if (!sessionPlayed && !xmasSpotPlaying) xmasSpotTryStart();
+  }
+  function xmasSpotState() {
+    return {
+      active: xmasSpotIsActive(), kstDate: xmasSpotDateKst(),
+      sessionPlayed: sessionPlayed, waitGesture: xmasSpotWaitGesture,
+      playing: xmasSpotPlaying, deferredForVoice: xmasSpotDeferredForVoice,
+      playIndex: xmasSpotPlayIndex, roundsStarted: xmasSpotRoundsStarted,
+      src: xmasSpotAudio.currentSrc || xmasSpotAudio.getAttribute("src") || "",
+      paused: xmasSpotAudio.paused, ended: xmasSpotAudio.ended,
+      currentTime: xmasSpotAudio.currentTime,
+      duration: isFinite(xmasSpotAudio.duration) ? xmasSpotAudio.duration : null,
+      readyState: xmasSpotAudio.readyState,
+      error: xmasSpotAudio.error ? xmasSpotAudio.error.code : null,
+      bgm: { on: bgmOn, paused: bgmAudio.paused, volume: bgmAudio.volume, ducked: xmasSpotDucked }
+    };
+  }
+  function initXmasSpot() {
+    if (!xmasSpotAudio) return;
+    if (!xmasSpotIsActive()) return;   /* 12-26 00:00 KST 이후에는 아무것도 하지 않는다 */
+    xmasSpotPrepareAudio();
+    xmasSpotAudio.addEventListener("ended", function () {
+      if (!xmasSpotPlaying) return;
+      xmasSpotAfterRound(xmasSpotToken);
+    });
+    xmasSpotAudio.addEventListener("error", function () {
+      if (!xmasSpotPlaying) return;
+      xmasSpotAfterRound(xmasSpotToken);
+    });
+    /* 1) 페이지 로드 직후 자동 재생 시도 */
+    xmasSpotTryStart();
+    /* 2) 막히면(NotAllowedError) 첫 사용자 제스처에서 시작 — 닉네임 모달 확인 버튼 포함 */
+    ["pointerdown", "touchstart", "click", "keydown"].forEach(function (ev) {
+      window.addEventListener(ev, xmasSpotGesture, { passive: true, capture: true });
+    });
+  }
+
   function boot() {
     resize();
     wardLoad();
@@ -17022,6 +17259,7 @@
     paintCounts();
     refreshBoard();
     initBgm();
+    initXmasSpot();
     requestAnimationFrame(frame);
 
     setInterval(function () {
@@ -17075,6 +17313,7 @@
     isAdmin: function () { return adminMode; },
     setAdmin: setAdmin,
     bgmState: function () { return { on: bgmOn, started: bgmStarted, paused: bgmAudio.paused, time: bgmAudio.currentTime, volume: bgmAudio.volume }; },
+    xmasSpotState: xmasSpotState, xmasSpotActive: xmasSpotIsActive, xmasSpotKstDate: xmasSpotDateKst,
     sfxState: Sfx.state, sfxNames: Sfx.names, sfx: function (name, opts) { return Sfx.play(name, opts); },
     openTheater: openTheater, openVending: openVending, openIdCard: openIdCard, openBoard: openBoard,
     openManager: openManager, mgrVoiceState: mgrVoiceState,
