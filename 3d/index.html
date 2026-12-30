@@ -220,7 +220,7 @@ const scene = new THREE.Scene();
 scene.fog = new THREE.Fog(0xcdebfb, 30, 82);
 
 const camera = new THREE.PerspectiveCamera(50, window.innerWidth / window.innerHeight, 0.1, 400);
-camera.position.set(-1.89, 2.65, 18.85);
+camera.position.set(0, 1.75, 19.3);
 
 window.addEventListener("resize", () => {
   camera.aspect = window.innerWidth / window.innerHeight;
@@ -761,6 +761,83 @@ LAMPS.forEach(([lx, lz]) => {
   scene.add(g);
 });
 
+/* ── 16-b. 마을 입구 아치문 '태구마을' · 안내 표지판 ─────────── */
+const GATE = { x: 0, z: 10.4, px: 2.05 };
+const SIGN = { x: 1.85, z: 12.35 };
+{
+  /* 산사(SANSA) 일주문처럼 어두운 목재 기둥 2개 + 들보 + 기와지붕 + '태구마을' 현판 + 양옆 작은 등불. 가운데 길은 그대로 통과 */
+  const g = new THREE.Group();
+  const wood = lam(0x74412f);
+  const woodDark = lam(0x4a2a20);
+  const roofMat = lam(0x2a2730, { flatShading: true });
+  const stoneMat = lam(0xb5ad9e);
+
+  [-GATE.px, GATE.px].forEach((x) => {
+    solid(put(g, box(0.56, 0.32, 0.56), stoneMat, x, 0.16, 0), true);   // 돌 받침
+    solid(put(g, box(0.38, 3.46, 0.38), wood, x, 2.05, 0), true);        // 기둥 (0.32~3.78)
+    solid(put(g, box(0.52, 0.14, 0.52), woodDark, x, 0.39, 0));          // 받침 위 먹띠
+  });
+  solid(put(g, box(5.2, 0.26, 0.34), woodDark, 0, 3.78, 0), true);       // 아래 들보 (3.65~3.91)
+  solid(put(g, box(6.0, 0.24, 0.42), wood, 0, 4.44, 0), true);           // 위 들보 (4.32~4.56)
+
+  // 기와지붕: 앞뒤로 기운 지붕면 + 용마루 + 양끝 살짝 들린 추녀 (시작 화면 위쪽에 꼭 맞게 들어오도록 높이를 잡음)
+  const rf = solid(put(g, box(6.6, 0.12, 1.12), roofMat, 0, 4.64, 0.33)); rf.rotation.x = 0.30;
+  const rb = solid(put(g, box(6.6, 0.12, 1.12), roofMat, 0, 4.64, -0.33)); rb.rotation.x = -0.30;
+  solid(put(g, box(6.9, 0.16, 0.30), lam(0x3a3542), 0, 4.86, 0), true);
+  const tipL = solid(put(g, box(1.25, 0.12, 1.3), roofMat, -3.18, 4.78, 0)); tipL.rotation.z = -0.18;
+  const tipR = solid(put(g, box(1.25, 0.12, 1.3), roofMat, 3.18, 4.78, 0)); tipR.rotation.z = 0.18;
+
+  // 현판 '태구마을' (두 들보 사이에 매달아 남쪽 입구에서 정면으로 읽힌다)
+  solid(put(g, box(1.62, 0.38, 0.08), lam(0x16263a), 0, 4.10, 0.10));
+  {
+    const c = document.createElement("canvas"); c.width = 512; c.height = 106;
+    const x = c.getContext("2d");
+    x.fillStyle = "#16263A"; roundRect(x, 0, 0, 512, 106, 10); x.fill();
+    x.lineWidth = 5; x.strokeStyle = "#FFD23F"; roundRect(x, 5, 5, 502, 96, 8); x.stroke();
+    x.lineWidth = 1.5; x.strokeStyle = "rgba(255,210,63,0.55)"; roundRect(x, 11, 11, 490, 84, 6); x.stroke();
+    x.font = "60px " + FONT_JUA; x.textAlign = "center"; x.textBaseline = "middle";
+    x.fillStyle = "#FFF3D0"; x.fillText("태구마을", 256, 57);
+    const tex = new THREE.CanvasTexture(c); tex.colorSpace = THREE.SRGBColorSpace; tex.anisotropy = 8;
+    const pm = new THREE.Mesh(new THREE.PlaneGeometry(1.52, 0.30), new THREE.MeshBasicMaterial({ map: tex, toneMapped: false }));
+    pm.position.set(0, 4.10, 0.145); g.add(pm);
+  }
+
+  // 양옆 작은 등불 (따뜻한 빛, 밤에는 입구를 은은하게 비춘다)
+  const lanternMat = colorFxMat(0xffd98a, 0xffc66b);
+  [-1.35, 1.35].forEach((x) => {
+    put(g, box(0.03, 0.28, 0.03), woodDark, x, 3.51, 0.06);
+    put(g, cyl(0.07, 0.11, 0.06, 8), woodDark, x, 3.36, 0.06);
+    put(g, cyl(0.115, 0.145, 0.30, 10), lanternMat, x, 3.16, 0.06);
+    put(g, cyl(0.08, 0.10, 0.05, 8), woodDark, x, 2.99, 0.06);
+    const gl = glowSprite(0xffd98a, 1.5, 0.85); gl.position.set(x, 3.16, 0.10); g.add(gl);
+  });
+  addPointLight(0, 3.6, 10.0, 0xffd48a, 18, 11);
+
+  g.position.set(GATE.x, 0, GATE.z);
+  scene.add(g);
+
+  /* 안내 표지판 — 입구 오른쪽 길가 '천천히, 태구마을로' */
+  const sg = new THREE.Group();
+  solid(put(sg, cyl(0.055, 0.07, 1.75, 8), lam(0x4a2a20), 0, 0.875, 0), true);
+  solid(put(sg, box(1.42, 0.50, 0.07), lam(0xFFF7E8), 0, 1.52, 0.06), true);
+  {
+    const sc = document.createElement("canvas"); sc.width = 640; sc.height = 226;
+    const sx = sc.getContext("2d");
+    sx.fillStyle = "#FFF7E8"; roundRect(sx, 0, 0, 640, 226, 16); sx.fill();
+    sx.strokeStyle = "rgba(22,38,58,0.22)"; sx.lineWidth = 5; roundRect(sx, 5, 5, 630, 216, 13); sx.stroke();
+    sx.textAlign = "center"; sx.textBaseline = "middle";
+    sx.fillStyle = "#16263A"; sx.font = "64px " + FONT_JUA;
+    sx.fillText("천천히, 태구마을로", 320, 92);
+    sx.fillStyle = "rgba(22,38,58,0.55)"; sx.font = "30px " + FONT_JUA;
+    sx.fillText("TAEGOO VILLAGE", 320, 162);
+    const st = new THREE.CanvasTexture(sc); st.colorSpace = THREE.SRGBColorSpace; st.anisotropy = 8;
+    const sp = new THREE.Mesh(new THREE.PlaneGeometry(1.36, 0.46), new THREE.MeshBasicMaterial({ map: st, toneMapped: false }));
+    sp.position.set(0, 1.52, 0.098); sg.add(sp);
+  }
+  sg.position.set(SIGN.x, 0, SIGN.z);
+  sg.rotation.y = -0.28;
+  scene.add(sg);
+}
 /* ── 17. 캐릭터 만들기 ─────────────────────────────────────── */
 function pivotBox(w, h, d, color) {
   const grp = new THREE.Group();
@@ -777,9 +854,8 @@ function faceEyes(parent, y, z, spread, color) {
 }
 
 /* 17-a. 내 캐릭터 '엄공' */
-/* 세로로 긴 휴대폰이면 입구 길을 조금 더 안쪽에서 시작해 소원등 나무·태구극장·이장님이 한 화면에 들어오게 */
-const START_PORTRAIT = window.innerWidth / Math.max(1, window.innerHeight) < 0.8;
-const player = { g: new THREE.Group(), x: START_PORTRAIT ? 0.2 : -1.0, z: START_PORTRAIT ? 12.8 : 11.5, faceYaw: Math.PI, speed: 0, phase: 0 };
+/* 데스크톱·휴대폰 모두 마을 입구 아치문 바로 앞 돌길(x=0, z=15.0)에서 북쪽 광장을 정면으로 바라보며 시작한다 */
+const player = { g: new THREE.Group(), x: 0, z: 15.0, faceYaw: Math.PI, speed: 0, phase: 0 };
 {
   const g = player.g;
   const legL = pivotBox(0.22, 0.5, 0.25, 0x2b3a55); legL.position.set(-0.16, 0.54, 0); g.add(legL);
@@ -804,8 +880,9 @@ const player = { g: new THREE.Group(), x: START_PORTRAIT ? 0.2 : -1.0, z: START_
 
   let nick = "엄공";
   try { const n = (window.localStorage.getItem("taegu-village.nickname") || "").trim(); if (n) nick = n.slice(0, 12); } catch (e) {}
-  const lb = makeLabel(nick, { h: 0.66, px: 40, bg: "rgba(255,210,63,0.92)", fg: "#16263A", border: "rgba(22,38,58,0.35)" });
-  lb.position.y = 2.62; g.add(lb);
+  /* 이름표는 머리 위에 바짝 붙여, 등 뒤 낮은 시점에서 입구 현판을 가리지 않게 한다 */
+  const lb = makeLabel(nick, { h: 0.58, px: 40, bg: "rgba(255,210,63,0.92)", fg: "#16263A", border: "rgba(22,38,58,0.35)" });
+  lb.position.y = 2.42; g.add(lb);
 
   player.legL = legL; player.legR = legR; player.armL = armL; player.armR = armR;
   g.position.set(player.x, 0, player.z);
@@ -947,7 +1024,11 @@ const colliders = [
   { t: "c", x: -14, z: -8, r: 2.55 },
   { t: "c", x: -10, z: 9.5, r: 0.85 },
   { t: "c", x: 10.5, z: 9.5, r: 1.35 },
-  { t: "c", x: mayor.x, z: mayor.z, r: 0.75 }
+  { t: "c", x: mayor.x, z: mayor.z, r: 0.75 },
+  /* 입구 아치문 기둥 2개와 안내 표지판만 막고, 가운데 돌길은 통과 가능 */
+  { t: "c", x: GATE.x - GATE.px, z: GATE.z, r: 0.32 },
+  { t: "c", x: GATE.x + GATE.px, z: GATE.z, r: 0.32 },
+  { t: "c", x: SIGN.x, z: SIGN.z, r: 0.28 }
 ];
 LAMPS.forEach(([lx, lz]) => colliders.push({ t: "c", x: lx, z: lz, r: 0.32 }));
 [0, 30, 60, 120, 150, 180, 210, 240, 300, 330].forEach((deg, i) => {
@@ -983,6 +1064,43 @@ function resolveCollisions(p, rad) {
   }
   const d0 = Math.hypot(p.x, p.z);
   if (d0 > 25) { p.x = p.x / d0 * 25; p.z = p.z / d0 * 25; }
+}
+
+/* 카메라 가림 방지 — 캐릭터→카메라 방향에서 기둥·건물·나무에 먼저 닿으면 그 앞까지만 카메라를 당긴다 */
+function camObstruct(px, pz, dx, dz, want) {
+  let best = want;
+  for (let i = 0; i < colliders.length; i++) {
+    const c = colliders[i];
+    if (c.t === "c") {
+      const rr = c.r + 0.35;
+      const ox = px - c.x, oz = pz - c.z;
+      const b = ox * dx + oz * dz;
+      const cc = ox * ox + oz * oz - rr * rr;
+      if (cc <= 0) continue;                    // 이미 원 안이면 막지 않는다
+      const disc = b * b - cc;
+      if (disc < 0) continue;
+      const hit = -b - Math.sqrt(disc);
+      if (hit > 0.35 && hit - 0.2 < best) best = Math.max(0.9, hit - 0.2);
+    } else {
+      // 축에 나란한 상자(태구극장) — 슬랩 교차
+      const mnx = c.x - c.hw - 0.35, mxx = c.x + c.hw + 0.35, mnz = c.z - c.hd - 0.35, mxz = c.z + c.hd + 0.35;
+      let t0 = 0, t1 = best;
+      if (Math.abs(dx) < 1e-6) { if (px < mnx || px > mxx) continue; }
+      else {
+        let a = (mnx - px) / dx, b2 = (mxx - px) / dx;
+        if (a > b2) { const t = a; a = b2; b2 = t; }
+        if (a > t0) t0 = a; if (b2 < t1) t1 = b2;
+      }
+      if (Math.abs(dz) < 1e-6) { if (pz < mnz || pz > mxz) continue; }
+      else {
+        let a = (mnz - pz) / dz, b2 = (mxz - pz) / dz;
+        if (a > b2) { const t = a; a = b2; b2 = t; }
+        if (a > t0) t0 = a; if (b2 < t1) t1 = b2;
+      }
+      if (t0 <= t1 && t0 > 0.35 && t0 - 0.2 < best) best = Math.max(0.9, t0 - 0.2);
+    }
+  }
+  return best;
 }
 
 /* ── 19. 눈송이 파티클 ─────────────────────────────────────── */
@@ -1479,21 +1597,22 @@ function applyNight(t) {
 }
 
 /* ── 24. 입력 · 카메라 ─────────────────────────────────────── */
-/* 공중에서 내려다보는 시점 대신, 땅 위 눈높이에서 마을을 산책하듯 바라보는 시점.
-   · 화면 비율에 맞춰 화각·거리·시작 방향을 잡는다 (세로로 긴 휴대폰은 조금 넓게·조금 멀리서)
-   · 위아래 드래그(pitch)는 0.08~0.48 rad로만 움직여 하늘·바닥으로 뒤집히지 않게 한다 */
+/* 산사(SANSA) 절처럼 캐릭터 바로 등 뒤의 낮고 수평인 눈높이 3인칭 시점.
+   · 데스크톱 4.5m · 모바일 세로 5.2m 뒤에서, 카메라 높이 약 1.7~1.8m·시선 y=1.45m로 앞을 수평으로 바라본다
+   · pitch(위아래 기울기)는 0.02~0.24 rad로 좁게 묶어 땅·하늘로 홱 꺾이지 않게 해 어지럼을 막는다
+   · 거리(확대/축소)는 2.6~11m 범위로만, 시작은 입구 아치문 앞에서 정북(광장)을 향한 등 뒤 */
 const ASPECT = () => window.innerWidth / Math.max(1, window.innerHeight);
-const CAM_PITCH_MIN = 0.08, CAM_PITCH_MAX = 0.48, CAM_DIST_MIN = 3.2;
+const CAM_PITCH_MIN = 0.02, CAM_PITCH_MAX = 0.24, CAM_DIST_MIN = 2.6, CAM_DIST_MAX = 11;
 function frameCamera() {
   const a = ASPECT();
   const portrait = a < 0.8;
-  camera.fov = portrait ? 70 : (a < 1.25 ? 56 : 50);
+  camera.fov = portrait ? 74 : (a < 1.25 ? 56 : 50);
   camera.updateProjectionMatrix();
-  cam.base = portrait ? 10.6 : (a < 1.25 ? 8.2 : 7.5);
-  cam.yaw0 = portrait ? -0.10 : (a < 1.25 ? -0.2 : -0.12);
-  cam.pitch = portrait ? 0.14 : (a < 1.25 ? 0.15 : 0.16);
+  cam.base = portrait ? 5.2 : (a < 1.25 ? 4.4 : 4.5);
+  cam.yaw0 = 0;
+  cam.pitch = portrait ? 0.07 : (a < 1.25 ? 0.068 : 0.065);
 }
-const cam = { yaw: 0, pitch: 0.16, dist: 7.5, distT: 7.5, base: 7.5, yaw0: -0.12 };
+const cam = { yaw: 0, pitch: 0.065, dist: 4.5, distT: 4.5, base: 4.5, yaw0: 0 };
 frameCamera();
 cam.dist = cam.distT = cam.base;
 cam.yaw = cam.yaw0;
@@ -1571,7 +1690,7 @@ canvas.addEventListener("pointermove", (e) => {
   if (pointers.size === 2) {
     const p = Array.from(pointers.values());
     const d = Math.hypot(p[0].x - p[1].x, p[0].y - p[1].y);
-    if (pinchD0 > 0) cam.distT = clamp(pinchDist0 * pinchD0 / Math.max(20, d), CAM_DIST_MIN, cam.base + 10);
+    if (pinchD0 > 0) cam.distT = clamp(pinchDist0 * pinchD0 / Math.max(20, d), CAM_DIST_MIN, CAM_DIST_MAX);
     return;
   }
   if (!drag || drag.id !== e.pointerId) return;
@@ -1579,8 +1698,8 @@ canvas.addEventListener("pointermove", (e) => {
   drag.lx = e.clientX; drag.ly = e.clientY;
   if (!drag.moved && Math.hypot(e.clientX - drag.sx, e.clientY - drag.sy) > 7) drag.moved = true;
   if (drag.moved) {
-    cam.yaw -= dx * 0.0037; // 부드러운 회전(기존의 0.6배)
-    cam.pitch = clamp(cam.pitch + dy * 0.0026, CAM_PITCH_MIN, CAM_PITCH_MAX);
+    cam.yaw -= dx * 0.0034; // 부드러운 좌우 회전
+    cam.pitch = clamp(cam.pitch + dy * 0.0009, CAM_PITCH_MIN, CAM_PITCH_MAX); // 상하 감도는 아주 낮게
     canvas.style.cursor = "grabbing";
   }
 });
@@ -1598,7 +1717,7 @@ canvas.addEventListener("pointerup", endPointer);
 canvas.addEventListener("pointercancel", endPointer);
 canvas.addEventListener("wheel", (e) => {
   e.preventDefault();
-  cam.distT = clamp(cam.distT * Math.exp(e.deltaY * 0.0007), CAM_DIST_MIN, cam.base + 10);
+  cam.distT = clamp(cam.distT * Math.exp(e.deltaY * 0.0007), CAM_DIST_MIN, CAM_DIST_MAX);
 }, { passive: false });
 canvas.addEventListener("contextmenu", (e) => e.preventDefault());
 
@@ -1801,13 +1920,14 @@ function tick(now) {
   treeGroup.userData.star.position.y = 8.35 + Math.sin(time * 1.9) * 0.06;
   giftGroup.position.y = Math.abs(Math.sin(time * 1.6)) * 0.07;
 
-  /* 카메라 — 거리·시선·위치 모두 천천히 따라가 멀미 나지 않게 */
+  /* 카메라 — 거리·시선·위치 모두 천천히 따라가 멀미 나지 않게 (머리 살짝 위에서 앞을 수평으로 바라봄) */
   cam.dist += (cam.distT - cam.dist) * (1 - Math.exp(-dt * 5.5));
   tmpV.set(player.x, 1.45, player.z);
-  look.lerp(tmpV, 1 - Math.exp(-dt * 7));
+  look.lerp(tmpV, 1 - Math.exp(-dt * 6.5));
   const cp = Math.cos(cam.pitch), sp = Math.sin(cam.pitch);
-  desired.set(look.x + cam.dist * cp * Math.sin(cam.yaw), Math.max(0.7, look.y + cam.dist * sp), look.z + cam.dist * cp * Math.cos(cam.yaw));
-  camera.position.lerp(desired, 1 - Math.exp(-dt * 6.5));
+  const effDist = camObstruct(look.x, look.z, Math.sin(cam.yaw), Math.cos(cam.yaw), cam.dist);
+  desired.set(look.x + effDist * cp * Math.sin(cam.yaw), Math.max(1.0, look.y + effDist * sp), look.z + effDist * cp * Math.cos(cam.yaw));
+  camera.position.lerp(desired, 1 - Math.exp(-dt * 6));
   camera.lookAt(look);
 
   /* 말풍선 따라가기 · 타이머 */
@@ -1844,7 +1964,7 @@ window.__3d = {
   get player() { return { x: player.x, z: player.z }; },
   get night() { return { mode: dnMode, cur: nightCur, target: nightTarget }; },
   get state() { return state; },
-  get cam() { return { yaw: cam.yaw, pitch: cam.pitch, dist: cam.dist, distT: cam.distT }; }
+  get cam() { return { yaw: cam.yaw, pitch: cam.pitch, dist: cam.dist, distT: cam.distT, base: cam.base, pitchMin: CAM_PITCH_MIN, pitchMax: CAM_PITCH_MAX, distMin: CAM_DIST_MIN, distMax: CAM_DIST_MAX, pos: { x: camera.position.x, y: camera.position.y, z: camera.position.z } }; }
 };
 </script>
 </body>
