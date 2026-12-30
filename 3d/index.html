@@ -612,8 +612,7 @@ const theaterGroup = new THREE.Group();
 
   addPointLight(-6.5, 5.4, -10.2, 0xff6fb0, 30, 20);
 
-  const lb = makeLabel("🎬 태구극장", { h: 0.7, px: 40 });
-  lb.position.y = 7.75; g.add(lb);
+  /* 간판에 이름이 크게 새겨져 있어 떠 있는 이름표는 두지 않는다 */
 }
 theaterGroup.position.set(-6.5, 0, -19.5);
 scene.add(theaterGroup);
@@ -659,8 +658,7 @@ const arcadeGroup = new THREE.Group();
   sign.position.set(0, 3.05, 4.51); g.add(sign);
   addPointLight(9.36, 3.6, -4.99, 0xffa94d, 26, 16);
 
-  const lb = makeLabel("🎪 태구 오락실", { h: 0.68, px: 40 });
-  lb.position.y = 8.75; g.add(lb);
+  /* 간판이 곧 이름표 */
 }
 arcadeGroup.position.set(15, 0, -8);
 arcadeGroup.rotation.y = Math.atan2(-15, 8);
