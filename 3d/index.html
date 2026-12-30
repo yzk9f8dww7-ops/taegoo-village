@@ -493,7 +493,7 @@ const treeGroup = new THREE.Group();
 
   // 이름표
   const lb = makeLabel("🌳 소원등 나무", { h: 0.78, px: 42 });
-  lb.position.y = 9.9; g.add(lb);
+  lb.position.y = 9.35; g.add(lb);
 }
 scene.add(treeGroup);
 regClick(treeGroup, "tree");
@@ -692,7 +692,7 @@ const postboxGroup = new THREE.Group();
   lb.position.y = 2.95; g.add(lb);
 }
 postboxGroup.position.set(-10, 0, 9.5);
-postboxGroup.rotation.y = Math.atan2(10, -9.5);
+postboxGroup.rotation.y = 0.62;
 scene.add(postboxGroup);
 regClick(postboxGroup, "postbox");
 
@@ -719,13 +719,13 @@ const giftGroup = new THREE.Group();
   lb.position.y = 2.65; g.add(lb);
 }
 giftGroup.position.set(10.5, 0, 9.5);
-giftGroup.rotation.y = Math.atan2(-10.5, -9.5);
+giftGroup.rotation.y = -0.62;
 scene.add(giftGroup);
 regClick(giftGroup, "gift");
 
 /* ── 15. 가로등 ────────────────────────────────────────────── */
 const lampBulbMat = colorFxMat(0xcfc7aa, 0xfff2b0);
-const LAMPS = [[9.96, 5.75], [-9.96, 5.75], [-9.96, -5.75], [9.96, -5.75], [-2.8, 11.6], [2.8, -11.6]];
+const LAMPS = [[9.96, 5.75], [-9.96, 5.75], [-9.96, -5.75], [9.96, -5.75], [-5.6, 11.9], [5.6, -11.9]];
 LAMPS.forEach(([lx, lz]) => {
   const g = new THREE.Group();
   const pole = lam(0x2b3346);
@@ -1418,7 +1418,7 @@ function applyNight(t) {
   sun.position.set(16 - 26 * t, 28 - 8 * t, 14 - 20 * t);
   starsMat.opacity = Math.pow(t, 1.4) * 0.95;
   for (let i = 0; i < glowList.length; i++) { const g = glowList[i]; g.mat.opacity = (0.05 + 0.95 * t) * g.base; }
-  for (let i = 0; i < neonMats.length; i++) { neonMats[i].opacity = 0.26 + 0.74 * t; }
+  for (let i = 0; i < neonMats.length; i++) { neonMats[i].opacity = 0.42 + 0.58 * t; }
   for (let i = 0; i < colorFx.length; i++) { const f = colorFx[i]; f.mat.color.lerpColors(f.day, f.night, t); }
   for (let i = 0; i < pointLights.length; i++) { const p = pointLights[i]; p.light.intensity = p.base * t; }
   renderer.setClearColor(new THREE.Color(0x0b1830).lerp(new THREE.Color(0x8FD8F5), 1 - t));
