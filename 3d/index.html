@@ -98,6 +98,49 @@
   body.in-theater #filmListBtn{display:inline-flex}
   body.in-theater #dnBtn, body.in-theater #actions, body.in-theater #hint{display:none !important}
   body.touch #filmListBtn{font-size:13px;padding:10px 13px}
+  /* ── 3D 극장 의자 앉기 · 영상 목록 · 스크린 재생 오버레이 (2026-12-31) ── */
+  body.in-seat #filmListBtn, body.in-seat #exitTheater, body.in-seat #nearBtn, body.in-seat #joy{display:none !important}
+  #seatPanel{position:fixed;left:50%;bottom:calc(var(--sb) + 14px);z-index:29;width:min(440px, calc(100vw - 24px));
+    transform:translateX(-50%) translateY(14px);opacity:0;pointer-events:none;color:#FFF7E8;
+    background:linear-gradient(180deg,rgba(32,15,24,.93),rgba(12,7,13,.96));border:1px solid rgba(255,214,122,.45);border-radius:20px;
+    box-shadow:0 12px 36px rgba(0,0,0,.55),inset 0 1px 0 rgba(255,255,255,.07);
+    -webkit-backdrop-filter:blur(14px) saturate(1.2);backdrop-filter:blur(14px) saturate(1.2);
+    padding:10px 12px;transition:opacity .28s ease, transform .28s ease}
+  #seatPanel.show{opacity:1;transform:translateX(-50%) translateY(0);pointer-events:auto}
+  #seatPanel .sp-head{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:8px}
+  #seatPanel .sp-tag{min-width:0;font-size:13px;color:#FFD76A;display:flex;align-items:baseline;gap:6px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  #seatPanel .sp-tag small{font-size:11px;color:rgba(255,247,232,.6)}
+  #standBtn{flex:0 0 auto;font-family:inherit;font-size:12.5px;line-height:1.1;padding:7px 12px;border-radius:999px;border:1px solid rgba(255,214,122,.72);
+    background:rgba(255,214,122,.15);color:#FFE9B0;cursor:pointer;white-space:nowrap}
+  #standBtn:active{transform:scale(.96)}
+  #seatList{display:flex;flex-direction:column;gap:6px;max-height:32vh;overflow-y:auto;-webkit-overflow-scrolling:touch}
+  .seat-video{display:flex;align-items:center;gap:10px;width:100%;text-align:left;font-family:inherit;color:#FFF7E8;cursor:pointer;
+    padding:8px 10px;border-radius:14px;border:1px solid rgba(255,255,255,.12);
+    background:linear-gradient(180deg,rgba(86,30,42,.72),rgba(34,13,22,.78))}
+  .seat-video:active{transform:scale(.985)}
+  .seat-video .sv-play{flex:0 0 auto;width:34px;height:34px;border-radius:50%;display:flex;align-items:center;justify-content:center;
+    background:linear-gradient(180deg,#ffd76a,#e0a63a);color:#2a1218;font-size:13px;box-shadow:0 3px 10px rgba(0,0,0,.35)}
+  .seat-video .sv-txt{min-width:0;display:flex;flex-direction:column;gap:2px}
+  .seat-video .sv-title{font-size:14.5px;line-height:1.2;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .seat-video .sv-sub{font-size:11.5px;line-height:1.2;color:rgba(255,231,168,.78);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  @media(max-width:430px){ #seatPanel .sp-tag small{display:none} }
+  #cinemaPlayer{position:fixed;inset:0;z-index:45;display:none;flex-direction:column;align-items:center;justify-content:center;gap:10px;
+    background:rgba(6,3,8,.9);padding:calc(var(--st) + 10px) 12px calc(var(--sb) + 12px)}
+  #cinemaPlayer.on{display:flex}
+  #cinemaPlayer .cp-bar{width:min(100%, 960px, calc((100vh - 170px) * 16 / 9));display:flex;align-items:center;gap:8px}
+  .cp-btn{flex:0 0 auto;font-family:inherit;font-size:13px;line-height:1.1;padding:8px 12px;border-radius:999px;white-space:nowrap;cursor:pointer;text-decoration:none;
+    border:1.5px solid rgba(255,214,122,.72);background:rgba(40,26,20,.92);color:#FFE9B0}
+  .cp-btn:active{transform:scale(.96)}
+  #cpTitle{flex:1;min-width:0;font-size:12.5px;color:rgba(255,247,232,.8);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;text-align:center}
+  #cinemaBezel{width:min(100%, 960px, calc((100vh - 170px) * 16 / 9));padding:9px;border-radius:16px;
+    background:linear-gradient(180deg,#2c1519,#130a10);border:2px solid #d9a441;
+    box-shadow:0 0 0 6px rgba(255,210,63,.08),0 18px 50px rgba(0,0,0,.6)}
+  #cinemaSlot{position:relative;width:100%;aspect-ratio:16/9;background:#000;border-radius:8px;overflow:hidden}
+  #cinemaSlot iframe{position:absolute;inset:0;width:100%;height:100%;border:0;display:block}
+  @supports (height:100dvh){
+    #cinemaBezel, #cinemaPlayer .cp-bar{width:min(100%, 960px, calc((100dvh - 170px) * 16 / 9))}
+  }
+  @media(max-width:520px){ #cpTitle{display:none} #cinemaPlayer .cp-bar{justify-content:space-between} }
   #fade{position:fixed;inset:0;z-index:60;background:#0b0710;opacity:0;pointer-events:none;transition:opacity .3s ease}
   #fade.on{opacity:1}
 
@@ -513,6 +556,23 @@
 
 <button type="button" id="exitTheater" hidden aria-label="마을로 나가기">← 마을로 나가기</button>
 <button type="button" id="filmListBtn" aria-label="전체 작품 목록 열기">🎬 전체 작품 목록 (79편)</button>
+
+<div id="seatPanel" role="region" aria-label="극장 좌석 영상 목록">
+  <div class="sp-head">
+    <div class="sp-tag">🎬 태구극장 <small>보고 싶은 영상을 골라 보세요</small></div>
+    <button type="button" id="standBtn">일어나기</button>
+  </div>
+  <div id="seatList"></div>
+</div>
+<div id="cinemaPlayer" role="dialog" aria-modal="true" aria-label="영상 재생">
+  <div class="cp-bar">
+    <button type="button" class="cp-btn" id="cpBack">← 목록으로</button>
+    <div id="cpTitle"></div>
+    <a class="cp-btn" id="cpOpen" href="#" target="_blank" rel="noopener">유튜브에서 열기 ↗</a>
+    <button type="button" class="cp-btn" id="cpStand">일어나기</button>
+  </div>
+  <div id="cinemaBezel"><div id="cinemaSlot"></div></div>
+</div>
 
 <div id="bubble" class="off"><span id="bubbleText"></span><button type="button" id="bubbleReplay" class="bubble-replay" hidden>🔊 다시 듣기</button></div>
 <div id="toast"></div>
@@ -2588,7 +2648,7 @@ async function makeMayorFaceTexture() {
 }
 const mayorFaceTex = await makeMayorFaceTexture();
 
-/* 17-b. 이장님 (엄태구) — 실사 얼굴 꽉 찬 머리 · 짧은 갈색 머리 · 빨간 조끼 · 올블랙 야구모자 */
+/* 17-b. 이장님 (엄태구) — 실사 얼굴 꽉 찬 머리 · 짧은 갈색 머리 · 빨간 조끼 (2026-12-31 야구모자 삭제) */
 const mayor = { g: new THREE.Group(), x: 4.3, z: 6.0, yaw: Math.PI, hop: 0, baseYaw: 0, phase: 0 };
 {
   const g = mayor.g;
@@ -2642,16 +2702,7 @@ const mayor = { g: new THREE.Group(), x: 4.3, z: 6.0, yaw: Math.PI, hop: 0, base
   colorFx.push({ mat: hairMat, day: new THREE.Color(0x3a2a20), night: new THREE.Color(0x2a1f1a) });
   put(g, new THREE.SphereGeometry(0.352, 28, 18, Math.PI / 2 + FACE_AH, Math.PI * 2 - FACE_AH * 2, 0, Math.PI * 0.62), hairMat, 0, HEAD_Y, 0);
   put(g, new THREE.SphereGeometry(0.354, 24, 10, 0, Math.PI * 2, 0, Math.PI * 0.185), hairMat, 0, HEAD_Y, 0);
-  // 평범하고 깔끔한 올블랙 야구모자 (둥근 크라운 + 앞으로 길게 뻗은 챙 · 얼굴·안경을 가리지 않게 이마 위에 자연스럽게)
-  {
-    const capMat = charLam(0x1c1e28); capMat.side = THREE.DoubleSide;
-    const capCrown = solid(put(g, new THREE.SphereGeometry(0.36, 26, 16, 0, Math.PI * 2, 0, Math.PI * 0.37), capMat, 0, HEAD_Y + 0.10, -0.025), true);
-    capCrown.scale.set(1.02, 1.12, 1.04);
-    const brim = solid(put(g, new THREE.SphereGeometry(0.30, 26, 10, 0, Math.PI), capMat, 0, HEAD_Y + 0.255, 0.25));
-    brim.scale.set(0.98, 0.10, 1.42);
-    brim.rotation.x = 0.16;
-    solid(put(g, sph(0.034, 10, 8), capMat, 0, HEAD_Y + 0.50, -0.025));
-  }
+  // (2026-12-31) 올블랙 야구모자(크라운·챙·단추) 삭제 — 위 짧은 갈색 머리 돔(정수리 캡 + 뒷머리)만 남아 머리 윗선이 깔끔하게 이어진다
 
   let nick = "이장 엄태구";
   const lb = makeLabel(nick, { h: 0.72, px: 40, bg: "rgba(47,111,94,0.94)", fg: "#FFFFFF" });
@@ -2801,8 +2852,10 @@ const MGR_WAYPOINTS = [
     brim.rotation.x = 0.16;
     solid(put(g, sph(0.034, 10, 8), capMat, 0, HEAD_Y + 0.50, -0.025));
   }
-  const lb = makeLabel("관리인 소년태구", { h: 0.68, px: 38, bg: "rgba(62,155,90,0.95)", fg: "#FFFFFF", border: "rgba(214,255,200,0.62)" });
-  lb.position.y = 2.62; g.add(lb);
+  /* (2026-12-31) 이름표를 이장님(0.72)보다 확실히 작게 — 새마을 모자 위에 깔끔하게 앉도록 */
+  const lb = makeLabel("관리인 소년태구", { h: 0.46, px: 30, pad: 52, hgt: 84, bg: "rgba(62,155,90,0.95)", fg: "#FFFFFF", border: "rgba(214,255,200,0.62)" });
+  lb.position.y = 2.46; g.add(lb);
+  manager.label = lb;
 
   manager.legL = legL; manager.legR = legR; manager.armL = armL; manager.armR = armR;
   g.position.set(manager.x, 0, manager.z);
@@ -4663,12 +4716,19 @@ modalEl.addEventListener("pointerdown", (e) => { if (e.target === modalEl) close
    - 양옆 빨간 극장 좌석 줄(충돌체) · 벽 포스터 갤러리(../assets/posters/...)
    - 🎬 전체 작품 목록(79편) 팝업 · ← 마을로 나가기
    ══════════════════════════════════════════════════════════════ */
+/* ── 21-b-0. 3D 태구극장 상영 영상 목록 (2026-12-31) ───────────
+   검증된 공식 영상만 이 배열에 추가한다 — { id: YouTube ID, title, sub }.
+   영상은 사용자가 목록에서 고를 때만 iframe을 만들고, 닫거나 일어나면 제거한다. */
+const THEATER_VIDEOS = [
+  { id: "y9XGC6iwgwM", title: "낙원의 밤 공식 예고편", sub: "Netflix 공식 · 2:40 · 태구 역" }
+];
 const interior = {
   on: false, busy: false,
   HW: 10, ZN: -14.5, ZS: 16.5, H: 8.4,
   xMin: -9.4, xMax: 9.4, zMin: -13.4, zMax: 15.4,
   spawn: { x: 0, z: 9.8 }, exitZ: 15.15,
   cols: [], nearSpots: [], clickables: [], slides: [], slideCanvases: [], slideImgs: [],
+  seat: { on: false, row: -1, side: 0, col: 0, x: 0, z: 0 }, seatRows: [],
   screenCur: 0, screenPrev: -1, screenT: 0, screenDirty: true, screenLastDraw: 0
 };
 const theaterInterior = new THREE.Scene();
@@ -4793,11 +4853,11 @@ let screenCanvas, screenCtx, screenTex;
   const seatMat = lam(0xffffff, { map: seatTex, emissive: 0x2a060c, emissiveIntensity: 0.6 });
   const seatBackMat = lam(0xe0c8c8, { map: seatTex2, emissive: 0x24050a, emissiveIntensity: 0.6 });
   const armMat = lam(0x5a1018, { emissive: 0x1a0408, emissiveIntensity: 0.5 });
-  ROWS.forEach((rz) => {
+  ROWS.forEach((rz, ri) => {
     [-1, 1].forEach((side) => {
       const cx = side * 5.05;
       const cushion = box(6.7, 0.42, 0.62);
-      solid(put(g, cushion, seatMat, cx, 0.44, rz), true);
+      const cushionMesh = solid(put(g, cushion, seatMat, cx, 0.44, rz), true);
       const back = solid(put(g, box(6.7, 0.86, 0.16), seatBackMat, cx, 0.93, rz + 0.36), true);
       back.rotation.x = 0.14;
       /* 좌석 상단 머리받이 쿠션 라인 */
@@ -4805,8 +4865,14 @@ let screenCanvas, screenCtx, screenTex;
       /* 좌석 앞 가장자리 팔걸이 띠 (통로 쪽과 벽 쪽 끝) */
       put(g, box(0.1, 0.5, 0.8), armMat, side * 1.72, 0.6, rz);
       interior.cols.push({ x: cx, z: rz, hw: 3.35, hd: 0.55 });
+      /* (2026-12-31) 좌석 탭 → 그 좌석에 앉기 — 쿠션·등받이에 줄(row)·좌우(side)를 기록 */
+      [cushionMesh, back].forEach((m) => {
+        m.userData.act = "sitSeat"; m.userData.seatRow = ri; m.userData.seatSide = side;
+        interior.clickables.push({ root: m, act: "sitSeat" });
+      });
     });
   });
+  interior.seatRows = ROWS;
 
   /* 양쪽 벽 포스터 갤러리 — 실제 포스터(../assets/posters/...) 액자 */
   const POSTER_PICK_IDS = ["p01", "p02", "p03", "p04", "p05", "p06", "p07", "p08", "p09", "p10", "p12", "p32"];
@@ -4903,6 +4969,12 @@ let screenCanvas, screenCtx, screenTex;
   const N = THEATER_POSTERS.length;
   interior.nearSpots.push({ act: "theaterList", kind: "b", x: 0, z: ZN + 0.3, hw: 5.8, hd: 0.4, reach: 2.8, label: "🎬 전체 작품 목록 (" + N + "편)" });
   interior.nearSpots.push({ act: "exitTheater", kind: "b", x: 0, z: ZS, hw: 1.5, hd: 0.3, reach: 2.2, label: "🚪 마을로 나가기" });
+  /* (2026-12-31) 좌석 옆(통로 쪽)으로 다가가면 나타나는 근접 버튼 — 앉을 줄·좌우를 함께 기록 */
+  ROWS.forEach((rz, ri) => {
+    [-1, 1].forEach((side) => {
+      interior.nearSpots.push({ act: "sitSeat", kind: "b", x: side * 5.05, z: rz, hw: 3.35, hd: 0.55, reach: 0.78, label: "🪑 의자에 앉기", row: ri, side: side });
+    });
+  });
 
   /* 스크린 슬라이드 — 대표작 포스터 + 태구극장 로고 (제목 / 연도·플랫폼·배역명만) */
   const SLIDE_IDS = ["p02", "p09", "p05", "p07", "p01", "p32", "p12", "p04"];
@@ -5060,6 +5132,14 @@ function enterTheater() {
 function exitTheater() {
   if (!interior.on) return;
   closeModal();
+  if (interior.seat.on) {
+    /* 앉아 있었다면 영상 iframe·좌석 패널을 먼저 모두 정리하고 극장 밖으로 나간다 */
+    destroyCinemaPlayer();
+    interior.seat.on = false;
+    document.body.classList.remove("in-seat");
+    $("seatPanel").classList.remove("show");
+    player.g.visible = true;
+  }
   withTheaterFade(() => {
     interior.on = false;
     document.body.classList.remove("in-theater");
@@ -5078,6 +5158,97 @@ function exitTheater() {
     updateNearBtn();
     toast("🌳 마을로 돌아왔어요");
   });
+}
+
+/* ── 21-c. 3D 태구극장 의자 앉기 · 영상 목록 · 스크린 재생 (2026-12-31) ─────────
+   - 좌석 탭 또는 근접 버튼(🪑 의자에 앉기) → 그 좌석에 앉아 스크린을 정면으로 바라본다
+   - 앉으면 하단에 다크 시네마 영상 목록 패널, 영상을 고르면 그때서야 YouTube iframe 을 만들고
+     목록으로 돌아가거나 일어나면(또는 극장을 나가면) iframe 을 DOM에서 완전히 제거한다 */
+const SEAT_PITCH = 6.7 / 6, SEAT_COLS = 6, SEAT_EYE_Y = 1.62;
+function seatColumnX(side, col) { return side * 5.05 + (col - 2.5) * SEAT_PITCH; }
+function nearestSeatCol(side, x) { return clamp(Math.round((x - side * 5.05) / SEAT_PITCH + 2.5), 0, SEAT_COLS - 1); }
+let cinemaVideoIdx = -1;
+function renderSeatList() {
+  const list = $("seatList");
+  if (!list) return;
+  list.innerHTML = "";
+  THEATER_VIDEOS.forEach((v, i) => {
+    const b = document.createElement("button");
+    b.type = "button"; b.className = "seat-video"; b.dataset.videoId = v.id; b.dataset.videoIdx = String(i);
+    b.setAttribute("aria-label", v.title + " 재생");
+    const pl = document.createElement("span"); pl.className = "sv-play"; pl.textContent = "▶";
+    const tx = document.createElement("span"); tx.className = "sv-txt";
+    const t1 = document.createElement("span"); t1.className = "sv-title"; t1.textContent = v.title;
+    const t2 = document.createElement("span"); t2.className = "sv-sub"; t2.textContent = v.sub;
+    tx.appendChild(t1); tx.appendChild(t2);
+    b.appendChild(pl); b.appendChild(tx);
+    b.addEventListener("click", (e) => { e.stopPropagation(); playCinemaVideo(i); });
+    list.appendChild(b);
+  });
+}
+function destroyCinemaPlayer() {
+  const slot = $("cinemaSlot");
+  const fr = slot ? slot.querySelector("iframe") : null;
+  if (fr) { try { fr.src = "about:blank"; } catch (e) {} }
+  if (slot) slot.innerHTML = "";     // iframe 을 DOM에서 제거 → 로딩·재생 즉시 중단
+  cinemaVideoIdx = -1;
+  const cp = $("cinemaPlayer"); if (cp) cp.classList.remove("on");
+}
+function closeCinemaPlayer() {
+  destroyCinemaPlayer();
+  if (interior.seat.on) $("seatPanel").classList.add("show");
+}
+function playCinemaVideo(i) {
+  const v = THEATER_VIDEOS[i];
+  if (!v || !interior.seat.on) return;
+  const slot = $("cinemaSlot");
+  slot.innerHTML = "";
+  const fr = document.createElement("iframe");
+  fr.src = "https://www.youtube.com/embed/" + v.id + "?rel=0&playsinline=1&autoplay=1";
+  fr.title = v.title;
+  fr.setAttribute("allow", "accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share");
+  fr.setAttribute("allowfullscreen", "");
+  fr.setAttribute("referrerpolicy", "strict-origin-when-cross-origin");
+  slot.appendChild(fr);
+  cinemaVideoIdx = i;
+  $("cpTitle").textContent = v.title + " · " + v.sub;
+  $("cpOpen").href = "https://www.youtube.com/watch?v=" + v.id;
+  $("cinemaPlayer").classList.add("on");
+  $("seatPanel").classList.remove("show");
+}
+function sitOnSeat(row, side, col) {
+  if (!interior.on || interior.seat.on || interior.busy) return;
+  if (!modalEl.classList.contains("off")) return;
+  row = clamp(row | 0, 0, interior.seatRows.length - 1);
+  side = side < 0 ? -1 : 1;
+  col = clamp(col | 0, 0, SEAT_COLS - 1);
+  const s = interior.seat;
+  const sx = seatColumnX(side, col), sz = interior.seatRows[row];
+  s.on = true; s.row = row; s.side = side; s.col = col; s.x = sx; s.z = sz;
+  player.speed = 0; walkTarget = null; player.x = sx; player.z = sz; player.faceYaw = Math.PI;
+  player.g.rotation.y = Math.PI; player.g.visible = false;   // 좌석 시점은 1인칭 — 캐릭터가 카메라를 가리지 않게
+  cam.yaw = 0;
+  document.body.classList.add("in-seat");
+  $("exitTheater").hidden = true;
+  $("seatPanel").classList.add("show");
+  if (nearSpotCur) { nearSpotCur = null; nearBtnEl.classList.remove("show"); }
+  toast("🪑 의자에 앉았어요");
+}
+function standUpFromSeat() {
+  const s = interior.seat;
+  if (!s.on) return;
+  destroyCinemaPlayer();
+  s.on = false;
+  document.body.classList.remove("in-seat");
+  $("seatPanel").classList.remove("show");
+  if (interior.on) {
+    $("exitTheater").hidden = false;
+    player.g.visible = true;
+    player.x = s.side * 1.22; player.z = s.z;   // 앉았던 줄의 통로 쪽에 선다
+    player.faceYaw = Math.PI; player.speed = 0; walkTarget = null;
+    cam.yaw = 0; cam.pitch = 0.085; cam.distT = cam.dist = cam.base;
+  }
+  updateNearBtn();
 }
 
 /* ── 22. 이장님 인사 · 목소리 · 하트/아바라 ─────────────────── */
@@ -5134,11 +5305,11 @@ function say(text, ms, who) {
   if (rp) rp.hidden = !(bubbleWho === "manager" && mgrLineIdx >= 0);
 }
 
-/* ── 관리인 소년태구 인사 — 2D 태구마을과 같은 6종 음성 · 셔플 백 ───────── */
+/* ── 관리인 소년태구 인사 — 2D 태구마을과 같은 음성 · 5종(2026-12-31 '게시판' 멘트 삭제) · 셔플 백 ─────────
+   MGR_LINES[i] ↔ MGR_VOICES[i] 는 반드시 1:1 짝! (3번째 멘트 삭제와 함께 mgr_voice_03 도 빠졌다) */
 const MGR_LINES = [
   "안녕하세요! 마을 관리인 소년태구입니다 🧢",
   "이장님 찾으러 오셨나요? 아바라 좋아하시니 한 잔 챙겨 가세요!",
-  "마을 게시판에 한 줄 남기고 가실래요? 이장님께 편지쓰는 우체통도 있어요",
   "이장님은 지금쯤 광장 쪽을 산책하고 계실 거예요. 천천히 따라가 보세요!",
   "마을이 처음이시죠? 화면을 콕 누르면 그쪽으로 걸어가요 🧢",
   "우리 이장님 오늘도 잘생겼죠!"
@@ -5146,7 +5317,6 @@ const MGR_LINES = [
 const MGR_VOICES = [
   "../assets/mgr_voice_01.mp3?v=2",
   "../assets/mgr_voice_02.mp3?v=2",
-  "../assets/mgr_voice_03.mp3?v=2",
   "../assets/mgr_voice_04.mp3?v=2",
   "../assets/mgr_voice_05.mp3?v=2",
   "../assets/mgr_voice_06.mp3?v=2"
@@ -5155,7 +5325,7 @@ const mgrVoiceEl = new Audio();
 mgrVoiceEl.preload = "auto";
 let mgrLineIdx = -1;
 const mgrBag = { cards: [], size: 0 };
-/* 한 바퀴(6회) 안에 모든 멘트가 정확히 한 번씩 나오고, 덱이 비면 다시 섞는다 (2D와 동일) */
+/* 한 바퀴(5회) 안에 모든 멘트가 정확히 한 번씩 나오고, 덱이 비면 다시 섞는다 (2D와 동일) */
 function drawFromShuffleBag(bag, n, last) {
   if (n <= 0) return -1;
   if (bag.size !== n) { bag.cards = []; bag.size = n; }
@@ -5416,11 +5586,17 @@ cam.dist = cam.distT = cam.base;
 cam.yaw = cam.yaw0;
 const look = new THREE.Vector3(player.x, 1.35, player.z);
 const desired = new THREE.Vector3();
+const seatLook = new THREE.Vector3();
 const tmpV = new THREE.Vector3();
 
 const keys = {};
 window.addEventListener("keydown", (e) => {
-  if (e.code === "Escape") { closeModal(); return; }
+  if (e.code === "Escape") {
+    if ($("cinemaPlayer").classList.contains("on")) { closeCinemaPlayer(); return; }
+    if (interior.seat.on) { standUpFromSeat(); return; }
+    closeModal(); return;
+  }
+  if (interior.seat.on) return;   // 앉아 있을 땐 이동 키 무시
   keys[e.code] = true;
   if (["ArrowUp", "ArrowDown", "ArrowLeft", "ArrowRight", "Space"].indexOf(e.code) >= 0) e.preventDefault();
 });
@@ -5432,6 +5608,7 @@ const raycaster = new THREE.Raycaster();
 const ndc = new THREE.Vector2();
 const groundPlane = new THREE.Plane(new THREE.Vector3(0, 1, 0), 0);
 
+let lastPick = null;   // (2026-12-31) 직전에 탭한 조형물의 상세 정보 { act, row, side, point }
 function pickAt(cx, cy) {
   ndc.set((cx / window.innerWidth) * 2 - 1, -(cy / window.innerHeight) * 2 + 1);
   raycaster.setFromCamera(ndc, camera);
@@ -5440,9 +5617,11 @@ function pickAt(cx, cy) {
   const hits = raycaster.intersectObjects(roots, true);
   if (hits.length && hits[0].distance < 70) {
     let o = hits[0].object;
+    const hitObj = o;
     while (o && !o.userData.act) o = o.parent;
-    if (o) return o.userData.act;
+    if (o) { lastPick = { act: o.userData.act, row: hitObj.userData.seatRow, side: hitObj.userData.seatSide, point: hits[0].point }; return o.userData.act; }
   }
+  lastPick = null;
   return null;
 }
 function groundPointAt(cx, cy) {
@@ -5458,13 +5637,18 @@ function groundPointAt(cx, cy) {
   }
   return null;
 }
-function interact(act) {
+function interact(act, spot) {
   if (act === "mayor") { greet(); return; }
   if (act === "manager") { greetManager(); return; }
   if (act === "dog") { toast("🐶 멍멍! 꼬리를 살랑살랑 흔들어요"); dog.happy = 3; dog.timer = 0; return; }
   if (act === "theater") { enterTheater(); return; }
   if (act === "exitTheater") { exitTheater(); return; }
   if (act === "theaterList") { openModal("theaterList"); return; }
+  if (act === "sitSeat") {
+    if (spot && typeof spot.row === "number") sitOnSeat(spot.row, spot.side, nearestSeatCol(spot.side, player.x));
+    else if (lastPick && typeof lastPick.row === "number") sitOnSeat(lastPick.row, lastPick.side, nearestSeatCol(lastPick.side, lastPick.point.x));
+    return;
+  }
   openModal(act);
 }
 /* ── 26-b. 근접 안내 버튼 — 상호작용 지점 반경 안으로 가면 화면 하단 중앙에 알약형 버튼 ── */
@@ -5484,8 +5668,12 @@ const NEAR_SPOTS = [
 ];
 const nearBtnEl = $("nearBtn");
 let nearSpotCur = null;
-nearBtnEl.addEventListener("click", (e) => { e.stopPropagation(); if (nearSpotCur && modalEl.classList.contains("off")) interact(nearSpotCur.act); });
+nearBtnEl.addEventListener("click", (e) => { e.stopPropagation(); if (nearSpotCur && modalEl.classList.contains("off")) interact(nearSpotCur.act, nearSpotCur); });
 function updateNearBtn() {
+  if (interior.seat.on) {
+    if (nearSpotCur) { nearSpotCur = null; nearBtnEl.classList.remove("show"); }
+    return;
+  }
   let best = null, bestD = 1e9;
   const spots = interior.on ? interior.nearSpots : NEAR_SPOTS;
   for (let i = 0; i < spots.length; i++) {
@@ -5509,8 +5697,12 @@ function updateNearBtn() {
 
 function handleTap(cx, cy) {
   if (modalEl.classList.contains("off") === false) return;
+  if (interior.seat.on) return;   // 앉아 있을 땐 하단 패널·재생 오버레이의 버튼으로만 조작
   const act = pickAt(cx, cy);
-  if (act) { interact(act); return; }
+  if (act) {
+    if (act === "sitSeat" && lastPick && typeof lastPick.row === "number") { sitOnSeat(lastPick.row, lastPick.side, nearestSeatCol(lastPick.side, lastPick.point.x)); return; }
+    interact(act); return;
+  }
   const gp = groundPointAt(cx, cy);
   if (gp) walkTarget = { x: gp.x, z: gp.z };
 }
@@ -5544,7 +5736,7 @@ canvas.addEventListener("pointermove", (e) => {
   const dx = e.clientX - drag.lx, dy = e.clientY - drag.ly;
   drag.lx = e.clientX; drag.ly = e.clientY;
   if (!drag.moved && Math.hypot(e.clientX - drag.sx, e.clientY - drag.sy) > 7) drag.moved = true;
-  if (drag.moved) {
+  if (drag.moved && !interior.seat.on) {
     cam.yaw -= dx * 0.0034; // 부드러운 좌우 회전
     cam.pitch = clamp(cam.pitch + dy * 0.0009, CAM_PITCH_MIN, CAM_PITCH_MAX); // 상하 감도는 아주 낮게
     canvas.style.cursor = "grabbing";
@@ -5564,6 +5756,7 @@ canvas.addEventListener("pointerup", endPointer);
 canvas.addEventListener("pointercancel", endPointer);
 canvas.addEventListener("wheel", (e) => {
   e.preventDefault();
+  if (interior.seat.on) return;
   cam.distT = clamp(cam.distT * Math.exp(e.deltaY * 0.0007), CAM_DIST_MIN, CAM_DIST_MAX);
 }, { passive: false });
 canvas.addEventListener("contextmenu", (e) => e.preventDefault());
@@ -5761,7 +5954,7 @@ function tick(now) {
   }
 
   /* 내 캐릭터 이동 */
-  const inp = getMoveInput();
+  const inp = interior.seat.on ? [0, 0] : getMoveInput();   // 앉아 있을 땐 이동 입력 무시
   let moving = false, dirX = 0, dirZ = 0;
   const fwdX = -Math.sin(cam.yaw), fwdZ = -Math.cos(cam.yaw);
   const rightX = Math.cos(cam.yaw), rightZ = -Math.sin(cam.yaw);
@@ -5771,7 +5964,7 @@ function tick(now) {
     const l = Math.hypot(dirX, dirZ) || 1;
     dirX /= l; dirZ /= l;
     walkTarget = null; moving = true;
-  } else if (walkTarget) {
+  } else if (walkTarget && !interior.seat.on) {
     const tx = walkTarget.x - player.x, tz = walkTarget.z - player.z;
     const d = Math.hypot(tx, tz);
     if (d < 0.25) walkTarget = null;
@@ -5796,7 +5989,7 @@ function tick(now) {
     player.phase += dt * 1.6;
   }
   /* 극장 내부 출구 문 앞까지 걸어 나가면 마을로 복귀 */
-  if (interior.on && player.z > interior.exitZ && !interior.busy) exitTheater();
+  if (interior.on && !interior.seat.on && player.z > interior.exitZ && !interior.busy) exitTheater();
   player.g.rotation.y = angleLerp(player.g.rotation.y, player.faceYaw, 1 - Math.exp(-dt * 12));
   const amt = clamp(player.speed / 3.7, 0, 1);
   player.g.position.set(player.x, Math.abs(Math.sin(player.phase)) * 0.05 * amt, player.z);
@@ -5875,16 +6068,23 @@ function tick(now) {
 
   /* 카메라 — 거리·시선·위치 모두 천천히 따라가 멀미 나지 않게 (머리 살짝 위에서 앞을 수평으로 바라봄) */
   cam.dist += (cam.distT - cam.dist) * (1 - Math.exp(-dt * 5.5));
-  tmpV.set(player.x, 1.35, player.z);
-  look.lerp(tmpV, 1 - Math.exp(-dt * 6.5));
-  const cp = Math.cos(cam.pitch), sp = Math.sin(cam.pitch);
-  const effDist = interior.on ? cam.dist : camObstruct(look.x, look.z, Math.sin(cam.yaw), Math.cos(cam.yaw), cam.dist);
-  desired.set(look.x + effDist * cp * Math.sin(cam.yaw), Math.max(1.0, look.y + effDist * sp), look.z + effDist * cp * Math.cos(cam.yaw));
-  if (interior.on) {
-    /* 극장 벽 밖으로 카메라가 빠지지 않도록 방 안으로 가둔다 */
-    desired.x = clamp(desired.x, -9.6, 9.6);
-    desired.z = clamp(desired.z, -13.9, 16.1);
-    desired.y = clamp(desired.y, 1.0, 7.9);
+  if (interior.seat.on) {
+    /* (2026-12-31) 좌석에 앉음 — 좌석 눈높이로 내려가 스크린 정중앙을 정면으로 바라본다 (천천히 이동) */
+    const st = interior.seat;
+    desired.set(st.x, SEAT_EYE_Y, st.z + 0.2);
+    look.lerp(seatLook.set(0, 3.05, interior.ZN + 0.3), 1 - Math.exp(-dt * 6.5));
+  } else {
+    tmpV.set(player.x, 1.35, player.z);
+    look.lerp(tmpV, 1 - Math.exp(-dt * 6.5));
+    const cp = Math.cos(cam.pitch), sp = Math.sin(cam.pitch);
+    const effDist = interior.on ? cam.dist : camObstruct(look.x, look.z, Math.sin(cam.yaw), Math.cos(cam.yaw), cam.dist);
+    desired.set(look.x + effDist * cp * Math.sin(cam.yaw), Math.max(1.0, look.y + effDist * sp), look.z + effDist * cp * Math.cos(cam.yaw));
+    if (interior.on) {
+      /* 극장 벽 밖으로 카메라가 빠지지 않도록 방 안으로 가둔다 */
+      desired.x = clamp(desired.x, -9.6, 9.6);
+      desired.z = clamp(desired.z, -13.9, 16.1);
+      desired.y = clamp(desired.y, 1.0, 7.9);
+    }
   }
   camera.position.lerp(desired, 1 - Math.exp(-dt * 6));
   camera.lookAt(look);
@@ -5923,7 +6123,7 @@ loadStats();
 window.__3d = {
   ready: true,
   acts: clickables.map((c) => c.act),
-  get player() { return { x: player.x, z: player.z }; },
+  get player() { return { x: player.x, z: player.z, visible: player.g.visible }; },
   get dog() { return { x: dog.x, z: dog.z, dist: Math.hypot(player.x - dog.x, player.z - dog.z), happy: dog.happy, greet: dog.greet, reacting: dog.reacting }; },
   get night() { return { mode: dnMode, cur: nightCur, target: nightTarget }; },
   get state() { return state; },
@@ -5934,8 +6134,17 @@ window.__3d = {
   get near() { return nearSpotCur ? nearSpotCur.act : null; },
   get info() { const gl = renderer.getContext(); return { lost: gl.isContextLost(), textures: renderer.info.memory.textures, geometries: renderer.info.memory.geometries }; },
   get cam() { return { yaw: cam.yaw, pitch: cam.pitch, dist: cam.dist, distT: cam.distT, base: cam.base, pitchMin: CAM_PITCH_MIN, pitchMax: CAM_PITCH_MAX, distMin: CAM_DIST_MIN, distMax: CAM_DIST_MAX, pos: { x: camera.position.x, y: camera.position.y, z: camera.position.z } }; },
-  get manager() { return { x: manager.x, z: manager.z, yaw: manager.yaw, moving: manager.moving, line: mgrLineIdx, lineText: mgrLineIdx >= 0 ? MGR_LINES[mgrLineIdx] : "", bagLeft: mgrBag.cards.length }; },
-  get theater() { return { on: interior.on, busy: interior.busy, x: player.x, z: player.z, slides: interior.slides.length, cur: interior.screenCur, nearSpots: interior.nearSpots.map((s) => s.act), clickables: interior.clickables.map((c) => c.act) }; },
+  get manager() { return { x: manager.x, z: manager.z, yaw: manager.yaw, moving: manager.moving, line: mgrLineIdx, lineText: mgrLineIdx >= 0 ? MGR_LINES[mgrLineIdx] : "", bagLeft: mgrBag.cards.length, lines: MGR_LINES.length, voices: MGR_VOICES.length, pairs: MGR_LINES.map((t, i) => ({ text: t, voice: MGR_VOICES[i] || null })), labelH: manager.label ? manager.label.scale.y : null, labelW: manager.label ? manager.label.scale.x : null, labelY: manager.label ? manager.label.position.y : null }; },
+  get theater() { return { on: interior.on, busy: interior.busy, x: player.x, z: player.z, slides: interior.slides.length, cur: interior.screenCur, nearSpots: interior.nearSpots.map((s) => s.act), clickables: interior.clickables.map((c) => c.act), seat: interior.seat.on ? { on: true, row: interior.seat.row, side: interior.seat.side, col: interior.seat.col, x: interior.seat.x, z: interior.seat.z } : { on: false }, seatRows: interior.seatRows.slice() }; },
+  get seat() { return interior.seat.on ? { on: true, row: interior.seat.row, side: interior.seat.side, col: interior.seat.col, x: interior.seat.x, z: interior.seat.z } : { on: false }; },
+  get cinema() {
+    const slot = $("cinemaSlot"), fr = slot ? slot.querySelector("iframe") : null;
+    return { playerOn: $("cinemaPlayer").classList.contains("on"), panelOn: $("seatPanel").classList.contains("show"), hasIframe: !!fr, iframeSrc: fr ? fr.src : null, iframeCount: slot ? slot.querySelectorAll("iframe").length : 0, idx: cinemaVideoIdx, videos: THEATER_VIDEOS.map((v) => ({ id: v.id, title: v.title, sub: v.sub })) };
+  },
+  sit(row, side, col) { sitOnSeat(row, side, col); },
+  standUp() { standUpFromSeat(); },
+  playVideo(i) { playCinemaVideo(i); },
+  closeVideo() { closeCinemaPlayer(); },
   enterTheater() { enterTheater(); },
   exitTheater() { exitTheater(); },
   greetManager() { greetManager(); },
@@ -5951,6 +6160,11 @@ window.__3d = {
 $("exitTheater").addEventListener("click", (e) => { e.stopPropagation(); exitTheater(); });
 $("filmListBtn").addEventListener("click", (e) => { e.stopPropagation(); if (interior.on) openModal("theaterList"); });
 $("filmListBtn").textContent = "🎬 전체 작품 목록 (" + THEATER_POSTERS.length + "편)";
+/* 좌석 패널 · 영상 재생 오버레이 버튼 */
+$("standBtn").addEventListener("click", (e) => { e.stopPropagation(); standUpFromSeat(); });
+$("cpBack").addEventListener("click", (e) => { e.stopPropagation(); closeCinemaPlayer(); });
+$("cpStand").addEventListener("click", (e) => { e.stopPropagation(); standUpFromSeat(); });
+renderSeatList();
 </script>
 </body>
 </html>
