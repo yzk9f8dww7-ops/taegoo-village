@@ -493,7 +493,7 @@ const treeGroup = new THREE.Group();
 
   // 이름표
   const lb = makeLabel("🌳 소원등 나무", { h: 0.78, px: 42 });
-  lb.position.y = 9.35; g.add(lb);
+  lb.position.set(0, 8.55, 1.7); g.add(lb);
 }
 scene.add(treeGroup);
 regClick(treeGroup, "tree");
