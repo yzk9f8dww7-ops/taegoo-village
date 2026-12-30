@@ -45,6 +45,7 @@
   .gpill .sub{font-size:10.5px;opacity:.78;margin-left:2px}
   button.gpill{cursor:pointer;font-family:inherit;font-size:12.5px;padding:8px 11px;min-height:32px}
   button.gpill:active{transform:scale(.96)}
+  @media(max-width:430px){ .gpill .sub{display:none} #top .gpill{font-size:13.5px} }
   #hint{position:fixed;top:calc(var(--st) + 52px);left:50%;transform:translateX(-50%);z-index:19;
     width:max-content;max-width:calc(100vw - 24px);padding:7px 12px;border-radius:14px;
     background:var(--glass);border:1px solid var(--line);font-size:12px;line-height:1.35;text-align:center;
@@ -1426,7 +1427,7 @@ function applyNight(t) {
 }
 
 /* ── 24. 입력 · 카메라 ─────────────────────────────────────── */
-const cam = { yaw: 0, pitch: 0.4, dist: window.innerWidth < 600 ? 15 : 14 };
+const cam = { yaw: 0, pitch: window.innerWidth < 600 ? 0.42 : 0.4, dist: window.innerWidth < 600 ? 11.6 : 14 };
 const look = new THREE.Vector3(player.x, 1.45, player.z);
 const desired = new THREE.Vector3();
 const tmpV = new THREE.Vector3();
@@ -1771,7 +1772,8 @@ window.__3d = {
   acts: clickables.map((c) => c.act),
   get player() { return { x: player.x, z: player.z }; },
   get night() { return { mode: dnMode, cur: nightCur, target: nightTarget }; },
-  get state() { return state; }
+  get state() { return state; },
+  get cam() { return { yaw: cam.yaw, pitch: cam.pitch, dist: cam.dist }; }
 };
 </script>
 </body>
