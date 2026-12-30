@@ -494,7 +494,7 @@ const treeGroup = new THREE.Group();
   addPointLight(0, 7.2, 0, 0xffd98a, 22, 18);
 
   // 이름표
-  const lb = makeLabel("🌳 소원등 나무", { h: 0.78, px: 42 });
+  const lb = makeLabel("🌳 소원등 나무", { h: 0.92, px: 42 });
   lb.position.set(0, 6.6, 2.15); g.add(lb);
 }
 scene.add(treeGroup);
@@ -536,7 +536,7 @@ const boardGroup = new THREE.Group();
   roof.rotation.x = 0.16;
   solid(put(g, box(4.9, 0.08, 0.12), lam(PAL.yellow), 0, 3.24, 0.9));
 
-  const lb = makeLabel("📋 마을 게시판", { h: 0.66, px: 40 });
+  const lb = makeLabel("📋 마을 게시판", { h: 0.76, px: 40 });
   lb.position.y = 4.05; g.add(lb);
 }
 boardGroup.position.set(-14, 0, -8);
@@ -688,7 +688,7 @@ const postboxGroup = new THREE.Group();
   // 깃발
   solid(put(g, box(0.06, 0.42, 0.06), lam(PAL.yellow), 0.54, 1.82, 0.12));
 
-  const lb = makeLabel("📮 우체통", { h: 0.5, px: 38 });
+  const lb = makeLabel("📮 우체통", { h: 0.6, px: 38 });
   lb.position.y = 2.95; g.add(lb);
 }
 postboxGroup.position.set(-10, 0, 9.5);
@@ -715,7 +715,7 @@ const giftGroup = new THREE.Group();
   bowR.rotation.y = -0.5; bowR.rotation.x = 0.2;
   solid(put(g, sph(0.14, 12, 8), yel, 0, 1.76, 0));
 
-  const lb = makeLabel("🎁 선물상자", { h: 0.52, px: 38 });
+  const lb = makeLabel("🎁 선물상자", { h: 0.62, px: 38 });
   lb.position.y = 2.65; g.add(lb);
 }
 giftGroup.position.set(10.5, 0, 9.5);
@@ -802,7 +802,7 @@ const player = { g: new THREE.Group(), x: -1.8, z: 10.6, faceYaw: Math.PI, speed
 
   let nick = "엄공";
   try { const n = (window.localStorage.getItem("taegu-village.nickname") || "").trim(); if (n) nick = n.slice(0, 12); } catch (e) {}
-  const lb = makeLabel(nick, { h: 0.54, px: 40, bg: "rgba(255,210,63,0.92)", fg: "#16263A", border: "rgba(22,38,58,0.35)" });
+  const lb = makeLabel(nick, { h: 0.66, px: 40, bg: "rgba(255,210,63,0.92)", fg: "#16263A", border: "rgba(22,38,58,0.35)" });
   lb.position.y = 2.62; g.add(lb);
 
   player.legL = legL; player.legR = legR; player.armL = armL; player.armR = armR;
@@ -854,7 +854,7 @@ const mayor = { g: new THREE.Group(), x: 4.3, z: 6.0, yaw: Math.PI, hop: 0, base
   [-0.16, 0.16].forEach((x) => { const b = put(g, box(0.11, 0.028, 0.02), lam(0x2a1f18), x, 1.8, 0.4); b.rotation.z = x < 0 ? -0.12 : 0.12; });
 
   let nick = "이장님 엄태구";
-  const lb = makeLabel(nick, { h: 0.6, px: 40, bg: "rgba(214,40,40,0.88)", fg: "#FFF7E8" });
+  const lb = makeLabel(nick, { h: 0.72, px: 40, bg: "rgba(214,40,40,0.88)", fg: "#FFF7E8" });
   lb.position.y = 2.78; g.add(lb);
 
   mayor.legL = legL; mayor.legR = legR; mayor.armL = armL; mayor.armR = armR;
@@ -887,7 +887,7 @@ const dog = { g: new THREE.Group(), x: 6.5, z: 8.5, yaw: 0, timer: 0, tx: 6.5, t
   tail.add(tmesh); tail.position.set(0, 0.62, -0.42); tail.rotation.x = -0.55;
   g.add(tail);
   dog.tail = tail;
-  const lb = makeLabel("🐶 강아지", { h: 0.4, px: 36 });
+  const lb = makeLabel("🐶 강아지", { h: 0.5, px: 36 });
   lb.position.y = 1.36; g.add(lb);
   g.position.set(dog.x, 0, dog.z);
   scene.add(g);
