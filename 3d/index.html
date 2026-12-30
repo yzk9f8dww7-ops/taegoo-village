@@ -976,7 +976,7 @@ function updateSnow(dt, t) {
 }
 
 /* ── 20. Firebase RTDB (REST 읽기 · 누적 카운트 증가) ──────── */
-async function dbGet(path, ms) {
+async function dbGetOnce(path, ms) {
   const ctl = new AbortController();
   const id = setTimeout(() => ctl.abort(), ms || 7000);
   try {
@@ -984,6 +984,14 @@ async function dbGet(path, ms) {
     if (!r.ok) throw new Error("HTTP " + r.status);
     return await r.json();
   } finally { clearTimeout(id); }
+}
+/* 잠깐 끊기는 경우가 있어 한 번 더 시도한다 */
+async function dbGet(path, ms) {
+  try { return await dbGetOnce(path, ms); }
+  catch (e) {
+    await new Promise((r) => setTimeout(r, 600));
+    return await dbGetOnce(path, ms);
+  }
 }
 async function dbBump(kind) {
   for (let i = 0; i < 3; i++) {
