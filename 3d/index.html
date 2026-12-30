@@ -1427,8 +1427,8 @@ function applyNight(t) {
 }
 
 /* ── 24. 입력 · 카메라 ─────────────────────────────────────── */
-const cam = { yaw: 0, pitch: window.innerWidth < 600 ? 0.42 : 0.4, dist: window.innerWidth < 600 ? 11.6 : 14 };
-const look = new THREE.Vector3(player.x, 1.45, player.z);
+const cam = { yaw: 0, pitch: window.innerWidth < 600 ? 0.46 : 0.46, dist: window.innerWidth < 600 ? 12.2 : 15.5 };
+const look = new THREE.Vector3(player.x, 1.85, player.z);
 const desired = new THREE.Vector3();
 const tmpV = new THREE.Vector3();
 
@@ -1732,7 +1732,7 @@ function tick(now) {
   giftGroup.position.y = Math.abs(Math.sin(time * 1.6)) * 0.07;
 
   /* 카메라 */
-  tmpV.set(player.x, 1.45, player.z);
+  tmpV.set(player.x, 1.85, player.z);
   look.lerp(tmpV, 1 - Math.exp(-dt * 10));
   const cp = Math.cos(cam.pitch), sp = Math.sin(cam.pitch);
   desired.set(look.x + cam.dist * cp * Math.sin(cam.yaw), Math.max(0.7, look.y + cam.dist * sp), look.z + cam.dist * cp * Math.cos(cam.yaw));
