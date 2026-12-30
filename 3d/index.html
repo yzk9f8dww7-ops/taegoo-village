@@ -919,7 +919,7 @@ const theaterGroup = new THREE.Group();
     x.fillStyle = "#FFF7E8"; roundRect(x, 4, 4, 248, 88, 18); x.fill();
     x.strokeStyle = "#2f5d5a"; x.lineWidth = 5; roundRect(x, 7, 7, 242, 82, 15); x.stroke();
     x.font = "54px " + FONT_JUA; x.fillStyle = "#1f4442"; x.textAlign = "center"; x.textBaseline = "middle";
-    x.fillText("매표", 128, 52);
+    x.fillText("매표소", 128, 52);
     const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace;
     const m = new THREE.Mesh(new THREE.PlaneGeometry(0.95, 0.36), new THREE.MeshBasicMaterial({ map: t, toneMapped: false }));
     m.position.set(boothX, 2.78, 4.07); g.add(m);
@@ -962,8 +962,8 @@ const theaterGroup = new THREE.Group();
   const groundPosters = [
     [-4.63, "와일드 씽", "#2A1636", "#7a3a5e", "#FFD23F", "../assets/posters/poster_p09.jpg"],
     [-3.22, "콘크리트 유토피아", "#3A3F4A", "#14161A", "#FFD23F", "../assets/posters/poster_p05.jpg"],
-    /* 매표소 바로 오른쪽 — 밀정 대신 엄태구가 하야시 역으로 출연한 드라마 〈감격시대: 투신의 탄생〉(KBS, 2014) 공식 포스터 */
-    [4.75, "감격시대", "#1d2b3a", "#0b1016", "#C9D6E3", "https://upload.wikimedia.org/wikipedia/en/5/5c/Inspiring_Generation-p1.jpg"]
+    /* 매표소 바로 오른쪽 — 엄태구가 도꾸 역으로 출연한 드라마 〈감격시대: 투신의 탄생〉(KBS, 2014) 도꾸 스틸 컷 */
+    [4.75, "감격시대", "#1d2b3a", "#0b1016", "#C9D6E3", "dokku-poster.jpg"]
   ];
   groundPosters.forEach(([px, title, c1, c2, ac, url]) => {
     solid(put(g, box(1.04, 1.44, 0.1), gold, px, 2.2, 3.93));
@@ -980,30 +980,35 @@ const theaterGroup = new THREE.Group();
       bg.addColorStop(0, "#fbf3df"); bg.addColorStop(1, "#efe0bf");
       bx.fillStyle = bg; bx.fillRect(0, 0, 1280, 400);
       bx.strokeStyle = "#b8322c"; bx.lineWidth = 14; bx.strokeRect(8, 8, 1264, 384);
-      const px = 38, py = 30, pw = 340, ph = 340;
+      /* 왼쪽 포스터는 세로 포스터 전체 비율 그대로(잘림 없이) */
+      const ph = 344, py = 28, pw = Math.round(ph * 340 / 491), px = 42;
       bx.fillStyle = "#2a1b22"; bx.fillRect(px - 6, py - 6, pw + 12, ph + 12);
       if (im && im.width) {
         const ir = im.width / im.height, cr = pw / ph;
-        let sw = im.width, sh = im.height, sx = 0, sy = 0;
-        if (ir > cr) { sw = im.height * cr; sx = (im.width - sw) / 2; } else { sh = im.width / cr; sy = (im.height - sh) / 2; }
-        bx.drawImage(im, sx, sy, sw, sh, px, py, pw, ph);
+        let dw = pw, dh = ph, dx = px, dy = py;
+        if (ir > cr) { dw = pw; dh = pw / ir; dy = py + (ph - dh) / 2; }
+        else { dh = ph; dw = ph * ir; dx = px + (pw - dw) / 2; }
+        bx.fillStyle = "#1c1418"; bx.fillRect(px, py, pw, ph);
+        bx.drawImage(im, 0, 0, im.width, im.height, dx, dy, dw, dh);
       } else {
         const gr = bx.createLinearGradient(px, py, px + pw, py + ph);
         gr.addColorStop(0, "#8a3a5c"); gr.addColorStop(1, "#e58aa6");
         bx.fillStyle = gr; bx.fillRect(px, py, pw, ph);
-        bx.fillStyle = "#ffe7ef"; bx.beginPath(); bx.arc(px + pw / 2, py + ph * 0.4, 84, 0, Math.PI * 2); bx.fill();
-        bx.fillStyle = "#7a2e4e"; bx.font = "64px " + FONT_JUA; bx.textAlign = "center"; bx.textBaseline = "middle";
-        bx.fillText("놀아주는 여자", px + pw / 2, py + ph - 46);
+        bx.fillStyle = "#ffe7ef"; bx.beginPath(); bx.arc(px + pw / 2, py + ph * 0.4, 60, 0, Math.PI * 2); bx.fill();
+        bx.fillStyle = "#7a2e4e"; bx.font = "34px " + FONT_JUA; bx.textAlign = "center"; bx.textBaseline = "middle";
+        bx.fillText("놀아주는 여자", px + pw / 2, py + ph - 74);
       }
+      /* 2D 태구극장과 같은 형식 — 제목 / 2024 · JTBC · 서지환 / 윤현우 */
+      const TX = px + pw + 46;
+      const maxW = 1280 - TX - 36;
       bx.textAlign = "left"; bx.textBaseline = "alphabetic";
       let fs = 148; bx.font = fs + "px " + FONT_JUA;
-      while (bx.measureText("놀아주는 여자").width > 800 && fs > 60) { fs -= 4; bx.font = fs + "px " + FONT_JUA; }
-      bx.fillStyle = "rgba(120,40,30,0.28)"; bx.fillText("놀아주는 여자", 424, 208);
-      bx.fillStyle = "#c0392b"; bx.fillText("놀아주는 여자", 420, 202);
-      bx.fillStyle = "#7b2d26"; bx.font = "46px " + FONT_JUA;
-      bx.fillText("The Woman Who Plays  ·  JTBC 2024", 424, 266);
-      bx.fillStyle = "#b8322c"; bx.font = "50px " + FONT_JUA;
-      bx.fillText("★ 엄태구 · 서지환 역", 424, 350);
+      while (bx.measureText("놀아주는 여자").width > maxW && fs > 60) { fs -= 4; bx.font = fs + "px " + FONT_JUA; }
+      bx.fillStyle = "rgba(120,40,30,0.28)"; bx.fillText("놀아주는 여자", TX + 4, 210);
+      bx.fillStyle = "#c0392b"; bx.fillText("놀아주는 여자", TX, 204);
+      let fs2 = 56; bx.font = fs2 + "px " + FONT_JUA;
+      while (bx.measureText("2024 · JTBC · 서지환 / 윤현우").width > maxW && fs2 > 30) { fs2 -= 2; bx.font = fs2 + "px " + FONT_JUA; }
+      bx.fillStyle = "#7b2d26"; bx.fillText("2024 · JTBC · 서지환 / 윤현우", TX, 300);
     }
     drawBillboard(null);
     const btex = new THREE.CanvasTexture(bc); btex.colorSpace = THREE.SRGBColorSpace; btex.anisotropy = 8;
@@ -1401,8 +1406,6 @@ let stringHaloMat = null;
   const wood = lam(0x9b6a3e, { flatShading: true });
   const woodD = lam(0x6b4425, { flatShading: true });
   const cream = colorFxMat(0xfff1d4, 0x9c9489);
-  const roofR = lam(0xd9543a, { flatShading: true });
-  const roofD = lam(0xb8422d, { flatShading: true });
   const ironD = lam(0x3f3832, { flatShading: true });
   const rockM = lam(0xb1aaa0, { flatShading: true });
   const leafG = [lam(0x5aa356, { flatShading: true }), lam(0x7cc066, { flatShading: true }), lam(0x46894b, { flatShading: true })];
@@ -1414,84 +1417,21 @@ let stringHaloMat = null;
   solid(put(sg, cyl(0.085, 0.125, 3.94, 12), wood, 0, 1.97, 0), true);
   [0.72, 1.04, 3.72].forEach((yy) => solid(put(sg, cyl(0.105, 0.112, 0.05, 12), woodD, 0, yy, 0)));
 
-  /* 집 모양 판 — 크림빛 둥근 보드 + 박공(삼각) 벽 */
+  /* 집 모양 판 — 손그림 일러스트(sign-board.png: 주황 지붕·굴뚝·아치 창문·코랄 하트·초록 잎·'엄태구 / 마을')를
+     앞면에 그대로 매핑한다. 지붕·창문·하트를 3D로 따로 얹지 않아 그림과 겹치지 않는다.
+     일러스트 보드 폭 639px = 기존 보드 1.54 → 1px = 0.00241, 판 765×1020px = 1.844×2.458 */
   const BCY = 1.86, BW = 1.42, BH = 1.46;
   solid(put(sg, roundSlab(BW + 0.12, BH + 0.12, 0.20, 0.08), woodD, 0, BCY, 0.07), true);
   solid(put(sg, roundSlab(BW, BH, 0.16, 0.07), cream, 0, BCY, 0.105), true);
   {
-    const sh = new THREE.Shape();
-    sh.moveTo(-0.70, 0); sh.lineTo(0.70, 0); sh.lineTo(0, 0.70); sh.closePath();
-    const ggeo = new THREE.ExtrudeGeometry(sh, { depth: 0.075, bevelEnabled: false });
-    solid(put(sg, ggeo, cream, 0, BCY + BH / 2, 0.068), true);
-  }
-
-  /* 테라코타 박공 지붕 + 오른쪽 작은 굴뚝 */
-  {
-    const RL = 1.274, RA = 0.741;
-    const roofL = solid(put(sg, box(RL, 0.12, 0.34), roofR, -0.47, 2.99, 0.08), true); roofL.rotation.z = RA;
-    const roofR2 = solid(put(sg, box(RL, 0.12, 0.34), roofR, 0.47, 2.99, 0.08), true); roofR2.rotation.z = -RA;
-    solid(put(sg, box(0.30, 0.085, 0.38), roofD, 0, 3.44, 0.08), true);
-    solid(put(sg, box(0.20, 0.50, 0.20), lam(0xe06c49, { flatShading: true }), 0.52, 3.22, 0.13), true);
-    solid(put(sg, box(0.27, 0.085, 0.27), lam(0xf6dfb8), 0.52, 3.50, 0.13));
-  }
-
-  /* 앞면 그림 — 박공 아치 창문·작은 하트 위에 '엄태구 / 마을' 두 줄 글씨.
-     캔버스 1280×2048 = 판(1.40×2.24)에 1:1, 박공 밑변은 cy 576, 꼭대기는 cy -64 */
-  {
-    const sc = document.createElement("canvas"); sc.width = 1280; sc.height = 2048;
-    const sx = sc.getContext("2d");
-    sx.clearRect(0, 0, 1280, 2048);
-
-    /* 박공 안 아치 창문 (따뜻한 파스텔 하늘) */
-    const AWX = 640, AWY = 290, AWW = 290, AWH = 330, AR = AWW / 2;
-    function archWin() {
-      sx.beginPath();
-      sx.moveTo(AWX - AR, AWY + AWH / 2);
-      sx.lineTo(AWX - AR, AWY - AWH / 2 + AR);
-      sx.arc(AWX, AWY - AWH / 2 + AR, AR, Math.PI, 0);
-      sx.lineTo(AWX + AR, AWY + AWH / 2);
-      sx.closePath();
-    }
-    archWin();
-    let wgr = sx.createLinearGradient(0, AWY - AWH / 2, 0, AWY + AWH / 2);
-    wgr.addColorStop(0, "#bfe0f7"); wgr.addColorStop(0.62, "#d9edfb"); wgr.addColorStop(1, "#fbe7c8");
-    sx.fillStyle = wgr; sx.fill();
-    sx.save(); archWin(); sx.clip();
-    // 유리 사선 반사광 + 작은 구름
-    sx.fillStyle = "rgba(255,255,255,0.5)";
-    sx.beginPath(); sx.moveTo(534, AWY + 60); sx.lineTo(628, AWY - 150); sx.lineTo(662, AWY - 150); sx.lineTo(568, AWY + 60); sx.closePath(); sx.fill();
-    sx.fillStyle = "rgba(255,255,255,0.78)";
-    sx.beginPath(); sx.ellipse(706, 372, 30, 17, 0, 0, Math.PI * 2); sx.fill();
-    sx.beginPath(); sx.ellipse(734, 380, 24, 13, 0, 0, Math.PI * 2); sx.fill();
-    sx.restore();
-    archWin();
-    sx.strokeStyle = "#fff6e4"; sx.lineWidth = 20; sx.lineJoin = "round"; sx.stroke();
-    sx.lineWidth = 13;
-    sx.beginPath(); sx.moveTo(AWX, AWY - AWH / 2 + 2); sx.lineTo(AWX, AWY + AWH / 2); sx.stroke();
-    sx.beginPath(); sx.moveTo(AWX - AR, AWY + 2); sx.lineTo(AWX + AR, AWY + 2); sx.stroke();
-
-    /* 작은 코랄 하트 (창문 오른쪽) */
-    sx.save(); sx.translate(856, 330); sx.scale(0.78, 0.78);
-    sx.fillStyle = "#ef6b6b";
-    sx.beginPath(); sx.moveTo(0, 34); sx.bezierCurveTo(-52, -6, -46, -52, 0, -24); sx.bezierCurveTo(46, -52, 52, -6, 0, 34); sx.fill();
-    sx.strokeStyle = "rgba(140,45,45,0.45)"; sx.lineWidth = 5; sx.stroke();
-    sx.fillStyle = "rgba(255,255,255,0.55)"; sx.beginPath(); sx.ellipse(-17, -14, 9, 6, -0.5, 0, Math.PI * 2); sx.fill();
-    sx.restore();
-
-    /* '엄태구' / '마을' — Jua 가벼운 굵기 그대로, 가짜 bold·외곽선 없이.
-       3글자 '엄태구'가 보드 폭 안에 여유 있게 들어가도록 크기·자간을 맞춰
-       ㅇ·ㅁ·ㅌ·ㅐ·ㄱ·ㅜ·ㄹ 안쪽 구멍까지 또렷하게 보이게 한다 */
-    sx.textAlign = "center"; sx.textBaseline = "middle";
-    sx.fillStyle = "#6a3c1c";
-    if ("letterSpacing" in sx) sx.letterSpacing = "10px";
-    sx.font = "400 316px " + FONT_JUA;
-    [["엄태구", 1036], ["마을", 1560]].forEach(([t, ty]) => sx.fillText(t, 640, ty));
-
-    const st = new THREE.CanvasTexture(sc); st.colorSpace = THREE.SRGBColorSpace; st.anisotropy = 8;
-    const spMat = new THREE.MeshBasicMaterial({ map: st, transparent: true, toneMapped: false });
-    colorFx.push({ mat: spMat, day: new THREE.Color(0xffffff), night: new THREE.Color(0xf0e4d0) });
-    const sp = new THREE.Mesh(new THREE.PlaneGeometry(1.40, 2.24), spMat);
-    sp.position.set(0, 2.10, 0.152); sg.add(sp);
+    const sw = 765, sh2 = 1020, sPx = 1.54 / 639, pw = sw * sPx, ph = sh2 * sPx;
+    const st = new THREE.TextureLoader().load("sign-board.png");
+    st.colorSpace = THREE.SRGBColorSpace; st.anisotropy = 8;
+    const spMat = new THREE.MeshBasicMaterial({ map: st, transparent: true, alphaTest: 0.06, toneMapped: false });
+    colorFx.push({ mat: spMat, day: new THREE.Color(0xffffff), night: new THREE.Color(0xd8cbb4) });
+    const sp = new THREE.Mesh(new THREE.PlaneGeometry(pw, ph), spMat);
+    /* 보드 아랫변(1.07)에 일러스트 아랫변을 맞추고, 가로 5px 치우침만 보정 */
+    sp.position.set((sw / 2 - 387.5) * sPx, 1.07 + ph / 2, 0.152); sg.add(sp);
 
     /* 랜턴 불빛이 정면 글씨 쪽에 은은하게 번지는 빛 (밤에 더 따뜻하게) */
     const fg = glowSprite(0xffc46a, 1.55, 0.36); fg.position.set(0, 1.86, 0.24); sg.add(fg);
@@ -1694,8 +1634,8 @@ const mayor = { g: new THREE.Group(), x: 4.3, z: 6.0, yaw: Math.PI, hop: 0, base
   solid(put(hatG, box(0.16, 0.09, 0.02), lam(PAL.yellow), 0, 2.04, 0.41));
   g.add(hatG);
 
-  let nick = "이장님 엄태구";
-  const lb = makeLabel(nick, { h: 0.72, px: 40, bg: "rgba(214,40,40,0.88)", fg: "#FFF7E8" });
+  let nick = "이장 엄태구";
+  const lb = makeLabel(nick, { h: 0.72, px: 40, bg: "rgba(47,111,94,0.94)", fg: "#FFFFFF" });
   lb.position.y = 2.78; g.add(lb);
 
   mayor.legL = legL; mayor.legR = legR; mayor.armL = armL; mayor.armR = armR;
@@ -1728,8 +1668,6 @@ const dog = { g: new THREE.Group(), x: 6.5, z: 8.5, yaw: 0, timer: 0, tx: 6.5, t
   tail.add(tmesh); tail.position.set(0, 0.62, -0.42); tail.rotation.x = -0.55;
   g.add(tail);
   dog.tail = tail;
-  const lb = makeLabel("🐶 강아지", { h: 0.5, px: 36 });
-  lb.position.y = 1.36; g.add(lb);
   g.position.set(dog.x, 0, dog.z);
   scene.add(g);
 }
