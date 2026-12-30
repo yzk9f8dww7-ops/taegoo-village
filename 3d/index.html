@@ -220,13 +220,13 @@ const scene = new THREE.Scene();
 scene.fog = new THREE.Fog(0xcdebfb, 30, 82);
 
 const camera = new THREE.PerspectiveCamera(50, window.innerWidth / window.innerHeight, 0.1, 400);
-camera.position.set(-1.8, 6, 24);
+camera.position.set(-1.89, 2.65, 18.85);
 
 window.addEventListener("resize", () => {
   camera.aspect = window.innerWidth / window.innerHeight;
   camera.updateProjectionMatrix();
   renderer.setSize(window.innerWidth, window.innerHeight, false);
-  if (typeof frameCamera === "function" && typeof cam === "object") { frameCamera(); cam.dist = cam.base; }
+  if (typeof frameCamera === "function" && typeof cam === "object") { frameCamera(); cam.dist = cam.distT = cam.base; cam.yaw = cam.yaw0; }
 });
 
 /* ── 4. 조명 ────────────────────────────────────────────────── */
@@ -777,7 +777,7 @@ function faceEyes(parent, y, z, spread, color) {
 }
 
 /* 17-a. 내 캐릭터 '엄공' */
-const player = { g: new THREE.Group(), x: -1.8, z: 10.6, faceYaw: Math.PI, speed: 0, phase: 0 };
+const player = { g: new THREE.Group(), x: -1.0, z: 11.5, faceYaw: Math.PI, speed: 0, phase: 0 };
 {
   const g = player.g;
   const legL = pivotBox(0.22, 0.5, 0.25, 0x2b3a55); legL.position.set(-0.16, 0.54, 0); g.add(legL);
@@ -811,17 +811,12 @@ const player = { g: new THREE.Group(), x: -1.8, z: 10.6, faceYaw: Math.PI, speed
   scene.add(g);
 }
 
-/* 17-b-0. 이장님 실사 얼굴 텍스처 — 기존 마을의 원형 프로필 사진(assets/mayor-face.jpg)을 그대로 사용
-   · 정사각 캔버스 가운데에 비율 유지(contain)로 배치하고, 2.5D 마을의 원형 얼굴 썸네일처럼 [사진 원 → 흰 테두리 → 남색 링] 프레임 */
+/* 17-b-0. 이장님 실사 얼굴 텍스처 — 누끼(투명 배경) 고화질 사진 3d/mayor-face.png 을 그대로 쓴다.
+   흰 원형 액자·남색 링 없음. 양옆은 머리(검정)로 자연스럽게 이어지고, 턱 끝까지 온전히 보이도록 아래 여백 3%만 남겼다. */
 async function makeMayorFaceTexture() {
-  const S = 512, C = S / 2, R = C;
-  const c = document.createElement("canvas"); c.width = c.height = S;
-  const x = c.getContext("2d");
-  x.clearRect(0, 0, S, S);
-  const rPhoto = R * 0.87, rRing = R * 0.955, ringW = R * 0.05;
   const img = new Image();
   img.decoding = "async";
-  img.src = "../assets/mayor-face.jpg";
+  img.src = "mayor-face.png";
   let ok = false;
   try {
     await Promise.race([
@@ -830,24 +825,15 @@ async function makeMayorFaceTexture() {
     ]);
     ok = img.naturalWidth > 0;
   } catch (e) { ok = false; }
-  // 흰 바탕 원 (테두리)
-  x.beginPath(); x.arc(C, C, R - 1, 0, Math.PI * 2); x.closePath(); x.fillStyle = "#FFF7E8"; x.fill();
+  let t;
   if (ok) {
-    x.save();
-    x.beginPath(); x.arc(C, C, rPhoto, 0, Math.PI * 2); x.closePath(); x.clip();
-    x.imageSmoothingEnabled = true; x.imageSmoothingQuality = "high";
-    // 비율 유지(contain) + 가운데 정렬: 사진의 내접원이 rPhoto에 꼭 맞도록 (사진이 정사각형이라 꽉 채워짐)
-    const sc = Math.min((rPhoto * 2) / img.naturalWidth, (rPhoto * 2) / img.naturalHeight);
-    const w = img.naturalWidth * sc, h = img.naturalHeight * sc;
-    x.drawImage(img, C - w / 2, C - h / 2, w, h);
-    x.restore();
+    t = new THREE.Texture(img);
   } else {
-    // 사진 로딩 실패 시: 피부색 원
-    x.beginPath(); x.arc(C, C, rPhoto, 0, Math.PI * 2); x.fillStyle = "#d2a07e"; x.fill();
+    // 사진 로딩 실패 시: 피부색 사각형
+    const c = document.createElement("canvas"); c.width = c.height = 8;
+    const x = c.getContext("2d"); x.fillStyle = "#936755"; x.fillRect(0, 0, 8, 8);
+    t = new THREE.CanvasTexture(c);
   }
-  // 남색 링
-  x.beginPath(); x.arc(C, C, rRing, 0, Math.PI * 2); x.lineWidth = ringW; x.strokeStyle = "#16263A"; x.stroke();
-  const t = new THREE.CanvasTexture(c);
   t.colorSpace = THREE.SRGBColorSpace;
   t.anisotropy = Math.min(8, renderer.capabilities.getMaxAnisotropy ? renderer.capabilities.getMaxAnisotropy() : 4);
   t.needsUpdate = true;
@@ -875,34 +861,46 @@ const mayor = { g: new THREE.Group(), x: 4.3, z: 6.0, yaw: Math.PI, hop: 0, base
   const armR = pivotBox(0.18, 0.54, 0.2, 0xf7f2e6); armR.position.set(0.46, 1.2, 0); g.add(armR);
   put(armL, sph(0.09, 8, 6), lam(0xf2c9a0), 0, -0.56, 0);
   put(armR, sph(0.09, 8, 6), lam(0xf2c9a0), 0, -0.56, 0);
-  // 머리 — 실사 얼굴 사진을 앞면 구형 패치에 '정면 투영(planar)' UV로 감싼다.
+  // 머리 — 실사 누끼 얼굴을 앞면 구면 패치에 '정면 투영(planar)' UV로 감싼다.
   // (3D 동글이 안경·눈·입·눈썹은 실사 사진에 이미 있으므로 제거)
-  const HEAD_Y = 1.67, HEAD_R = 0.43, FACE_R = 0.452, FACE_A = Math.PI / 3; // 얼굴이 감기는 반각 60°
-  solid(put(g, sph(HEAD_R, 20, 16), lam(0xd2a07e), 0, HEAD_Y, 0));
+  const HEAD_Y = 1.67, HEAD_R = 0.34, FACE_R = 0.36;
+  // 얼굴 패치: 가로 반각 60.5°(사진 폭 41.7° + 양옆 머리 여백), 위는 정수리까지(모자가 덮음), 아래는 턱 62.7°까지
+  const FACE_AH = 1.05554, FACE_AT = Math.PI / 2, FACE_AB = 1.09419;
+  // 머리 구체(피부) — 얼굴 패치와 같은 비조명 재질·같은 톤(사진 턱·볼 가장자리 피부색)이라 이음새 없이 이어진다
+  const skinMat = bas(0xffffff);
+  colorFx.push({ mat: skinMat, day: new THREE.Color(0x936755), night: new THREE.Color(0x694e49) });
+  solid(put(g, sph(HEAD_R, 20, 16), skinMat, 0, HEAD_Y, 0));
   {
-    const faceGeo = new THREE.SphereGeometry(FACE_R, 40, 32, Math.PI / 2 - FACE_A, FACE_A * 2, Math.PI / 2 - FACE_A, FACE_A * 2);
+    const faceGeo = new THREE.SphereGeometry(FACE_R, 48, 40, Math.PI / 2 - FACE_AH, FACE_AH * 2, Math.PI / 2 - FACE_AT, FACE_AT + FACE_AB);
     const fp = faceGeo.attributes.position, fuv = faceGeo.attributes.uv;
-    const fw = FACE_R * 2 * Math.sin(FACE_A);
-    for (let i = 0; i < fp.count; i++) fuv.setXY(i, 0.5 + fp.getX(i) / fw, 0.5 + fp.getY(i) / fw);
+    const fw = FACE_R * 2 * Math.sin(FACE_AH);
+    const fyTop = FACE_R * Math.sin(FACE_AT), fyBot = -FACE_R * Math.sin(FACE_AB);
+    for (let i = 0; i < fp.count; i++) fuv.setXY(i, 0.5 + fp.getX(i) / fw, (fp.getY(i) - fyBot) / (fyTop - fyBot));
     fuv.needsUpdate = true;
     const faceMat = new THREE.MeshBasicMaterial({ map: mayorFaceTex, transparent: true, alphaTest: 0.02, toneMapped: false });
     colorFx.push({ mat: faceMat, day: new THREE.Color(0xffffff), night: new THREE.Color(0xb7c2de) }); // 밤엔 살짝 가라앉게
     put(g, faceGeo, faceMat, 0, HEAD_Y, 0).renderOrder = 1;
   }
-  // 뒤통수·옆머리 (앞쪽 얼굴 창 60°는 비워 둠)
-  put(g, new THREE.SphereGeometry(0.448, 28, 18, Math.PI / 2 + FACE_A, Math.PI * 2 - FACE_A * 2), lam(0x17171c), 0, HEAD_Y, 0);
-  // 검정 모자
-  solid(put(g, cyl(0.32, 0.41, 0.3, 18), lam(0x17171c), 0, 2.05, 0));
-  const brim = solid(put(g, box(0.6, 0.05, 0.36), lam(0x17171c), 0, 1.94, 0.36));
+  // 뒤통수·옆머리 — 앞쪽 얼굴 패치 구간(±FACE_AH)만 비워 둔다. 얼굴 패치 양옆 머리 여백과 같은 색
+  const hairMat = bas(0xffffff);
+  colorFx.push({ mat: hairMat, day: new THREE.Color(0x16171c), night: new THREE.Color(0x10111a) });
+  put(g, new THREE.SphereGeometry(0.357, 28, 18, Math.PI / 2 + FACE_AH, Math.PI * 2 - FACE_AH * 2), hairMat, 0, HEAD_Y, 0);
+  // 검정 모자 (작아진 머리에 맞춰 0.84배로 줄이고, 이마가 조금 보이도록 살짝 올림)
+  const hatG = new THREE.Group();
+  hatG.scale.setScalar(0.84);
+  hatG.position.y = 1.90 * (1 - 0.84) + 0.04;
+  solid(put(hatG, cyl(0.32, 0.41, 0.3, 18), lam(0x17171c), 0, 2.05, 0));
+  const brim = solid(put(hatG, box(0.6, 0.05, 0.36), lam(0x17171c), 0, 1.94, 0.36));
   brim.rotation.x = -0.12;
-  solid(put(g, box(0.16, 0.09, 0.02), lam(PAL.yellow), 0, 2.04, 0.41));
+  solid(put(hatG, box(0.16, 0.09, 0.02), lam(PAL.yellow), 0, 2.04, 0.41));
+  g.add(hatG);
 
   let nick = "이장님 엄태구";
   const lb = makeLabel(nick, { h: 0.72, px: 40, bg: "rgba(214,40,40,0.88)", fg: "#FFF7E8" });
   lb.position.y = 2.78; g.add(lb);
 
   mayor.legL = legL; mayor.legR = legR; mayor.armL = armL; mayor.armR = armR;
-  mayor.baseYaw = Math.atan2(-mayor.x, -mayor.z);
+  mayor.baseYaw = Math.atan2(player.x - 0.9 - mayor.x, player.z + 7.3 - mayor.z); // 서 있을 때는 입구 길(시작 카메라 쪽)을 바른다
   mayor.yaw = mayor.baseYaw;
   g.position.set(mayor.x, 0, mayor.z);
   g.rotation.y = mayor.yaw;
@@ -1479,19 +1477,24 @@ function applyNight(t) {
 }
 
 /* ── 24. 입력 · 카메라 ─────────────────────────────────────── */
-/* 화면 비율에 맞춰 화각·거리를 잡는다 (세로로 긴 휴대폰은 넓게·멀리서) */
+/* 공중에서 내려다보는 시점 대신, 땅 위 눈높이에서 마을을 산책하듯 바라보는 시점.
+   · 화면 비율에 맞춰 화각·거리·시작 방향을 잡는다 (세로로 긴 휴대폰은 조금 넓게·조금 멀리서)
+   · 위아래 드래그(pitch)는 0.08~0.48 rad로만 움직여 하늘·바닥으로 뒤집히지 않게 한다 */
 const ASPECT = () => window.innerWidth / Math.max(1, window.innerHeight);
+const CAM_PITCH_MIN = 0.08, CAM_PITCH_MAX = 0.48, CAM_DIST_MIN = 3.2;
 function frameCamera() {
   const a = ASPECT();
   const portrait = a < 0.8;
-  camera.fov = portrait ? 62 : (a < 1.25 ? 56 : 50);
+  camera.fov = portrait ? 68 : (a < 1.25 ? 56 : 50);
   camera.updateProjectionMatrix();
-  cam.base = portrait ? 20 : (a < 1.25 ? 16 : 14);
+  cam.base = portrait ? 9.5 : (a < 1.25 ? 8.2 : 7.5);
+  cam.yaw0 = portrait ? -0.32 : (a < 1.25 ? -0.2 : -0.12);
+  cam.pitch = portrait ? 0.14 : (a < 1.25 ? 0.15 : 0.16);
 }
-const cam = { yaw: 0, pitch: 0.46, dist: 14, base: 14 };
+const cam = { yaw: 0, pitch: 0.16, dist: 7.5, distT: 7.5, base: 7.5, yaw0: -0.12 };
 frameCamera();
-cam.dist = cam.base;
-cam.pitch = ASPECT() < 0.8 ? 0.5 : 0.42;
+cam.dist = cam.distT = cam.base;
+cam.yaw = cam.yaw0;
 const look = new THREE.Vector3(player.x, 1.45, player.z);
 const desired = new THREE.Vector3();
 const tmpV = new THREE.Vector3();
@@ -1555,7 +1558,7 @@ canvas.addEventListener("pointerdown", (e) => {
   } else if (pointers.size === 2) {
     const p = Array.from(pointers.values());
     pinchD0 = Math.hypot(p[0].x - p[1].x, p[0].y - p[1].y);
-    pinchDist0 = cam.dist;
+    pinchDist0 = cam.distT;
     if (drag) drag.moved = true;
   }
 });
@@ -1566,7 +1569,7 @@ canvas.addEventListener("pointermove", (e) => {
   if (pointers.size === 2) {
     const p = Array.from(pointers.values());
     const d = Math.hypot(p[0].x - p[1].x, p[0].y - p[1].y);
-    if (pinchD0 > 0) cam.dist = clamp(pinchDist0 * pinchD0 / Math.max(20, d), 7, cam.base + 12);
+    if (pinchD0 > 0) cam.distT = clamp(pinchDist0 * pinchD0 / Math.max(20, d), CAM_DIST_MIN, cam.base + 10);
     return;
   }
   if (!drag || drag.id !== e.pointerId) return;
@@ -1574,8 +1577,8 @@ canvas.addEventListener("pointermove", (e) => {
   drag.lx = e.clientX; drag.ly = e.clientY;
   if (!drag.moved && Math.hypot(e.clientX - drag.sx, e.clientY - drag.sy) > 7) drag.moved = true;
   if (drag.moved) {
-    cam.yaw -= dx * 0.0062;
-    cam.pitch = clamp(cam.pitch + dy * 0.0042, 0.14, 1.26);
+    cam.yaw -= dx * 0.0037; // 부드러운 회전(기존의 0.6배)
+    cam.pitch = clamp(cam.pitch + dy * 0.0026, CAM_PITCH_MIN, CAM_PITCH_MAX);
     canvas.style.cursor = "grabbing";
   }
 });
@@ -1593,7 +1596,7 @@ canvas.addEventListener("pointerup", endPointer);
 canvas.addEventListener("pointercancel", endPointer);
 canvas.addEventListener("wheel", (e) => {
   e.preventDefault();
-  cam.dist = clamp(cam.dist * Math.exp(e.deltaY * 0.0012), 7, cam.base + 12);
+  cam.distT = clamp(cam.distT * Math.exp(e.deltaY * 0.0007), CAM_DIST_MIN, cam.base + 10);
 }, { passive: false });
 canvas.addEventListener("contextmenu", (e) => e.preventDefault());
 
@@ -1741,7 +1744,7 @@ function tick(now) {
     if (d < 0.25) walkTarget = null;
     else { dirX = tx / d; dirZ = tz / d; moving = true; }
   }
-  player.speed += ((moving ? 4.3 : 0) - player.speed) * (1 - Math.exp(-dt * 12));
+  player.speed += ((moving ? 3.7 : 0) - player.speed) * (1 - Math.exp(-dt * 8));
   if (moving) {
     player.x += dirX * player.speed * dt;
     player.z += dirZ * player.speed * dt;
@@ -1752,7 +1755,7 @@ function tick(now) {
     player.phase += dt * 1.6;
   }
   player.g.rotation.y = angleLerp(player.g.rotation.y, player.faceYaw, 1 - Math.exp(-dt * 12));
-  const amt = clamp(player.speed / 4.3, 0, 1);
+  const amt = clamp(player.speed / 3.7, 0, 1);
   player.g.position.set(player.x, Math.abs(Math.sin(player.phase)) * 0.05 * amt, player.z);
   player.legL.rotation.x = Math.sin(player.phase) * 0.58 * amt;
   player.legR.rotation.x = -Math.sin(player.phase) * 0.58 * amt;
@@ -1762,8 +1765,9 @@ function tick(now) {
   /* 이장님: 가까우면 내 쪽을 바라보고, 인사하면 살짝 폴짝 */
   const dm = Math.hypot(player.x - mayor.x, player.z - mayor.z);
   nearMayor = dm < 3.6;
-  const targetYaw = nearMayor ? Math.atan2(player.x - mayor.x, player.z - mayor.z) : mayor.baseYaw;
-  mayor.yaw = angleLerp(mayor.yaw, targetYaw, 1 - Math.exp(-dt * 5));
+  /* 가까이(9m 안) 있으면 이장님이 보는 사람(카메라) 쪽으로 천천히 얼굴을 돌리고, 멀면 입구 길 쪽 기본 자세 */
+  const targetYaw = dm < 9 ? Math.atan2(camera.position.x - mayor.x, camera.position.z - mayor.z) : mayor.baseYaw;
+  mayor.yaw = angleLerp(mayor.yaw, targetYaw, 1 - Math.exp(-dt * 4));
   mayor.g.rotation.y = mayor.yaw;
   if (mayor.hop > 0) mayor.hop = Math.max(0, mayor.hop - dt);
   const hopK = mayor.hop > 0 ? Math.sin((1 - mayor.hop / 0.38) * Math.PI) : 0;
@@ -1795,12 +1799,13 @@ function tick(now) {
   treeGroup.userData.star.position.y = 8.35 + Math.sin(time * 1.9) * 0.06;
   giftGroup.position.y = Math.abs(Math.sin(time * 1.6)) * 0.07;
 
-  /* 카메라 */
+  /* 카메라 — 거리·시선·위치 모두 천천히 따라가 멀미 나지 않게 */
+  cam.dist += (cam.distT - cam.dist) * (1 - Math.exp(-dt * 5.5));
   tmpV.set(player.x, 1.45, player.z);
-  look.lerp(tmpV, 1 - Math.exp(-dt * 10));
+  look.lerp(tmpV, 1 - Math.exp(-dt * 7));
   const cp = Math.cos(cam.pitch), sp = Math.sin(cam.pitch);
   desired.set(look.x + cam.dist * cp * Math.sin(cam.yaw), Math.max(0.7, look.y + cam.dist * sp), look.z + cam.dist * cp * Math.cos(cam.yaw));
-  camera.position.lerp(desired, 1 - Math.exp(-dt * 9));
+  camera.position.lerp(desired, 1 - Math.exp(-dt * 6.5));
   camera.lookAt(look);
 
   /* 말풍선 따라가기 · 타이머 */
@@ -1837,7 +1842,7 @@ window.__3d = {
   get player() { return { x: player.x, z: player.z }; },
   get night() { return { mode: dnMode, cur: nightCur, target: nightTarget }; },
   get state() { return state; },
-  get cam() { return { yaw: cam.yaw, pitch: cam.pitch, dist: cam.dist }; }
+  get cam() { return { yaw: cam.yaw, pitch: cam.pitch, dist: cam.dist, distT: cam.distT }; }
 };
 </script>
 </body>
