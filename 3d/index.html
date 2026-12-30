@@ -777,7 +777,9 @@ function faceEyes(parent, y, z, spread, color) {
 }
 
 /* 17-a. 내 캐릭터 '엄공' */
-const player = { g: new THREE.Group(), x: -1.0, z: 11.5, faceYaw: Math.PI, speed: 0, phase: 0 };
+/* 세로로 긴 휴대폰이면 입구 길을 조금 더 안쪽에서 시작해 소원등 나무·태구극장·이장님이 한 화면에 들어오게 */
+const START_PORTRAIT = window.innerWidth / Math.max(1, window.innerHeight) < 0.8;
+const player = { g: new THREE.Group(), x: START_PORTRAIT ? 0.2 : -1.0, z: START_PORTRAIT ? 12.8 : 11.5, faceYaw: Math.PI, speed: 0, phase: 0 };
 {
   const g = player.g;
   const legL = pivotBox(0.22, 0.5, 0.25, 0x2b3a55); legL.position.set(-0.16, 0.54, 0); g.add(legL);
@@ -1485,10 +1487,10 @@ const CAM_PITCH_MIN = 0.08, CAM_PITCH_MAX = 0.48, CAM_DIST_MIN = 3.2;
 function frameCamera() {
   const a = ASPECT();
   const portrait = a < 0.8;
-  camera.fov = portrait ? 68 : (a < 1.25 ? 56 : 50);
+  camera.fov = portrait ? 70 : (a < 1.25 ? 56 : 50);
   camera.updateProjectionMatrix();
-  cam.base = portrait ? 9.5 : (a < 1.25 ? 8.2 : 7.5);
-  cam.yaw0 = portrait ? -0.32 : (a < 1.25 ? -0.2 : -0.12);
+  cam.base = portrait ? 10.6 : (a < 1.25 ? 8.2 : 7.5);
+  cam.yaw0 = portrait ? -0.10 : (a < 1.25 ? -0.2 : -0.12);
   cam.pitch = portrait ? 0.14 : (a < 1.25 ? 0.15 : 0.16);
 }
 const cam = { yaw: 0, pitch: 0.16, dist: 7.5, distT: 7.5, base: 7.5, yaw0: -0.12 };
