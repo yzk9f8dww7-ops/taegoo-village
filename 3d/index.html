@@ -602,7 +602,7 @@ const theaterGroup = new THREE.Group();
   solid(put(g, box(13.1, 1.55, 1.5), lam(0x3a2347), 0, 5.4, 4.1));
   solid(put(g, box(13.1, 0.1, 0.14), bas(0x8fd8f5), 0, 6.14, 4.88));
   solid(put(g, box(13.1, 0.1, 0.14), bas(0x8fd8f5), 0, 4.66, 4.88));
-  const sign = neonPlane("🎬 태구극장", 11.6, 1.32, { color: "#FF8FBA", glow: "#FF4F9E" });
+  const sign = neonPlane("태구극장", 11.6, 1.32, { color: "#FF8FBA", glow: "#FF4F9E" });
   sign.position.set(0, 5.4, 4.86); g.add(sign);
   // 작은 전구 줄 (간판 아래)
   const dots = [];
@@ -656,7 +656,7 @@ const arcadeGroup = new THREE.Group();
 
   // 간판
   solid(put(g, box(5.6, 1.18, 0.16), lam(0x2a1b3d), 0, 3.05, 4.42));
-  const sign = neonPlane("🎪 태구 오락실", 5.25, 1.05, { color: "#FFD23F", glow: "#FF9F1C" });
+  const sign = neonPlane("태구 오락실", 5.25, 1.05, { color: "#FFD23F", glow: "#FF9F1C" });
   sign.position.set(0, 3.05, 4.51); g.add(sign);
   addPointLight(9.36, 3.6, -4.99, 0xffa94d, 26, 16);
 
@@ -1745,7 +1745,7 @@ function tick(now) {
 
   /* 나무 전구 반짝임 · 별 회전 · 선물상자 살짝 들썩 */
   const bm = treeGroup.userData.bulbMat;
-  bm.size = 0.44 + 0.2 * nightCur + Math.sin(time * 3.1) * 0.05;
+  bm.size = 0.38 + 0.14 * nightCur + Math.sin(time * 3.1) * 0.04;
   bm.opacity = (0.66 + 0.34 * nightCur) * (0.84 + 0.16 * Math.sin(time * 2.3));
   treeGroup.userData.star.rotation.y += dt * 0.8;
   treeGroup.userData.star.position.y = 8.35 + Math.sin(time * 1.9) * 0.06;
