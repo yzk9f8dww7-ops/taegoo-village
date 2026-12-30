@@ -117,43 +117,311 @@
     border:1px solid var(--line);color:var(--paper);text-decoration:none;font-size:13.5px}
   #modalBody .gift-link:active{background:rgba(255,255,255,.2)}
   #modalBody .gift-link small{display:block;font-size:11px;opacity:.7;margin-top:2px}
-  /* ── 3D: INFP 충전소 · 별자리 운세 · 추천작 자판기 모달 ── */
-  #modalBody .infp-bat{display:flex;justify-content:space-between;align-items:baseline;margin:8px 0 4px;font-size:13.5px}
-  #modalBody .infp-bar{height:18px;border-radius:999px;background:rgba(255,255,255,.12);border:1px solid var(--line);overflow:hidden}
-  #modalBody .infp-bar i{display:block;height:100%;border-radius:999px;background:linear-gradient(90deg,#7ee0b5,#ffe07a);transition:width .45s ease}
-  #modalBody .infp-line{margin:12px 0 10px;padding:11px 13px;border-radius:14px;background:rgba(255,247,232,.12);border:1px solid rgba(255,214,120,.3);font-size:14px;line-height:1.5}
-  #modalBody .infp-btn,#modalBody .vn-btn{font-family:inherit;font-size:14px;color:var(--navy);background:#FFD23F;border:none;border-radius:999px;padding:10px 16px;cursor:pointer;box-shadow:0 2px 0 rgba(0,0,0,.28)}
-  #modalBody .infp-btn:active,#modalBody .vn-btn:active{transform:translateY(2px);box-shadow:none}
-  #modalBody .vn-btn:disabled{opacity:.6}
-  #modalBody .fz-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin:2px 0 12px}
-  #modalBody .fz-btn{padding:8px 2px;border-radius:12px;border:1px solid var(--line);background:rgba(255,255,255,.08);color:var(--paper);font-family:inherit;font-size:12px;cursor:pointer;line-height:1.2}
-  #modalBody .fz-btn .sy{display:block;font-size:15px;margin-bottom:1px}
-  #modalBody .fz-btn.on{background:rgba(255,210,63,.92);color:var(--navy);border-color:transparent}
-  #modalBody .fz-card{border-radius:16px;padding:13px 14px;background:linear-gradient(160deg,rgba(78,62,150,.92),rgba(34,30,74,.94));border:1px solid rgba(255,214,122,.45);box-shadow:0 8px 24px rgba(0,0,0,.25)}
-  #modalBody .fz-card .fz-top{display:flex;align-items:center;gap:8px;font-size:15.5px}
-  #modalBody .fz-card .fz-stars{margin-left:auto;letter-spacing:2px;color:#FFD76A}
-  #modalBody .fz-card .fz-msg{margin:9px 0 6px;font-size:14px;line-height:1.55}
-  #modalBody .fz-card .fz-tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
-  #modalBody .fz-card .fz-tag{padding:4px 9px;border-radius:999px;background:rgba(255,255,255,.12);font-size:11.5px}
-  #modalBody .vn-ticket{display:flex;gap:12px;align-items:stretch;border-radius:16px;padding:12px;background:#FFF7E8;color:var(--navy);box-shadow:0 8px 24px rgba(0,0,0,.25);position:relative;overflow:hidden}
-  #modalBody .vn-ticket::before,#modalBody .vn-ticket::after{content:"";position:absolute;top:50%;width:16px;height:16px;border-radius:50%;background:rgba(22,38,58,.88);transform:translateY(-50%)}
-  #modalBody .vn-ticket::before{left:-8px}
-  #modalBody .vn-ticket::after{right:-8px}
-  #modalBody .vn-poster{flex:0 0 96px;height:136px;border-radius:10px;overflow:hidden;position:relative;background:linear-gradient(160deg,#5b4ba8,#2e2a66);display:flex;align-items:center;justify-content:center;text-align:center;padding:6px;color:#FFF1C9;font-size:12.5px;line-height:1.25}
-  #modalBody .vn-poster img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
-  #modalBody .vn-info{flex:1;min-width:0;display:flex;flex-direction:column;gap:3px;align-items:flex-start}
-  #modalBody .vn-kicker{font-size:10.5px;letter-spacing:1.4px;color:#b0562f;font-weight:700}
-  #modalBody .vn-title{font-size:17.5px;line-height:1.25;word-break:keep-all}
-  #modalBody .vn-meta{font-size:11.5px;opacity:.72}
-  #modalBody .vn-role{display:inline-block;font-size:11.5px;padding:2px 8px;border-radius:999px;background:#FFD23F;color:var(--navy)}
-  #modalBody .vn-line{font-size:12.5px;line-height:1.45;margin:3px 0 0}
-  #modalBody .vn-row{display:flex;gap:8px;align-items:center;margin-top:10px}
-  #modalBody .vn-hint{font-size:11.5px;opacity:.72}
   @media(min-width:720px){
     #modal{align-items:center}
     .sheet{border-radius:22px;max-height:70vh;padding:18px 20px}
     @keyframes sheetUp{from{transform:translateY(12px) scale(.97);opacity:.3}to{transform:none;opacity:1}}
   }
+
+/* ════════ 2D 패리티 모달 CSS (자동 변환) ════════ */
+
+/* ── 3D: 2D 태구마을 모달 스타일 (추천작 자판기 · 별자리 운세 · INFP 충전소) ── */
+#modal .sheet[data-act="vending"]{max-height:90vh;max-height:90dvh;background:radial-gradient(circle at 50% 0, rgba(255,196,120,.22), transparent 60%),linear-gradient(180deg,#1F3B4A,#132733 58%,#0D1A22);border:3.5px solid #E9C77A;border-bottom:none;color:#FFE7A8}
+#modal .sheet[data-act="vending"] .sheet-head h2{color:#FFE7A8;font-family:Jua, Pretendard, sans-serif;text-shadow:0 0 10px rgba(255,196,120,.5)}
+#modal .sheet[data-act="vending"] #modalClose{background:#16303C;color:#FFE7A8;border-color:#7A6A44}
+#modal .sheet[data-act="fortune"]{max-height:92vh;max-height:92dvh;background:#F4EEFF;border:3px solid #241650;border-bottom:none;color:#241650}
+#modal .sheet[data-act="fortune"] .sheet-head h2{color:#2A1B5E;font-family:Jua, Pretendard, sans-serif}
+#modal .sheet[data-act="fortune"] #modalClose{background:#FFF7E8;border-color:#241650;color:#241650;box-shadow:0 2px 0 rgba(36,22,80,.8)}
+#modal .sheet[data-act="infp"]{max-height:92vh;max-height:92dvh;background:#F1F7EA;border:3px solid #1E3A2B;border-bottom:none;color:#1E3A2B}
+#modal .sheet[data-act="infp"] .sheet-head h2{color:#1E3A2B;font-family:Jua, Pretendard, sans-serif}
+#modal .sheet[data-act="infp"] #modalClose{background:#FFFDF2;border-color:#1E3A2B;color:#1E3A2B;box-shadow:0 2px 0 rgba(30,58,43,.8)}
+#modal .sheet[data-act="vending"] #modalBody, #modal .sheet[data-act="fortune"] #modalBody, #modal .sheet[data-act="infp"] #modalBody{padding-bottom:6px}
+#modalBody .vn-stop{width:100%}
+#modalBody .vn-caption{margin-top:2px}
+#modalBody [hidden]{display:none !important}
+#modalBody .ticket {position:relative;
+    padding:12px 14px 10px;
+    background:linear-gradient(180deg,#FFF7E4,#FFE3B4);
+    border:3px dashed #8A5B33;
+    border-radius:14px;
+    box-shadow:0 6px 0 rgba(0,0,0,.3);
+    overflow:hidden;
+    animation:ticketIn .62s cubic-bezier(.2,1.3,.4,1);}
+#modalBody .ticket::before, #modalBody .ticket::after {content:"";
+    position:absolute;
+    top:50%;
+    width:14px; height:14px;
+    margin-top:-7px;
+    border-radius:50%;
+    background:#12222C;}
+#modalBody .ticket::before {left:-8px}
+#modalBody .ticket::after {right:-8px}
+@keyframes ticketIn {
+    0%{opacity:0;transform:perspective(700px) rotateX(-72deg) translateY(-10px)}
+    65%{opacity:1;transform:perspective(700px) rotateX(7deg)}
+    100%{transform:none}
+  }
+#modalBody .tk-stamp {position:absolute;
+    right:10px; top:8px;
+    font-family:Galmuri11, "Courier New", monospace;
+    font-size:10px;
+    color:#FFF2E0;
+    background:#C03246;
+    border-radius:6px;
+    padding:3px 6px;
+    transform:rotate(7deg);
+    letter-spacing:.04em;}
+#modalBody .tk-kicker {margin:0;
+    font-family:Galmuri11, "Courier New", monospace;
+    font-size:10px;
+    color:#8A5B33;
+    letter-spacing:.16em;}
+#modalBody .tk-title {margin:5px 0 0;
+    font-family:Jua, Pretendard, sans-serif;
+    font-size:24px;
+    line-height:1.15;
+    color:#2A1408;}
+#modalBody .tk-role {margin:4px 0 0;
+    font-family:Galmuri11, "Courier New", monospace;
+    font-size:11.5px;
+    color:#7A3E22;}
+#modalBody .tk-line {margin:9px 0 0;
+    font-size:13px;
+    line-height:1.45;
+    color:#3A2410;
+    word-break:keep-all;}
+#modalBody .tk-foot {display:flex;
+    justify-content:space-between;
+    gap:6px;
+    margin:10px 0 0;
+    padding-top:7px;
+    border-top:1px dashed rgba(122,70,34,.4);
+    font-family:Galmuri11, "Courier New", monospace;
+    font-size:9.5px;
+    color:#9A6A44;}
+#modalBody .vn-body {position:relative;
+    padding:9px;
+    border-radius:16px;
+    background:linear-gradient(180deg,#16303C,#0E1D26);
+    border:2.5px solid #2B4A58;
+    box-shadow:inset 0 0 18px rgba(0,0,0,.6);}
+#modalBody .vn-marquee {display:flex;
+    align-items:center;
+    justify-content:center;
+    gap:5px;
+    margin:0 0 7px;
+    padding:4px 6px;
+    border-radius:8px;
+    background:linear-gradient(180deg,#8C2F3C,#5A1B26);
+    border:1.5px solid #E9C77A;
+    font-family:Galmuri11, "Courier New", monospace;
+    font-size:10px;
+    letter-spacing:.06em;
+    color:#FFE7A8;}
+#modalBody .vn-marquee b {font-weight:400; color:#FFD23F}
+#modalBody .vn-marquee i {width:5px; height:5px;
+    border-radius:50%;
+    background:#FFE98A;
+    box-shadow:0 0 6px rgba(255,233,138,.85);
+    animation:vnBulb 1.4s ease-in-out infinite;}
+#modalBody .vn-marquee i:nth-child(2) {animation-delay:.35s}
+#modalBody .vn-marquee i:nth-child(4) {animation-delay:.7s}
+#modalBody .vn-marquee i:nth-child(6) {animation-delay:1.05s}
+@keyframes vnBulb {0%,100%{opacity:.35}50%{opacity:1}}
+#modalBody .vn-window {position:relative;
+    display:flex;
+    justify-content:center;
+    padding:7px;
+    border-radius:12px;
+    border:2px solid #0A141A;
+    background:repeating-linear-gradient(90deg,#0B1620 0 6px,#0E1C26 6px 12px);
+    box-shadow:inset 0 0 24px rgba(0,0,0,.8);
+    overflow:hidden;}
+#modalBody .vn-window canvas {display:block;
+    width:auto;
+    height:min(40vh, 272px);
+    max-width:100%;
+    border-radius:6px;
+    box-shadow:0 0 18px rgba(255,200,120,.26);}
+#modalBody .vn-glass {position:absolute;
+    inset:7px;
+    border-radius:8px;
+    pointer-events:none;
+    background:linear-gradient(115deg, rgba(255,255,255,.15) 0 16%, rgba(255,255,255,0) 32% 68%, rgba(255,255,255,.08) 100%);}
+#modalBody .vn-slot {display:flex;
+    align-items:center;
+    gap:6px;
+    margin-top:8px;
+    font-family:Galmuri11, "Courier New", monospace;
+    font-size:9px;
+    color:#9FC4BA;
+    letter-spacing:.05em;}
+#modalBody .vn-slot::before {content:"";
+    flex:1;
+    height:7px;
+    border-radius:4px;
+    background:#08131A;
+    box-shadow:inset 0 2px 3px rgba(0,0,0,.9), 0 0 0 1px rgba(255,231,168,.2);}
+#modalBody .vn-caption {margin:0;
+    min-height:17px;
+    text-align:center;
+    font-family:Galmuri11, "Courier New", monospace;
+    font-size:12px;
+    color:#BEE3D0;}
+#modalBody .vn-caption.rolling {color:#FFE7A8; animation:rollPulse .5s ease-in-out infinite}
+#modalBody .vn-stop {font-family:Jua, Pretendard, sans-serif;
+    font-size:19px;
+    letter-spacing:.02em;
+    color:#FFF2EC;
+    background:linear-gradient(180deg,#E4534F,#B3261E);
+    border:3px solid #5C120E;
+    border-radius:16px;
+    padding:13px 14px;
+    box-shadow:0 6px 0 rgba(0,0,0,.45), inset 0 2px 0 rgba(255,255,255,.28);
+    cursor:pointer;
+    touch-action:manipulation;}
+#modalBody .vn-stop:active {transform:translateY(4px); box-shadow:0 2px 0 rgba(0,0,0,.45)}
+#modalBody .vn-stop[disabled] {opacity:.72; color:#FFE7A8; background:linear-gradient(180deg,#4A5C66,#2C3D47); border-color:#16232B}
+#modalBody .vn-ticket {padding:11px 12px 9px}
+#modalBody .vn-ticket .tk-title {font-size:20px; margin-top:3px}
+#modalBody .tk-cols {display:flex; gap:10px; align-items:flex-start}
+#modalBody .tk-thumb {flex:0 0 auto;
+    width:66px;
+    height:92px;
+    object-fit:cover;
+    border-radius:6px;
+    border:2px solid #8A5B33;
+    box-shadow:0 2px 0 rgba(0,0,0,.2);
+    background:#221A12;}
+#modalBody .tk-col {flex:1; min-width:0}
+#modalBody .frt-head {display:flex;align-items:center;justify-content:space-between;gap:8px;margin:0 34px 4px 0;min-height:32px}
+#modalBody .frt-change {flex:0 0 auto;font-family:Jua, Pretendard, sans-serif;font-size:12.5px;line-height:1.2;color:#2A1B5E;background:#FFE45C;border:2px solid #241650;border-radius:999px;padding:6px 10px;min-height:36px;cursor:pointer;box-shadow:0 2px 0 rgba(36,22,80,.7);white-space:nowrap;touch-action:manipulation}
+#modalBody .frt-change:active {transform:translateY(2px);box-shadow:none}
+#modalBody .frt-sub {margin:0 0 10px;font-size:12px;line-height:1.5;color:#4B3F7A}
+#modalBody .frt-grid {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}
+#modalBody .frt-signbtn {font-family:Pretendard, sans-serif;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;min-height:70px;padding:6px 3px;border:2.5px solid #241650;border-radius:13px;background:#FFFDF6;color:#241650;cursor:pointer;box-shadow:0 3px 0 rgba(36,22,80,.55);touch-action:manipulation}
+#modalBody .frt-signbtn .s {font-size:21px;line-height:1;color:#3A2478}
+#modalBody .frt-signbtn .n {font-family:Jua, Pretendard, sans-serif;font-size:13px;line-height:1.2}
+#modalBody .frt-signbtn .d {font-size:9.5px;line-height:1.2;color:#6A5C96;font-weight:700}
+#modalBody .frt-signbtn.on {background:#FFE45C}
+#modalBody .frt-signbtn.on .s {color:#241650}
+#modalBody .frt-signbtn:active {transform:translateY(2px);box-shadow:none}
+#modalBody .frt-card {background:#FFFDF6;border:2.5px solid #241650;border-radius:16px;padding:11px 11px 12px;box-shadow:0 3px 0 rgba(36,22,80,.5)}
+#modalBody .frt-top {display:flex;align-items:center;justify-content:space-between;gap:8px}
+#modalBody .frt-sign {display:flex;align-items:center;gap:9px;min-width:0}
+#modalBody .frt-sym {flex:0 0 44px;height:44px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#8E6BF0,#3A2478);color:#FFE45C;display:grid;place-items:center;font-size:24px;line-height:1;border:2.5px solid #241650;box-shadow:inset 0 0 0 2px rgba(255,228,92,.35)}
+#modalBody .frt-name {font-family:Jua, Pretendard, sans-serif;font-size:18px;line-height:1.2;color:#2A1B5E}
+#modalBody .frt-meta {font-size:10.5px;line-height:1.35;color:#5E4F8E;font-weight:700;margin-top:2px}
+#modalBody .frt-date {flex:0 0 auto;font-family:Galmuri11,"Courier New",monospace;font-size:11px;line-height:1.2;color:#FFF3C4;background:#2A1B5E;border-radius:8px;padding:5px 7px;white-space:nowrap}
+#modalBody .frt-trait {margin:7px 0 0;font-size:11px;line-height:1.4;color:#6A4BC4;font-weight:700}
+#modalBody .frt-iljin {margin:8px 0 0;padding:7px 9px;border-radius:10px;background:#EFE7FF;border:1.5px dashed #7B5AC8;font-size:11.5px;line-height:1.45;color:#3A2478;font-weight:700;text-align:center}
+#modalBody .frt-total {display:flex;align-items:center;gap:11px;margin-top:10px}
+#modalBody .frt-score {flex:0 0 74px;height:74px;border-radius:50%;background:radial-gradient(circle at 35% 28%,#FFE98A,#FFB800);border:3px solid #241650;display:flex;flex-direction:column;align-items:center;justify-content:center;box-shadow:0 3px 0 rgba(36,22,80,.5);color:#241650}
+#modalBody .frt-score b {font-family:Jua, Pretendard, sans-serif;font-weight:400;font-size:27px;line-height:1}
+#modalBody .frt-score span {font-family:Jua, Pretendard, sans-serif;font-size:11px;line-height:1.1;margin-top:1px}
+#modalBody .frt-headline-wrap {min-width:0;flex:1 1 auto}
+#modalBody .frt-cap {font-size:10px;font-weight:800;letter-spacing:.02em;color:#7B5AC8;line-height:1.2;margin-bottom:2px}
+#modalBody .frt-headline {font-family:Jua, Pretendard, sans-serif;font-size:14.5px;line-height:1.42;color:#2A1B5E;word-break:keep-all}
+#modalBody .frt-lines {list-style:none;margin:10px 0 0;padding:0;display:flex;flex-direction:column;gap:7px}
+#modalBody .frt-line {display:flex;align-items:flex-start;gap:8px;background:#F6F1FF;border:1.5px solid rgba(36,22,80,.22);border-radius:11px;padding:8px 9px}
+#modalBody .frt-ico {flex:0 0 20px;font-size:16px;line-height:1.2;text-align:center}
+#modalBody .frt-line-body {min-width:0;flex:1 1 auto}
+#modalBody .frt-line-top {display:flex;align-items:center;gap:6px}
+#modalBody .frt-line-top b {font-family:Jua, Pretendard, sans-serif;font-weight:400;font-size:13.5px;line-height:1.2;color:#2A1B5E}
+#modalBody .frt-stars {font-size:11px;line-height:1;color:#F5A800;letter-spacing:.5px}
+#modalBody .frt-sc {margin-left:auto;font-family:Galmuri11,"Courier New",monospace;font-size:11px;line-height:1.2;color:#5E4F8E;white-space:nowrap}
+#modalBody .frt-line p {margin:3px 0 0;font-size:11.5px;line-height:1.45;color:#3D3560;word-break:keep-all}
+#modalBody .frt-lucky {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;margin-top:10px}
+#modalBody .frt-luck {background:#FFF8E1;border:1.5px solid rgba(36,22,80,.25);border-radius:10px;padding:6px 8px;display:flex;flex-direction:column;gap:2px;min-width:0}
+#modalBody .frt-luck .k {font-size:10px;font-weight:800;line-height:1.25;color:#6A5C96}
+#modalBody .frt-luck .v {display:flex;align-items:center;gap:5px;font-size:12px;font-weight:700;line-height:1.3;color:#241650}
+#modalBody .frt-luck .dot {flex:0 0 12px;width:12px;height:12px;border-radius:50%;border:1.5px solid #241650;display:inline-block}
+#modalBody .frt-cheer {margin-top:10px;display:flex;align-items:flex-start;gap:9px;background:#FFE9F2;border:2.5px solid #241650;border-radius:14px;padding:9px 10px;box-shadow:0 3px 0 rgba(36,22,80,.45)}
+#modalBody .frt-cheer-ico {flex:0 0 34px;height:34px;border-radius:50%;background:#FFD23F;border:2px solid #241650;display:grid;place-items:center;font-size:18px;line-height:1}
+#modalBody .frt-cheer-body {min-width:0}
+#modalBody .frt-cheer b {font-family:Jua, Pretendard, sans-serif;font-weight:400;font-size:13px;line-height:1.3;color:#A32C5E}
+#modalBody .frt-cheer p {margin:2px 0 0;font-size:12px;line-height:1.5;color:#3D2545;font-weight:600;word-break:keep-all}
+#modalBody .frt-note {margin:10px 0 0;font-size:10.5px;line-height:1.45;color:#6A5C96;text-align:center}
+@media (max-width:360px) {
+#modalBody .frt-grid {grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+#modalBody .btn {font-family:Jua, Pretendard, sans-serif;
+    font-size:15px;
+    color:var(--navy);
+    border:2.5px solid var(--navy);
+    border-radius:12px;
+    padding:10px 16px;
+    background:#fff;
+    box-shadow:0 3px 0 rgba(22,38,58,.85);
+    cursor:pointer;
+    touch-action:manipulation;}
+#modalBody .btn:active {transform:translateY(3px);box-shadow:none}
+#modalBody .btn.primary {background:var(--yellow)}
+#modalBody .btn.ghost {background:#FFFDF6}
+#modalBody #infpModal .infp-sheet {max-width:420px;
+    max-height:min(92dvh,100%);
+    overflow-y:auto;
+    background:#F1F7EA;
+    border-color:#1E3A2B;
+    padding:13px 16px 10px;}
+#modalBody #infpModal .x {background:#FFFDF2;border-color:#1E3A2B;color:#1E3A2B;box-shadow:0 2px 0 rgba(30,58,43,.8)}
+#modalBody .infp-head {display:flex;align-items:center;gap:8px;margin:0 34px 1px 0;min-height:26px}
+#modalBody .infp-head h2 {font-family:Jua, Pretendard, sans-serif;font-weight:400;font-size:20px;line-height:1.25;margin:0;color:#1E3A2B}
+#modalBody .infp-sub {margin:0 0 5px;font-size:11.5px;line-height:1.45;color:#4F6B58;word-break:keep-all}
+#modalBody .infp-batt {background:#FFFDF2;border:2.5px solid #1E3A2B;border-radius:16px;padding:6px 10px 7px;box-shadow:0 3px 0 rgba(30,58,43,.45)}
+#modalBody .infp-batt-top {display:flex;align-items:center;gap:6px;margin-bottom:4px}
+#modalBody .infp-batt-ico {font-size:15px;line-height:1}
+#modalBody .infp-batt-label {font-family:Jua, Pretendard, sans-serif;font-size:13px;line-height:1.2;color:#2A4A38}
+#modalBody .infp-batt-pct {margin-left:auto;font-family:Jua, Pretendard, sans-serif;font-size:22px;line-height:1;color:#1E3A2B}
+#modalBody .infp-full-tag {font-family:Jua, Pretendard, sans-serif;font-size:12px;line-height:1;color:#FFFDF2;background:#1C8C4A;border-radius:999px;padding:4px 8px;white-space:nowrap}
+#modalBody .infp-batt[data-level="low"] .infp-batt-pct {color:#D9482F}
+#modalBody .infp-batt[data-level="mid"] .infp-batt-pct {color:#A26B00}
+#modalBody .infp-batt[data-level="high"] .infp-batt-pct {color:#3E7D1E}
+#modalBody .infp-batt[data-level="full"] .infp-batt-pct {color:#1C8C4A}
+#modalBody .infp-batt[data-level="full"] {background:#F2FFF0;border-color:#1C8C4A}
+#modalBody .infp-batt[data-level="full"] .infp-batt-label {color:#1C8C4A}
+#modalBody .infp-bar-row {display:flex;align-items:center;gap:3px}
+#modalBody .infp-bar {position:relative;flex:1 1 auto;height:26px;padding:3px;border:2.5px solid #1E3A2B;border-radius:9px;background:#E7EEDF;overflow:hidden}
+#modalBody .infp-bar::after {content:"";position:absolute;inset:0;border-radius:6px;background-image:repeating-linear-gradient(90deg,transparent 0,transparent calc(25% - 2px),rgba(30,58,43,.14) calc(25% - 2px),rgba(30,58,43,.14) 25%);pointer-events:none}
+#modalBody .infp-nub {flex:0 0 6px;width:6px;height:13px;border:2.5px solid #1E3A2B;border-left:0;border-radius:0 4px 4px 0;background:#1E3A2B}
+#modalBody .infp-bar-fill {height:100%;border-radius:5px;transition:width .32s cubic-bezier(.2,.9,.3,1.2);background:linear-gradient(90deg,#FF5A45,#FF9F43);min-width:8px}
+#modalBody .infp-batt[data-level="mid"] .infp-bar-fill {background:linear-gradient(90deg,#FFB62E,#FFD23F)}
+#modalBody .infp-batt[data-level="high"] .infp-bar-fill {background:linear-gradient(90deg,#B7E264,#7CE08A)}
+#modalBody .infp-batt[data-level="full"] .infp-bar-fill {background:linear-gradient(90deg,#4FD07A,#8AF0A0);animation:infpFullGlow 1.15s ease-in-out infinite}
+@keyframes infpFullGlow {0%,100%{filter:brightness(1)}50%{filter:brightness(1.22)}}
+#modalBody .infp-batt-status {margin-top:4px;font-size:11px;line-height:1.35;color:#44604E;font-weight:700;word-break:keep-all}
+#modalBody .infp-hero {display:flex;gap:6px;margin-top:2px;align-items:center}
+#modalBody .infp-photo {position:relative;flex:0 0 auto;padding:0;margin:0;border:0;border-radius:0;overflow:visible;background:none;box-shadow:none;cursor:pointer;line-height:0;display:flex;align-items:flex-end;justify-content:center;touch-action:manipulation;-webkit-tap-highlight-color:transparent;transition:transform .08s ease}
+#modalBody .infp-photo:active {transform:scale(.965)}
+#modalBody .infp-photo img {display:block;width:auto;height:clamp(190px,39vh,270px);height:clamp(190px,39dvh,270px);max-width:100%;object-fit:contain;filter:drop-shadow(0 7px 7px rgba(30,58,43,.20));pointer-events:none;user-select:none;-webkit-user-drag:none}
+#modalBody .infp-plus {position:absolute;left:2px;top:2px;font-family:Jua, Pretendard, sans-serif;font-size:13px;line-height:1;color:#1E3A2B;background:#FFE45C;border:2px solid #1E3A2B;border-radius:999px;padding:4px 7px;opacity:0;transform:translateY(4px) scale(.9);transition:opacity .16s ease,transform .26s ease;pointer-events:none}
+#modalBody .infp-plus.show {opacity:1;transform:translateY(-3px) scale(1)}
+#modalBody .infp-bubble-col {flex:1 1 auto;min-width:0;display:flex;flex-direction:column;justify-content:center;gap:7px;align-self:center}
+#modalBody .infp-bubble {position:relative;background:#FFFFFF;border:2.5px solid #1E3A2B;border-radius:16px;padding:11px 11px;font-family:Jua, Pretendard, sans-serif;font-size:15.5px;line-height:1.44;color:#1E3A2B;word-break:keep-all;box-shadow:0 3px 0 rgba(30,58,43,.32);min-height:66px;display:flex;align-items:center;justify-content:center;text-align:center}
+#modalBody .infp-bubble::before {content:"";position:absolute;left:-9px;top:50%;width:13px;height:13px;margin-top:-6.5px;background:#FFFFFF;border-left:2.5px solid #1E3A2B;border-bottom:2.5px solid #1E3A2B;transform:rotate(45deg)}
+#modalBody .infp-bubble.pop {animation:infpBubblePop .28s ease}
+@keyframes infpBubblePop {0%{transform:scale(.94)}55%{transform:scale(1.03)}100%{transform:scale(1)}}
+#modalBody .infp-auto-note {font-size:10.5px;line-height:1.35;font-weight:700;color:#1C7A45;background:#E3F6D8;border:1.5px dashed #6BB55C;border-radius:10px;padding:5px 6px;text-align:center;word-break:keep-all}
+#modalBody .infp-asmr {display:flex;align-items:center;gap:8px;margin-top:7px;background:#FFFDF2;border:2px solid #1E3A2B;border-radius:14px;padding:5px 7px}
+#modalBody .infp-asmr-cap {flex:0 0 auto;font-family:Jua, Pretendard, sans-serif;font-size:12px;line-height:1.2;color:#4F6B58;white-space:nowrap}
+#modalBody .infp-asmr-btns {display:flex;gap:6px;flex:1 1 auto;min-width:0}
+#modalBody .infp-toggle {flex:1 1 0;min-width:0;min-height:44px;font-family:Jua, Pretendard, sans-serif;font-size:14px;line-height:1.2;color:#1E3A2B;background:#FFFFFF;border:2.5px solid #1E3A2B;border-radius:12px;cursor:pointer;box-shadow:0 3px 0 rgba(30,58,43,.5);display:flex;align-items:center;justify-content:center;padding:4px 5px;white-space:nowrap;touch-action:manipulation}
+#modalBody .infp-toggle:active {transform:translateY(2px);box-shadow:none}
+#modalBody .infp-toggle[aria-pressed="true"] {background:#C9F0A4}
+#modalBody .infp-toggle[aria-pressed="true"]::after {content:" ✔";font-size:12px;color:#1C7A45}
+#modalBody .infp-charge {display:flex;align-items:center;justify-content:center;gap:6px;width:100%;min-height:48px;margin-top:7px;font-size:16px}
+#modalBody .infp-charge small {font-family:Galmuri11, Pretendard, sans-serif;font-size:11px;line-height:1;font-weight:700;color:#FFE45C;background:#1E3A2B;border-radius:999px;padding:4px 7px}
+#modalBody .infp-reset {width:100%;min-height:48px;margin-top:7px;font-size:15px;background:#FFE9C7}
+#modalBody .infp-foot {margin:6px 0 0;font-size:10.5px;line-height:1.45;color:#5B7765;text-align:center;word-break:keep-all}
+@media (max-width:350px) {
+#modalBody .infp-hero {gap:11px}
+#modalBody .infp-photo img {height:clamp(140px,27vh,210px);height:clamp(140px,27dvh,210px)}
+#modalBody .infp-bubble {font-size:14px}
+#modalBody .infp-asmr-cap {display:none}
+}
+@media (max-height:640px) {
+#modalBody .infp-photo img {height:clamp(130px,30vh,230px);height:clamp(130px,30dvh,230px)}
+}
 </style>
 <script>
   /* 콘솔 오류 점검용 (화면에는 보이지 않음) */
@@ -568,8 +836,9 @@ function regClick(root, act) {
 const TREE_X = -11.2, TREE_Z = 5.3, TREE_PLANTER_R = 2.55;
 const SIGN = { x: 2.3, z: 8.9 };   // 입구 길목 오른쪽, 돌 광장 가장자리(전구 말뚝과 겹치지 않는 자리)
 /* 2026-12-30 대변신 — 새 조형물 자리 (꽃·수풀 배치와 충돌체가 함께 참조) */
-const INFP_POS = { x: -21.3, z: -15.9, ry: 0.95 };     // 마을 게시판 뒤쪽 나무들 사이 빈 공간(소나무·둥근나무 사이)
-const FORTUNE_POS = { x: 8.6, z: -10.6, ry: -0.5 };    // 오른쪽 동선 — 태구 오락실 옆 여유 공간
+const INFP_POS = { x: -22.3, z: -25.0, ry: 0.73 };     // 2026-12-30: 숲속 빈터로 더 물러남(둥근나무 두 그루 사이 · 소나무 뒤편 빈 공간)
+const INFP_TRAIL = { x: INFP_POS.x * 0.62, z: INFP_POS.z * 0.62, r: 4.0 };   // 광장에서 INFP 빈터로 이어지는 숲속 오솔길(캡슐 모양 통행 구역)
+const FORTUNE_POS = { x: 17.4, z: 4.4, ry: -2.35 };   // 2026-12-30: 태구 오락실 오른쪽 — 동서 돌길 남쪽 가장자리·가로등 곁
 const VENDING_POS = { x: -7.55, z: -14.55, ry: 0.3 };  // 태구극장 왼쪽 벽 바로 옆(매표소 반대편)
 const swayers = [];      // 바람에 살랑거리는 매다는 것들 (촛불 랜턴 · 편지 쪽지)
 const treeGroup = new THREE.Group();
@@ -1156,15 +1425,61 @@ const arcadeTwinkles = [];   // 간판 테두리 알전구 반짝임
   solid(put(g, box(0.72, 0.42, 0.04), lam(0xffd76a), 0.38, 8.0, 0));
   solid(put(g, sph(0.22, 12, 8), lam(0xffd76a), 0, 6.86, 0));
 
-  // 입구 (아치)
-  const doorMat = colorFxMat(0x3a2a4d, 0xffc86b);
-  const door = new THREE.Mesh(new THREE.PlaneGeometry(2.2, 2.0), doorMat);
-  door.position.set(0, 1.0, 4.33); g.add(door);
-  const arch = new THREE.Mesh(new THREE.CircleGeometry(1.1, 24, 0, Math.PI), doorMat);
-  arch.position.set(0, 2.0, 4.33); g.add(arch);
-  // 입구 테두리 (코랄)
-  [-1.15, 1.15].forEach((x) => solid(put(g, box(0.16, 2.1, 0.16), lam(0xff9c88), x, 1.05, 4.35)));
-  solid(put(g, box(2.46, 0.16, 0.16), lam(0xff9c88), 0, 2.06, 4.35));
+  // 입구 — 2D 태구 오락실처럼 둥근 아치형 골드 프레임 + 양옆으로 젖혀 묶은 코랄·레드 커튼 + 어두운 남보라 실내 + 바닥의 은은한 따뜻한 빛
+  {
+    const AW = 1.0, SY = 1.45;                 // 아치 반폭 · 아치가 시작되는 높이 (정상 2.45 = 간판 바로 아래)
+    // 실내 — 어두운 남보라빛에 바닥 쪽만 따뜻하게 번지는 그라데이션
+    const ic = document.createElement("canvas"); ic.width = 256; ic.height = 320;
+    const ix = ic.getContext("2d");
+    const ig = ix.createLinearGradient(0, 0, 0, 320);
+    ig.addColorStop(0, "#17112e"); ig.addColorStop(0.5, "#251d4c"); ig.addColorStop(1, "#332960");
+    ix.fillStyle = ig; ix.fillRect(0, 0, 256, 320);
+    const rg = ix.createRadialGradient(128, 336, 6, 128, 336, 168);
+    rg.addColorStop(0, "rgba(255,198,124,0.95)"); rg.addColorStop(0.42, "rgba(255,156,90,0.44)"); rg.addColorStop(1, "rgba(255,140,80,0)");
+    ix.fillStyle = rg; ix.fillRect(0, 0, 256, 320);
+    const inTex = new THREE.CanvasTexture(ic); inTex.colorSpace = THREE.SRGBColorSpace;
+    const inMat = new THREE.MeshBasicMaterial({ map: inTex, toneMapped: false });
+    colorFx.push({ mat: inMat, day: new THREE.Color(0xffffff), night: new THREE.Color(0xbcb5de) });
+    const inRect = new THREE.Mesh(new THREE.PlaneGeometry(AW * 2, SY), inMat);
+    inRect.position.set(0, SY / 2, 4.28); g.add(inRect);
+    const inArch = new THREE.Mesh(new THREE.CircleGeometry(AW, 28, 0, Math.PI), inMat);
+    inArch.position.set(0, SY, 4.28); g.add(inArch);
+    // 아치 안쪽 테두리(짙은 남보라 띠) — 실내와 골드 프레임 사이를 이어 준다
+    const inRim = new THREE.Mesh(new THREE.RingGeometry(AW - 0.06, AW + 0.02, 32, 1, 0, Math.PI), colorFxMat(0x100c22, 0x100c22));
+    inRim.position.set(0, SY, 4.30); g.add(inRim);
+    // 골드 아치 프레임 — 반원 아치 + 양 기둥 + 바닥 받침
+    const gold = charLam(0xE0B04A);
+    const frameZ = 4.42;
+    solid(put(g, new THREE.TorusGeometry(AW, 0.075, 10, 30, Math.PI), gold, 0, SY, frameZ));
+    [-AW, AW].forEach((x) => {
+      solid(put(g, cyl(0.075, 0.085, SY, 12), gold, x, SY / 2, frameZ));
+      solid(put(g, box(0.24, 0.12, 0.2), gold, x, 0.06, frameZ));
+    });
+    // 코랄·레드 커튼 — 양옆으로 젖혀서 골드 타이백으로 묶은 모양 (위·아래 두 마디)
+    const cc = document.createElement("canvas"); cc.width = 128; cc.height = 32;
+    const cx2 = cc.getContext("2d");
+    for (let i = 0; i < 16; i++) { cx2.fillStyle = i % 2 ? "#D9463C" : "#F0695A"; cx2.fillRect(i * 8, 0, 9, 32); }
+    const cg2 = cx2.createLinearGradient(0, 0, 0, 32);
+    cg2.addColorStop(0, "rgba(255,255,255,0.24)"); cg2.addColorStop(0.55, "rgba(255,255,255,0)"); cg2.addColorStop(1, "rgba(90,15,15,0.30)");
+    cx2.fillStyle = cg2; cx2.fillRect(0, 0, 128, 32);
+    const curTex = new THREE.CanvasTexture(cc); curTex.colorSpace = THREE.SRGBColorSpace;
+    curTex.wrapS = curTex.wrapT = THREE.RepeatWrapping;
+    const curMat = new THREE.MeshLambertMaterial({ map: curTex, side: THREE.DoubleSide });
+    curMat.emissive = new THREE.Color(0x7a2a22); curMat.emissiveIntensity = 0; charMats.push(curMat);
+    [-1, 1].forEach((sgn) => {
+      const up = solid(put(g, new THREE.CylinderGeometry(0.22, 0.105, 1.05, 16, 1, true), curMat, sgn * 0.56, 1.55, 4.38));
+      up.scale.z = 0.55; up.rotation.z = sgn * 0.14;
+      const lo = solid(put(g, new THREE.CylinderGeometry(0.105, 0.28, 1.03, 16, 1, true), curMat, sgn * 0.655, 0.515, 4.38));
+      lo.scale.z = 0.55; lo.rotation.z = -sgn * 0.05;
+      // 골드 타이백(묶는 끈) + 늘어뜨린 술
+      const tie = put(g, new THREE.TorusGeometry(0.125, 0.042, 8, 20), gold, sgn * 0.615, 1.03, 4.40);
+      tie.rotation.x = Math.PI / 2; tie.scale.z = 0.62;
+      solid(put(g, sph(0.045, 8, 6), gold, sgn * 0.76, 0.99, 4.42));
+      solid(put(g, cyl(0.022, 0.05, 0.2, 8), gold, sgn * 0.76, 0.87, 4.42));
+    });
+    // 실내 바닥 쪽 은은한 따뜻한 빛무리
+    const flg = glowSprite(0xffb066, 1.9, 0.6); flg.position.set(0, 0.5, 4.36); g.add(flg);
+  }
 
   // 간판 — 레트로 네온/따뜻한 조명 테두리의 「태구 오락실」
   solid(put(g, box(5.6, 1.18, 0.16), lam(0x2b1b3d), 0, 3.05, 4.42));
@@ -1306,24 +1621,36 @@ arcadeGroup.rotation.y = Math.atan2(-15, 8);
 scene.add(arcadeGroup);
 regClick(arcadeGroup, "arcade");
 
-/* ── 14. 소품: 선물상자 ────────────────────────────────────── */
+/* ── 14. 소품: 선물상자 — 화사한 파스텔 핑크·코랄 + 선명한 골드 리본 (밤에도 또렷하게 빛난다) ── */
 const giftGroup = new THREE.Group();
+const giftSparkles = [];
 {
   const g = giftGroup;
-  const pink = lam(PAL.pink), pinkL = lam(0xffb3d1), yel = lam(PAL.yellow);
+  const giftMat = (color) => { const m = lam(color); m.emissive = new THREE.Color(color); m.emissiveIntensity = 0; charMats.push(m); return m; };
+  const pink = giftMat(0xFF8FB8), pinkL = giftMat(0xFFB9D4), coral = giftMat(0xFF7F72);
+  const yel = giftMat(0xFFC93C), yelL = giftMat(0xFFE07A);
   solid(put(g, box(1.7, 1.36, 1.7), pink, 0, 0.68, 0), true);
+  solid(put(g, box(1.74, 0.3, 1.74), coral, 0, 0.22, 0), true);   // 아래 코랄 띠
   solid(put(g, box(1.88, 0.34, 1.88), pinkL, 0, 1.42, 0), true);
-  // 리본 (십자)
-  solid(put(g, box(0.34, 1.4, 1.74), yel, 0, 0.7, 0));
-  solid(put(g, box(1.74, 1.4, 0.34), yel, 0, 0.7, 0));
-  solid(put(g, box(0.38, 0.4, 1.92), yel, 0, 1.44, 0));
-  solid(put(g, box(1.92, 0.4, 0.38), yel, 0, 1.44, 0));
+  // 리본 (십자 · 선명한 골드)
+  solid(put(g, box(0.34, 1.4, 1.76), yel, 0, 0.7, 0));
+  solid(put(g, box(1.76, 1.4, 0.34), yel, 0, 0.7, 0));
+  solid(put(g, box(0.38, 0.4, 1.94), yel, 0, 1.44, 0));
+  solid(put(g, box(1.94, 0.4, 0.38), yel, 0, 1.44, 0));
   // 나비 리본
-  const bowL = solid(put(g, new THREE.TorusGeometry(0.24, 0.1, 8, 18), yel, -0.24, 1.82, 0));
+  const bowL = solid(put(g, new THREE.TorusGeometry(0.24, 0.1, 8, 18), yelL, -0.24, 1.82, 0));
   bowL.rotation.y = 0.5; bowL.rotation.x = 0.2;
-  const bowR = solid(put(g, new THREE.TorusGeometry(0.24, 0.1, 8, 18), yel, 0.24, 1.82, 0));
+  const bowR = solid(put(g, new THREE.TorusGeometry(0.24, 0.1, 8, 18), yelL, 0.24, 1.82, 0));
   bowR.rotation.y = -0.5; bowR.rotation.x = 0.2;
-  solid(put(g, sph(0.14, 12, 8), yel, 0, 1.76, 0));
+  solid(put(g, sph(0.14, 12, 8), yelL, 0, 1.76, 0));
+  // 리본 둘레 은은한 따뜻한 빛무리 + 작은 별 반짝임 (밤에 더 또렷)
+  const gg1 = glowSprite(0xffd98a, 3.4, 0.34); gg1.position.set(0, 1.5, 0.95); g.add(gg1);
+  const gg2 = glowSprite(0xffe9b0, 2.2, 0.30); gg2.position.set(0, 1.95, 0.25); g.add(gg2);
+  [[-0.95, 1.95, 0.6], [0.9, 2.05, 0.5], [0.1, 2.3, 0.2], [-0.75, 2.2, -0.5], [0.85, 1.75, -0.6], [0.0, 2.15, 0.95], [-0.4, 1.72, 0.95]].forEach(([sx, sy, sz], i) => {
+    const st = new THREE.Mesh(new THREE.OctahedronGeometry(0.085, 0), bas(0xfff0b0));
+    st.position.set(sx, sy, sz); g.add(st);
+    giftSparkles.push({ mesh: st, base: 1, phase: i * 1.1 });
+  });
 
   const lb = makeLabel("🎁 선물상자", { h: 0.62, px: 38 });
   lb.position.y = 2.65; g.add(lb);
@@ -1335,8 +1662,8 @@ regClick(giftGroup, "gift");
 
 /* ── 15. 가로등 ────────────────────────────────────────────── */
 const lampBulbMat = colorFxMat(0xcfc7aa, 0xfff2b0);
-/* 편지나무 앞·옆에 있던 검은 가로등 2개((-13.4, 9.6)·(-5.6, 11.9))는 걷어 내고 광장 뒤쪽 가로등만 둔다 */
-const LAMPS = [[13.2, 3.2], [-9.96, -5.75], [5.6, -11.9]];
+/* 편지나무 앞·옆·마을 게시판 앞 검은 가로등은 걷어 내고 광장 동쪽·뒤쪽 가로등만 둔다 */
+const LAMPS = [[13.2, 3.2], [5.6, -11.9]];
 LAMPS.forEach(([lx, lz]) => {
   const g = new THREE.Group();
   const pole = lam(0x2b3346);
@@ -1438,7 +1765,7 @@ let stringHaloMat = null;
   const blocked = (x, z) => {
     if (Math.abs(x) < 2.05 || Math.abs(z) < 2.05) return true;            // 돌길
     if (Math.hypot(x, z) < 9.4) return true;                             // 광장
-    const cs = [[15, -8, 5.4], [-14, -8, 3.2], [10.5, 9.5, 1.9], [4.3, 6, 1.2], [SIGN.x, SIGN.z, 1.5], [TREE_X, TREE_Z, 4.6], [INFP_POS.x, INFP_POS.z, 2.9], [FORTUNE_POS.x, FORTUNE_POS.z, 2.0], [VENDING_POS.x, VENDING_POS.z, 1.4]];
+    const cs = [[15, -8, 5.4], [-14, -8, 3.2], [10.5, 9.5, 1.9], [4.3, 6, 1.2], [SIGN.x, SIGN.z, 1.5], [TREE_X, TREE_Z, 4.6], [INFP_POS.x, INFP_POS.z, 2.9], [FORTUNE_POS.x, FORTUNE_POS.z, 2.6], [VENDING_POS.x, VENDING_POS.z, 1.4]];
     if (x > -7.8 && x < 7.8 && z > -25.9 && z < -13.8) return true;      // 2층 태구극장
     for (const c of cs) if (Math.hypot(x - c[0], z - c[1]) < c[2]) return true;
     for (const s of ENTRANCE_STAKES) if (Math.hypot(x - s[0], z - s[1]) < 0.8) return true;
@@ -1474,6 +1801,10 @@ let stringHaloMat = null;
     if (rnd() < 0.5) { x = (rnd() < 0.5 ? -1 : 1) * sr(3.0, 5.5); z = sr(-16, 19); }
     else { z = (rnd() < 0.5 ? -1 : 1) * sr(2.9, 5.5); x = sr(-18, 18); }
     if (blocked(x, z)) continue;
+    /* 2026-12-30: 태구극장 계단·포스터·매표소 앞과 태구 오락실 입구 앞, 마을 게시판 앞·옆은 각진 수풀을 두지 않는다 */
+    if (x > -8.8 && x < 8.8 && z > -16.6 && z < -8.6) continue;
+    if (Math.hypot(x - 15, z + 8) < 8.6) continue;
+    if (Math.hypot(x + 14, z + 8) < 6.4) continue;
     bushes.push([x, z, sr(0.8, 1.5)]);
   }
   const bushIM = new THREE.InstancedMesh(new THREE.IcosahedronGeometry(0.45, 0), lam(0xffffff, { flatShading: true }), bushes.length);
@@ -1997,33 +2328,36 @@ const player = { g: new THREE.Group(), x: 0, z: 15.0, faceYaw: Math.PI, speed: 0
   const g = player.g;
   const legL = pivotCapsule(0.115, 0.27, 0x2b3a55); legL.position.set(-0.155, 0.54, 0); g.add(legL);
   const legR = pivotCapsule(0.115, 0.27, 0x2b3a55); legR.position.set(0.155, 0.54, 0); g.add(legR);
-  // 몽글몽글한 몸통 (둥근 캡슐)
-  const body = solid(put(g, new THREE.CapsuleGeometry(0.30, 0.14, 8, 18), charLam(PAL.yellow), 0, 0.86, 0));
-  body.scale.set(1.08, 1, 0.76);
+  // 몽글몽글한 노란 후드 몸통 (둥근 캡슐) — 동숲·미피처럼 동그랗고 아담하게
+  const body = solid(put(g, new THREE.CapsuleGeometry(0.31, 0.16, 8, 18), charLam(PAL.yellow), 0, 0.87, 0));
+  body.scale.set(1.08, 1, 0.78);
   // 후드 줄무늬 (몸통을 감는 네이비 띠)
-  const hood = put(g, new THREE.TorusGeometry(0.30, 0.042, 8, 28), charLam(PAL.navy), 0, 0.655, 0);
-  hood.rotation.x = Math.PI / 2; hood.scale.set(1.08, 0.76, 1);
-  // 둥근 팔 (캡슐) — 살짝 바깥으로 벌려 귀엽게
-  const armL = pivotCapsule(0.095, 0.27, PAL.yellow); armL.position.set(-0.395, 1.1, 0); armL.rotation.z = -0.12; g.add(armL);
-  const armR = pivotCapsule(0.095, 0.27, PAL.yellow); armR.position.set(0.395, 1.1, 0); armR.rotation.z = 0.12; g.add(armR);
+  const hood = put(g, new THREE.TorusGeometry(0.285, 0.042, 8, 28), charLam(PAL.navy), 0, 0.66, 0);
+  hood.rotation.x = Math.PI / 2; hood.scale.set(1.08, 0.78, 1);
+  // 둥근 팔 (캡슐) — 어깨가 몸통에 찰싹 붙게 안쪽으로 모았다
+  const armL = pivotCapsule(0.095, 0.27, PAL.yellow); armL.position.set(-0.335, 1.04, 0); armL.rotation.z = -0.05; g.add(armL);
+  const armR = pivotCapsule(0.095, 0.27, PAL.yellow); armR.position.set(0.335, 1.04, 0); armR.rotation.z = 0.05; g.add(armR);
   put(armL, sph(0.085, 8, 6), charLam(0xf2c9a0), 0, -0.48, 0);
   put(armR, sph(0.085, 8, 6), charLam(0xf2c9a0), 0, -0.48, 0);
-  // 머리
-  solid(put(g, sph(0.39, 16, 12), charLam(0xf2c9a0), 0, 1.5, 0));
-  const hair = put(g, new THREE.SphereGeometry(0.41, 16, 10, 0, Math.PI * 2, 0, Math.PI * 0.52), charLam(0x3b2a1e), 0, 1.52, 0);
-  faceEyes(g, 1.5, 0.36, 0.14);
-  // 볼터치 — 자체발광 없이 자연스러운 파스텔 핑크 (밤에 괴물 눈처럼 빛나지 않게)
-  [-0.215, 0.215].forEach((x) => { const b = put(g, sph(0.062, 10, 8), lam(0xffb0bd), x, 1.39, 0.305); b.scale.z = 0.22; });
-  // 겨울 비니
-  solid(put(g, cyl(0.33, 0.385, 0.3, 16), charLam(PAL.yellow), 0, 1.86, 0));
-  solid(put(g, new THREE.TorusGeometry(0.36, 0.055, 8, 20), charLam(0xfff7e8), 0, 1.74, 0)).rotation.x = Math.PI / 2;
-  solid(put(g, sph(0.115, 10, 8), charLam(0xfff7e8), 0, 2.09, 0));
+  // 머리 — 동그란 얼굴 + 갈색 머리 돔(뒷머리·옆머리·깔끔한 앞머리). 모자·볼터치 없음
+  const HEAD_Y = 1.50, HEAD_R = 0.39, HAIR_R = 0.41;
+  solid(put(g, sph(HEAD_R, 22, 16), charLam(0xf2c9a0), 0, HEAD_Y, 0));
+  const hairCol = charLam(0x452f22);
+  // 앞머리·정수리 돔 — 눈 위(이마 높이)에서 첫게 끊어 눈을 절대 가리지 않는다
+  put(g, new THREE.SphereGeometry(HAIR_R, 26, 14, 0, Math.PI * 2, 0, Math.PI * 0.40), hairCol, 0, 1.505, 0);
+  // 뒷머리·옆머리 — 얼굴 앞쪽(±64°)만 비워 두고 뒤통수까지 덮는다
+  put(g, new THREE.SphereGeometry(HAIR_R, 24, 12, Math.PI / 2 + 1.12, Math.PI * 2 - 2.24, Math.PI * 0.38, Math.PI * 0.31), hairCol, 0, 1.505, 0);
+  // 또렷한 동그란 눈 — 앞머리 아래 정중앙에 넉넉하게 내렸다 (반짝이 점 포함)
+  faceEyes(g, 1.44, 0.372, 0.145);
+  [-0.145, 0.145].forEach((x) => put(g, sph(0.015, 6, 5), bas(0xffffff), x + 0.018, 1.458, 0.392));
+  // 작고 귀여운 미소 입
+  { const mo = put(g, new THREE.TorusGeometry(0.055, 0.013, 6, 14, Math.PI), charLam(0x7a4433), 0, 1.335, 0.358); mo.rotation.z = Math.PI; }
 
   let nick = "엄공";
   try { const n = (window.localStorage.getItem("taegu-village.nickname") || "").trim(); if (n) nick = n.slice(0, 12); } catch (e) {}
   /* 이름표는 머리 위에 바짝 붙인 작고 슬림한 노란 표로, 등 뒤 시점에서 앞쪽 풍경을 가리지 않게 한다 */
   const lb = makeLabel(nick, { h: 0.36, px: 40, pad: 38, hgt: 76, bg: "rgba(255,210,63,0.92)", fg: "#16263A", border: "rgba(22,38,58,0.35)" });
-  lb.position.y = 2.4; g.add(lb);
+  lb.position.y = 2.2; g.add(lb);
 
   player.legL = legL; player.legR = legR; player.armL = armL; player.armR = armR;
   g.scale.setScalar(0.8);            // 아담한 캐릭터 → 광장·소원등 나무가 시원하게 보이도록
@@ -2032,8 +2366,9 @@ const player = { g: new THREE.Group(), x: 0, z: 15.0, faceYaw: Math.PI, speed: 0
   scene.add(g);
 }
 
-/* 17-b-0. 이장님 실사 얼굴 텍스처 — 누끼(투명 배경) 고화질 사진 3d/mayor-face.png 을 그대로 쓴다.
-   흰 원형 액자·남색 링 없음. 양옆은 머리(검정)로 자연스럽게 이어지고, 턱 끝까지 온전히 보이도록 아래 여백 3%만 남겼다. */
+/* 17-b-0. 이장님 실사 얼굴 텍스처 — 3d/mayor-face.png 를 캔버스로 다듬어 쓴다.
+   원본 양옆 58px의 짙은 남색 여백 띠(누끼 바깥)를 잘라 내고, 이마 머리카락 경계부터 턱 끝까지
+   'cover' 크롭해 실사 얼굴이 검은 링 없이 머리 앞면을 꽉 채우게 한다. */
 async function makeMayorFaceTexture() {
   const img = new Image();
   img.decoding = "async";
@@ -2048,7 +2383,12 @@ async function makeMayorFaceTexture() {
   } catch (e) { ok = false; }
   let t;
   if (ok) {
-    t = new THREE.Texture(img);
+    // 512×556 원본: 누끼(투명) 영역은 가로 59..452 · 세로 0..540 / 잘라 낼 영역 = 394×407 (얼굴 패치 비율 0.968)
+    const SW = 394, SH = 407, SX = 59, SY = 126;
+    const c = document.createElement("canvas"); c.width = 512; c.height = Math.round(512 * SH / SW);
+    const x = c.getContext("2d");
+    x.drawImage(img, SX, SY, SW, SH, 0, 0, c.width, c.height);
+    t = new THREE.CanvasTexture(c);
   } else {
     // 사진 로딩 실패 시: 피부색 사각형
     const c = document.createElement("canvas"); c.width = c.height = 8;
@@ -2062,23 +2402,24 @@ async function makeMayorFaceTexture() {
 }
 const mayorFaceTex = await makeMayorFaceTexture();
 
-/* 17-b. 이장님 (엄태구) — 실사 얼굴 메달리온 · 검정 모자 · 빨간 조끼 · 노란 이장 띠 */
+/* 17-b. 이장님 (엄태구) — 실사 얼굴 꽉 찬 머리 · 갈색 머리 · 빨간 조끼 · 노란 이장 띠 (모자 없음) */
 const mayor = { g: new THREE.Group(), x: 4.3, z: 6.0, yaw: Math.PI, hop: 0, baseYaw: 0, phase: 0 };
 {
   const g = mayor.g;
   const legMat = 0x1f2433;
   const legL = pivotCapsule(0.125, 0.31, legMat); legL.position.set(-0.17, 0.6, 0); g.add(legL);
   const legR = pivotCapsule(0.125, 0.31, legMat); legR.position.set(0.17, 0.6, 0); g.add(legR);
-  // 몽글몽글한 빨간 조끼 몸통 (둥근 캡슐)
-  const torso = solid(put(g, new THREE.CapsuleGeometry(0.335, 0.16, 8, 18), charLam(0xd62828), 0, 0.94, 0));
-  torso.scale.set(1.07, 1, 0.74);
-  // 흰 셔츠 깃 (둥근 목둘레)
-  const collar = solid(put(g, new THREE.TorusGeometry(0.2, 0.05, 8, 22), charLam(0xf7f2e6), 0, 1.3, 0.02));
+  // 몽글몽글한 빨간 조끼 몸통 (둥근 캡슐) — 동숲·미피처럼 동글동글하게
+  const torso = solid(put(g, new THREE.CapsuleGeometry(0.34, 0.18, 8, 18), charLam(0xd62828), 0, 0.95, 0));
+  torso.scale.set(1.06, 1, 0.78);
+  // 짧은 목 + 흰 셔츠 깃 (둥근 목둘레) — 목이 비어 보이지 않게
+  solid(put(g, cyl(0.17, 0.19, 0.16, 14), charLam(0xf2c9a0), 0, 1.37, 0));
+  const collar = solid(put(g, new THREE.TorusGeometry(0.205, 0.055, 8, 22), charLam(0xf7f2e6), 0, 1.34, 0.02));
   collar.rotation.x = Math.PI / 2; collar.scale.set(1.05, 0.8, 1);
   // 노란 이장 띠 (둥근 몸통을 대각선으로 감는 띠)
   {
     const pts = [];
-    const rx = 0.362, ry = 0.418, rz = 0.256, cy = 0.95, phi = 0.62;
+    const rx = 0.366, ry = 0.43, rz = 0.265, cy = 0.96, phi = 0.62;
     for (let i = 0; i < 24; i++) {
       const th = i / 24 * Math.PI * 2;
       pts.push(new THREE.Vector3(rx * Math.cos(th) * Math.cos(phi), cy + ry * Math.cos(th) * Math.sin(phi), rz * Math.sin(th)));
@@ -2086,17 +2427,17 @@ const mayor = { g: new THREE.Group(), x: 4.3, z: 6.0, yaw: Math.PI, hop: 0, base
     const sashCurve = new THREE.CatmullRomCurve3(pts, true);
     g.add(solid(new THREE.Mesh(new THREE.TubeGeometry(sashCurve, 64, 0.046, 8, true), charLam(PAL.yellow))));
   }
-  // 팔 (흰 소매 · 둥근 캡슐)
-  const armL = pivotCapsule(0.095, 0.31, 0xf7f2e6); armL.position.set(-0.45, 1.24, 0); armL.rotation.z = -0.13; g.add(armL);
-  const armR = pivotCapsule(0.095, 0.31, 0xf7f2e6); armR.position.set(0.45, 1.24, 0); armR.rotation.z = 0.13; g.add(armR);
+  // 팔 (흰 소매 · 둥근 캡슐) — 어깨가 몸통에 찰싹 붙게 안쪽으로
+  const armL = pivotCapsule(0.095, 0.31, 0xf7f2e6); armL.position.set(-0.345, 1.21, 0); armL.rotation.z = -0.05; g.add(armL);
+  const armR = pivotCapsule(0.095, 0.31, 0xf7f2e6); armR.position.set(0.345, 1.21, 0); armR.rotation.z = 0.05; g.add(armR);
   put(armL, sph(0.09, 10, 8), charLam(0xf2c9a0), 0, -0.53, 0);
   put(armR, sph(0.09, 10, 8), charLam(0xf2c9a0), 0, -0.53, 0);
   // 머리 — 실사 누끼 얼굴을 앞면 구면 패치에 '정면 투영(planar)' UV로 감싼다.
   // (3D 동글이 안경·눈·입·눈썹은 실사 사진에 이미 있으므로 제거)
-  const HEAD_Y = 1.67, HEAD_R = 0.34, FACE_R = 0.36;
-  // 얼굴 패치: 가로 반각 60.5°(사진 폭 41.7° + 양옆 머리 여백), 위는 정수리까지(모자가 덮음), 아래는 턱 62.7°까지
-  const FACE_AH = 1.05554, FACE_AT = Math.PI / 2, FACE_AB = 1.09419;
-  // 머리 구체(피부) — 얼굴 패치와 같은 비조명 재질·같은 톤(사진 턱·볼 가장자리 피부색)이라 이음새 없이 이어진다
+  const HEAD_Y = 1.67, HEAD_R = 0.34, FACE_R = 0.365;
+  // 얼굴 패치: 가로 반각 62°, 위 58° · 아래 78° — 사진 394×407 크롭과 비율이 같아 왜곡이 없다
+  const FACE_AH = 1.0821, FACE_AT = 1.0123, FACE_AB = 1.3614;
+  // 머리 구체(피부) — 얼굴 패치 아래·뒤쪽 목선이 이어진다
   const skinMat = bas(0xffffff);
   colorFx.push({ mat: skinMat, day: new THREE.Color(0x936755), night: new THREE.Color(0x694e49) });
   solid(put(g, sph(HEAD_R, 20, 16), skinMat, 0, HEAD_Y, 0));
@@ -2107,27 +2448,19 @@ const mayor = { g: new THREE.Group(), x: 4.3, z: 6.0, yaw: Math.PI, hop: 0, base
     const fyTop = FACE_R * Math.sin(FACE_AT), fyBot = -FACE_R * Math.sin(FACE_AB);
     for (let i = 0; i < fp.count; i++) fuv.setXY(i, 0.5 + fp.getX(i) / fw, (fp.getY(i) - fyBot) / (fyTop - fyBot));
     fuv.needsUpdate = true;
-    const faceMat = new THREE.MeshBasicMaterial({ map: mayorFaceTex, transparent: true, alphaTest: 0.02, toneMapped: false });
-    colorFx.push({ mat: faceMat, day: new THREE.Color(0xffffff), night: new THREE.Color(0xb7c2de) }); // 밤엔 살짝 가라앉게
+    const faceMat = new THREE.MeshBasicMaterial({ map: mayorFaceTex, alphaTest: 0.05, toneMapped: false });
+    colorFx.push({ mat: faceMat, day: new THREE.Color(0xffffff), night: new THREE.Color(0xc4cde4) }); // 밤엔 살짝 가라앉게
     put(g, faceGeo, faceMat, 0, HEAD_Y, 0).renderOrder = 1;
   }
-  // 뒤통수·옆머리 — 앞쪽 얼굴 패치 구간(±FACE_AH)만 비워 둔다. 얼굴 패치 양옆 머리 여백과 같은 색
+  // 뒤통수·옆머리·정수리 — 어두운 검정이 아닌 자연스러운 갈색 머리톤. 앞쪽 얼굴 패치 구간(±62°)만 비워 둔다
   const hairMat = bas(0xffffff);
-  colorFx.push({ mat: hairMat, day: new THREE.Color(0x16171c), night: new THREE.Color(0x10111a) });
-  put(g, new THREE.SphereGeometry(0.357, 28, 18, Math.PI / 2 + FACE_AH, Math.PI * 2 - FACE_AH * 2), hairMat, 0, HEAD_Y, 0);
-  // 검정 모자 (작아진 머리에 맞춰 0.84배로 줄이고, 이마가 조금 보이도록 살짝 올림)
-  const hatG = new THREE.Group();
-  hatG.scale.setScalar(0.84);
-  hatG.position.y = 1.90 * (1 - 0.84) + 0.04;
-  solid(put(hatG, cyl(0.32, 0.41, 0.3, 18), lam(0x17171c), 0, 2.05, 0));
-  const brim = solid(put(hatG, box(0.6, 0.05, 0.36), lam(0x17171c), 0, 1.94, 0.36));
-  brim.rotation.x = -0.12;
-  solid(put(hatG, box(0.16, 0.09, 0.02), lam(PAL.yellow), 0, 2.04, 0.41));
-  g.add(hatG);
+  colorFx.push({ mat: hairMat, day: new THREE.Color(0x3a2a20), night: new THREE.Color(0x2a1f1a) });
+  put(g, new THREE.SphereGeometry(0.352, 28, 18, Math.PI / 2 + FACE_AH, Math.PI * 2 - FACE_AH * 2, 0, Math.PI * 0.62), hairMat, 0, HEAD_Y, 0);
+  put(g, new THREE.SphereGeometry(0.354, 24, 10, 0, Math.PI * 2, 0, Math.PI * 0.185), hairMat, 0, HEAD_Y, 0);
 
   let nick = "이장 엄태구";
   const lb = makeLabel(nick, { h: 0.72, px: 40, bg: "rgba(47,111,94,0.94)", fg: "#FFFFFF" });
-  lb.position.y = 2.78; g.add(lb);
+  lb.position.y = 2.46; g.add(lb);
 
   mayor.legL = legL; mayor.legR = legR; mayor.armL = armL; mayor.armR = armR;
   mayor.baseYaw = Math.atan2(player.x - 0.9 - mayor.x, player.z + 7.3 - mayor.z); // 서 있을 때는 입구 길(시작 카메라 쪽)을 바른다
@@ -2177,8 +2510,11 @@ const colliders = [
   { t: "c", x: SIGN.x, z: SIGN.z, r: 0.5 },
   /* 새 조형물: INFP 충전소 · 별자리 운세 부스 · 추천작 자판기 */
   { t: "c", x: INFP_POS.x, z: INFP_POS.z, r: 2.25 },
-  { t: "c", x: FORTUNE_POS.x, z: FORTUNE_POS.z, r: 1.5 },
-  { t: "c", x: VENDING_POS.x, z: VENDING_POS.z, r: 0.85 }
+  { t: "c", x: FORTUNE_POS.x, z: FORTUNE_POS.z, r: 1.6 },
+  { t: "c", x: VENDING_POS.x, z: VENDING_POS.z, r: 0.85 },
+  /* 숲속 빈터로 물러난 INFP 충전소로 가는 오솔길 양옆 큰 나무 기둥(숲 바깥 링1의 둥근나무 2그루) */
+  { t: "c", x: -24.34, z: -19.21, r: 0.85 },
+  { t: "c", x: -16.36, z: -24.45, r: 0.85 }
 ];
 /* 입구 길목 전구 기둥(작은 원목 말뚝) */
 ENTRANCE_STAKES.forEach(([sx, sz]) => colliders.push({ t: "c", x: sx, z: sz, r: 0.17 }));
@@ -2215,7 +2551,20 @@ function resolveCollisions(p, rad) {
     }
   }
   const d0 = Math.hypot(p.x, p.z);
-  if (d0 > 25) { p.x = p.x / d0 * 25; p.z = p.z / d0 * 25; }
+  if (d0 > 25) {
+    /* 광장 밖 25m가 한계지만, 숲속 빈터로 물러난 INFP 충전소까지는 캡슐 모양 오솔길 안으로 더 걸어갈 수 있다 */
+    const abx = INFP_POS.x - INFP_TRAIL.x, abz = INFP_POS.z - INFP_TRAIL.z;
+    const t = clamp(((p.x - INFP_TRAIL.x) * abx + (p.z - INFP_TRAIL.z) * abz) / (abx * abx + abz * abz), 0, 1);
+    const cx = INFP_TRAIL.x + abx * t, cz = INFP_TRAIL.z + abz * t;
+    const dx = p.x - cx, dz = p.z - cz, dd = Math.hypot(dx, dz) || 1;
+    if (dd > INFP_TRAIL.r) {
+      /* 오솔길 경계와 25m 원 중 더 가까운 쪽으로 되밀린다(경계를 넘을 때 순간이동하지 않게) */
+      const qx = cx + dx / dd * INFP_TRAIL.r, qz = cz + dz / dd * INFP_TRAIL.r;
+      const dCap = Math.hypot(p.x - qx, p.z - qz), dCircle = d0 - 25;
+      if (dCap < dCircle) { p.x = qx; p.z = qz; }
+      else { p.x = p.x / d0 * 25; p.z = p.z / d0 * 25; }
+    }
+  }
 }
 
 /* 카메라 가림 방지 — 캐릭터→카메라 방향에서 기둥·건물·나무에 먼저 닿으면 그 앞까지만 카메라를 당긴다 */
@@ -2398,7 +2747,7 @@ let modalAct = null;
 const TITLES = {
   tree: "💌 편지나무", board: "📋 마을 게시판", theater: "🎬 태구극장",
   arcade: "🎪 태구 오락실", gift: "🎁 선물상자",
-  infp: "🔋 INFP 충전소", fortune: "🔮 별자리 운세", vending: "🎰 오늘의 추천작"
+  infp: "🔋 INFP충전소", fortune: "🔮 오늘의 별자리 운세", vending: "🎰 오늘의 추천작"
 };
 function h(tag, cls, text) {
   const e = document.createElement(tag);
@@ -2422,96 +2771,1139 @@ function liItem(icon, text, meta) {
   return li;
 }
 
-/* ── 3D 전용 로컬 데이터 (모두 이 기기에서만 동작 · DB 변경 없음) ── */
-const HEAL_LINES = [
-  "오늘도 애썼어요. 아무것도 안 해도 괜찮은 시간이에요.",
-  "마음의 배터리는 조용히 쉴 때 가장 빨리 차요.",
-  "깊게 숨을 들이쉬고, 천천히 내쉬어 보세요.",
-  "세상에 나답지 않게 굴어도 괜찮아요. 여기선 마음대로 쉬어요.",
-  "당신의 조용한 마음씨는 분명 누군가에게 큰 힘이 돼요.",
-  "따뜻한 차 한 잔, 창밖의 눈을 잠깐 바라보는 것만으로 충분해요.",
-  "오늘의 나를 너무 세게 채찍질하지 않아도 괜찮아요.",
-  "충전이 다 되면 다시 엄태구 이장님이 기다리는 광장으로 나가요."
-];
-const ZODIACS = [
-  { id: "aries", name: "양자리", sy: "♈" }, { id: "taurus", name: "황소자리", sy: "♉" },
-  { id: "gemini", name: "쌍둥이자리", sy: "♊" }, { id: "cancer", name: "게자리", sy: "♋" },
-  { id: "leo", name: "사자자리", sy: "♌" }, { id: "virgo", name: "처녀자리", sy: "♍" },
-  { id: "libra", name: "천칭자리", sy: "♎" }, { id: "scorpio", name: "전갈자리", sy: "♏" },
-  { id: "sagittarius", name: "사수자리", sy: "♐" }, { id: "capricorn", name: "염소자리", sy: "♑" },
-  { id: "aquarius", name: "물병자리", sy: "♒" }, { id: "pisces", name: "물고기자리", sy: "♓" }
-];
-const FZ_LINES = [
-  "기다리던 소식이 별빛을 타고 찾아와요. 오늘은 먼저 연락해 보세요.",
-  "작은 용기가 큰 행운의 문을 열어요. 망설이던 그 한마디를 건네 보세요.",
-  "마음이 자주 머무는 곳에 좋은 기운이 모여요. 좋아하는 일에 마음을 다해 보세요.",
-  "서두르지 않아도 순서대로 풀려요. 한 가지씩 차분히 정리하면 복이 따라와요.",
-  "뜻밖의 만남이 오늘의 기분을 바꿔 놓아요. 웃으며 인사 한 번 건네 보세요.",
-  "고민하던 일에 실마리가 보이기 시작해요. 메모 한 줄이 큰 도움이 돼요.",
-  "쉬어 가는 마음이 내일의 힘이 돼요. 오늘은 나를 위한 작은 간식을 챙겨 보세요.",
-  "주변을 살펴보면 숨어 있던 행운이 눈에 들어와요. 평소와 다른 길로 한 번 걸어 보세요.",
-  "말 한마디가 사람의 마음을 움직여요. 칭찬을 아끼지 말고 표현해 보세요.",
-  "작은 계획이 반짝반짝 빛을 발해요. 오늘 할 일을 딱 세 개만 적어 보세요.",
-  "기분 좋은 변화의 바람이 불어와요. 새로움이 두렵지 않은 날이에요.",
-  "지나간 일은 훌훌 털어 버리세요. 오늘의 별은 앞을 비춰 주고 있어요.",
-  "별들이 응원하고 있어요. 오늘의 나를 믿고 한 걸음 더 가 보세요.",
-  "마음의 정리가 필요한 날이에요. 책상 위 한 곳만 치워도 숨이 트여요.",
-  "예전에 베푼 친절이 다시 돌아오는 날이에요. 따뜻한 마음이 행운을 불러요.",
-  "새로운 사람과의 대화에서 힌트를 얻어요. 귀를 기울여 들어 보세요."
-];
-const FZ_COLORS = ["라벤더 퍼플", "별빛 골드", "체리 블로섬", "미드나잇 네이비", "민트 그린", "크림 화이트", "스카이 블루", "코랄 핑크"];
-const FZ_MOODS = ["불", "흙", "공기", "물", "달빛"];
-function hashStr(s) { let hsh = 2166136261; for (let i = 0; i < s.length; i++) { hsh ^= s.charCodeAt(i); hsh = Math.imul(hsh, 16777619); } return hsh >>> 0; }
-function fortuneOf(z, day) {
-  const hh = hashStr(day + "|" + z.id);
-  const lvl = 3 + ((hh >>> 17) % 3);
-  return { msg: FZ_LINES[hh % FZ_LINES.length], color: FZ_COLORS[(hh >>> 5) % FZ_COLORS.length], num: 1 + ((hh >>> 9) % 9), mood: FZ_MOODS[(hh >>> 13) % FZ_MOODS.length], stars: "★".repeat(lvl) + "☆".repeat(5 - lvl) };
+/* ── 2D 태구마을 패리티 모달 데이터 (추천작 자판기 · 별자리 운세 · INFP 충전소) ── */
+
+/* ── 2D 모달 패리티 헬퍼 (i18n 없음 · 한국어 고정) ── */
+const LANG = "ko";
+const TAU = Math.PI * 2;
+const tr = (v) => v;
+const trf = (t, o) => String(t).replace(/\{(\w+)\}/g, (m, k) => (o && o[k] != null ? o[k] : m));
+const kstTodayStamp = () => todayStamp();
+const PosterStore = { image() { return null; }, isHidden() { return false; } };
+const theaterImgs = {};
+function theaterImg(src) {
+  if (!theaterImgs[src]) {
+    const im = new Image();
+    im.onload = function () { try { if (modalAct === "vending" && window.__vnRepaint) window.__vnRepaint(); } catch (e) {} };
+    im.onerror = function () {};
+    im.src = "../" + src;
+    theaterImgs[src] = im;
+  }
+  return theaterImgs[src];
 }
-/* 2D 태구마을 태구극장 필모그래피 포스터에서 추린 오늘의 추천작 후보 */
-const VENDING_FILMS = [
-  { t: "조명가게", y: "2024", k: "디즈니+", r: "김현민", img: "../assets/posters/poster_p01.jpg", l: "어두운 골목 끝, 불이 켜진 가게엔 저마다의 사연이 산다." },
-  { t: "놀아주는 여자", y: "2024", k: "JTBC", r: "서지환 / 윤현우", img: "../assets/posters/poster_p02.jpg", l: "무뚝뚝한 형사도, 아이 앞에선 웃음이 먼저 나온다." },
-  { t: "낙원의 밤", y: "2020", k: "영화", r: "박태구", img: "../assets/posters/poster_p03.jpg", l: "한 번 발을 들이면 돌아올 수 없는 섬, 그 섬의 밤." },
-  { t: "밀정", y: "2016", k: "영화", r: "하시모토", img: "../assets/posters/poster_p04.jpg", l: "경성의 안개 속, 웃는 얼굴이 제일 위험하다. 대종상 남우조연상." },
-  { t: "콘크리트 유토피아", y: "2023", k: "영화", r: "노숙자 1", img: "../assets/posters/poster_p05.jpg", l: "무너진 서울, 살아남은 사람들만의 규칙이 시작된다." },
-  { t: "잉투기", y: "2013", k: "영화", r: "태식", img: "../assets/posters/poster_p06.jpg", l: "이길 수 없어도 끝까지 서 있는 남자, 그 이름을 기억하게 된다." },
-  { t: "안시성", y: "2018", k: "영화", r: "파소", img: "../assets/posters/poster_p07.jpg", l: "성을 지키는 건 칼이 아니라 사람이라는 것을 보여 준다." },
-  { t: "가려진 시간", y: "2016", k: "영화", r: "태식", img: "../assets/posters/poster_p08.jpg", l: "지워진 기억 속에서도, 너를 찾는 마음은 남아 있다." },
-  { t: "와일드 씽", y: "2026", k: "영화", r: "구상구", img: "../assets/posters/poster_p09.jpg", l: "무대에 다시 서는 날, 20년 만의 앙코르가 시작된다." },
-  { t: "거미집", y: "2023", k: "영화", r: "미남 스타 엄태구", img: "../assets/posters/poster_p10.jpg", l: "웨이브 머리에 턱시도, 카메오로 등장한 미남 스타." },
-  { t: "홈타운", y: "2021", k: "tvN", r: "조경호", img: "../assets/posters/poster_p11.jpg", l: "고향으로 돌아온 형사, 마을의 침묵이 먼저 그를 맞는다." },
-  { t: "구해줘 2", y: "2019", k: "OCN", r: "김민철", img: "../assets/posters/poster_p12.jpg", l: "기도 소리 가득한 마을, 그 안에서 아무도 말하지 못한 것." },
-  { t: "판소리 복서", y: "2019", k: "영화", r: "이병구", img: "../assets/posters/poster_p13.jpg", l: "주먹 끝에 소리 한 자락을 얹은 사내의 이야기." },
-  { t: "어른도감", y: "2018", k: "영화", r: "황재민", img: "../assets/posters/poster_p14.jpg", l: "어른이 된다는 건, 서툰 마음을 들키는 일." },
-  { t: "택시운전사", y: "2017", k: "영화", r: "박 중사", img: "../assets/posters/poster_p15.jpg", l: "검문소에서 그는 군인이 아니라 사람이었다." },
-  { t: "차이나타운", y: "2015", k: "영화", r: "우곤", img: "../assets/posters/poster_p16.jpg", l: "인천 골목 끝, 살아남으려면 먼저 물러서지 않는 것." },
-  { t: "하트바이브레이터", y: "2011", k: "영화", r: "태구", img: "../assets/posters/poster_p18.jpg", l: "청춘의 심장이 두근거리는 소리, 그 소음 같은 사랑." },
-  { t: "유숙자", y: "2010", k: "단편영화", r: "만식", img: "../assets/posters/poster_p19.jpg", l: "누구나 그들 각자의 보금자리를 찾아 헤맨다." },
-  { t: "Keep quiet", y: "2011", k: "영화", r: "동우", img: "../assets/posters/poster_p20.jpg", l: "아무 말도 하지 않는 것이 이 집의 유일한 규칙." },
-  { t: "가시", y: "2012", k: "영화", r: "권윤호", img: "../assets/posters/poster_p21.jpg", l: "가시 돋친 마음으로도 누군가는 안아 보고 싶다." },
-  { t: "맹수는 나의 것", y: "2012", k: "영화", r: "테니스부 코치", img: "../assets/posters/poster_p22.jpg", l: "코트 위에서만은 물러서지 않는 법을 가르치는 남자." },
-  { t: "무서운 이야기", y: "2012", k: "영화", r: "택배 괴한 1", img: "../assets/posters/poster_p23.jpg", l: "현관 벨이 울린 밤, 택배 상자 안에 다른 것이 들었다." },
-  { t: "숲", y: "2012", k: "영화", r: "태식", img: "../assets/posters/poster_p24.jpg", l: "숲은 잊게 해 주지 않는다, 들어간 사람의 이야기를." },
-  { t: "그놈의 피", y: "2012", k: "영화", r: "목소리 출연", img: "../assets/posters/poster_p25.jpg", l: "얼굴은 보이지 않아도, 목소리만으로 남는 사람." },
-  { t: "공정사회", y: "2013", k: "영화", r: "파출소 경찰 1", img: "../assets/posters/poster_p26.jpg", l: "파출소 창밖 어수선한 밤, 먼저 달려가는 사람." },
-  { t: "은밀하게 위대하게", y: "2013", k: "영화", r: "황재오", img: "../assets/posters/poster_p27.jpg", l: "시골 마을에 숨은 공작원, 웃음 뒤에 임무가 있다." },
-  { t: "동창생", y: "2013", k: "영화", r: "일진남", img: "../assets/posters/poster_p28.jpg", l: "교실 뒷자리 그 이름, 20년 뒤에도 그대로 남아 있다." },
-  { t: "인간중독", y: "2014", k: "영화", r: "김준위", img: "../assets/posters/poster_p30.jpg", l: "금지된 것일수록 더 선명하게 기억되는 법." },
-  { t: "Dr. 브레인", y: "2021", k: "Apple TV+", r: "이태구", img: "../assets/posters/poster_p31.jpg", l: "남의 기억을 들여다보는 기술, 끝내 읽히지 않는 마음 하나." },
-  { t: "북극성", y: "2025", k: "디즈니+", r: "김한상", img: "../assets/posters/poster_p32.jpg", l: "사라진 남편을 쫓는 여자, 그 곁에 낯선 남자가 스친다." },
-  { t: "시시콜콜한 이야기", y: "2017", k: "단편영화", r: "백도환", img: "../assets/posters/poster_p33.jpg", l: "문자와 통화로 가까워지는 사이, 사랑은 시작된다." },
-  { t: "감격시대: 투신의 탄생", y: "2014", k: "KBS", r: "도꾸", img: "dokku-poster.jpg", l: "인상 깊은 악역 도꾸 — 감격시대의 얼굴." },
-  { t: "업보 (KARMA)", y: "2023", k: "단편영화 (20분)", r: "염라대왕", img: null, l: "저승으로 간 죄인 봉식에게 100년의 극형을 내리는 염라대왕 — 흑백 판타지 블랙코미디." }
-];
-function infpBattGet() {
-  try {
-    if (window.localStorage.getItem("taegu-village.3d.infp.day") !== todayStamp()) return 15;
-    return clamp(parseInt(window.localStorage.getItem("taegu-village.3d.infp.pct"), 10) || 15, 0, 100);
-  } catch (e) { return 15; }
-}
-function infpBattSet(n) {
-  try { window.localStorage.setItem("taegu-village.3d.infp.day", todayStamp()); window.localStorage.setItem("taegu-village.3d.infp.pct", String(n)); } catch (e) {}
-}
+
+/* 2D 태구마을 태구극장 79편 필모그래피 (작품 설명 문구 없음 · 제목·연도·구분·역할만) */
+const THEATER_POSTERS = [
+    { id: "p01", title: "조명가게", year: "2024", kind: "디즈니+", role: "김현민", img: "assets/posters/poster_p01.jpg",
+      bg: ["#101A2E", "#31456B"], ink: "#FFE1A0", sub: "#BFD3F0", motif: "lamp" },
+    { id: "p02", title: "놀아주는 여자", year: "2024", kind: "JTBC", role: "서지환 / 윤현우", img: "assets/posters/poster_p02.jpg",
+      bg: ["#7A2E4E", "#E58AA6"], ink: "#FFF2F6", sub: "#FFDCE8", motif: "heart" },
+    { id: "p03", title: "낙원의 밤", year: "2020", kind: "영화", role: "박태구", img: "assets/posters/poster_p03.jpg",
+      bg: ["#0F2620", "#2F5C4A"], ink: "#D7F5C8", sub: "#9ED9B4", motif: "moon" },
+    { id: "p04", title: "밀정", year: "2016", kind: "영화", role: "하시모토", img: "assets/posters/poster_p04.jpg",
+      bg: ["#28261F", "#5E5445"], ink: "#F0E0B4", sub: "#CDBB92", motif: "fog" },
+    { id: "p05", title: "콘크리트 유토피아", year: "2023", kind: "영화", role: "노숙자 1", img: "assets/posters/poster_p05.jpg",
+      bg: ["#2E343B", "#8A929C"], ink: "#FFE7A8", sub: "#D6DEE6", motif: "tower" },
+    { id: "p06", title: "잉투기", year: "2013", kind: "영화", role: "태식", img: "assets/posters/poster_p06.jpg",
+      bg: ["#3B2230", "#8A4A5A"], ink: "#FFD2A8", sub: "#E8B6BC", motif: "ring" },
+    { id: "p07", title: "안시성", year: "2018", kind: "영화", role: "파소", img: "assets/posters/poster_p07.jpg",
+      bg: ["#1E2A1C", "#4F6B3A"], ink: "#EFE3B0", sub: "#CBD8A8", motif: "wall" },
+    { id: "p08", title: "가려진 시간", year: "2016", kind: "영화", role: "태식", img: "assets/posters/poster_p08.jpg",
+      bg: ["#1B2A38", "#4B6B7A"], ink: "#CFEFF7", sub: "#A8D2E0", motif: "snow" },
+    { id: "p09", title: "와일드 씽", year: "2026", kind: "영화", role: "구상구", img: "assets/posters/poster_p09.jpg",
+      bg: ["#2A1636", "#C0567E"], ink: "#FFF0B8", sub: "#FFD6E8", motif: "spark" },
+    { id: "p10", title: "거미집", year: "2023", kind: "영화", role: "미남 스타 엄태구", img: "assets/posters/poster_p10.jpg",
+      bg: ["#2A1A2E", "#B08AA8"], ink: "#FFF0F6", sub: "#E8C8DC", motif: "lamp" },
+    { id: "p11", title: "홈타운", year: "2021", kind: "tvN", role: "조경호", img: "assets/posters/poster_p11.jpg",
+      bg: ["#141A16", "#3E4A3A"], ink: "#E8F0C8", sub: "#B8C4A8", motif: "moon" },
+    { id: "p12", title: "구해줘 2", year: "2019", kind: "OCN", role: "김민철", img: "assets/posters/poster_p12.jpg",
+      bg: ["#1A1420", "#4A2E4E"], ink: "#F2D6FF", sub: "#C0A8D8", motif: "fog" },
+    { id: "p13", title: "판소리 복서", year: "2019", kind: "영화", role: "이병구", img: "assets/posters/poster_p13.jpg",
+      bg: ["#241A18", "#7A5230"], ink: "#FFE2A8", sub: "#DCB48C", motif: "ring" },
+    { id: "p14", title: "어른도감", year: "2018", kind: "영화", role: "황재민", img: "assets/posters/poster_p14.jpg",
+      bg: ["#1C2430", "#5E7A8A"], ink: "#E8F4FF", sub: "#C0D8E8", motif: "heart" },
+    { id: "p15", title: "택시운전사", year: "2017", kind: "영화", role: "박 중사", img: "assets/posters/poster_p15.jpg",
+      bg: ["#2A2118", "#7A5C3A"], ink: "#FFE8B0", sub: "#D8BC90", motif: "fog" },
+
+    /* ── 2017 단편영화 〈시시콜콜한 이야기〉 (조용익 감독 · 백도환 역 · 미쟝센 단편영화제 관객상) ── */
+    { id: "p33", title: "시시콜콜한 이야기", year: "2017", kind: "단편영화", role: "백도환", img: "assets/posters/poster_p33.jpg",
+      bg: ["#2E2438", "#B26A5A"], ink: "#FFEFD2", sub: "#F0C3A8", motif: "talk" },
+
+    /* ── 2023 단편영화 〈업보 (KARMA)〉 (염라대왕 역 · 흑백 판타지 블랙코미디 · 부산국제영화제 출품 · 엄태화 감독 공동 편집) ── */
+    { id: "p34", title: "업보 (KARMA)", year: "2023", kind: "단편영화 (20분)", role: "염라대왕", img: null,
+      bg: ["#0E0E12", "#4B4B56"], ink: "#F7F4EC", sub: "#D2D2DC", motif: "karma" },
+
+    { id: "p16", title: "차이나타운", year: "2015", kind: "영화", role: "우곤", img: "assets/posters/poster_p16.jpg",
+      bg: ["#2A1414", "#8A3A2E"], ink: "#FFD9A8", sub: "#E0A890", motif: "tower" },
+
+    /* ── 2011~2014 필모그래피 추가분 (사용자 필모 표 스크린샷 기준) ── */
+    { id: "p18", title: "하트바이브레이터", year: "2011", kind: "영화", role: "태구", img: "assets/posters/poster_p18.jpg",
+      bg: ["#3A1B2E", "#C4688C"], ink: "#FFF0F5", sub: "#FFD0E0", motif: "heart" },
+    { id: "p19", title: "유숙자", year: "2010", kind: "단편영화", role: "만식", img: "assets/posters/poster_p19.jpg",
+      bg: ["#161C22", "#4E5E6C"], ink: "#E6EFF7", sub: "#BCCCDA", motif: "tower" },
+    { id: "p20", title: "Keep quiet", year: "2011", kind: "영화", role: "동우", img: "assets/posters/poster_p20.jpg",
+      bg: ["#0C1416", "#2E464A"], ink: "#D6F2E6", sub: "#A6C8BE", motif: "lamp" },
+    { id: "p21", title: "가시", year: "2012", kind: "영화", role: "권윤호", img: "assets/posters/poster_p21.jpg",
+      bg: ["#241820", "#7A4658"], ink: "#FFD8E2", sub: "#E0AABC", motif: "wall" },
+    { id: "p22", title: "맹수는 나의 것", year: "2012", kind: "영화", role: "테니스부 코치", img: "assets/posters/poster_p22.jpg",
+      bg: ["#1C2A20", "#5E8A56"], ink: "#E8FFC8", sub: "#BCD8A8", motif: "ring" },
+    { id: "p23", title: "무서운 이야기", year: "2012", kind: "영화", role: "택배 괴한 1", img: "assets/posters/poster_p23.jpg",
+      bg: ["#100E1A", "#41284E"], ink: "#EAD8FF", sub: "#C0A8DC", motif: "fog" },
+    { id: "p24", title: "숲", year: "2012", kind: "영화", role: "태식", img: "assets/posters/poster_p24.jpg",
+      bg: ["#101E18", "#2F5F44"], ink: "#D8FFD0", sub: "#A8DCA8", motif: "moon" },
+    { id: "p25", title: "그놈의 피", year: "2012", kind: "영화", role: "목소리 출연", img: "assets/posters/poster_p25.jpg",
+      bg: ["#2A0E12", "#8A2E32"], ink: "#FFD6C8", sub: "#E8A898", motif: "spark" },
+    { id: "p26", title: "공정사회", year: "2013", kind: "영화", role: "파출소 경찰 1", img: "assets/posters/poster_p26.jpg",
+      bg: ["#1A1E24", "#5A6470"], ink: "#EEF2F8", sub: "#C0C8D4", motif: "tower" },
+    { id: "p27", title: "은밀하게 위대하게", year: "2013", kind: "영화", role: "황재오", img: "assets/posters/poster_p27.jpg",
+      bg: ["#1A2418", "#4E6A3A"], ink: "#EAF4C8", sub: "#C2D6A0", motif: "fog" },
+    { id: "p28", title: "동창생", year: "2013", kind: "영화", role: "일진남", img: "assets/posters/poster_p28.jpg",
+      bg: ["#241A1C", "#6E4048"], ink: "#FFE0D0", sub: "#DCAEB0", motif: "wall" },
+    { id: "p30", title: "인간중독", year: "2014", kind: "영화", role: "김준위", img: "assets/posters/poster_p30.jpg",
+      bg: ["#2A1A20", "#9A4E62"], ink: "#FFE6E8", sub: "#EAB8C0", motif: "heart" },
+    { id: "p31", title: "Dr. 브레인", year: "2021", kind: "Apple TV+", role: "이태구", img: "assets/posters/poster_p31.jpg",
+      bg: ["#0B1A2E", "#2C5F86"], ink: "#CDEBFF", sub: "#9FC8E4", motif: "spark" },
+    { id: "p32", title: "북극성", year: "2025", kind: "디즈니+", role: "김한상", img: "assets/posters/poster_p32.jpg",
+      bg: ["#0D1A26", "#356074"], ink: "#E4F6FF", sub: "#AFD2E2", motif: "moon" },
+
+    /* ── 2026-12-21 전체 필모그래피 추가 (p35~p82 · 48편 · 연도순) ──
+       나무위키 · 위키백과 · KMDb · TEAMHOPE 공식 프로필 참고.
+       기존 p01~p34 의 id·포스터 매핑은 그대로 두고 새 id 로만 덧붙인다. */
+    { id: "p35", title: "계절의 끝", year: "2003", kind: "단편영화", role: "단역", img: null,
+      bg: ["#3A1B12", "#C8672E"], ink: "#FFE9C4", sub: "#FFD0A8", motif: "sun" },
+    { id: "p36", title: "친절한 금자씨", year: "2005", kind: "영화", role: "경찰", img: null,
+      bg: ["#2A0E18", "#7A1F3A"], ink: "#FFE2E8", sub: "#F0B8C8", motif: "moon" },
+    { id: "p37", title: "계절과 같은", year: "2007", kind: "단편영화", role: "인석", img: null,
+      bg: ["#1E2A3A", "#6B8FB5"], ink: "#FFF4E0", sub: "#CFE3F5", motif: "flower" },
+    { id: "p38", title: "마스터피스", year: "2007", kind: "단편영화", role: "Y", img: null,
+      bg: ["#141A24", "#3E4E63"], ink: "#F0E6D0", sub: "#C0CEDC", motif: "reel" },
+    { id: "p39", title: "기담", year: "2007", kind: "영화", role: "일본군 1", img: null,
+      bg: ["#14201A", "#3A4A38"], ink: "#E8F0C8", sub: "#B8C8A8", motif: "lamp" },
+    { id: "p40", title: "유랑시대", year: "2008", kind: "영화", role: "정창", img: null,
+      bg: ["#2A1E2E", "#8A4A5A"], ink: "#FFE0D0", sub: "#E8B8B8", motif: "road" },
+    { id: "p41", title: "나는 행복합니다", year: "2008", kind: "영화", role: "바 종업원", img: null,
+      bg: ["#2A1A14", "#8A4E2E"], ink: "#FFE8B8", sub: "#E8C098", motif: "glass" },
+    { id: "p42", title: "연애결혼", year: "2008", kind: "KBS2", role: "꽃비서 2", img: null,
+      bg: ["#4A1E38", "#C86A8E"], ink: "#FFF0F6", sub: "#FFD0E0", motif: "flower" },
+    { id: "p43", title: "미스터리 형사", year: "2008", kind: "메가TV·tvN", role: "엄태구", img: null,
+      bg: ["#101824", "#2E4468"], ink: "#D8E8FF", sub: "#A8C0E0", motif: "shield" },
+    { id: "p44", title: "빛이 좋은 시간", year: "2009", kind: "영화", role: "원식", img: null,
+      bg: ["#3A2A12", "#D8A23E"], ink: "#FFF8E0", sub: "#FFE8B0", motif: "sun" },
+    { id: "p45", title: "인사동 스캔들", year: "2009", kind: "영화", role: "룸살롱 매니저", img: null,
+      bg: ["#16261E", "#5A7A52"], ink: "#F0E8C8", sub: "#C8D8B0", motif: "frame" },
+    { id: "p46", title: "시크릿", year: "2009", kind: "영화", role: "모자남", img: null,
+      bg: ["#1A1226", "#4A3468"], ink: "#EAD8FF", sub: "#C8B0E8", motif: "fog" },
+    { id: "p47", title: "구세주2", year: "2009", kind: "영화", role: "렉카기사", img: null,
+      bg: ["#162A3A", "#3E8AB0"], ink: "#FFF2C8", sub: "#FFD890", motif: "spark" },
+    { id: "p48", title: "무료항공권", year: "2009", kind: "영화", role: "동환", img: null,
+      bg: ["#10283A", "#3E8AB8"], ink: "#FFF6E0", sub: "#BFE4F5", motif: "plane" },
+    { id: "p49", title: "찬란한 유산", year: "2009", kind: "SBS", role: "시비 거는 손님", img: null,
+      bg: ["#3A2A10", "#B8862E"], ink: "#FFF4D0", sub: "#FFE0A0", motif: "spark" },
+    { id: "p50", title: "남자이야기", year: "2009", kind: "KBS2", role: "경찰", img: null,
+      bg: ["#141C26", "#34495E"], ink: "#E8F0F8", sub: "#B8C8D8", motif: "shield" },
+    { id: "p51", title: "탐나는도다", year: "2009", kind: "MBC", role: "어린 전치용", img: null,
+      bg: ["#0E2A3A", "#2E8AA8"], ink: "#FFF2C8", sub: "#FFD890", motif: "sun" },
+    { id: "p52", title: "방자전", year: "2010", kind: "영화", role: "몽룡 옆 남자", img: null,
+      bg: ["#2E1418", "#8A3A42"], ink: "#FFE4C4", sub: "#E8B8A0", motif: "moon" },
+    { id: "p53", title: "악마를 보았다", year: "2010", kind: "영화", role: "형사 4", img: null,
+      bg: ["#120C0C", "#4A1414"], ink: "#FFD8C8", sub: "#D8A098", motif: "blade" },
+    { id: "p54", title: "심야의 FM", year: "2010", kind: "영화", role: "엄 형사", img: null,
+      bg: ["#1A1026", "#5A2A6E"], ink: "#FFE0F0", sub: "#E0B0E8", motif: "mic" },
+    { id: "p55", title: "옥희의 영화", year: "2010", kind: "영화", role: "동급생 2", img: null,
+      bg: ["#1C2A30", "#6A8A96"], ink: "#FFF6E8", sub: "#CFE0E8", motif: "frame" },
+    { id: "p56", title: "밤을 위한 춤", year: "2010", kind: "영화", role: "미술 선생님", img: null,
+      bg: ["#14122A", "#3A3470"], ink: "#E8E4FF", sub: "#B8B0F0", motif: "spark" },
+    { id: "p57", title: "다시 태어나고 싶어요, 안양에", year: "2010", kind: "영화", role: "스탭 3", img: null,
+      bg: ["#1C2028", "#566070"], ink: "#F0E8D0", sub: "#C8C8C0", motif: "tower" },
+    { id: "p58", title: "나쁜 남자", year: "2010", kind: "SBS", role: "김형식", img: null,
+      bg: ["#1A0E14", "#5E1E2E"], ink: "#FFD8D8", sub: "#E0A0A8", motif: "blade" },
+    { id: "p59", title: "남파 트레이더 김철수씨의 근황", year: "2010", kind: "KBS2 드라마 스페셜", role: "사내", img: null,
+      bg: ["#1C2018", "#4A5A3A"], ink: "#E8F0D0", sub: "#B8C8A0", motif: "fog" },
+    { id: "p60", title: "여름이야기", year: "2010", kind: "KBS2 드라마 스페셜", role: "조감독", img: null,
+      bg: ["#10302A", "#3E9A7A"], ink: "#FFF6C8", sub: "#FFE090", motif: "sun" },
+    { id: "p61", title: "텍사스안타", year: "2010", kind: "KBS2 드라마 스페셜", role: "직원 1", img: null,
+      bg: ["#2A1414", "#8A3434"], ink: "#FFF0DC", sub: "#F0C0A8", motif: "ball" },
+    { id: "p62", title: "오싹한 연애", year: "2011", kind: "영화", role: "마술쇼 피디", img: null,
+      bg: ["#2E1A3A", "#9A5AAE"], ink: "#FFF0FF", sub: "#E8C8F5", motif: "ghost" },
+    { id: "p63", title: "특수본", year: "2011", kind: "영화", role: "마른 옹박", img: null,
+      bg: ["#1A1E14", "#4A5A32"], ink: "#F0F4C8", sub: "#C8D0A0", motif: "shield" },
+    { id: "p65", title: "완벽한 스파이", year: "2011", kind: "KBS2 드라마 스페셜", role: "엄태구", img: null,
+      bg: ["#101C22", "#2E5A62"], ink: "#D8F4F0", sub: "#A8D8D0", motif: "fog" },
+    { id: "p66", title: "적도의 남자", year: "2012", kind: "KBS2", role: "조폭 사채업자", img: null,
+      bg: ["#2E1610", "#9A3E1E"], ink: "#FFE8C8", sub: "#FFC098", motif: "sun" },
+    { id: "p67", title: "습지생태보고서", year: "2012", kind: "KBS2 드라마 스페셜", role: "대학선배", img: null,
+      bg: ["#101E14", "#355E3E"], ink: "#D8F5D0", sub: "#A8D8A8", motif: "moon" },
+    { id: "p68", title: "아트", year: "2012", kind: "KBS2 드라마 스페셜", role: "준감독", img: null,
+      bg: ["#241E28", "#7A6A8A"], ink: "#FFF0E0", sub: "#E0C8D8", motif: "frame" },
+    { id: "p69", title: "마귀", year: "2013", kind: "KBS2 드라마 스페셜", role: "경출", img: null,
+      bg: ["#1E1020", "#5A2450"], ink: "#F5D8FF", sub: "#D0A8E0", motif: "ghost" },
+    { id: "p70", title: "미생 프리퀄", year: "2013", kind: "영화", role: "환영", img: null,
+      bg: ["#1A2028", "#4A5A6A"], ink: "#E8F0F8", sub: "#B8C8D8", motif: "tower" },
+    { id: "p71", title: "감격시대: 투신의 탄생", year: "2014", kind: "KBS2", role: "도꾸", img: null,
+      bg: ["#241014", "#7A2A2E"], ink: "#FFE0C0", sub: "#E8B090", motif: "ring" },
+    { id: "p72", title: "18세", year: "2014", kind: "KBS2 드라마 스페셜", role: "종범", img: null,
+      bg: ["#102A3A", "#3E8AB8"], ink: "#FFF6E0", sub: "#BFE8FF", motif: "spark" },
+    { id: "p73", title: "추한 사랑", year: "2014", kind: "KBS2 드라마 스페셜", role: "회사동기", img: null,
+      bg: ["#2A1A22", "#8A5A6E"], ink: "#FFE8F0", sub: "#E8BCC8", motif: "heart" },
+    { id: "p74", title: "하녀들", year: "2014", kind: "JTBC", role: "치복", img: null,
+      bg: ["#142420", "#3E6A5A"], ink: "#F0ECD0", sub: "#C8D8C0", motif: "moon" },
+    { id: "p75", title: "살인캠프", year: "2015", kind: "영화", role: "동우", img: null,
+      bg: ["#101E14", "#2E4A32"], ink: "#D8F0D0", sub: "#A8C8A8", motif: "ghost" },
+    { id: "p76", title: "소수의견", year: "2015", kind: "영화", role: "이승준 의경", img: null,
+      bg: ["#141C2A", "#344A6A"], ink: "#E0ECFF", sub: "#AEC4E0", motif: "shield" },
+    { id: "p77", title: "베테랑", year: "2015", kind: "영화", role: "이종격투 수행원", img: null,
+      bg: ["#1A1E28", "#4A4E6A"], ink: "#FFE8C8", sub: "#D0C8E0", motif: "ring" },
+    { id: "p78", title: "채-씨 영화방", year: "2017", kind: "영화", role: "마스터", img: null,
+      bg: ["#2A1E12", "#8A5E2E"], ink: "#FFF0D0", sub: "#E8C898", motif: "reel" },
+    { id: "p79", title: "마녀 Part2", year: "2022", kind: "영화", role: "마트 시식코너 행인", img: null,
+      bg: ["#0E1E1A", "#2E5E52"], ink: "#D8FFF0", sub: "#A8E0D0", motif: "spark" },
+    { id: "p80", title: "FAITH", year: "2023", kind: "단편영화 (12분)", role: "C", img: null,
+      bg: ["#161014", "#4A1E2A"], ink: "#FFE0D8", sub: "#D8A8B0", motif: "target" },
+    { id: "p81", title: "내가 죄인이오", year: "2027", kind: "디즈니+ (예정)", role: "쌩닭", img: null,
+      bg: ["#12141C", "#3E2A3A"], ink: "#FFE0D0", sub: "#E0B0B0", motif: "blade" },
+    { id: "p82", title: "살기 좋은 집", year: "미정", kind: "영화 (개봉 예정)", role: "특별출연", img: null,
+      bg: ["#141A1E", "#3A4A52"], ink: "#E8F0F0", sub: "#B8C8CC", motif: "tower" }
+
+  ];
+  function rr(g, x, y, w, h, r) {
+    const rad = Math.min(r, Math.abs(w) / 2, Math.abs(h) / 2);
+    g.beginPath();
+    g.moveTo(x + rad, y);
+    g.lineTo(x + w - rad, y);
+    g.quadraticCurveTo(x + w, y, x + w, y + rad);
+    g.lineTo(x + w, y + h - rad);
+    g.quadraticCurveTo(x + w, y + h, x + w - rad, y + h);
+    g.lineTo(x + rad, y + h);
+    g.quadraticCurveTo(x, y + h, x, y + h - rad);
+    g.lineTo(x, y + rad);
+    g.quadraticCurveTo(x, y, x + rad, y);
+    g.closePath();
+  }
+  function heartPath(g, s) {
+    const k = s / 2;
+    g.beginPath();
+    g.moveTo(0, k * 0.98);
+    g.bezierCurveTo(-k * 1.3, k * 0.2, -k * 1.12, -k * 1.02, -k * 0.44, -k * 1.02);
+    g.bezierCurveTo(-k * 0.12, -k * 1.02, 0, -k * 0.6, 0, -k * 0.4);
+    g.bezierCurveTo(0, -k * 0.6, k * 0.12, -k * 1.02, k * 0.44, -k * 1.02);
+    g.bezierCurveTo(k * 1.12, -k * 1.02, k * 1.3, k * 0.2, 0, k * 0.98);
+    g.closePath();
+  }
+  function drawCover(g, img, x, y, w, h) {
+    const iw = img.naturalWidth, ih = img.naturalHeight;
+    if (!iw || !ih) return;
+    const ir = iw / ih, br = w / h;
+    let sw, sh, sx, sy;
+    if (ir > br) { sh = ih; sw = sh * br; sx = (iw - sw) / 2; sy = 0; }
+    else { sw = iw; sh = sw / br; sx = 0; sy = (ih - sh) * 0.18; }
+    g.drawImage(img, sx, sy, sw, sh, x, y, w, h);
+  }
+  function drawPoster(g, p, x, y, w, h) {
+    const u = w / 96;
+    g.save();
+    rr(g, x, y, w, h, 5 * u);
+    g.clip();
+
+    const bg = g.createLinearGradient(x, y, x, y + h);
+    bg.addColorStop(0, p.bg[0]);
+    bg.addColorStop(1, p.bg[1]);
+    g.fillStyle = bg;
+    g.fillRect(x, y, w, h);
+
+    // 실제 포스터 이미지가 있으면 우선으로 (등록된 사진 > assets 경로 > 레트로 카드)
+    // 관리자가 기본 포스터를 지운 작품(POSTER_NONE)은 assets 사진도 쓰지 않고 레트로 카드로 그린다
+    const savedPic = p.id ? PosterStore.image(p.id) : null;
+    const useSaved = !!(savedPic && savedPic.complete && savedPic.naturalWidth);
+    const hiddenArt = !!(p.id && PosterStore.isHidden(p.id));
+    const art = (p.img && !hiddenArt) ? theaterImg(p.img) : null;
+    const useArt = !!(art && art.complete && art.naturalWidth);
+    if (useSaved || useArt) {
+      // 사진 포스터 — 하단 제목·연도 오버레이와 암전 그라데이션 없이 사진만 깔끔하게 보여 준다
+      // (제목·연도·배역은 모달 아래 캡션이 크고 선명하게 보여 준다. 지도 간판·자판기도 같은 그림을 쓴다)
+      drawCover(g, useSaved ? savedPic : art, x, y, w, h);
+      g.fillStyle = "rgba(8,12,20,.18)";
+      g.fillRect(x, y, w, h);
+      g.restore();
+      return;
+    } else {
+
+    // 빛무리
+    const cx = x + w * 0.54, cy = y + h * 0.42, rad = w * 0.52;
+    const glow = g.createRadialGradient(cx, cy, 0, cx, cy, rad);
+    glow.addColorStop(0, "rgba(255,240,200,.34)");
+    glow.addColorStop(1, "rgba(255,240,200,0)");
+    g.fillStyle = glow;
+    g.fillRect(x, y, w, h);
+
+    // 모티프
+    g.save();
+    g.translate(x + w * 0.56, y + h * 0.44);
+    g.lineWidth = 1.5 * u;
+    g.strokeStyle = "rgba(255,255,255,.4)";
+    const s = u;
+    if (p.motif === "lamp") {
+      g.fillStyle = "rgba(0,0,0,.4)";
+      g.fillRect(-1.5 * s, -1 * s, 3 * s, 26 * s);
+      g.beginPath();
+      g.moveTo(-9 * s, -1 * s); g.lineTo(9 * s, -1 * s);
+      g.lineTo(5.6 * s, -9 * s); g.lineTo(-5.6 * s, -9 * s);
+      g.closePath();
+      g.fillStyle = p.ink; g.fill();
+      g.fillStyle = "rgba(255,240,180,.2)";
+      g.beginPath();
+      g.moveTo(-8 * s, 0); g.lineTo(8 * s, 0);
+      g.lineTo(17 * s, 28 * s); g.lineTo(-17 * s, 28 * s);
+      g.closePath(); g.fill();
+    } else if (p.motif === "moon") {
+      g.fillStyle = "rgba(255,255,255,.72)";
+      g.beginPath(); g.arc(-2 * s, -3 * s, 9 * s, 0, TAU); g.fill();
+      g.fillStyle = p.bg[0];
+      g.beginPath(); g.arc(3.4 * s, -6.4 * s, 8 * s, 0, TAU); g.fill();
+      g.strokeStyle = "rgba(255,255,255,.34)";
+      for (let i = 0; i < 3; i++) {
+        g.beginPath();
+        g.moveTo(-15 * s, (7 + i * 5) * s);
+        g.lineTo(15 * s, (7 + i * 5) * s);
+        g.stroke();
+      }
+    } else if (p.motif === "heart") {
+      g.fillStyle = "rgba(255,255,255,.72)";
+      [[-6, -2, 8], [6, 3, 6], [0, -8, 5]].forEach(function (b) {
+        g.save();
+        g.translate(b[0] * s, b[1] * s);
+        heartPath(g, b[2] * s);
+        g.fill();
+        g.restore();
+      });
+    } else if (p.motif === "fog") {
+      g.fillStyle = "rgba(0,0,0,.45)";
+      g.beginPath(); g.ellipse(0, -8 * s, 9 * s, 3 * s, 0, 0, TAU); g.fill();
+      g.fillRect(-6 * s, -8 * s, 12 * s, 8 * s);
+      g.fillStyle = "rgba(255,255,255,.22)";
+      for (let i = 0; i < 4; i++) {
+        rr(g, (-20 + i * 3) * s, (2 + i * 6) * s, 26 * s, 2.6 * s, 1.3 * s);
+        g.fill();
+      }
+    } else if (p.motif === "tower") {
+      g.fillStyle = "rgba(0,0,0,.4)";
+      [[-18, 24, 11], [-5, 16, 13], [9, 26, 10]].forEach(function (b) {
+        g.fillRect(b[0] * s, (-b[1] + 4) * s, b[2] * s, (b[1] + 10) * s);
+      });
+      g.fillStyle = "rgba(255,235,170,.5)";
+      for (let i = 0; i < 7; i++) {
+        g.fillRect((-16 + (i % 3) * 9) * s, (-10 + Math.floor(i / 3) * 9) * s, 2.6 * s, 3 * s);
+      }
+    } else if (p.motif === "ring") {
+      g.fillStyle = "rgba(0,0,0,.4)";
+      g.fillRect(-18 * s, -14 * s, 3 * s, 36 * s);
+      g.fillRect(15 * s, -14 * s, 3 * s, 36 * s);
+      g.strokeStyle = "rgba(255,255,255,.55)";
+      g.lineWidth = 2.2 * s;
+      for (let i = 0; i < 3; i++) {
+        g.beginPath();
+        g.moveTo(-16 * s, (-8 + i * 8) * s);
+        g.lineTo(17 * s, (-8 + i * 8) * s);
+        g.stroke();
+      }
+    } else if (p.motif === "wall") {
+      g.fillStyle = "rgba(0,0,0,.4)";
+      g.fillRect(-19 * s, -4 * s, 38 * s, 22 * s);
+      for (let i = 0; i < 5; i++) g.fillRect((-19 + i * 8) * s, -10 * s, 5 * s, 6 * s);
+      g.fillStyle = "rgba(255,255,255,.25)";
+      g.fillRect(-19 * s, -6 * s, 38 * s, 2 * s);
+    } else if (p.motif === "talk") {
+      /* 문자·통화 — 시시콜콜한 이야기 */
+      g.fillStyle = "rgba(255,255,255,.74)";
+      rr(g, -15 * s, -13 * s, 30 * s, 19 * s, 7 * s); g.fill();
+      g.beginPath();
+      g.moveTo(-5 * s, 5.4 * s); g.lineTo(-1.6 * s, 12 * s); g.lineTo(5 * s, 5.4 * s);
+      g.closePath(); g.fill();
+      g.fillStyle = p.bg[0];
+      for (let i = 0; i < 3; i++) {
+        g.beginPath(); g.arc((-6 + i * 6) * s, -3.5 * s, 1.9 * s, 0, TAU); g.fill();
+      }
+    } else if (p.motif === "karma") {
+      /* 저승의 저울 — 업보 (KARMA) */
+      g.fillStyle = "rgba(255,255,255,.82)";
+      g.fillRect(-1.4 * s, -14 * s, 2.8 * s, 29 * s);
+      rr(g, -10 * s, 15 * s, 20 * s, 3.4 * s, 1.7 * s); g.fill();
+      g.beginPath(); g.arc(0, -15.4 * s, 2.6 * s, 0, TAU); g.fill();
+      g.save();
+      g.rotate(-0.09);
+      g.fillStyle = "rgba(255,255,255,.86)";
+      rr(g, -17 * s, -15.4 * s, 34 * s, 2.4 * s, 1.2 * s); g.fill();
+      [-13, 13].forEach(function (px) {
+        g.strokeStyle = "rgba(255,255,255,.5)";
+        g.lineWidth = 1.1 * s;
+        [-1, 1].forEach(function (dir) {
+          g.beginPath();
+          g.moveTo(px * s, -13 * s);
+          g.lineTo((px + dir * 4.6) * s, -0.5 * s);
+          g.stroke();
+        });
+        g.fillStyle = "rgba(255,255,255,.78)";
+        g.beginPath();
+        g.arc(px * s, -0.5 * s, 5.6 * s, 0, Math.PI);
+        g.closePath();
+        g.fill();
+      });
+      g.restore();
+    } else if (p.motif === "sun") {
+      /* 지는 해 — 노을 */
+      g.fillStyle = "rgba(255,244,200,.26)";
+      for (let i = 0; i < 9; i++) {
+        const a = Math.PI + i * Math.PI / 8;
+        g.beginPath();
+        g.moveTo(0, 2 * s);
+        g.lineTo(Math.cos(a) * 22 * s, 2 * s + Math.sin(a) * 22 * s);
+        g.lineTo(Math.cos(a + 0.16) * 22 * s, 2 * s + Math.sin(a + 0.16) * 22 * s);
+        g.closePath(); g.fill();
+      }
+      g.fillStyle = "rgba(255,255,255,.82)";
+      g.beginPath(); g.arc(0, 2 * s, 8.6 * s, Math.PI, 0); g.closePath(); g.fill();
+      g.fillRect(-19 * s, 2.4 * s, 38 * s, 2 * s);
+      g.fillStyle = "rgba(255,255,255,.34)";
+      g.fillRect(-13 * s, 8.4 * s, 26 * s, 1.5 * s);
+      g.fillRect(-8 * s, 13 * s, 16 * s, 1.3 * s);
+    } else if (p.motif === "road") {
+      /* 끝없이 이어지는 길 */
+      g.fillStyle = "rgba(0,0,0,.38)";
+      g.beginPath();
+      g.moveTo(-3 * s, -18 * s); g.lineTo(3 * s, -18 * s);
+      g.lineTo(19 * s, 24 * s); g.lineTo(-19 * s, 24 * s);
+      g.closePath(); g.fill();
+      g.strokeStyle = "rgba(255,255,255,.5)";
+      g.lineWidth = 1.4 * s;
+      g.beginPath();
+      g.moveTo(-3 * s, -18 * s); g.lineTo(-19 * s, 24 * s);
+      g.moveTo(3 * s, -18 * s); g.lineTo(19 * s, 24 * s);
+      g.stroke();
+      g.strokeStyle = "rgba(255,238,180,.8)";
+      g.lineWidth = 1.8 * s;
+      g.setLineDash([3.6 * s, 3.2 * s]);
+      g.beginPath(); g.moveTo(0, -18 * s); g.lineTo(0, 24 * s); g.stroke();
+      g.setLineDash([]);
+    } else if (p.motif === "glass") {
+      /* 칵테일 잔 */
+      g.strokeStyle = "rgba(255,255,255,.82)";
+      g.lineWidth = 1.6 * s;
+      g.fillStyle = "rgba(255,255,255,.2)";
+      g.beginPath();
+      g.moveTo(-11 * s, -12 * s); g.lineTo(11 * s, -12 * s);
+      g.lineTo(2.6 * s, 3 * s); g.lineTo(-2.6 * s, 3 * s);
+      g.closePath(); g.fill(); g.stroke();
+      g.beginPath(); g.moveTo(0, 3 * s); g.lineTo(0, 15 * s); g.stroke();
+      g.beginPath(); g.moveTo(-8 * s, 16 * s); g.lineTo(8 * s, 16 * s); g.stroke();
+      g.fillStyle = "rgba(255,214,120,.85)";
+      g.beginPath(); g.arc(3 * s, -8 * s, 2.4 * s, 0, TAU); g.fill();
+      g.strokeStyle = "rgba(255,255,255,.5)";
+      g.beginPath(); g.moveTo(1 * s, -10 * s); g.lineTo(10 * s, -18 * s); g.stroke();
+    } else if (p.motif === "frame") {
+      /* 액자 속 풍경 */
+      g.fillStyle = "rgba(0,0,0,.36)";
+      rr(g, -16 * s, -16 * s, 32 * s, 34 * s, 2 * s); g.fill();
+      g.strokeStyle = "rgba(255,255,255,.78)";
+      g.lineWidth = 2 * s;
+      rr(g, -16 * s, -16 * s, 32 * s, 34 * s, 2 * s); g.stroke();
+      g.fillStyle = "rgba(255,255,255,.5)";
+      g.beginPath();
+      g.moveTo(-12 * s, 14 * s); g.lineTo(-5 * s, 1 * s); g.lineTo(1 * s, 9 * s);
+      g.lineTo(6 * s, 3 * s); g.lineTo(12 * s, 14 * s);
+      g.closePath(); g.fill();
+      g.fillStyle = "rgba(255,232,160,.82)";
+      g.beginPath(); g.arc(7 * s, -7 * s, 3 * s, 0, TAU); g.fill();
+    } else if (p.motif === "plane") {
+      /* 종이비행기 — 무료항공권 */
+      g.fillStyle = "rgba(255,255,255,.82)";
+      g.beginPath();
+      g.moveTo(-18 * s, 2 * s); g.lineTo(18 * s, -12 * s); g.lineTo(2 * s, 15 * s);
+      g.lineTo(-2 * s, 5 * s);
+      g.closePath(); g.fill();
+      g.fillStyle = "rgba(0,0,0,.32)";
+      g.beginPath();
+      g.moveTo(-18 * s, 2 * s); g.lineTo(-2 * s, 5 * s); g.lineTo(2 * s, 15 * s);
+      g.closePath(); g.fill();
+      g.strokeStyle = "rgba(255,255,255,.42)";
+      g.lineWidth = 1.4 * s;
+      g.setLineDash([3 * s, 3 * s]);
+      g.beginPath();
+      g.moveTo(-18 * s, 13 * s); g.lineTo(-8 * s, 9 * s);
+      g.moveTo(-14 * s, 19 * s); g.lineTo(-4 * s, 15 * s);
+      g.stroke();
+      g.setLineDash([]);
+    } else if (p.motif === "mic") {
+      /* 라디오 마이크 — 심야의 FM */
+      g.fillStyle = "rgba(255,255,255,.82)";
+      rr(g, -5.4 * s, -17 * s, 10.8 * s, 20 * s, 5.4 * s); g.fill();
+      g.strokeStyle = "rgba(255,255,255,.54)";
+      g.lineWidth = 1.5 * s;
+      g.beginPath(); g.arc(0, -5 * s, 11.6 * s, 0.15 * Math.PI, 0.85 * Math.PI); g.stroke();
+      g.beginPath(); g.moveTo(0, 6.6 * s); g.lineTo(0, 17 * s); g.stroke();
+      g.beginPath(); g.moveTo(-8 * s, 18 * s); g.lineTo(8 * s, 18 * s); g.stroke();
+      g.lineWidth = 1.3 * s;
+      g.strokeStyle = "rgba(255,255,255,.36)";
+      g.beginPath(); g.arc(0, -6 * s, 17 * s, -0.36 * Math.PI, 0.36 * Math.PI); g.stroke();
+      g.beginPath(); g.arc(0, -6 * s, 22 * s, -0.3 * Math.PI, 0.3 * Math.PI); g.stroke();
+    } else if (p.motif === "blade") {
+      /* 날카로운 칼날 */
+      g.save();
+      g.rotate(-0.62);
+      g.fillStyle = "rgba(255,255,255,.82)";
+      g.beginPath();
+      g.moveTo(-17 * s, 0); g.lineTo(4 * s, -3.4 * s); g.lineTo(17 * s, 0); g.lineTo(4 * s, 3.4 * s);
+      g.closePath(); g.fill();
+      g.fillStyle = "rgba(0,0,0,.45)";
+      rr(g, -18 * s, -2.4 * s, 7 * s, 4.8 * s, 2.4 * s); g.fill();
+      g.fillStyle = "rgba(255,232,160,.7)";
+      g.fillRect(-10.4 * s, -4.2 * s, 2 * s, 8.4 * s);
+      g.restore();
+    } else if (p.motif === "ghost") {
+      /* 몽글몽글 유령 */
+      g.fillStyle = "rgba(255,255,255,.8)";
+      g.beginPath();
+      g.arc(0, -4 * s, 10.5 * s, Math.PI, 0);
+      g.lineTo(10.5 * s, 10 * s);
+      g.quadraticCurveTo(7 * s, 15 * s, 3.5 * s, 10 * s);
+      g.quadraticCurveTo(0, 15 * s, -3.5 * s, 10 * s);
+      g.quadraticCurveTo(-7 * s, 15 * s, -10.5 * s, 10 * s);
+      g.closePath(); g.fill();
+      g.fillStyle = p.bg[0];
+      g.beginPath(); g.arc(-3.8 * s, -4.5 * s, 1.7 * s, 0, TAU); g.fill();
+      g.beginPath(); g.arc(3.8 * s, -4.5 * s, 1.7 * s, 0, TAU); g.fill();
+      g.beginPath(); g.ellipse(0, 1 * s, 1.5 * s, 1.1 * s, 0, 0, TAU); g.fill();
+    } else if (p.motif === "shield") {
+      /* 방패와 별 */
+      g.fillStyle = "rgba(0,0,0,.38)";
+      g.beginPath();
+      g.moveTo(0, -18 * s); g.lineTo(14 * s, -12 * s); g.lineTo(14 * s, 4 * s);
+      g.quadraticCurveTo(14 * s, 15 * s, 0, 20 * s);
+      g.quadraticCurveTo(-14 * s, 15 * s, -14 * s, 4 * s);
+      g.lineTo(-14 * s, -12 * s);
+      g.closePath(); g.fill();
+      g.strokeStyle = "rgba(255,255,255,.78)";
+      g.lineWidth = 1.8 * s; g.stroke();
+      g.fillStyle = "rgba(255,238,170,.9)";
+      g.beginPath();
+      for (let i = 0; i < 10; i++) {
+        const a = -Math.PI / 2 + i * Math.PI / 5;
+        const r = (i % 2 ? 2.8 : 6.6) * s;
+        if (i === 0) g.moveTo(Math.cos(a) * r, -1 * s + Math.sin(a) * r);
+        else g.lineTo(Math.cos(a) * r, -1 * s + Math.sin(a) * r);
+      }
+      g.closePath(); g.fill();
+    } else if (p.motif === "flower") {
+      /* 꽃 한 송이 */
+      g.fillStyle = "rgba(255,255,255,.76)";
+      for (let i = 0; i < 5; i++) {
+        const a = -Math.PI / 2 + i * TAU / 5;
+        g.beginPath();
+        g.ellipse(Math.cos(a) * 6.4 * s, -2 * s + Math.sin(a) * 6.4 * s, 4.6 * s, 2.9 * s, a, 0, TAU);
+        g.fill();
+      }
+      g.fillStyle = "rgba(255,224,140,.95)";
+      g.beginPath(); g.arc(0, -2 * s, 3.6 * s, 0, TAU); g.fill();
+      g.strokeStyle = "rgba(255,255,255,.45)";
+      g.lineWidth = 1.4 * s;
+      g.beginPath(); g.moveTo(0, 2 * s); g.lineTo(0, 18 * s); g.stroke();
+      g.beginPath(); g.ellipse(4.6 * s, 11 * s, 4.4 * s, 2 * s, -0.5, 0, TAU); g.stroke();
+    } else if (p.motif === "ball") {
+      /* 야구공 — 텍사스안타 */
+      g.fillStyle = "rgba(255,255,255,.84)";
+      g.beginPath(); g.arc(0, 1 * s, 11.5 * s, 0, TAU); g.fill();
+      g.strokeStyle = p.bg[0];
+      g.lineWidth = 1.4 * s;
+      g.beginPath(); g.arc(-14 * s, 1 * s, 17 * s, -0.62, 0.62); g.stroke();
+      g.beginPath(); g.arc(14 * s, 1 * s, 17 * s, Math.PI - 0.62, Math.PI + 0.62); g.stroke();
+      g.strokeStyle = "rgba(192,50,70,.8)";
+      g.lineWidth = 1.1 * s;
+      g.setLineDash([1.6 * s, 1.6 * s]);
+      g.beginPath(); g.arc(-14 * s, 1 * s, 17 * s, -0.62, 0.62); g.stroke();
+      g.beginPath(); g.arc(14 * s, 1 * s, 17 * s, Math.PI - 0.62, Math.PI + 0.62); g.stroke();
+      g.setLineDash([]);
+    } else if (p.motif === "reel") {
+      /* 필름 릴 */
+      g.fillStyle = "rgba(255,255,255,.78)";
+      g.beginPath(); g.arc(0, 0, 14 * s, 0, TAU); g.fill();
+      g.fillStyle = p.bg[0];
+      g.beginPath(); g.arc(0, 0, 2.6 * s, 0, TAU); g.fill();
+      for (let i = 0; i < 5; i++) {
+        const a = -Math.PI / 2 + i * TAU / 5;
+        g.beginPath();
+        g.arc(Math.cos(a) * 8.2 * s, Math.sin(a) * 8.2 * s, 2.9 * s, 0, TAU);
+        g.fill();
+      }
+      g.strokeStyle = "rgba(255,255,255,.6)";
+      g.lineWidth = 1.6 * s;
+      g.beginPath(); g.moveTo(13 * s, 4 * s); g.quadraticCurveTo(19 * s, 9 * s, 17 * s, 18 * s); g.stroke();
+    } else if (p.motif === "target") {
+      /* 조준경 — FAITH */
+      g.strokeStyle = "rgba(255,255,255,.8)";
+      g.lineWidth = 1.7 * s;
+      g.beginPath(); g.arc(0, 0, 13 * s, 0, TAU); g.stroke();
+      g.beginPath(); g.arc(0, 0, 6.4 * s, 0, TAU); g.stroke();
+      g.fillStyle = "rgba(255,255,255,.86)";
+      g.beginPath(); g.arc(0, 0, 2.2 * s, 0, TAU); g.fill();
+      g.strokeStyle = "rgba(255,255,255,.5)";
+      g.lineWidth = 1.4 * s;
+      [[0, -19, 0, -8], [0, 8, 0, 19], [-19, 0, -8, 0], [8, 0, 19, 0]].forEach(function (l) {
+        g.beginPath(); g.moveTo(l[0] * s, l[1] * s); g.lineTo(l[2] * s, l[3] * s); g.stroke();
+      });
+    } else {
+      g.fillStyle = "rgba(255,255,255,.6)";
+      for (let i = 0; i < 16; i++) {
+        const a = i * 2.4, r = (4 + (i % 5) * 4) * s;
+        g.beginPath();
+        g.arc(Math.cos(a) * r, Math.sin(a) * r * 0.8, 1.4 * s, 0, TAU);
+        g.fill();
+      }
+    }
+    g.restore();
+    }
+
+    // 상단 태구극장 라벨
+    g.fillStyle = "rgba(0,0,0,.42)";
+    g.fillRect(x, y, w, 11 * u);
+    g.fillStyle = p.ink;
+    g.font = '600 ' + (5.6 * u) + 'px Galmuri11, "Courier New", monospace';
+    g.textAlign = "center";
+    g.textBaseline = "middle";
+    g.fillText(tr("태구극장"), x + w / 2, y + 6 * u);
+
+    // 제목 (한 줄 또는 두 줄, 폭에 맞춰 축소)
+    const pTitle = p.title; /* 작품 제목은 EN 모드에서도 한국어 원제 그대로 */
+    const pKind = tr(p.kind);
+    const pRole = tr(p.role);
+    const parts = pTitle.split(" ");
+    let lines = [pTitle];
+    let fs = 14 * u;
+    const maxW = w * 0.86;
+    g.font = '400 ' + fs + 'px Jua, Pretendard, sans-serif';
+    if (parts.length > 1 && g.measureText(pTitle).width > maxW) {
+      // 두 줄로 나눌 때 가장 길이가 고른 띄어쓰기 지점을 고른다
+      let best = null;
+      for (let k = 1; k < parts.length; k++) {
+        const a = parts.slice(0, k).join(" ");
+        const b = parts.slice(k).join(" ");
+        const m = Math.max(g.measureText(a).width, g.measureText(b).width);
+        if (!best || m < best.m) best = { m: m, lines: [a, b] };
+      }
+      if (best) lines = best.lines;
+    }
+    function widest() {
+      let m = 0;
+      lines.forEach(function (l) { m = Math.max(m, g.measureText(l).width); });
+      return m;
+    }
+    while (fs > 6 * u && widest() > maxW) {
+      fs -= 0.4 * u;
+      g.font = '400 ' + fs + 'px Jua, Pretendard, sans-serif';
+    }
+    const blockH = lines.length * fs * 1.06;
+    const firstY = (h - 30 * u) - blockH + fs * 0.8;
+    g.fillStyle = p.ink;
+    g.shadowColor = "rgba(0,0,0,.45)";
+    g.shadowBlur = 3 * u;
+    lines.forEach(function (ln, i) {
+      g.fillText(ln, x + w / 2, firstY + i * fs * 1.06);
+    });
+    g.shadowBlur = 0;
+
+    // 연도 · 구분
+    g.fillStyle = p.sub;
+    g.font = '600 ' + (5.2 * u) + 'px Galmuri11, "Courier New", monospace';
+    g.fillText(tr(p.year) + " · " + pKind, x + w / 2, h - 21 * u);
+
+    // 역할
+    g.fillStyle = "rgba(0,0,0,.34)";
+    rr(g, x + w * 0.14, h - 16 * u, w * 0.72, 10.4 * u, 5.2 * u);
+    g.fill();
+    g.fillStyle = p.ink;
+    let rfs = 5 * u;
+    g.font = '600 ' + rfs + 'px Pretendard, sans-serif';
+    while (rfs > 3 * u && g.measureText(pRole).width > w * 0.66) {
+      rfs -= 0.3 * u;
+      g.font = '600 ' + rfs + 'px Pretendard, sans-serif';
+    }
+    g.fillText(pRole, x + w / 2, h - 10.8 * u);
+    g.restore();
+  }
+const FORTUNE_KEY = "taegu-village.fortune.sign";
+  const FORTUNE_SIGNS = [
+    { id: "aries", name: "양자리", sym: "♈", from: "3.21", to: "4.19", el: "불", elIco: "🔥", ruler: "화성", trait: "불꽃처럼 먼저 뛰어드는 용기" },
+    { id: "taurus", name: "황소자리", sym: "♉", from: "4.20", to: "5.20", el: "흙", elIco: "🌱", ruler: "금성", trait: "천천히 그러나 단단하게 쌓는 힘" },
+    { id: "gemini", name: "쌍둥이자리", sym: "♊", from: "5.21", to: "6.21", el: "공기", elIco: "🌬️", ruler: "수성", trait: "말과 재치가 반짝이는 유연함" },
+    { id: "cancer", name: "게자리", sym: "♋", from: "6.22", to: "7.22", el: "물", elIco: "💧", ruler: "달", trait: "사람을 따뜻하게 감싸는 다정함" },
+    { id: "leo", name: "사자자리", sym: "♌", from: "7.23", to: "8.22", el: "불", elIco: "🔥", ruler: "태양", trait: "무대 위에서 빛나는 자신감" },
+    { id: "virgo", name: "처녀자리", sym: "♍", from: "8.23", to: "9.22", el: "흙", elIco: "🌱", ruler: "수성", trait: "세심하게 다듬고 정리하는 지혜" },
+    { id: "libra", name: "천칭자리", sym: "♎", from: "9.23", to: "10.22", el: "공기", elIco: "🌬️", ruler: "금성", trait: "균형과 멋을 아는 부드러운 품격" },
+    { id: "scorpio", name: "전갈자리", sym: "♏", from: "10.23", to: "11.22", el: "물", elIco: "💧", ruler: "명왕성", trait: "한 번 마음먹으면 끝까지 파고드는 집중력" },
+    { id: "sagittarius", name: "사수자리", sym: "♐", from: "11.23", to: "12.21", el: "불", elIco: "🔥", ruler: "목성", trait: "더 넓은 세상을 향해 쏘아 올리는 낙천" },
+    { id: "capricorn", name: "염소자리", sym: "♑", from: "12.22", to: "1.19", el: "흙", elIco: "🌱", ruler: "토성", trait: "한 걸음씩 정상에 오르는 성실함" },
+    { id: "aquarius", name: "물병자리", sym: "♒", from: "1.20", to: "2.18", el: "공기", elIco: "🌬️", ruler: "천왕성", trait: "남다른 상상력과 자유로운 시선" },
+    { id: "pisces", name: "물고기자리", sym: "♓", from: "2.19", to: "3.20", el: "물", elIco: "💧", ruler: "해왕성", trait: "꿈과 감성이 깊어지는 섬세함" }
+  ];
+  const FORTUNE_STEMS = [
+    { ch: "甲", ko: "갑", el: "목", color: "푸른", img: "큰 나무" },
+    { ch: "乙", ko: "을", el: "목", color: "푸른", img: "풀과 덩굴" },
+    { ch: "丙", ko: "병", el: "화", color: "붉은", img: "태양" },
+    { ch: "丁", ko: "정", el: "화", color: "붉은", img: "촛불" },
+    { ch: "戊", ko: "무", el: "토", color: "노란", img: "큰 산" },
+    { ch: "己", ko: "기", el: "토", color: "노란", img: "기름진 밭" },
+    { ch: "庚", ko: "경", el: "금", color: "하얀", img: "보검" },
+    { ch: "辛", ko: "신", el: "금", color: "하얀", img: "보석" },
+    { ch: "壬", ko: "임", el: "수", color: "검은", img: "큰 바다" },
+    { ch: "癸", ko: "계", el: "수", color: "검은", img: "새벽 이슬" }
+  ];
+  const FORTUNE_BRANCHES = [
+    { ch: "子", ko: "자", animal: "쥐", el: "수" },
+    { ch: "丑", ko: "축", animal: "소", el: "토" },
+    { ch: "寅", ko: "인", animal: "호랑이", el: "목" },
+    { ch: "卯", ko: "묘", animal: "토끼", el: "목" },
+    { ch: "辰", ko: "진", animal: "용", el: "토" },
+    { ch: "巳", ko: "사", animal: "뱀", el: "화" },
+    { ch: "午", ko: "오", animal: "말", el: "화" },
+    { ch: "未", ko: "미", animal: "양", el: "토" },
+    { ch: "申", ko: "신", animal: "원숭이", el: "금" },
+    { ch: "酉", ko: "유", animal: "닭", el: "금" },
+    { ch: "戌", ko: "술", animal: "개", el: "토" },
+    { ch: "亥", ko: "해", animal: "돼지", el: "수" }
+  ];
+  /* 별자리 원소(불·흙·공기·물)와 오늘 천간 오행(목·화·토·금·수)의 관계: [점수 보정, 한 줄 설명] */
+  const FORTUNE_REL = {
+    "불": {
+      "목": [2, "나무 기운이 불씨를 활짝 키워 주는 날"],
+      "화": [3, "활활 타오르는 불 기운이 힘을 보태는 날"],
+      "토": [0, "뜨거운 기운을 흙이 차분히 다잡아 주는 날"],
+      "금": [-1, "쇠 기운이 불을 다듬어 결실로 바꾸는 날"],
+      "수": [-2, "물 기운이 불을 잠시 가라앉히는 날"]
+    },
+    "흙": {
+      "목": [-1, "나무 기운이 흙을 파고들어 분주한 날"],
+      "화": [2, "불 기운이 흙을 따뜻하게 데워 주는 날"],
+      "토": [3, "흙이 흙을 만나 든든하게 쌓이는 날"],
+      "금": [0, "쇠 기운이 흙에서 보석을 캐내는 날"],
+      "수": [-1, "물 기운이 흙을 적셔 마음이 무거워지기 쉬운 날"]
+    },
+    "공기": {
+      "목": [1, "나무 기운을 타고 바람이 산뜻하게 부는 날"],
+      "화": [1, "불 기운으로 공기가 밝게 데워지는 날"],
+      "토": [0, "흙 기운이 바람을 잠시 붙잡아 주는 날"],
+      "금": [2, "쇠 기운이 바람을 맑고 또렷하게 해 주는 날"],
+      "수": [0, "물 기운이 바람에 시원한 숨을 불어넣는 날"]
+    },
+    "물": {
+      "목": [1, "나무 기운을 만나 물이 새 생명을 키우는 날"],
+      "화": [-2, "불 기운이 물을 부쩍 데워 기운이 흩날리기 쉬운 날"],
+      "토": [-1, "흙 기운이 물길을 막아 답답해지기 쉬운 날"],
+      "금": [2, "쇠 기운이 샘물을 맑게 길어 올리는 날"],
+      "수": [3, "물이 물을 만나 깊고 넓게 흐르는 날"]
+    }
+  };
+  /* 오늘의 총운 48문장 — 날짜마다 한 칸씩(×7) 돌아 48일 안에 겹치지 않는다 */
+  const FORTUNE_TOTAL = [
+    "기다리던 소식이 별빛을 타고 찾아와요. 오늘은 먼저 연락해 보세요.",
+    "작은 용기가 큰 행운의 문을 열어요. 평소 망설이던 그 한마디를 건네 보세요.",
+    "마음이 자주 머무는 곳에 좋은 기운이 모여요. 지금 좋아하는 일에 마음을 다해 보세요.",
+    "서두르지 않아도 순서대로 풀려요. 한 가지씩 차분히 정리하면 복이 따라와요.",
+    "뜻밖의 만남이 오늘의 기분을 바꿔 놓아요. 웃으며 인사 한 번 건네 보세요.",
+    "고민하던 일에 실마리가 보이기 시작해요. 메모 한 줄이 큰 도움이 돼요.",
+    "쉬어 가는 마음이 내일의 힘이 돼요. 오늘은 나를 위한 작은 간식을 챙겨 보세요.",
+    "주변을 살펴보면 숨어 있던 행운이 눈에 들어와요. 평소와 다른 길로 한 번 걸어 보세요.",
+    "말 한마디가 사람의 마음을 움직여요. 칭찬을 아끼지 말고 표현해 보세요.",
+    "작은 계획이 반짝반짝 빛을 발해요. 오늘 할 일을 딱 세 개만 적어 보세요.",
+    "기분 좋은 변화의 바람이 불어와요. 새로움이 두렵지 않은 날이에요.",
+    "지나간 일은 훌훌 털어 버리세요. 오늘의 별은 앞을 비춰 주고 있어요.",
+    "뜻밖의 칭찬이 들어와 기분이 좋아져요. 겸손히 감사 한마디를 전해 보세요.",
+    "돈보다 마음이 풍성해지는 날이에요. 나눔이 두 배의 기쁨으로 돌아와요.",
+    "오래 미뤄 둔 연락 하나를 넣기 좋은 날이에요. 반가운 답이 곧 올 거예요.",
+    "생각이 많은 날일수록 몸을 먼저 움직여 보세요. 산책 한 바퀴가 답을 줘요.",
+    "오늘의 선택은 내일의 자신감이 돼요. 작더라도 결정하고 나아가세요.",
+    "꿈속 같은 좋은 아이디어가 떠오르는 날이에요. 바로 적어 두면 큰 재산이 돼요.",
+    "사람 사이의 균형이 중요해지는 날이에요. 양보 한 스푼이 평화를 가져와요.",
+    "뜨거운 마음이 전해지는 날이에요. 좋아하는 마음을 솔직하게 표현해 보세요.",
+    "예상치 못한 작은 보너스가 기다리고 있어요. 즐거운 마음으로 하루를 시작하세요.",
+    "오늘은 속도를 조금 늦춰 보세요. 천천히 보면 놓쳤던 좋은 것들이 보여요.",
+    "기분을 북돋아 줄 사람이 곁에 있어요. 고맙다는 말을 전해 보세요.",
+    "집중력이 활짝 깨어나는 날이에요. 가장 중요한 일을 오전에 해내면 만족스러워요.",
+    "작은 실수가 오히려 좋은 방향으로 이끌어요. 유연하게 받아들이면 행운이 돼요.",
+    "별들이 응원하고 있어요. 오늘의 나를 믿고 한 걸음 더 가 보세요.",
+    "마음의 정리가 필요한 날이에요. 책상 위 한 곳만 치워도 숨이 트여요.",
+    "예전에 베푼 친절이 다시 돌아오는 날이에요. 따뜻한 마음이 행운을 불러요.",
+    "새로운 사람과의 대화에서 힌트를 얻어요. 귀를 기울여 들어 보세요.",
+    "욕심을 조금 내려놓으면 마음이 가벼워져요. 있는 그대로에 감사해 보세요.",
+    "기대하지 않았던 곳에서 즐거운 일이 생겨요. 발길 닿는 대로 가 보세요.",
+    "오늘은 스스로에게 칭찬 한마디를 해 주세요. 잘하고 있어요, 충분히 빛나고 있어요.",
+    "작은 저축이 든든함을 만들어요. 오늘 한 번 지출을 점검해 보세요.",
+    "사랑하는 사람과의 시간이 보약이 돼요. 함께 웃을 일을 만들어 보세요.",
+    "하늘의 기운이 당신 편이에요. 자신 있게 첫걸음을 떼면 길이 열려요.",
+    "복잡한 생각은 별에 맡기고 잠시 쉬어 가세요. 답은 이미 가슴속에 있어요.",
+    "자주 만나는 사람에게 더 다정하게 대해 보세요. 관계가 한 뼘 깊어져요.",
+    "새로운 취미를 시작하기 좋은 날이에요. 작은 흥미가 큰 기쁨이 돼요.",
+    "마음먹은 대로 술술 풀리는 날이에요. 기회가 왔을 때 망설이지 마세요.",
+    "오늘의 약속은 지켜질 거예요. 설레는 마음으로 기다려 보세요.",
+    "나를 아껴 주는 시간이 필요해요. 좋아하는 노래 한 곡을 들어 보세요.",
+    "뜻밖의 도움이 손을 내밀어요. 부끄러워 말고 고맙게 받아들이세요.",
+    "작지만 확실한 성취감을 맛보는 날이에요. 해낸 일을 스스로 축하해 주세요.",
+    "마음이 맞는 사람과 통하는 날이에요. 솔직한 대화가 관계를 따뜻하게 해요.",
+    "오늘 뿌린 씨앗은 한 달 뒤에 꽃이 돼요. 꾸준함이 최고의 행운이에요.",
+    "별빛이 길을 밝혀 주는 날이에요. 어두워도 걱정 말고 걸어가 보세요.",
+    "기분 전환에 좋은 날이에요. 평소 안 가 봤던 가게에 들러 보세요.",
+    "오늘 하루도 당신의 편이에요. 웃는 얼굴로 시작하면 복이 두 배가 돼요."
+  ];
+  /* 애정운 · 금전운 · 건강운: 기본 17문장 × 오늘의 팁 5문장 = 85가지 (날짜마다 세 칸씩 돌아 85일 안에 겹치지 않는다) */
+  const FORTUNE_LOVE_BASE = [
+    "평소보다 마음이 부드러워지는 날이에요.",
+    "짝사랑이라면 작은 표정 변화가 좋은 신호예요.",
+    "오래된 인연에서 설레는 기분이 되살아나요.",
+    "솔직하게 마음을 표현할수록 관계가 가까워져요.",
+    "상대의 말을 끝까지 들어 주면 마음의 문이 열려요.",
+    "만나지 못해도 메시지 한 줄이 기분 좋은 온기를 남겨요.",
+    "선을 넘지 않는 다정함이 매력으로 보이는 날이에요.",
+    "오늘은 내 마음을 먼저 들여다봐 주세요. 답이 보여요.",
+    "친구에게서 시작된 인연이 뜻밖의 설렘으로 번져요.",
+    "사소한 약속을 지키는 성실함이 사랑을 키워요.",
+    "기분 좋은 추억 한 가지를 함께 나누면 더 가까워져요.",
+    "상대의 장점을 말로 칭찬해 주면 사이가 한 뼘 자라요.",
+    "익숙한 사이일수록 고마움을 말로 표현해 보세요.",
+    "설레는 기대를 조금만 내려놓으면 편안한 마음이 와요.",
+    "의외의 취향이 통해서 대화가 즐거워지는 날이에요.",
+    "오늘은 받기보다 먼저 챙겨 주는 쪽이 되어 보세요.",
+    "마음 가는 대로 솔직하게 말하면 오해가 풀려요."
+  ];
+  const FORTUNE_LOVE_TIP = [
+    "따뜻한 한마디를 건네 보세요.",
+    "좋아하는 노래를 함께 들어 보세요.",
+    "귀여운 이모티콘 하나가 분위기를 살려요.",
+    "오늘은 약속 시간보다 5분 먼저 도착해 보세요.",
+    "고맙다는 말을 두 번 해 보세요."
+  ];
+  const FORTUNE_MONEY_BASE = [
+    "새는 돈을 막는 눈이 생기는 날이에요.",
+    "작은 지출을 아끼면 적지 않은 돈이 모여요.",
+    "지인이 알려 준 알뜰 정보가 도움이 돼요.",
+    "충동구매만 참으면 지갑이 든든해져요.",
+    "미뤄 둔 구독을 정리하기 좋은 날이에요.",
+    "예상하지 못한 작은 수입이 들어올 수 있어요.",
+    "오늘 산 물건은 오래 쓸 물건이에요. 안목을 믿으세요.",
+    "할부보다 일시불이 유리한 날이에요.",
+    "가계부를 한 번 들여다보면 돈의 흐름이 보여요.",
+    "비교해 보고 사면 백 원이라도 더 아껴요.",
+    "저축 한 푼이 마음의 여유를 만들어요.",
+    "식비를 조금만 아끼면 기분 좋은 여윳돈이 생겨요.",
+    "큰 지출은 하루만 더 생각해 보세요. 현명해져요.",
+    "나눔에 쓴 돈은 더 큰 복으로 돌아와요.",
+    "중고로 팔 수 있는 물건을 점검해 보면 좋아요.",
+    "오늘은 카드보다 현금이 절약에 도움이 돼요.",
+    "알뜰 쿠폰을 챙겨 보세요. 소소한 즐거움이 생겨요."
+  ];
+  const FORTUNE_MONEY_TIP = [
+    "영수증을 한 번 확인해 보세요.",
+    "오늘은 커피 한 잔 값을 아껴 보세요.",
+    "장바구니는 하루 묵혀 두고 결정해 보세요.",
+    "작은 동전을 모으기 시작해 보세요.",
+    "가격을 한 곳만 더 비교해 보세요."
+  ];
+  const FORTUNE_HEALTH_BASE = [
+    "몸이 가볍게 느껴지는 상쾌한 날이에요.",
+    "물 한 잔을 자꾸 마셔 주면 컨디션이 좋아져요.",
+    "조금 일찍 잠자리에 들면 내일이 개운해요.",
+    "따뜻한 차 한 잔이 몸을 포근하게 감싸 줘요.",
+    "가벼운 스트레칭으로 어깨를 펴 주세요.",
+    "소화가 잘 되는 음식이 오늘의 보약이에요.",
+    "컨디션이 좋으니 평소보다 한 걸음 더 걸어 보세요.",
+    "목과 어깨를 따뜻하게 해 주면 훨씬 편안해져요.",
+    "눈을 잠시 쉬게 해 주면 머리가 맑아져요.",
+    "규칙적으로 먹는 세 끼가 몸을 든든하게 해요.",
+    "햇살을 10분만 쬐어도 기분이 밝아져요.",
+    "카페인은 오후 늦게 멀리해 보세요. 숙면에 좋아요.",
+    "몸이 보내는 작은 신호에 귀 기울여 보세요.",
+    "미지근한 물로 샤워하면 피로가 풀려요.",
+    "과식만 피하면 속이 편안한 날이에요.",
+    "깊게 숨을 쉬어 보세요. 마음까지 편안해져요.",
+    "좋아하는 과일 한 조각이 활력을 줘요."
+  ];
+  const FORTUNE_HEALTH_TIP = [
+    "오늘 물 두 잔은 꼭 챙겨 드세요.",
+    "5분만 눈을 감고 쉬어 보세요.",
+    "식사 후 10분 산책을 추천해요.",
+    "잠들기 전 휴대폰을 잠시 내려놓아 보세요.",
+    "따뜻한 물로 손을 씻어 주세요."
+  ];
+  /* 이장님 응원 한마디 32문장 — 날짜마다 한 칸씩 돌아 32일 안에 겹치지 않는다 */
+  const FORTUNE_CHEER = [
+    "오늘도 마을에 와 줘서 고마워! 별이 아주 밝게 빛난대.",
+    "너라면 잘할 수 있어. 이장님이 보증해!",
+    "하루가 힘들어도 밥은 꼭 챙겨 먹자. 약속!",
+    "오늘의 행운은 이미 너에게 와 있어. 자신 있게 가 보자.",
+    "웃는 얼굴이 최고야. 오늘도 활짝 웃어 보자!",
+    "별자리가 응원하듯, 나도 너를 응원해.",
+    "작은 일에도 감사해 하는 네가 참 멋져.",
+    "오늘 하루도 수고 많았어. 따뜻한 거 마시고 푹 쉬어.",
+    "걱정은 별에 맡기고, 지금 할 수 있는 것에 집중해 보자.",
+    "네 속도대로 가도 괜찮아. 이장님이 기다려 줄게.",
+    "빨간 조끼 입은 날처럼, 오늘은 기분 좋은 일이 생길 거야.",
+    "잘하고 있어. 스스로를 너무 몰아세우지 마.",
+    "오늘의 너는 어제보다 한 뼘 더 자랐어. 대단해!",
+    "마음에 드는 색 옷을 입으면 운이 더 좋아진대. 한번 입어 봐.",
+    "하늘의 기운이 네 편이야. 용기 내서 한 걸음만 내디뎌 보자.",
+    "고민이 있다면 잠깐 마을 산책해. 별이 답을 알려 줄 거야.",
+    "네가 웃으면 마을 전체가 환해져. 오늘도 웃어 주라!",
+    "아바라 한 잔의 여유를 가져도 좋은 날이야.",
+    "지치면 쉬어 가. 쉬는 것도 용기야.",
+    "작은 행운을 놓치지 마. 오늘은 평소보다 눈을 크게 뜨고!",
+    "내가 그렇게 좋아? 그만큼 너도 좋은 사람이야!",
+    "오늘은 네가 주인공이야. 자신감을 가져!",
+    "뜻밖의 좋은 소식이 들려올 거야. 마음의 준비를 해 둬.",
+    "따뜻한 말 한마디가 오늘의 복을 불러와. 누군가에게 건네 보자.",
+    "별이 말하길, 오늘의 너는 빛난대. 나도 그렇게 생각해.",
+    "밥 잘 먹고, 물 잘 마시고, 푹 자는 게 최고의 행운 비법이야.",
+    "네가 자랑스러워. 오늘도 최선을 다하는 모습이 보여.",
+    "기분이 가라앉으면 하늘을 한 번 올려다봐. 내가 거기 있을게.",
+    "오늘의 한 걸음이 내일의 멋진 날을 만들어. 같이 가자!",
+    "행운의 숫자를 기억해 두고, 좋은 일에 한 번 써 봐.",
+    "늦었다고 생각될 때가 가장 빠른 때야. 지금 시작해도 좋아!",
+    "으하하하, 크게 한번 웃고 시작하자! 오늘도 좋은 날이 될 거야."
+  ];
+  const FORTUNE_COLORS = [
+    { name: "라벤더 퍼플", hex: "#B39DDB" }, { name: "별빛 골드", hex: "#FFD86B" },
+    { name: "체리 블로섬", hex: "#FFB3C9" }, { name: "미드나잇 네이비", hex: "#2E3A6E" },
+    { name: "민트 그린", hex: "#9BE3C4" }, { name: "아바라 밀크티", hex: "#D9B48F" },
+    { name: "코랄 핑크", hex: "#FF8F8F" }, { name: "스카이 블루", hex: "#8FD8F5" },
+    { name: "크림 화이트", hex: "#FFF4DA" }, { name: "포레스트 그린", hex: "#4FA845" },
+    { name: "선셋 오렌지", hex: "#FFA45C" }, { name: "딥 버건디", hex: "#8A2B45" }
+  ];
+  const FORTUNE_TIMES = [
+    "오전 7~9시", "오전 9~11시", "오전 11시~오후 1시", "오후 1~3시",
+    "오후 3~5시", "오후 5~7시", "저녁 7~9시", "밤 9~11시"
+  ];
+  const FORTUNE_ITEMS = [
+    "따뜻한 아바라 한 잔 🧋", "별 모양 머리핀 ⭐", "포근한 목도리 🧣", "손편지 한 장 ✉️",
+    "작은 화분 🪴", "노란 우산 ☂️", "반짝이는 반지 💍", "새 수첩 📒",
+    "귤 한 알 🍊", "좋아하는 노래 🎧", "초콜릿 한 조각 🍫", "향기로운 양초 🕯️",
+    "동화책 한 권 📖", "따뜻한 차 한 잔 🍵"
+  ];
+
+  function frtMod(n, m) { return ((n % m) + m) % m; }
+  /* 그레고리력 날짜 → 율리우스 일수 (정수 계산, 시간대 영향 없음) */
+  function frtJdn(y, m, d) {
+    const a = Math.floor((14 - m) / 12);
+    const yy = y + 4800 - a;
+    const mm = m + 12 * a - 3;
+    return d + Math.floor((153 * mm + 2) / 5) + 365 * yy + Math.floor(yy / 4) - Math.floor(yy / 100) + Math.floor(yy / 400) - 32045;
+  }
+  function frtHash(str) {
+    let h = 2166136261 >>> 0;
+    for (let i = 0; i < str.length; i++) { h ^= str.charCodeAt(i); h = Math.imul(h, 16777619) >>> 0; }
+    h ^= h >>> 16; h = Math.imul(h, 2246822507) >>> 0;
+    h ^= h >>> 13; h = Math.imul(h, 3266489909) >>> 0;
+    h ^= h >>> 16;
+    return h >>> 0;
+  }
+  function frtRng(seed) {
+    let a = seed >>> 0;
+    return function () {
+      a = (a + 0x6D2B79F5) >>> 0;
+      let t = a;
+      t = Math.imul(t ^ (t >>> 15), t | 1);
+      t ^= t + Math.imul(t ^ (t >>> 7), t | 61);
+      return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+    };
+  }
+  function frtSignIndex(id) {
+    for (let i = 0; i < FORTUNE_SIGNS.length; i++) if (FORTUNE_SIGNS[i].id === id) return i;
+    return -1;
+  }
+  function frtReadSaved() {
+    try { return frtSignIndex(window.localStorage.getItem(FORTUNE_KEY)); } catch (e) { return -1; }
+  }
+  /* 날짜(KST YYYY-MM-DD) + 별자리 → 오늘의 운세 (같은 입력이면 항상 같은 결과) */
+  function frtCompute(signIdx, kst) {
+    const sign = FORTUNE_SIGNS[signIdx];
+    const pp = String(kst).split("-");
+    const y = parseInt(pp[0], 10), mo = parseInt(pp[1], 10), da = parseInt(pp[2], 10);
+    const jdn = frtJdn(y, mo, da);
+    const gz = frtMod(jdn + 49, 60);
+    const stem = FORTUNE_STEMS[gz % 10];
+    const branch = FORTUNE_BRANCHES[gz % 12];
+    const relRaw = (FORTUNE_REL[sign.el] || {})[stem.el] || [0, "오늘의 기운이 잔잔하게 흐르는 날"];
+    const rel = [relRaw[0], tr(relRaw[1])];
+    const rng = frtRng(frtHash(kst + "|" + sign.id + "|taegu-fortune-v1"));
+    const total = Math.max(58, Math.min(99, 66 + Math.floor(rng() * 30) + rel[0] * 3));
+    function cat() {
+      let st = 1 + Math.floor(rng() * 5);
+      if (rel[0] >= 2 && st < 5 && rng() < 0.55) st += 1;
+      if (rel[0] <= -1 && st > 1 && rng() < 0.5) st -= 1;
+      st = Math.max(1, Math.min(5, st));
+      const sc = Math.min(99, st * 14 + 20 + Math.floor(rng() * 14));
+      return { star: st, score: sc };
+    }
+    const love = cat(), money = cat(), health = cat();
+    const tIdx = frtMod(jdn * 7 + signIdx * 11, FORTUNE_TOTAL.length);
+    const lIdx = frtMod(jdn * 3 + signIdx * 5, 85);
+    const mIdx = frtMod(jdn * 3 + signIdx * 5 + 28, 85);
+    const hIdx = frtMod(jdn * 3 + signIdx * 5 + 54, 85);
+    const cIdx = frtMod(jdn + signIdx * 7, FORTUNE_CHEER.length);
+    const wdDay = new Date(Date.UTC(y, mo - 1, da)).getUTCDay();
+    const wd = LANG === "en" ? ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"][wdDay] : ["일", "월", "화", "수", "목", "금", "토"][wdDay];
+    function line(base, tip, idx) {
+      return tr(base[idx % base.length]) + " " + tr(tip[Math.floor(idx / base.length) % tip.length]);
+    }
+    const frColor = FORTUNE_COLORS[Math.floor(rng() * FORTUNE_COLORS.length)];
+    return {
+      date: kst,
+      dateLabel: y + "." + mo + "." + da + " (" + wd + ")",
+      sign: sign, signIdx: signIdx,
+      iljin: LANG === "en"
+        ? (tr(stem.ko) + "-" + tr(branch.ko) + " Day (" + stem.ch + branch.ch + ")")
+        : (stem.ko + branch.ko + "일(" + stem.ch + branch.ch + "日)"),
+      iljinDesc: LANG === "en"
+        ? (tr(stem.color) + " " + tr(branch.animal) + " energy · " + tr(stem.img))
+        : (stem.color + " " + branch.animal + "의 기운 · " + stem.img),
+      gz: gz,
+      relate: rel[1],
+      total: total,
+      headline: rel[1] + ". " + tr(FORTUNE_TOTAL[tIdx]),
+      love: { star: love.star, score: love.score, text: line(FORTUNE_LOVE_BASE, FORTUNE_LOVE_TIP, lIdx) },
+      money: { star: money.star, score: money.score, text: line(FORTUNE_MONEY_BASE, FORTUNE_MONEY_TIP, mIdx) },
+      health: { star: health.star, score: health.score, text: line(FORTUNE_HEALTH_BASE, FORTUNE_HEALTH_TIP, hIdx) },
+      color: { name: frColor.name, hex: frColor.hex },
+      number: 1 + Math.floor(rng() * 9),
+      time: tr(FORTUNE_TIMES[Math.floor(rng() * FORTUNE_TIMES.length)]),
+      item: tr(FORTUNE_ITEMS[Math.floor(rng() * FORTUNE_ITEMS.length)]),
+      cheer: tr(FORTUNE_CHEER[cIdx]),
+      tIdx: tIdx
+    };
+  }
+const VENDING_HTML = `<div class="vn-body">
+  <div class="vn-marquee"><i></i>태구극장<i></i> 오늘의 추천작 <i></i><b id="vnCount">79편</b><i></i></div>
+  <div class="vn-window">
+    <canvas id="vnPoster" width="360" height="500" aria-label="추천작 포스터"></canvas>
+    <div class="vn-glass"></div>
+  </div>
+  <div class="vn-slot">TICKET</div>
+</div>
+<p class="vn-caption" id="vnCaption">버튼을 눌러 오늘의 추천작을 뽑아 보세요</p>
+<button type="button" class="vn-stop" id="vnStop">🛑 스톱!</button>
+<div class="ticket vn-ticket" id="vnTicket" hidden>
+  <span class="tk-stamp">오늘의 추천작</span>
+  <div class="tk-cols">
+    <img id="vnThumb" class="tk-thumb" alt="등록된 포스터" hidden>
+    <div class="tk-col">
+      <p class="tk-kicker">TODAY'S PICK</p>
+      <p class="tk-title" id="vnTitle" data-raw></p>
+      <p class="tk-role" id="vnRole"></p>
+    </div>
+  </div>
+  <p class="tk-foot"><span>태구극장 · ADMIT ONE</span><span>오늘 하루 유효</span></p>
+</div>`;
+const FRST_HTML = `<div class="frt-head">
+  <button type="button" class="frt-change" id="frtChangeBtn" hidden>🔄 별자리 바꾸기</button>
+</div>
+<p class="frt-sub" id="frtSub">태어난 날짜로 내 별자리를 고르면, 매일 한국 시간 자정에 새 운세가 열려요.</p>
+<div id="frtPicker">
+  <div class="frt-grid" id="frtGrid" role="listbox" aria-label="12별자리 고르기"></div>
+</div>
+<div id="frtResult" hidden>
+  <div class="frt-card">
+    <div class="frt-top">
+      <div class="frt-sign">
+        <div class="frt-sym" id="frtSym" aria-hidden="true">♈</div>
+        <div class="frt-sign-txt">
+          <div class="frt-name" id="frtName">양자리</div>
+          <div class="frt-meta" id="frtMeta">3.21 ~ 4.19 · 불의 별자리 · 수호성 화성</div>
+        </div>
+      </div>
+      <div class="frt-date" id="frtDate">2026.12.21 (월)</div>
+    </div>
+    <div class="frt-trait" id="frtTrait">🔥 불꽃처럼 먼저 뛰어드는 용기</div>
+    <div class="frt-iljin" id="frtIljin">오늘은 기사일(己巳日) · 노란 뱀의 기운</div>
+    <div class="frt-total">
+      <div class="frt-score"><b id="frtScoreNum">87</b><span>점</span></div>
+      <div class="frt-headline-wrap">
+        <div class="frt-cap">오늘의 총운</div>
+        <div class="frt-headline" id="frtHeadline">…</div>
+      </div>
+    </div>
+    <ul class="frt-lines">
+      <li class="frt-line">
+        <span class="frt-ico" aria-hidden="true">💕</span>
+        <div class="frt-line-body">
+          <div class="frt-line-top"><b>애정운</b><span class="frt-stars" id="frtLoveStars">★★★☆☆</span><span class="frt-sc" id="frtLoveScore">72점</span></div>
+          <p id="frtLove">…</p>
+        </div>
+      </li>
+      <li class="frt-line">
+        <span class="frt-ico" aria-hidden="true">💰</span>
+        <div class="frt-line-body">
+          <div class="frt-line-top"><b>금전운</b><span class="frt-stars" id="frtMoneyStars">★★★☆☆</span><span class="frt-sc" id="frtMoneyScore">72점</span></div>
+          <p id="frtMoney">…</p>
+        </div>
+      </li>
+      <li class="frt-line">
+        <span class="frt-ico" aria-hidden="true">💪</span>
+        <div class="frt-line-body">
+          <div class="frt-line-top"><b>건강운</b><span class="frt-stars" id="frtHealthStars">★★★☆☆</span><span class="frt-sc" id="frtHealthScore">72점</span></div>
+          <p id="frtHealth">…</p>
+        </div>
+      </li>
+    </ul>
+    <div class="frt-lucky">
+      <div class="frt-luck"><span class="k">🎨 행운의 색</span><span class="v" id="frtColor">…</span></div>
+      <div class="frt-luck"><span class="k">🔢 행운의 숫자</span><span class="v" id="frtNum">7</span></div>
+      <div class="frt-luck"><span class="k">⏰ 행운의 시간</span><span class="v" id="frtTime">…</span></div>
+      <div class="frt-luck"><span class="k">🍀 행운의 아이템</span><span class="v" id="frtItem">…</span></div>
+    </div>
+  </div>
+  <div class="frt-cheer">
+    <div class="frt-cheer-ico" aria-hidden="true">🌟</div>
+    <div class="frt-cheer-body">
+      <b>이장님 응원 한마디</b>
+      <p id="frtCheer">…</p>
+    </div>
+  </div>
+  <p class="frt-note">같은 날 · 같은 별자리면 언제 열어도 같은 운세예요 · 날짜가 바뀌면 자동으로 새 운세가 열려요</p>
+</div>`;
+const INFP_HTML = `<p class="infp-sub">아무도 말 걸지 않는 조용한 오두막 · 사회성 배터리를 몰래 채워요</p>
+
+<div class="infp-batt" id="infpBatt" data-level="low">
+  <div class="infp-batt-top">
+    <span class="infp-batt-ico" aria-hidden="true">🔋</span>
+    <span class="infp-batt-label">사회성 배터리</span>
+    <span class="infp-full-tag" id="infpFullTag" hidden>완충!</span>
+    <span class="infp-batt-pct" id="infpPct">15%</span>
+  </div>
+  <div class="infp-bar-row">
+    <div class="infp-bar" id="infpBar" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="15" aria-label="사회성 배터리 충전량">
+      <div class="infp-bar-fill" id="infpFill" style="width:15%"></div>
+    </div>
+    <span class="infp-nub" aria-hidden="true"></span>
+  </div>
+  <div class="infp-batt-status" id="infpStatus">방전 직전… 누가 말 걸면 스르륵 꺼질 것 같아요</div>
+</div>
+
+<div class="infp-hero">
+  <button type="button" class="infp-photo" id="infpPhoto" aria-label="조용히 충전하기 · 터치할 때마다 5% 충전">
+    <img src="../assets/infp_recharge.png" alt="체크 잠옷 뒷모습으로 벽을 보고 선 모습과 오른쪽 위 은색 하트 풍선 다발" draggable="false">
+    <span class="infp-plus" id="infpPlus" aria-hidden="true">+5%</span>
+  </button>
+  <div class="infp-bubble-col">
+    <div class="infp-bubble" id="infpLine" aria-live="polite">말 걸지 마세요...</div>
+    <div class="infp-auto-note" id="infpAutoNote" hidden>🎧 ASMR 자동 충전 중 · 2초마다 +1%</div>
+  </div>
+</div>
+
+<div class="infp-asmr">
+  <span class="infp-asmr-cap">🎧 백색소음</span>
+  <div class="infp-asmr-btns">
+    <button type="button" class="infp-toggle" id="infpRainBtn" aria-pressed="false">🌧️ 빗소리</button>
+    <button type="button" class="infp-toggle" id="infpFireBtn" aria-pressed="false">🔥 모닥불</button>
+  </div>
+</div>
+
+<button type="button" class="btn primary infp-charge" id="infpChargeBtn">🔋 조용히 충전하기 <small>+5%</small></button>
+<button type="button" class="btn infp-reset" id="infpResetBtn" hidden>🔄 다시 방전시키기</button>
+
+<p class="infp-foot">💬 아무것도 안 해도 돼요 · 숨만 쉬다 가세요</p>`;
 
 function renderBody(act) {
   modalBody.innerHTML = "";
@@ -2591,125 +3983,291 @@ function renderBody(act) {
     addGift("../shimeji/", "🧢 김민철 PC 시메지", "화면 위를 돌아다니는 시메지");
     modalBody.appendChild(ul);
     modalBody.appendChild(h("p", "note", "지금은 마을 선물상자에 담긴 것들을 미리 보여 드려요."));
-  } else if (act === "infp") {
-    const pct0 = infpBattGet();
-    modalBody.appendChild(h("p", "lead", "마음이 지칠 때 잠깐 들러 숨을 고르는 아늑한 오두막이에요 🔋"));
-    const card = h("div", "infp-card");
-    const bat = h("div", "infp-bat"); bat.appendChild(h("span", null, "사회성 배터리"));
-    const pctEl = h("b", null, pct0 + "%"); bat.appendChild(pctEl); card.appendChild(bat);
-    const bar = h("div", "infp-bar"); const fill = h("i"); fill.style.width = pct0 + "%"; bar.appendChild(fill); card.appendChild(bar);
-    const lineEl = h("p", "infp-line", "“" + pickOne(HEAL_LINES) + "”"); card.appendChild(lineEl);
-    const btn = h("button", "infp-btn", pct0 >= 100 ? "🔋 가득 찼어요!" : "🔋 톡톡 충전하기 (+5%)");
-    btn.type = "button";
-    btn.addEventListener("click", () => {
-      const cur = Math.min(100, infpBattGet() + 5);
-      infpBattSet(cur);
-      pctEl.textContent = cur + "%"; fill.style.width = cur + "%";
-      lineEl.textContent = "“" + pickOne(HEAL_LINES) + "”";
-      btn.textContent = cur >= 100 ? "🔋 가득 찼어요!" : "🔋 톡톡 충전하기 (+5%)";
-      if (cur >= 100) toast("🔋 배터리 완충! 마음도 몽글몽글해요");
-    });
-    card.appendChild(btn);
-    modalBody.appendChild(card);
-    modalBody.appendChild(h("p", "note", "충전한 배터리와 한마디는 이 기기에만 조용히 저장돼요. 마을 데이터는 바뀌지 않아요."));
-  } else if (act === "fortune") {
-    const today = todayStamp();
-    let sel = "aries";
-    try { const sv = window.localStorage.getItem("taegu-village.3d.zodiac"); if (sv && ZODIACS.some((z) => z.id === sv)) sel = sv; } catch (e) {}
-    modalBody.appendChild(h("p", "lead", "별빛 천막 아래, 오늘의 별자리 운세를 뽑아 보세요 🔮"));
-    const grid = h("div", "fz-grid");
-    const card = h("div", "fz-card");
-    function paint() {
-      const z = ZODIACS.find((x) => x.id === sel) || ZODIACS[0];
-      const fx = fortuneOf(z, today);
-      card.innerHTML = "";
-      const top = h("div", "fz-top"); top.appendChild(h("span", null, z.sy + " " + z.name)); top.appendChild(h("span", "fz-stars", fx.stars)); card.appendChild(top);
-      card.appendChild(h("p", "fz-msg", fx.msg));
-      const tags = h("div", "fz-tags");
-      tags.appendChild(h("span", "fz-tag", "행운의 색 · " + fx.color));
-      tags.appendChild(h("span", "fz-tag", "행운의 숫자 · " + fx.num));
-      tags.appendChild(h("span", "fz-tag", "기운 · " + fx.mood));
-      card.appendChild(tags);
+    } else if (act === "infp") {
+    /* 2D 태구마을 INFP 충전소 모달과 같은 구성 (DB 저장 없이 이 기기에만 · 들어올 때마다 15%에서 새로) */
+    modalBody.innerHTML = INFP_HTML;
+    const INFP_START = 15, INFP_TAP = 5, INFP_AUTO_MS = 2000, INFP_AUTO_STEP = 1;
+    const INFP_LINES = [
+      "말 걸지 마세요...", "아무것도 안 하고 벽 보는 중...", "오늘 사람 3명이나 마주쳤어...", "아바라 한 모금만...",
+      "내향인 급속 충전 중...", "집이 최고다...", "여기선 아무도 말 안 걸어서 좋아...", "에너지 1%... 겨우 숨 쉬는 중...",
+      "눈 마주치면 인사해야 하잖아...", "오늘의 사회성은 여기서 다 씁니다...", "조용한 게 제일 좋아...", "충전은 원래 혼자 하는 거야..."
+    ];
+    const INFP_FULL_LINES = ["휴... 이제 사람 1명쯤은 만날 수 있을 듯...", "100% 완충! 오늘의 사회성 확보 완료...", "완충 끝... 이 정도면 웃으면서 인사할 수 있어..."];
+    const INFP_FULL_TAP_LINE = "과충전은 안 돼... 이미 100%야...";
+    const INFP_STATUS = {
+      low: "방전 직전… 누가 말 걸면 스르륵 꺼질 것 같아요",
+      mid: "조금씩 충전 중… 아직 사람은 만나지 마세요",
+      high: "꽤 충전됐어요… 이제 눈인사 정도는 괜찮아요",
+      full: "100% 완충! 오늘의 사회성 확보 완료"
+    };
+    const infpPhoto = $("infpPhoto"), infpPlus = $("infpPlus"), infpBatt = $("infpBatt"), infpPct = $("infpPct");
+    const infpFullTag = $("infpFullTag"), infpFill = $("infpFill"), infpBar = $("infpBar");
+    const infpStatus = $("infpStatus"), infpLineEl = $("infpLine"), infpAutoNote = $("infpAutoNote");
+    const infpRainBtn = $("infpRainBtn"), infpFireBtn = $("infpFireBtn");
+    const infpChargeBtn = $("infpChargeBtn"), infpResetBtn = $("infpResetBtn");
+    const infpRainAudio = new Audio("../assets/rain.m4a"); infpRainAudio.loop = true;
+    const infpFireAudio = new Audio("../assets/fire.m4a"); infpFireAudio.loop = true;
+    const INFPAudio = { rain: { on: false, vol: 1 }, fire: { on: false, vol: 1 } };
+    let infpPctValue = INFP_START, infpLineText = INFP_LINES[0], infpLineIdx = 0, infpFullIdx = 0, infpAutoLast = 0;
+    let infpLineBag = { cards: [], size: 0 };
+    let infpTimer = null, infpPlusT = null;
+    function infpLevelOf(v) { return v >= 100 ? "full" : v >= 70 ? "high" : v >= 40 ? "mid" : "low"; }
+    function infpAsmrOn() { return INFPAudio.rain.on || INFPAudio.fire.on; }
+    function infpDrawLine(prev) {
+      if (!infpLineBag.cards.length) { infpLineBag.cards = []; for (let i = 0; i < INFP_LINES.length; i++) infpLineBag.cards.push(i); }
+      const k = Math.floor(Math.random() * infpLineBag.cards.length);
+      let v = infpLineBag.cards.splice(k, 1)[0];
+      if (v === prev && infpLineBag.cards.length) { const v2 = infpLineBag.cards[0]; infpLineBag.cards[0] = v; v = v2; }
+      return v;
     }
-    ZODIACS.forEach((z) => {
-      const b = h("button", "fz-btn" + (z.id === sel ? " on" : "")); b.type = "button";
-      b.appendChild(h("span", "sy", z.sy)); b.appendChild(document.createTextNode(z.name));
-      b.addEventListener("click", () => {
-        sel = z.id; try { window.localStorage.setItem("taegu-village.3d.zodiac", sel); } catch (e) {}
-        grid.querySelectorAll(".fz-btn").forEach((el) => el.classList.remove("on"));
-        b.classList.add("on"); paint();
+    function infpPaintAsmr() {
+      const r = INFPAudio.rain.on, f = INFPAudio.fire.on;
+      infpRainBtn.setAttribute("aria-pressed", r ? "true" : "false");
+      infpFireBtn.setAttribute("aria-pressed", f ? "true" : "false");
+      const on = r || f;
+      infpAutoNote.hidden = !on;
+      if (on) infpAutoNote.textContent = infpPctValue >= 100 ? "🔋 100% 완충! ASMR은 계속 들을 수 있어요" : "🎧 ASMR 자동 충전 중 · 2초마다 +1%";
+    }
+    function infpPaint(animate) {
+      const v = infpPctValue, lvl = infpLevelOf(v), full = v >= 100;
+      infpBatt.setAttribute("data-level", lvl);
+      infpPct.textContent = v + "%";
+      infpFullTag.hidden = !full;
+      infpFill.style.width = v + "%";
+      infpBar.setAttribute("aria-valuenow", String(v));
+      infpStatus.textContent = INFP_STATUS[lvl];
+      if (infpLineEl.textContent !== infpLineText) infpLineEl.textContent = infpLineText;
+      if (animate) { infpLineEl.classList.remove("pop"); void infpLineEl.offsetWidth; infpLineEl.classList.add("pop"); }
+      infpChargeBtn.hidden = full;
+      infpResetBtn.hidden = !full;
+      infpPaintAsmr();
+    }
+    function infpPopPlus() {
+      infpPlus.classList.remove("show"); void infpPlus.offsetWidth; infpPlus.classList.add("show");
+      clearTimeout(infpPlusT);
+      infpPlusT = setTimeout(function () { infpPlus.classList.remove("show"); }, 650);
+    }
+    function infpShowFullLine() { infpFullIdx += 1; infpLineText = INFP_FULL_LINES[(infpFullIdx - 1) % INFP_FULL_LINES.length]; }
+    function infpTapCharge() {
+      if (modalAct !== "infp") return;
+      if (infpPctValue >= 100) { infpLineText = INFP_FULL_TAP_LINE; infpPaint(true); return; }
+      const next = Math.min(100, infpPctValue + INFP_TAP);
+      if (next >= 100) infpShowFullLine();
+      else { infpLineIdx = infpDrawLine(infpLineIdx); infpLineText = INFP_LINES[infpLineIdx]; }
+      infpPctValue = next;
+      infpPaint(true); infpPopPlus();
+    }
+    function infpAutoTick() {
+      if (modalAct !== "infp") return;
+      const now = performance.now();
+      if (!infpAsmrOn() || infpPctValue >= 100) { infpAutoLast = now; return; }
+      if (now - infpAutoLast >= INFP_AUTO_MS) {
+        const steps = Math.floor((now - infpAutoLast) / INFP_AUTO_MS);
+        infpAutoLast += steps * INFP_AUTO_MS;
+        const next = Math.min(100, infpPctValue + steps * INFP_AUTO_STEP);
+        if (next >= 100) infpShowFullLine();
+        infpPctValue = next; infpPaint(true);
+      }
+    }
+    function infpApplyAudio(which, on) {
+      const st = INFPAudio[which];
+      const a = which === "rain" ? infpRainAudio : infpFireAudio;
+      st.on = !!on;
+      if (st.on) {
+        try { a.volume = st.vol; } catch (e) {}
+        try { const pr = a.play(); if (pr && pr.catch) pr.catch(function () {}); } catch (e) {}
+      } else {
+        try { a.pause(); } catch (e) {}
+        try { a.currentTime = 0; } catch (e) {}
+      }
+    }
+    function infpToggleAsmr(which) {
+      const st = INFPAudio[which];
+      const before = infpAsmrOn();
+      infpApplyAudio(which, !st.on);
+      const after = infpAsmrOn();
+      if (!before && after) infpAutoLast = performance.now();
+      infpPaintAsmr();
+    }
+    infpPhoto.addEventListener("click", infpTapCharge);
+    infpChargeBtn.addEventListener("click", infpTapCharge);
+    infpResetBtn.addEventListener("click", function () {
+      infpPctValue = INFP_START; infpFullIdx = 0; infpLineIdx = 0; infpLineText = INFP_LINES[0];
+      infpLineBag = { cards: [], size: 0 }; infpAutoLast = performance.now();
+      infpPaint(true);
+      toast("🔄 다시 방전! 15%부터 천천히 충전해요");
+    });
+    infpRainBtn.addEventListener("click", function () { infpToggleAsmr("rain"); });
+    infpFireBtn.addEventListener("click", function () { infpToggleAsmr("fire"); });
+    infpAutoLast = performance.now();
+    infpPaint(false);
+    infpTimer = setInterval(infpAutoTick, 200);
+    modalCleanup = function () {
+      if (infpTimer) { clearInterval(infpTimer); infpTimer = null; }
+      clearTimeout(infpPlusT);
+      ["rain", "fire"].forEach(function (k) {
+        INFPAudio[k].on = false;
+        const a = k === "rain" ? infpRainAudio : infpFireAudio;
+        try { a.pause(); } catch (e) {}
+        try { a.currentTime = 0; } catch (e) {}
       });
-      grid.appendChild(b);
+    };
+  } else if (act === "fortune") {
+    /* 2D 태구마을 '오늘의 별자리 운세' 모달과 같은 구성 (DB 저장 없이 이 기기에만) */
+    modalBody.innerHTML = FRST_HTML;
+    const frtGrid = $("frtGrid"), frtPicker = $("frtPicker"), frtResult = $("frtResult");
+    const frtChangeBtn = $("frtChangeBtn"), frtSubEl = $("frtSub");
+    let frtSignIdx = -1, frtPicking = false;
+    function frtStarsHtml(n) { return "★★★★★".slice(0, n) + "☆☆☆☆☆".slice(0, 5 - n); }
+    FORTUNE_SIGNS.forEach(function (sg, i) {
+      const b = document.createElement("button");
+      b.type = "button"; b.className = "frt-signbtn"; b.setAttribute("data-sign", sg.id);
+      b.setAttribute("role", "option"); b.setAttribute("aria-selected", "false");
+      const sEl = document.createElement("span"); sEl.className = "s"; sEl.setAttribute("aria-hidden", "true"); sEl.textContent = sg.sym;
+      const nEl = document.createElement("span"); nEl.className = "n"; nEl.textContent = sg.name;
+      const dEl = document.createElement("span"); dEl.className = "d"; dEl.textContent = sg.from + " ~ " + sg.to;
+      b.appendChild(sEl); b.appendChild(nEl); b.appendChild(dEl);
+      b.addEventListener("click", function () {
+        if (frtPicking && i === frtSignIdx) { frtPicking = false; frtRender(); return; }
+        frtSignIdx = i;
+        try { window.localStorage.setItem(FORTUNE_KEY, sg.id); } catch (e) {}
+        frtPicking = false;
+        frtRender();
+      });
+      frtGrid.appendChild(b);
     });
-    modalBody.appendChild(grid);
-    modalBody.appendChild(card);
-    paint();
-    modalBody.appendChild(h("p", "note", "오늘(KST) 기준으로 별자리마다 다른 한마디가 나와요. 고른 별자리는 이 기기에만 저장되고, 마을 데이터는 바뀌지 않아요."));
-  } else if (act === "vending") {
-    modalBody.appendChild(h("p", "lead", "🎰 태구극장 자판기에서 오늘의 추천작 한 편을 뽑아 드려요!"));
-    const ticket = h("div", "vn-ticket");
-    const poster = h("div", "vn-poster");
-    const info = h("div", "vn-info");
-    ticket.appendChild(poster); ticket.appendChild(info);
-    modalBody.appendChild(ticket);
-    const row = h("div", "vn-row");
-    const btn = h("button", "vn-btn", "🎰 추천작 뽑기"); btn.type = "button";
-    const hint = h("span", "vn-hint", "버튼을 누르면 작품이 돌아가다 멈춰요");
-    row.appendChild(btn); row.appendChild(hint);
-    modalBody.appendChild(row);
-    modalBody.appendChild(h("p", "note", "2D 태구마을 태구극장의 엄태구 필모그래피 중에서 뽑아요. 결과는 이 화면에서만 보이고 저장되지 않아요."));
-    let spinning = false;
-    function paintTicket(p, rolling) {
-      poster.innerHTML = "";
-      poster.appendChild(h("span", null, p ? p.t : "🎬"));
-      if (p && p.img) {
-        const im = document.createElement("img"); im.alt = ""; im.src = p.img;
-        im.onerror = () => { try { im.remove(); } catch (e) {} };
-        poster.appendChild(im);
-      }
-      info.innerHTML = "";
-      info.appendChild(h("span", "vn-kicker", rolling ? "ROLLING…" : "TODAY'S PICK · 오늘의 추천작"));
-      info.appendChild(h("div", "vn-title", p ? "〈" + p.t + "〉" : "두구두구…"));
-      if (p) {
-        info.appendChild(h("div", "vn-meta", p.y + " · " + p.k));
-        info.appendChild(h("span", "vn-role", p.r + " 역"));
-        info.appendChild(h("p", "vn-line", p.l));
-      } else info.appendChild(h("p", "vn-line", "자판기 버튼을 눌러 오늘의 추천작을 뽑아 보세요!"));
+    function frtPaintPicker() {
+      Array.prototype.forEach.call(frtGrid.children, function (el, i) {
+        const on = i === frtSignIdx;
+        el.classList.toggle("on", on);
+        el.setAttribute("aria-selected", on ? "true" : "false");
+      });
     }
-    paintTicket(null, false);
-    btn.addEventListener("click", () => {
-      if (spinning) return;
-      spinning = true; btn.disabled = true; hint.textContent = "🎞️ 작품이 돌아가는 중…";
-      const N = VENDING_FILMS.length;
-      const win = Math.floor(Math.random() * N);
-      const steps = 11 + Math.floor(Math.random() * 4);
-      const start = ((win - steps) % N + N) % N;
-      let i = 0;
-      function step() {
-        const cur = (start + i) % N;
-        if (i >= steps) {
-          paintTicket(VENDING_FILMS[win], false);
-          spinning = false; btn.disabled = false; btn.textContent = "🎰 다시 뽑기";
-          hint.textContent = "오늘의 추천작은 〈" + VENDING_FILMS[win].t + "〉! 🎟";
-          return;
-        }
-        paintTicket(VENDING_FILMS[cur], true);
-        const k = i / steps;
-        i++;
-        setTimeout(step, 45 + Math.pow(k, 1.8) * 140);
+    function frtRender() {
+      const today = kstTodayStamp();
+      const idx = frtSignIdx;
+      const sheetEl = modalEl.querySelector(".sheet");
+      try { sheetEl.scrollTop = 0; } catch (e) {}
+      if (idx < 0 || frtPicking) {
+        frtPicker.hidden = false; frtResult.hidden = true; frtChangeBtn.hidden = true;
+        frtSubEl.textContent = idx < 0
+          ? "태어난 날짜로 내 별자리를 고르면, 매일 한국 시간 자정에 새 운세가 열려요."
+          : "새로 볼 별자리를 골라 주세요. 지금 고른 별자리를 다시 누르면 돌아가요.";
+        frtPaintPicker();
+        return;
       }
-      step();
-    });
+      const f = frtCompute(idx, today);
+      $("frtSym").textContent = f.sign.sym;
+      $("frtName").textContent = f.sign.name;
+      $("frtMeta").innerHTML = f.sign.from + " ~ " + f.sign.to + " · " + f.sign.el + "의 별자리<br>수호성 " + f.sign.ruler;
+      $("frtTrait").textContent = f.sign.elIco + " " + f.sign.trait;
+      $("frtDate").textContent = f.dateLabel;
+      $("frtIljin").textContent = "오늘은 " + f.iljin + " · " + f.iljinDesc;
+      $("frtScoreNum").textContent = String(f.total);
+      $("frtHeadline").textContent = f.headline;
+      $("frtLove").textContent = f.love.text;
+      $("frtMoney").textContent = f.money.text;
+      $("frtHealth").textContent = f.health.text;
+      $("frtLoveStars").textContent = frtStarsHtml(f.love.star);
+      $("frtMoneyStars").textContent = frtStarsHtml(f.money.star);
+      $("frtHealthStars").textContent = frtStarsHtml(f.health.star);
+      $("frtLoveScore").textContent = f.love.score + "점";
+      $("frtMoneyScore").textContent = f.money.score + "점";
+      $("frtHealthScore").textContent = f.health.score + "점";
+      const colorEl = $("frtColor");
+      while (colorEl.firstChild) colorEl.removeChild(colorEl.firstChild);
+      const dot = document.createElement("i"); dot.className = "dot"; dot.style.background = f.color.hex;
+      colorEl.appendChild(dot); colorEl.appendChild(document.createTextNode(f.color.name));
+      $("frtNum").textContent = String(f.number);
+      $("frtTime").textContent = f.time;
+      $("frtItem").textContent = f.item;
+      $("frtCheer").textContent = "“" + f.cheer + "”";
+      frtPicker.hidden = true; frtResult.hidden = false; frtChangeBtn.hidden = false;
+      frtSubEl.textContent = "매일 한국 시간 자정에 새 운세가 열려요. 오늘의 별자리는 " + f.sign.name + "이에요.";
+    }
+    frtChangeBtn.addEventListener("click", function () { frtPicking = true; frtRender(); });
+    frtSignIdx = frtReadSaved();
+    frtPicking = frtSignIdx < 0;
+    frtRender();
+  } else if (act === "vending") {
+    /* 2D 태구마을 '오늘의 추천작' 자판기 모달과 같은 구성 (79편 · 설명 문구 없음) */
+    modalBody.innerHTML = VENDING_HTML;
+    const vnPoster = $("vnPoster"), vnCaption = $("vnCaption"), vnStop = $("vnStop");
+    const vnTicket = $("vnTicket"), vnThumb = $("vnThumb"), vnTitle = $("vnTitle"), vnRole = $("vnRole");
+    const VN_N = THEATER_POSTERS.length;
+    $("vnCount").textContent = VN_N + "편";
+    let vnIndex = 0, vnWin = -1, vnState = "idle", vnTimer = null;
+    function vnPaint() {
+      const p = THEATER_POSTERS[vnIndex];
+      const g = vnPoster.getContext("2d");
+      g.setTransform(1, 0, 0, 1, 0, 0);
+      g.clearRect(0, 0, vnPoster.width, vnPoster.height);
+      drawPoster(g, p, 0, 0, vnPoster.width, vnPoster.height);
+      vnCaption.textContent = p.title;
+    }
+    function vnClearTimer() { if (vnTimer) { clearInterval(vnTimer); clearTimeout(vnTimer); vnTimer = null; } }
+    function vnStartSpin() {
+      vnClearTimer();
+      vnState = "spin"; vnWin = -1;
+      vnTicket.hidden = true; vnThumb.hidden = true; vnThumb.removeAttribute("src");
+      vnCaption.classList.add("rolling");
+      vnStop.disabled = false; vnStop.textContent = "🛑 스톱!";
+      vnIndex = Math.floor(Math.random() * VN_N);
+      vnPaint();
+      vnTimer = setInterval(function () { vnIndex = (vnIndex + 1) % VN_N; vnPaint(); }, 72);
+    }
+    function vnStopSpinning() {
+      if (vnState !== "spin") return;
+      vnClearTimer();
+      vnState = "slow"; vnStop.disabled = true; vnStop.textContent = "🎞️ 두구두구…";
+      let steps = 12 + Math.floor(Math.random() * 5);
+      if (((vnIndex + steps) % VN_N) === vnWin) steps += 1;
+      let i = 0;
+      (function decel() {
+        i++; vnIndex = (vnIndex + 1) % VN_N; vnPaint();
+        if (i >= steps) { vnLand(); return; }
+        const k = i / steps;
+        vnTimer = setTimeout(decel, 65 + Math.pow(k, 2.2) * 230);
+      })();
+    }
+    function vnRefreshThumb() {
+      const p = THEATER_POSTERS[vnWin];
+      const src = p && p.img ? "../" + p.img : null;
+      if (src) { vnThumb.src = src; vnThumb.hidden = false; }
+      else { vnThumb.hidden = true; vnThumb.removeAttribute("src"); }
+    }
+    function vnLand() {
+      vnClearTimer();
+      vnState = "result"; vnWin = vnIndex;
+      const p = THEATER_POSTERS[vnWin];
+      vnPaint();
+      vnCaption.classList.remove("rolling");
+      vnCaption.textContent = "오늘은 이 작품 어때요?";
+      vnTitle.textContent = p.title;
+      vnRole.textContent = p.year + " · " + p.kind + " · " + p.role + (/출연$/.test(p.role) ? "" : " 역");
+      vnRefreshThumb();
+      vnTicket.hidden = false;
+      vnStop.disabled = false; vnStop.textContent = "🔄 다시 돌리기";
+    }
+    vnStop.addEventListener("click", function () { if (vnState === "spin") vnStopSpinning(); else vnStartSpin(); });
+    window.__vnRepaint = vnPaint;
+    modalCleanup = function () { vnClearTimer(); window.__vnRepaint = null; };
+    vnStartSpin();
   }
 }
+let modalCleanup = null;
 function openModal(act) {
   if (!TITLES[act]) return;
+  if (modalCleanup) { try { modalCleanup(); } catch (e) {} modalCleanup = null; }
   modalAct = act;
   modalTitle.textContent = TITLES[act];
+  const sh = modalEl.querySelector(".sheet");
+  if (sh) { sh.setAttribute("data-act", act); sh.scrollTop = 0; }
   renderBody(act);
   modalEl.classList.remove("off");
 }
 function closeModal() {
+  if (modalCleanup) { try { modalCleanup(); } catch (e) {} modalCleanup = null; }
   modalEl.classList.add("off");
   modalAct = null;
 }
@@ -3294,6 +4852,11 @@ function tick(now) {
     st.mesh.scale.setScalar(st.base * (0.8 + 0.35 * Math.sin(time * 2.2 + st.phase)));
     st.mesh.rotation.y += dt * 0.6;
   }
+  for (let i = 0; i < giftSparkles.length; i++) {
+    const gs = giftSparkles[i];
+    gs.mesh.scale.setScalar(gs.base * (0.65 + 0.55 * Math.sin(time * 2.6 + gs.phase)));
+    gs.mesh.rotation.y += dt * 1.3;
+  }
 
   /* 카메라 — 거리·시선·위치 모두 천천히 따라가 멀미 나지 않게 (머리 살짝 위에서 앞을 수평으로 바라봄) */
   cam.dist += (cam.distT - cam.dist) * (1 - Math.exp(-dt * 5.5));
@@ -3311,7 +4874,7 @@ function tick(now) {
     if (bubbleTimer <= 0) bubbleEl.classList.add("off");
   }
   if (!bubbleEl.classList.contains("off")) {
-    tmpV.set(mayor.x, mayor.g.position.y + 3.05, mayor.z).project(camera);
+    tmpV.set(mayor.x, mayor.g.position.y + 2.95, mayor.z).project(camera);
     if (tmpV.z > 1) { bubbleEl.style.opacity = "0"; }
     else {
       bubbleEl.style.opacity = "1";
@@ -3341,6 +4904,7 @@ window.__3d = {
   get night() { return { mode: dnMode, cur: nightCur, target: nightTarget }; },
   get state() { return state; },
   tp(x, z) { if (typeof x === "number" && typeof z === "number") { player.x = x; player.z = z; walkTarget = null; } },
+  setPlayerVisible(v) { player.g.visible = !!v; },
   setCam(yaw, dist, pitch) { if (typeof yaw === "number") cam.yaw = yaw; if (typeof dist === "number") cam.distT = cam.dist = clamp(dist, CAM_DIST_MIN, CAM_DIST_MAX); if (typeof pitch === "number") cam.pitch = clamp(pitch, CAM_PITCH_MIN, CAM_PITCH_MAX); },
   open(act) { openModal(act); },
   get info() { const gl = renderer.getContext(); return { lost: gl.isContextLost(), textures: renderer.info.memory.textures, geometries: renderer.info.memory.geometries }; },
