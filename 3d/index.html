@@ -88,6 +88,20 @@
     opacity:0;transition:opacity .25s, transform .25s;-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
   #toast.on{opacity:1;transform:translateX(-50%)}
 
+  /* ── 근접 안내 버튼 (가까이 가면 나타나는 알약형 버튼) ── */
+  #nearBtn{position:fixed;left:50%;bottom:calc(var(--sb) + 30px);transform:translate(-50%,10px) scale(.96);z-index:27;
+    display:inline-flex;align-items:center;justify-content:center;gap:6px;padding:11px 19px;border-radius:999px;
+    border:1.5px solid rgba(255,214,122,.78);background:linear-gradient(180deg,rgba(40,60,94,.95),rgba(22,38,58,.95));color:#FFF7E8;
+    font-family:inherit;font-size:15px;line-height:1.1;white-space:nowrap;cursor:pointer;pointer-events:none;opacity:0;
+    box-shadow:0 6px 20px rgba(8,16,32,.42),0 0 0 4px rgba(255,210,63,.12);
+    -webkit-backdrop-filter:blur(12px) saturate(1.25);backdrop-filter:blur(12px) saturate(1.25);
+    transition:opacity .22s ease, transform .22s ease}
+  #nearBtn.show{opacity:1;transform:translate(-50%,0) scale(1);pointer-events:auto}
+  #nearBtn:active{transform:translate(-50%,2px) scale(.98)}
+  body.touch #nearBtn{bottom:calc(var(--sb) + 152px);font-size:14px;padding:10px 16px}
+  body.touch #toast{bottom:calc(var(--sb) + 214px)}
+  @media(max-width:430px){ #nearBtn{font-size:14px;padding:10px 15px} }
+
   /* ── 모달 ──────────────────────────────── */
   #modal{position:fixed;inset:0;z-index:40;background:rgba(8,14,26,.42);display:flex;align-items:flex-end;justify-content:center}
   #modal.off{display:none}
@@ -454,6 +468,8 @@
   </div>
   <div id="cnt"></div>
 </div>
+
+<button type="button" id="nearBtn" aria-live="polite"></button>
 
 <div id="bubble" class="off"><span id="bubbleText"></span></div>
 <div id="toast"></div>
@@ -840,6 +856,7 @@ const INFP_POS = { x: -22.3, z: -25.0, ry: 0.73 };     // 2026-12-30: 숲속 빈
 const INFP_TRAIL = { x: INFP_POS.x * 0.62, z: INFP_POS.z * 0.62, r: 4.0 };   // 광장에서 INFP 빈터로 이어지는 숲속 오솔길(캡슐 모양 통행 구역)
 const FORTUNE_POS = { x: 17.4, z: 4.4, ry: -2.35 };   // 2026-12-30: 태구 오락실 오른쪽 — 동서 돌길 남쪽 가장자리·가로등 곁
 const VENDING_POS = { x: -7.55, z: -14.55, ry: 0.3 };  // 태구극장 왼쪽 벽 바로 옆(매표소 반대편)
+const MARQUEE_POS = { x: -17.3, z: -3.7, ry: 1.15 };   // 2026-12-31: 서쪽 돌길 옆 · 마을 게시판 앞 왼편 빈 자리(게시판·편지나무를 가리지 않게)
 const swayers = [];      // 바람에 살랑거리는 매다는 것들 (촛불 랜턴 · 편지 쪽지)
 const treeGroup = new THREE.Group();
 {
@@ -1056,13 +1073,102 @@ const boardGroup = new THREE.Group();
   roof.rotation.x = 0.16;
   solid(put(g, box(4.9, 0.08, 0.12), lam(PAL.yellow), 0, 3.24, 0.9));
 
-  const lb = makeLabel("📋 마을 게시판", { h: 0.76, px: 40 });
-  lb.position.y = 4.05; g.add(lb);
+  /* 2026-12-31: 게시판 위 중복으로 떠 있던 이름표 삭제 (게시판 자체 간판만 남긴다) */
 }
 boardGroup.position.set(-14, 0, -8);
 boardGroup.rotation.y = Math.atan2(14, 8);
 scene.add(boardGroup);
 regClick(boardGroup, "board");
+
+/* ── 10-b. 📣 아담한 전광판 (서쪽 돌길 옆 · 2D 태구마을 전광판과 연결) ── */
+const MARQUEE_LINES = [
+  "📣 엄태구 이장님과 함께하는 태구마을",
+  "엄공들 오늘도 사랑해요 💛",
+  "태구마을에 오신 걸 환영합니다 🌳",
+  "힘들 땐 INFP 충전소에서 잠깐 쉬어 가요 🔋",
+  "오늘의 추천작은 자판기에서 뽑아 보세요 🎰",
+  "별자리 운세로 오늘의 기운을 확인해요 🔮",
+  "엄태구 배우의 다음 작품도 기대해요 🎬",
+  "다녀가신 모든 분께 좋은 하루가 가득하길 ✨"
+];
+const marqueeGroup = new THREE.Group();
+let marqueeCtx = null, marqueeTex = null, marqueeBg = null, marqueeTextW = 0, marqueeScroll = 0, marqueeLastDraw = -1;
+function drawMarquee(offset) {
+  if (!marqueeCtx || !marqueeBg) return;
+  const cw = 1024, ch = 256, x = marqueeCtx;
+  x.drawImage(marqueeBg, 0, 0);
+  x.font = "112px " + FONT_GAL; x.textAlign = "left"; x.textBaseline = "middle";
+  const tw = marqueeTextW || 1024;
+  const off = ((offset % tw) + tw) % tw;
+  x.shadowColor = "#ffb84a"; x.shadowBlur = 22;
+  x.fillStyle = "#ffd76a";
+  for (let tx = -off; tx < cw; tx += tw) x.fillText(MARQUEE_TEXT, tx, ch / 2 + 6);
+  x.shadowBlur = 0; x.globalAlpha = 0.32; x.fillStyle = "#fff6d8";
+  for (let tx = -off; tx < cw; tx += tw) x.fillText(MARQUEE_TEXT, tx, ch / 2 + 6);
+  x.globalAlpha = 1;
+  const fg = x.createLinearGradient(0, 0, cw, 0);
+  fg.addColorStop(0, "rgba(7,12,22,0.96)"); fg.addColorStop(0.07, "rgba(7,12,22,0)");
+  fg.addColorStop(0.93, "rgba(7,12,22,0)"); fg.addColorStop(1, "rgba(7,12,22,0.96)");
+  x.fillStyle = fg; x.fillRect(0, 0, cw, ch);
+  if (marqueeTex) marqueeTex.needsUpdate = true;
+}
+const MARQUEE_TEXT = MARQUEE_LINES.join("   ★   ") + "   ★   ";
+{
+  const g = marqueeGroup;
+  const navy = lam(0x1b2740), navyD = lam(0x111a2c);
+  const bronze = lam(0xb0834c), bronzeL = lam(0xdcb36a);
+  const postWood = lam(0x7d5636);
+  const boardW = 2.86, boardH = 0.88, boardY = 1.92;
+  // 두 개의 짧은 원목 기둥 + 브론즈 받침·고리
+  [-1.02, 1.02].forEach((px) => {
+    solid(put(g, cyl(0.07, 0.09, 1.42, 10), postWood, px, 0.71, -0.1), true);
+    solid(put(g, cyl(0.15, 0.17, 0.12, 12), bronze, px, 0.06, -0.1));
+    solid(put(g, cyl(0.095, 0.095, 0.06, 12), bronzeL, px, 1.36, -0.1));
+    solid(put(g, sph(0.07, 10, 8), bronzeL, px, 1.45, -0.1));
+  });
+  // 다크 네이비 몸통 + 브론즈 테두리
+  solid(put(g, box(boardW, boardH, 0.26), navy, 0, boardY, 0), true);
+  solid(put(g, box(boardW + 0.12, 0.075, 0.30), bronze, 0, boardY + boardH / 2 + 0.015, 0), true);
+  solid(put(g, box(boardW + 0.12, 0.075, 0.30), bronze, 0, boardY - boardH / 2 - 0.015, 0), true);
+  solid(put(g, box(0.075, boardH + 0.1, 0.30), bronze, -boardW / 2 - 0.01, boardY, 0));
+  solid(put(g, box(0.075, boardH + 0.1, 0.30), bronze, boardW / 2 + 0.01, boardY, 0));
+  // 위·아래 작은 금빛 전구 장식
+  const bulbMat = colorFxMat(0xd9a84e, 0xffe08a);
+  for (let i = 0; i < 7; i++) {
+    const bx = -1.2 + i * 0.4;
+    [boardY + boardH / 2 + 0.075, boardY - boardH / 2 - 0.075].forEach((by) => put(g, sph(0.042, 8, 6), bulbMat, bx, by, 0.12));
+  }
+  const mg1 = glowSprite(0xffc878, 2.8, 0.2); mg1.position.set(0, boardY, 0.2); g.add(mg1);
+  // 흐르는 LED 응원 문구 (캔버스 텍스처)
+  const cw = 1024, ch = 256;
+  const cvs = document.createElement("canvas"); cvs.width = cw; cvs.height = ch;
+  marqueeCtx = cvs.getContext("2d");
+  marqueeBg = document.createElement("canvas"); marqueeBg.width = cw; marqueeBg.height = ch;
+  const bx = marqueeBg.getContext("2d");
+  const gr = bx.createLinearGradient(0, 0, 0, ch); gr.addColorStop(0, "#0c1626"); gr.addColorStop(0.5, "#101d33"); gr.addColorStop(1, "#0a1322");
+  bx.fillStyle = gr; bx.fillRect(0, 0, cw, ch);
+  bx.fillStyle = "rgba(255,255,255,0.05)";
+  for (let yy = 8; yy < ch; yy += 14) for (let xx = (Math.round(yy / 14) % 2 ? 7 : 0); xx < cw; xx += 14) { bx.beginPath(); bx.arc(xx, yy, 1.8, 0, Math.PI * 2); bx.fill(); }
+  bx.strokeStyle = "rgba(220,179,106,0.55)"; bx.lineWidth = 6; roundRect(bx, 8, 8, cw - 16, ch - 16, 26); bx.stroke();
+  marqueeTex = new THREE.CanvasTexture(cvs); marqueeTex.colorSpace = THREE.SRGBColorSpace; marqueeTex.anisotropy = 8;
+  marqueeCtx.font = "112px " + FONT_GAL;
+  marqueeTextW = marqueeCtx.measureText(MARQUEE_TEXT).width;
+  drawMarquee(0);
+  const ledMat = new THREE.MeshBasicMaterial({ map: marqueeTex, toneMapped: false });
+  colorFx.push({ mat: ledMat, day: new THREE.Color(0xd9d2c2), night: new THREE.Color(0xffffff) });
+  const led = new THREE.Mesh(new THREE.PlaneGeometry(2.58, 0.66), ledMat);
+  led.position.set(0, boardY, 0.132); g.add(led);
+  // 뒤판도 살짝 마감
+  solid(put(g, box(boardW - 0.1, boardH - 0.1, 0.03), navyD, 0, boardY, -0.135));
+}
+marqueeGroup.position.set(MARQUEE_POS.x, 0, MARQUEE_POS.z);
+marqueeGroup.rotation.y = MARQUEE_POS.ry;
+scene.add(marqueeGroup);
+regClick(marqueeGroup, "marquee");
+{
+  const fwd = { x: Math.sin(MARQUEE_POS.ry), z: Math.cos(MARQUEE_POS.ry) };
+  addPointLight(MARQUEE_POS.x + fwd.x * 1.3, 1.9, MARQUEE_POS.z + fwd.z * 1.3, 0xffc27a, 7, 7);
+}
 
 /* ── 11. 조형물: 2층 옛날 태구극장 ─────────────────────────── */
 const theaterGroup = new THREE.Group();
@@ -1652,8 +1758,7 @@ const giftSparkles = [];
     giftSparkles.push({ mesh: st, base: 1, phase: i * 1.1 });
   });
 
-  const lb = makeLabel("🎁 선물상자", { h: 0.62, px: 38 });
-  lb.position.y = 2.65; g.add(lb);
+  /* 2026-12-31: 선물상자 위 중복 이름표 삭제 (반짝이는 선물상자 자체로 깔끔하게) */
 }
 giftGroup.position.set(10.5, 0, 9.5);
 giftGroup.rotation.y = -0.62;
@@ -1663,7 +1768,8 @@ regClick(giftGroup, "gift");
 /* ── 15. 가로등 ────────────────────────────────────────────── */
 const lampBulbMat = colorFxMat(0xcfc7aa, 0xfff2b0);
 /* 편지나무 앞·옆·마을 게시판 앞 검은 가로등은 걷어 내고 광장 동쪽·뒤쪽 가로등만 둔다 */
-const LAMPS = [[13.2, 3.2], [5.6, -11.9]];
+/* 2026-12-31: 별자리 운세 부스 앞을 가리던 (13.2, 3.2) 가로등은 동서 돌길 건너편 왼쪽(북쪽) 가장자리로 옮김 */
+const LAMPS = [[12.9, -2.5], [5.6, -11.9]];
 LAMPS.forEach(([lx, lz]) => {
   const g = new THREE.Group();
   const pole = lam(0x2b3346);
@@ -1765,7 +1871,7 @@ let stringHaloMat = null;
   const blocked = (x, z) => {
     if (Math.abs(x) < 2.05 || Math.abs(z) < 2.05) return true;            // 돌길
     if (Math.hypot(x, z) < 9.4) return true;                             // 광장
-    const cs = [[15, -8, 5.4], [-14, -8, 3.2], [10.5, 9.5, 1.9], [4.3, 6, 1.2], [SIGN.x, SIGN.z, 1.5], [TREE_X, TREE_Z, 4.6], [INFP_POS.x, INFP_POS.z, 2.9], [FORTUNE_POS.x, FORTUNE_POS.z, 2.6], [VENDING_POS.x, VENDING_POS.z, 1.4]];
+    const cs = [[15, -8, 5.4], [-14, -8, 3.2], [10.5, 9.5, 1.9], [4.3, 6, 1.2], [SIGN.x, SIGN.z, 1.5], [TREE_X, TREE_Z, 4.6], [INFP_POS.x, INFP_POS.z, 2.9], [FORTUNE_POS.x, FORTUNE_POS.z, 2.6], [VENDING_POS.x, VENDING_POS.z, 1.4], [MARQUEE_POS.x, MARQUEE_POS.z, 2.4]];
     if (x > -7.8 && x < 7.8 && z > -25.9 && z < -13.8) return true;      // 2층 태구극장
     for (const c of cs) if (Math.hypot(x - c[0], z - c[1]) < c[2]) return true;
     for (const s of ENTRANCE_STAKES) if (Math.hypot(x - s[0], z - s[1]) < 0.8) return true;
@@ -2116,9 +2222,7 @@ const infpGroup = new THREE.Group();
   solid(put(g, cyl(0.015, 0.015, 0.3, 5), lam(0x5a3d28), 0.62, 1.72, 1.62));
   put(g, sph(0.085, 10, 8), warm, 0.62, 1.56, 1.62);
   const lg = glowSprite(0xffcf8a, 1.5, 0.85); lg.position.set(0.62, 1.56, 1.66); g.add(lg);
-  // 이름표
-  const lb = makeLabel("🔋 INFP 충전소", { h: 0.72, px: 40, bg: "rgba(38,104,84,0.94)", fg: "#FFF8E6", border: "rgba(255,214,120,0.6)" });
-  lb.position.y = 3.72; g.add(lb);
+  /* 2026-12-31: 오두막 위 중복 이름표 삭제 (오두막 자체 간판만 남긴다) */
 }
 infpGroup.position.set(INFP_POS.x, 0, INFP_POS.z);
 infpGroup.rotation.y = INFP_POS.ry;
@@ -2210,13 +2314,16 @@ const fortuneStars = [];
     x.shadowColor = "#ffd76a"; x.shadowBlur = 18;
     x.fillStyle = "#fff3cf"; x.fillText("🔮 별자리 운세", 384, 106);
     const stx = new THREE.CanvasTexture(cs); stx.colorSpace = THREE.SRGBColorSpace; stx.anisotropy = 8;
-    solid(put(g, box(2.36, 0.62, 0.07), lam(0x2a2458), 0, 2.1, 1.42), true);
+    /* 2026-12-31: 지붕 처마 테두리에 파묻혀 있던 간판을 지붕 앞 위쪽으로 꺼내 깔끔히 배치 */
+    solid(put(g, box(2.36, 0.62, 0.07), lam(0x2a2458), 0, 2.62, 1.93), true);
     const sp = new THREE.Mesh(new THREE.PlaneGeometry(2.28, 0.56), new THREE.MeshBasicMaterial({ map: stx, toneMapped: false }));
-    sp.position.set(0, 2.1, 1.462); g.add(sp);
+    sp.position.set(0, 2.62, 1.972); g.add(sp);
+    [-0.78, 0.78].forEach((bx) => {
+      const rod = solid(put(g, box(0.05, 0.05, 1.02), gold, bx, 2.62, 1.46));
+      rod.rotation.x = -0.47;
+    });
   }
-  // 이름표
-  const lb = makeLabel("🔮 별자리 운세", { h: 0.72, px: 40, bg: "rgba(52,42,120,0.94)", fg: "#FFF1C9", border: "rgba(255,214,122,0.6)" });
-  lb.position.y = 3.98; g.add(lb);
+  /* 2026-12-31: 위쪽에 중복으로 떠 있던 🔮 별자리 운세 이름표 삭제 (간판 하나만 선명하게) */
 }
 fortuneGroup.position.set(FORTUNE_POS.x, 0, FORTUNE_POS.z);
 fortuneGroup.rotation.y = FORTUNE_POS.ry;
@@ -2328,25 +2435,32 @@ const player = { g: new THREE.Group(), x: 0, z: 15.0, faceYaw: Math.PI, speed: 0
   const g = player.g;
   const legL = pivotCapsule(0.115, 0.27, 0x2b3a55); legL.position.set(-0.155, 0.54, 0); g.add(legL);
   const legR = pivotCapsule(0.115, 0.27, 0x2b3a55); legR.position.set(0.155, 0.54, 0); g.add(legR);
-  // 몽글몽글한 노란 후드 몸통 (둥근 캡슐) — 동숲·미피처럼 동그랗고 아담하게
-  const body = solid(put(g, new THREE.CapsuleGeometry(0.31, 0.16, 8, 18), charLam(PAL.yellow), 0, 0.87, 0));
-  body.scale.set(1.08, 1, 0.78);
-  // 후드 줄무늬 (몸통을 감는 네이비 띠)
-  const hood = put(g, new THREE.TorusGeometry(0.285, 0.042, 8, 28), charLam(PAL.navy), 0, 0.66, 0);
-  hood.rotation.x = Math.PI / 2; hood.scale.set(1.08, 0.78, 1);
-  // 둥근 팔 (캡슐) — 어깨가 몸통에 찰싹 붙게 안쪽으로 모았다
-  const armL = pivotCapsule(0.095, 0.27, PAL.yellow); armL.position.set(-0.335, 1.04, 0); armL.rotation.z = -0.05; g.add(armL);
-  const armR = pivotCapsule(0.095, 0.27, PAL.yellow); armR.position.set(0.335, 1.04, 0); armR.rotation.z = 0.05; g.add(armR);
+  // 아래로 살짝 퍼지는 A라인 노란 후드/맨투맨 몸통 + 밑단 시보리 (캡슐 수영복·검은 벨트 제거)
+  const body = solid(put(g, new THREE.CylinderGeometry(0.215, 0.335, 0.56, 22), charLam(PAL.yellow), 0, 0.88, 0), true);
+  body.scale.set(1.05, 1, 0.78);
+  const hem = put(g, new THREE.TorusGeometry(0.33, 0.035, 8, 28), charLam(0xe4b12c), 0, 0.605, 0);
+  hem.rotation.x = Math.PI / 2; hem.scale.set(1.05, 0.78, 1);
+  // 둥근 팔 (캡슐) — A라인 밑단 밖으로 자연스럽게 내려오도록 살짝 벌렸다
+  const armL = pivotCapsule(0.095, 0.27, PAL.yellow); armL.position.set(-0.35, 1.04, 0); armL.rotation.z = -0.1; g.add(armL);
+  const armR = pivotCapsule(0.095, 0.27, PAL.yellow); armR.position.set(0.35, 1.04, 0); armR.rotation.z = 0.1; g.add(armR);
   put(armL, sph(0.085, 8, 6), charLam(0xf2c9a0), 0, -0.48, 0);
   put(armR, sph(0.085, 8, 6), charLam(0xf2c9a0), 0, -0.48, 0);
-  // 머리 — 동그란 얼굴 + 갈색 머리 돔(뒷머리·옆머리·깔끔한 앞머리). 모자·볼터치 없음
+  // 머리 — 동그란 얼굴 + 갈색 머리 돔(뒷머리·옆머리·살짝 둥근 앞머리)
   const HEAD_Y = 1.50, HEAD_R = 0.39, HAIR_R = 0.41;
   solid(put(g, sph(HEAD_R, 22, 16), charLam(0xf2c9a0), 0, HEAD_Y, 0));
   const hairCol = charLam(0x452f22);
-  // 앞머리·정수리 돔 — 눈 위(이마 높이)에서 첫게 끊어 눈을 절대 가리지 않는다
-  put(g, new THREE.SphereGeometry(HAIR_R, 26, 14, 0, Math.PI * 2, 0, Math.PI * 0.40), hairCol, 0, 1.505, 0);
-  // 뒷머리·옆머리 — 얼굴 앞쪽(±64°)만 비워 두고 뒤통수까지 덮는다
-  put(g, new THREE.SphereGeometry(HAIR_R, 24, 12, Math.PI / 2 + 1.12, Math.PI * 2 - 2.24, Math.PI * 0.38, Math.PI * 0.31), hairCol, 0, 1.505, 0);
+  // 앞머리·정수리 돔 — 살짝 앞으로 기울여 앞머리 끝이 직선이 아닌 둥근 곡선으로 내려오게 한다
+  const hairDome = put(g, new THREE.SphereGeometry(HAIR_R, 26, 14, 0, Math.PI * 2, 0, Math.PI * 0.40), hairCol, 0, 1.505, 0);
+  hairDome.rotation.x = 0.13;
+  // 뒷머리·옆머리 — 앞쪽(±64°)만 비워 두고 뒤통수까지 덮는다 (기울어도 틈 없게 조금 더 위에서부터)
+  put(g, new THREE.SphereGeometry(HAIR_R, 24, 12, Math.PI / 2 + 1.12, Math.PI * 2 - 2.24, Math.PI * 0.32, Math.PI * 0.37), hairCol, 0, 1.505, 0);
+  // 작은 귀 2개 · 주황/살구 단추 코 · 은은한 눈썹 2개
+  [-1, 1].forEach((sgn) => { const ear = put(g, sph(0.075, 10, 8), charLam(0xf2c9a0), sgn * 0.385, 1.47, 0); ear.scale.z = 0.65; });
+  const nose = put(g, sph(0.034, 10, 8), charLam(0xefa77a), 0, 1.385, 0.386); nose.scale.z = 0.9;
+  [-1, 1].forEach((sgn) => {
+    const brow = put(g, new THREE.TorusGeometry(0.042, 0.01, 6, 10, Math.PI), charLam(0x6b4936), sgn * 0.145, 1.512, 0.352);
+    brow.rotation.y = sgn * 0.38; brow.rotation.z = sgn * 0.08;
+  });
   // 또렷한 동그란 눈 — 앞머리 아래 정중앙에 넉넉하게 내렸다 (반짝이 점 포함)
   faceEyes(g, 1.44, 0.372, 0.145);
   [-0.145, 0.145].forEach((x) => put(g, sph(0.015, 6, 5), bas(0xffffff), x + 0.018, 1.458, 0.392));
@@ -2409,34 +2523,42 @@ const mayor = { g: new THREE.Group(), x: 4.3, z: 6.0, yaw: Math.PI, hop: 0, base
   const legMat = 0x1f2433;
   const legL = pivotCapsule(0.125, 0.31, legMat); legL.position.set(-0.17, 0.6, 0); g.add(legL);
   const legR = pivotCapsule(0.125, 0.31, legMat); legR.position.set(0.17, 0.6, 0); g.add(legR);
-  // 몽글몽글한 빨간 조끼 몸통 (둥근 캡슐) — 동숲·미피처럼 동글동글하게
-  const torso = solid(put(g, new THREE.CapsuleGeometry(0.34, 0.18, 8, 18), charLam(0xd62828), 0, 0.95, 0));
-  torso.scale.set(1.06, 1, 0.78);
+  // 일자로 떨어지는 A라인 빨간 조끼 몸통 — 달걀 같은 둥근 캡슐 대신 단정한 실루엣
+  const torso = solid(put(g, new THREE.CylinderGeometry(0.235, 0.355, 0.66, 22), charLam(0xd62828), 0, 0.91, 0), true);
+  torso.scale.set(1.0, 1, 0.80);
   // 짧은 목 + 흰 셔츠 깃 (둥근 목둘레) — 목이 비어 보이지 않게
   solid(put(g, cyl(0.17, 0.19, 0.16, 14), charLam(0xf2c9a0), 0, 1.37, 0));
-  const collar = solid(put(g, new THREE.TorusGeometry(0.205, 0.055, 8, 22), charLam(0xf7f2e6), 0, 1.34, 0.02));
-  collar.rotation.x = Math.PI / 2; collar.scale.set(1.05, 0.8, 1);
-  // 노란 이장 띠 (둥근 몸통을 대각선으로 감는 띠)
+  const collar = solid(put(g, new THREE.TorusGeometry(0.2, 0.05, 8, 22), charLam(0xf7f2e6), 0, 1.335, 0.01));
+  collar.rotation.x = Math.PI / 2; collar.scale.set(1.0, 0.8, 1);
+  // 노란 이장 띠 — 조끼 표면을 따라 오른쪽 어깨에서 왼쪽 허리로 대각선으로 두른다
   {
     const pts = [];
-    const rx = 0.366, ry = 0.43, rz = 0.265, cy = 0.96, phi = 0.62;
-    for (let i = 0; i < 24; i++) {
-      const th = i / 24 * Math.PI * 2;
-      pts.push(new THREE.Vector3(rx * Math.cos(th) * Math.cos(phi), cy + ry * Math.cos(th) * Math.sin(phi), rz * Math.sin(th)));
+    const yTop = 1.24, yBot = 0.58, rTop = 0.238, rBot = 0.36, zS = 0.8, cy = 0.93;
+    for (let i = 0; i < 28; i++) {
+      const th = i / 28 * Math.PI * 2;
+      const yy = cy + 0.29 * Math.cos(th);
+      const k = clamp((yTop - yy) / (yTop - yBot), 0, 1);
+      const rr = rTop + (rBot - rTop) * k + 0.012;
+      pts.push(new THREE.Vector3(rr * Math.cos(th), yy, rr * zS * Math.sin(th)));
     }
     const sashCurve = new THREE.CatmullRomCurve3(pts, true);
-    g.add(solid(new THREE.Mesh(new THREE.TubeGeometry(sashCurve, 64, 0.046, 8, true), charLam(PAL.yellow))));
+    g.add(solid(new THREE.Mesh(new THREE.TubeGeometry(sashCurve, 64, 0.042, 8, true), charLam(PAL.yellow))));
   }
-  // 팔 (흰 소매 · 둥근 캡슐) — 어깨가 몸통에 찰싹 붙게 안쪽으로
-  const armL = pivotCapsule(0.095, 0.31, 0xf7f2e6); armL.position.set(-0.345, 1.21, 0); armL.rotation.z = -0.05; g.add(armL);
-  const armR = pivotCapsule(0.095, 0.31, 0xf7f2e6); armR.position.set(0.345, 1.21, 0); armR.rotation.z = 0.05; g.add(armR);
+  // 팔 (흰 소매 · 둥근 캡슐) — 조끼 옆으로 자연스럽게
+  const armL = pivotCapsule(0.095, 0.31, 0xf7f2e6); armL.position.set(-0.36, 1.21, 0); armL.rotation.z = -0.11; g.add(armL);
+  const armR = pivotCapsule(0.095, 0.31, 0xf7f2e6); armR.position.set(0.36, 1.21, 0); armR.rotation.z = 0.11; g.add(armR);
   put(armL, sph(0.09, 10, 8), charLam(0xf2c9a0), 0, -0.53, 0);
   put(armR, sph(0.09, 10, 8), charLam(0xf2c9a0), 0, -0.53, 0);
+  // 발끝에 작은 검정 구두
+  [-0.17, 0.17].forEach((sx) => {
+    const shoe = solid(put(g, sph(0.13, 12, 8), charLam(0x1a1c24), sx, 0.075, 0.06));
+    shoe.scale.set(1.05, 0.58, 1.5);
+  });
   // 머리 — 실사 누끼 얼굴을 앞면 구면 패치에 '정면 투영(planar)' UV로 감싼다.
   // (3D 동글이 안경·눈·입·눈썹은 실사 사진에 이미 있으므로 제거)
-  const HEAD_Y = 1.67, HEAD_R = 0.34, FACE_R = 0.365;
-  // 얼굴 패치: 가로 반각 62°, 위 58° · 아래 78° — 사진 394×407 크롭과 비율이 같아 왜곡이 없다
-  const FACE_AH = 1.0821, FACE_AT = 1.0123, FACE_AB = 1.3614;
+  const HEAD_Y = 1.67, HEAD_R = 0.34, FACE_R = 0.352;
+  // 얼굴 패치: 가로 반각 44° · 위 41° · 아래 52° — 넓게 감기지 않는 앞면만 덮어 사진 394×407 비율 그대로(어안 왜곡 없음)
+  const FACE_AH = 0.774, FACE_AT = 0.72, FACE_AB = 0.90;
   // 머리 구체(피부) — 얼굴 패치 아래·뒤쪽 목선이 이어진다
   const skinMat = bas(0xffffff);
   colorFx.push({ mat: skinMat, day: new THREE.Color(0x936755), night: new THREE.Color(0x694e49) });
@@ -2452,15 +2574,25 @@ const mayor = { g: new THREE.Group(), x: 4.3, z: 6.0, yaw: Math.PI, hop: 0, base
     colorFx.push({ mat: faceMat, day: new THREE.Color(0xffffff), night: new THREE.Color(0xc4cde4) }); // 밤엔 살짝 가라앉게
     put(g, faceGeo, faceMat, 0, HEAD_Y, 0).renderOrder = 1;
   }
-  // 뒤통수·옆머리·정수리 — 어두운 검정이 아닌 자연스러운 갈색 머리톤. 앞쪽 얼굴 패치 구간(±62°)만 비워 둔다
+  // 뒤통수·옆머리·정수리 — 어두운 검정이 아닌 자연스러운 갈색 머리톤. 앞쪽 얼굴 패치 구간(±44°)만 비워 두고 옆머리를 바짝 덮는다
   const hairMat = bas(0xffffff);
   colorFx.push({ mat: hairMat, day: new THREE.Color(0x3a2a20), night: new THREE.Color(0x2a1f1a) });
-  put(g, new THREE.SphereGeometry(0.352, 28, 18, Math.PI / 2 + FACE_AH, Math.PI * 2 - FACE_AH * 2, 0, Math.PI * 0.62), hairMat, 0, HEAD_Y, 0);
-  put(g, new THREE.SphereGeometry(0.354, 24, 10, 0, Math.PI * 2, 0, Math.PI * 0.185), hairMat, 0, HEAD_Y, 0);
+  put(g, new THREE.SphereGeometry(0.356, 28, 18, Math.PI / 2 + FACE_AH, Math.PI * 2 - FACE_AH * 2, 0, Math.PI * 0.62), hairMat, 0, HEAD_Y, 0);
+  put(g, new THREE.SphereGeometry(0.358, 24, 10, 0, Math.PI * 2, 0, Math.PI * 0.185), hairMat, 0, HEAD_Y, 0);
+  // 평범하고 깔끔한 올블랙 야구모자 (둥근 크라운 + 앞으로 길게 뻗은 챙 · 얼굴·안경을 가리지 않게 이마 위에 자연스럽게)
+  {
+    const capMat = charLam(0x1c1e28); capMat.side = THREE.DoubleSide;
+    const capCrown = solid(put(g, new THREE.SphereGeometry(0.36, 26, 16, 0, Math.PI * 2, 0, Math.PI * 0.37), capMat, 0, HEAD_Y + 0.10, -0.025), true);
+    capCrown.scale.set(1.02, 1.12, 1.04);
+    const brim = solid(put(g, new THREE.SphereGeometry(0.30, 26, 10, 0, Math.PI), capMat, 0, HEAD_Y + 0.255, 0.25));
+    brim.scale.set(0.98, 0.10, 1.42);
+    brim.rotation.x = 0.16;
+    solid(put(g, sph(0.034, 10, 8), capMat, 0, HEAD_Y + 0.50, -0.025));
+  }
 
   let nick = "이장 엄태구";
   const lb = makeLabel(nick, { h: 0.72, px: 40, bg: "rgba(47,111,94,0.94)", fg: "#FFFFFF" });
-  lb.position.y = 2.46; g.add(lb);
+  lb.position.y = 2.62; g.add(lb);
 
   mayor.legL = legL; mayor.legR = legR; mayor.armL = armL; mayor.armR = armR;
   mayor.baseYaw = Math.atan2(player.x - 0.9 - mayor.x, player.z + 7.3 - mayor.z); // 서 있을 때는 입구 길(시작 카메라 쪽)을 바른다
@@ -2477,19 +2609,33 @@ const dog = { g: new THREE.Group(), x: 6.5, z: 8.5, yaw: 0, timer: 0, tx: 6.5, t
   const g = dog.g;
   const white = lam(0xfbfbf7);
   const cream = lam(0xf1e6d6);
-  solid(put(g, box(0.44, 0.36, 0.74), white, 0, 0.5, -0.04));
-  solid(put(g, box(0.38, 0.36, 0.36), white, 0, 0.76, 0.4));
-  solid(put(g, box(0.2, 0.16, 0.2), cream, 0, 0.7, 0.64));
-  put(g, sph(0.055, 8, 6), bas(0x1a1a1a), 0, 0.74, 0.755);
-  faceEyes(g, 0.82, 0.585, 0.1);
-  [-0.16, 0.16].forEach((x) => { const ear = solid(put(g, new THREE.ConeGeometry(0.1, 0.2, 6), white, x, 0.97, 0.36)); ear.rotation.z = x < 0 ? 0.3 : -0.3; });
-  // 다리 4개
-  [[-0.15, 0.24], [0.15, 0.24], [-0.15, -0.32], [0.15, -0.32]].forEach(([x, z]) => solid(put(g, box(0.11, 0.32, 0.12), white, x, 0.16, z)));
-  // 꼬리 (살랑살랑)
+  // 둥글둥글한 아기 흰 강아지 — 캡슐 몸통 · 둥근 머리 · 처진 귀 2개 · 동그란 눈·작은 코 · 말린 꼬리
+  const dogBody = solid(put(g, new THREE.CapsuleGeometry(0.185, 0.3, 6, 14), white, 0, 0.47, -0.04), true);
+  dogBody.rotation.x = Math.PI / 2; dogBody.scale.set(1.0, 1.0, 0.95);
+  const dogHead = solid(put(g, sph(0.24, 20, 14), white, 0, 0.70, 0.34), true);
+  dogHead.scale.set(1.02, 0.98, 1.0);
+  solid(put(g, sph(0.115, 14, 10), cream, 0, 0.655, 0.52));
+  put(g, sph(0.042, 10, 8), bas(0x1a1a1a), 0, 0.69, 0.634);
+  faceEyes(g, 0.755, 0.548, 0.105);
+  /* 말티즈처럼 폭신폭신한 얼굴 털 — 정수리 복슬·볼 털·양옆 길게 처진 귀 */
+  [[0, 0.905, 0.32, 0.105], [-0.15, 0.865, 0.33, 0.085], [0.15, 0.865, 0.33, 0.085], [-0.19, 0.63, 0.44, 0.085], [0.19, 0.63, 0.44, 0.085]].forEach(([fx, fy, fz, fr]) => {
+    solid(put(g, sph(fr, 10, 8), white, fx, fy, fz), true);
+  });
+  [-1, 1].forEach((sgn) => {
+    const ear = solid(put(g, sph(0.115, 12, 10), cream, sgn * 0.235, 0.73, 0.29));
+    ear.scale.set(0.55, 1.55, 0.85); ear.rotation.z = sgn * 0.3;
+  });
+  // 다리 4개 — 짧고 둥근 캡슐
+  [[-0.13, 0.2], [0.13, 0.2], [-0.13, -0.27], [0.13, -0.27]].forEach(([x, z]) => {
+    solid(put(g, new THREE.CapsuleGeometry(0.075, 0.11, 5, 10), white, x, 0.145, z), true);
+  });
+  // 살짝 말린 복슬복슬 꼬리 (살랑살랑)
   const tail = new THREE.Group();
-  const tmesh = solid(new THREE.Mesh(new THREE.BoxGeometry(0.075, 0.32, 0.075), white));
-  tmesh.position.y = 0.14;
-  tail.add(tmesh); tail.position.set(0, 0.62, -0.42); tail.rotation.x = -0.55;
+  const tmesh = solid(new THREE.Mesh(new THREE.CapsuleGeometry(0.05, 0.17, 5, 10), white));
+  tmesh.position.y = 0.1;
+  tail.add(tmesh);
+  const tfluff = solid(new THREE.Mesh(sph(0.085, 10, 8), white)); tfluff.position.set(0, 0.22, -0.02); tail.add(tfluff);
+  tail.position.set(0, 0.56, -0.36); tail.rotation.x = -0.75;
   g.add(tail);
   dog.tail = tail;
   g.position.set(dog.x, 0, dog.z);
@@ -2512,6 +2658,7 @@ const colliders = [
   { t: "c", x: INFP_POS.x, z: INFP_POS.z, r: 2.25 },
   { t: "c", x: FORTUNE_POS.x, z: FORTUNE_POS.z, r: 1.6 },
   { t: "c", x: VENDING_POS.x, z: VENDING_POS.z, r: 0.85 },
+  { t: "c", x: MARQUEE_POS.x, z: MARQUEE_POS.z, r: 1.55 },
   /* 숲속 빈터로 물러난 INFP 충전소로 가는 오솔길 양옆 큰 나무 기둥(숲 바깥 링1의 둥근나무 2그루) */
   { t: "c", x: -24.34, z: -19.21, r: 0.85 },
   { t: "c", x: -16.36, z: -24.45, r: 0.85 }
@@ -2747,7 +2894,8 @@ let modalAct = null;
 const TITLES = {
   tree: "💌 편지나무", board: "📋 마을 게시판", theater: "🎬 태구극장",
   arcade: "🎪 태구 오락실", gift: "🎁 선물상자",
-  infp: "🔋 INFP충전소", fortune: "🔮 오늘의 별자리 운세", vending: "🎰 오늘의 추천작"
+  infp: "🔋 INFP충전소", fortune: "🔮 오늘의 별자리 운세", vending: "🎰 오늘의 추천작",
+  marquee: "📣 마을 전광판"
 };
 function h(tag, cls, text) {
   const e = document.createElement(tag);
@@ -3950,6 +4098,21 @@ function renderBody(act) {
       modalBody.appendChild(h("p", "note", "아직 게시판이 조용해요."));
     }
     modalBody.appendChild(h("p", "note", "글쓰기는 정식 전환 후 3D 마을에서도 이어질 예정이에요."));
+  } else if (act === "marquee") {
+    /* 전광판 — DB 쓰기 없이 읽기 전용. 흐르는 응원 문구 + 2D 태구마을 전광판 사진첩(localStorage) 제목을 조용히 보여 준다 */
+    modalBody.appendChild(h("p", "lead", "📣 마을 전광판에 흐르는 응원 문구예요. 가까이서 언제든 다시 볼 수 있어요."));
+    const ul = h("ul", "list");
+    MARQUEE_LINES.forEach((line) => ul.appendChild(liItem("📣", line, null)));
+    modalBody.appendChild(ul);
+    let caps = [];
+    try {
+      const idx = JSON.parse(window.localStorage.getItem("taegu-village.billboard.index") || "null");
+      if (Array.isArray(idx)) idx.forEach((id) => {
+        try { const r = JSON.parse(window.localStorage.getItem("taegu-village.billboard." + id) || "null"); if (r && (r.caption || r.label)) caps.push(r.caption || r.label); } catch (e) {}
+      });
+    } catch (e) {}
+    if (caps.length) modalBody.appendChild(h("p", "note", "📺 2D 태구마을 전광판 사진첩에 걸린 사진 " + caps.length + "장 — " + cut(caps.slice(0, 6).join(" · "), 110)));
+    modalBody.appendChild(h("p", "note", "전광판은 보기 전용이에요. 새 문구와 사진은 2D 태구마을에서 관리자가 올릴 수 있어요."));
   } else if (act === "theater") {
     modalBody.appendChild(h("p", "lead", "엄태구 배우의 79편 필모그래피가 걸릴 극장이에요. 지금은 1단계 시범 버전이라 간판만 반짝이고 있어요 🎬"));
     const ul = h("ul", "list");
@@ -4565,6 +4728,43 @@ function interact(act) {
   if (act === "dog") { toast("🐶 멍멍! 꼬리를 살랑살랑 흔들어요"); dog.happy = 3; dog.timer = 0; return; }
   openModal(act);
 }
+/* ── 26-b. 근접 안내 버튼 — 상호작용 지점 반경 안으로 가면 화면 하단 중앙에 알약형 버튼 ── */
+const NEAR_SPOTS = [
+  { act: "theater", kind: "box", x: 0, z: -19.5, hw: 7.1, hd: 5.4, reach: 2.4, label: "🎬 극장 보기" },
+  { act: "arcade", kind: "c", x: 15, z: -8, r: 4.75, reach: 2.2, label: "🎪 오락실 들어가기" },
+  { act: "infp", kind: "c", x: INFP_POS.x, z: INFP_POS.z, r: 2.25, reach: 2.4, label: "🔋 충전소 들어가기" },
+  { act: "fortune", kind: "c", x: FORTUNE_POS.x, z: FORTUNE_POS.z, r: 1.6, reach: 2.2, label: "🔮 운세 보기" },
+  { act: "vending", kind: "c", x: VENDING_POS.x, z: VENDING_POS.z, r: 0.85, reach: 2.0, label: "🎰 추천작 뽑기" },
+  { act: "tree", kind: "c", x: TREE_X, z: TREE_Z, r: 2.75, reach: 2.2, label: "💌 편지나무 보기" },
+  { act: "board", kind: "c", x: -14, z: -8, r: 2.55, reach: 2.5, label: "📋 게시판 보기" },
+  { act: "gift", kind: "c", x: 10.5, z: 9.5, r: 1.35, reach: 2.0, label: "🎁 선물상자 열기" },
+  { act: "marquee", kind: "c", x: MARQUEE_POS.x, z: MARQUEE_POS.z, r: 1.55, reach: 2.4, label: "📣 전광판 보기" },
+  { act: "mayor", kind: "c", x: mayor.x, z: mayor.z, r: 0.75, reach: 3.4, label: "💬 이장님께 말 걸기" }
+];
+const nearBtnEl = $("nearBtn");
+let nearSpotCur = null;
+nearBtnEl.addEventListener("click", (e) => { e.stopPropagation(); if (nearSpotCur && modalEl.classList.contains("off")) interact(nearSpotCur.act); });
+function updateNearBtn() {
+  let best = null, bestD = 1e9;
+  for (let i = 0; i < NEAR_SPOTS.length; i++) {
+    const s = NEAR_SPOTS[i];
+    let d;
+    if (s.kind === "c") d = Math.hypot(player.x - s.x, player.z - s.z) - s.r;
+    else d = Math.hypot(Math.max(Math.abs(player.x - s.x) - s.hw, 0), Math.max(Math.abs(player.z - s.z) - s.hd, 0));
+    if (d < bestD) { bestD = d; best = s; }
+  }
+  const spot = (best && bestD <= best.reach && modalEl.classList.contains("off")) ? best : null;
+  if (spot === nearSpotCur) return;
+  nearSpotCur = spot;
+  if (spot) {
+    nearBtnEl.textContent = spot.label;
+    nearBtnEl.setAttribute("aria-label", spot.label);
+    nearBtnEl.classList.add("show");
+  } else {
+    nearBtnEl.classList.remove("show");
+  }
+}
+
 function handleTap(cx, cy) {
   if (modalEl.classList.contains("off") === false) return;
   const act = pickAt(cx, cy);
@@ -4821,6 +5021,11 @@ function tick(now) {
     actionsTimer -= dt;
     if (actionsTimer <= 0) actionsEl.classList.remove("show");
   }
+  /* 근접 안내 버튼 — 가장 가까운 상호작용 지점을 따라 표시 */
+  updateNearBtn();
+  /* 전광판 LED 응원 문구가 천천히 흐른다 (약 24fps로만 텍스처 갱신) */
+  marqueeScroll += dt * 92;
+  if (time - marqueeLastDraw > 0.042) { drawMarquee(marqueeScroll); marqueeLastDraw = time; }
 
   /* 강아지 · 떠다니는 이모지 · 눈 */
   updateDog(dt, time, nearMayor);
@@ -4874,7 +5079,7 @@ function tick(now) {
     if (bubbleTimer <= 0) bubbleEl.classList.add("off");
   }
   if (!bubbleEl.classList.contains("off")) {
-    tmpV.set(mayor.x, mayor.g.position.y + 2.95, mayor.z).project(camera);
+    tmpV.set(mayor.x, mayor.g.position.y + 3.08, mayor.z).project(camera);
     if (tmpV.z > 1) { bubbleEl.style.opacity = "0"; }
     else {
       bubbleEl.style.opacity = "1";
@@ -4907,6 +5112,7 @@ window.__3d = {
   setPlayerVisible(v) { player.g.visible = !!v; },
   setCam(yaw, dist, pitch) { if (typeof yaw === "number") cam.yaw = yaw; if (typeof dist === "number") cam.distT = cam.dist = clamp(dist, CAM_DIST_MIN, CAM_DIST_MAX); if (typeof pitch === "number") cam.pitch = clamp(pitch, CAM_PITCH_MIN, CAM_PITCH_MAX); },
   open(act) { openModal(act); },
+  get near() { return nearSpotCur ? nearSpotCur.act : null; },
   get info() { const gl = renderer.getContext(); return { lost: gl.isContextLost(), textures: renderer.info.memory.textures, geometries: renderer.info.memory.geometries }; },
   get cam() { return { yaw: cam.yaw, pitch: cam.pitch, dist: cam.dist, distT: cam.distT, base: cam.base, pitchMin: CAM_PITCH_MIN, pitchMax: CAM_PITCH_MAX, distMin: CAM_DIST_MIN, distMax: CAM_DIST_MAX, pos: { x: camera.position.x, y: camera.position.y, z: camera.position.z } }; }
 };
