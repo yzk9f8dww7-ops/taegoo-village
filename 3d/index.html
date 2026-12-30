@@ -472,7 +472,7 @@ const treeGroup = new THREE.Group();
       const cy = rand(-0.25, 1.0);
       const sr = Math.sqrt(Math.max(0, 1 - cy * cy));
       const dx = Math.cos(th) * sr, dy = cy, dz = Math.sin(th) * sr;
-      pts.push(b[0] + dx * b[3] * 1.0, b[1] + dy * b[3] * 1.0, b[2] + dz * b[3] * 1.0);
+      pts.push(b[0] + dx * b[3] * 1.08, b[1] + dy * b[3] * 1.08, b[2] + dz * b[3] * 1.08);
       const c = new THREE.Color(pickOne(bulbPal));
       cols.push(c.r, c.g, c.b);
     }
@@ -490,7 +490,7 @@ const treeGroup = new THREE.Group();
   star.position.y = 8.35; g.add(star);
   g.userData.star = star;
   const sg = glowSprite(0xffe27a, 3.2, 0.9); sg.position.set(0, 8.35, 0); g.add(sg);
-  const halo = glowSprite(0xffd98a, 9.5, 0.42); halo.position.set(0, 5.1, 0); g.add(halo);
+  const halo = glowSprite(0xffdf9e, 10.5, 0.5); halo.position.set(0, 5.4, 2.4); g.add(halo);
   addPointLight(0, 7.2, 0, 0xffd98a, 22, 18);
 
   // 이름표
