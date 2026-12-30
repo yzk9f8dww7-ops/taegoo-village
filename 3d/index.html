@@ -811,7 +811,51 @@ const player = { g: new THREE.Group(), x: -1.8, z: 10.6, faceYaw: Math.PI, speed
   scene.add(g);
 }
 
-/* 17-b. 이장님 (엄태구) — 검정 모자 · 동글이 안경 · 빨간 조끼 · 노란 이장 띠 */
+/* 17-b-0. 이장님 실사 얼굴 텍스처 — 기존 마을의 원형 프로필 사진(assets/mayor-face.jpg)을 그대로 사용
+   · 정사각 캔버스 가운데에 비율 유지(contain)로 배치하고, 2.5D 마을의 원형 얼굴 썸네일처럼 [사진 원 → 흰 테두리 → 남색 링] 프레임 */
+async function makeMayorFaceTexture() {
+  const S = 512, C = S / 2, R = C;
+  const c = document.createElement("canvas"); c.width = c.height = S;
+  const x = c.getContext("2d");
+  x.clearRect(0, 0, S, S);
+  const rPhoto = R * 0.87, rRing = R * 0.955, ringW = R * 0.05;
+  const img = new Image();
+  img.decoding = "async";
+  img.src = "../assets/mayor-face.jpg";
+  let ok = false;
+  try {
+    await Promise.race([
+      img.decode ? img.decode() : new Promise((res, rej) => { img.onload = res; img.onerror = rej; }),
+      new Promise((res) => setTimeout(res, 4000))
+    ]);
+    ok = img.naturalWidth > 0;
+  } catch (e) { ok = false; }
+  // 흰 바탕 원 (테두리)
+  x.beginPath(); x.arc(C, C, R - 1, 0, Math.PI * 2); x.closePath(); x.fillStyle = "#FFF7E8"; x.fill();
+  if (ok) {
+    x.save();
+    x.beginPath(); x.arc(C, C, rPhoto, 0, Math.PI * 2); x.closePath(); x.clip();
+    x.imageSmoothingEnabled = true; x.imageSmoothingQuality = "high";
+    // 비율 유지(contain) + 가운데 정렬: 사진의 내접원이 rPhoto에 꼭 맞도록 (사진이 정사각형이라 꽉 채워짐)
+    const sc = Math.min((rPhoto * 2) / img.naturalWidth, (rPhoto * 2) / img.naturalHeight);
+    const w = img.naturalWidth * sc, h = img.naturalHeight * sc;
+    x.drawImage(img, C - w / 2, C - h / 2, w, h);
+    x.restore();
+  } else {
+    // 사진 로딩 실패 시: 피부색 원
+    x.beginPath(); x.arc(C, C, rPhoto, 0, Math.PI * 2); x.fillStyle = "#d2a07e"; x.fill();
+  }
+  // 남색 링
+  x.beginPath(); x.arc(C, C, rRing, 0, Math.PI * 2); x.lineWidth = ringW; x.strokeStyle = "#16263A"; x.stroke();
+  const t = new THREE.CanvasTexture(c);
+  t.colorSpace = THREE.SRGBColorSpace;
+  t.anisotropy = Math.min(8, renderer.capabilities.getMaxAnisotropy ? renderer.capabilities.getMaxAnisotropy() : 4);
+  t.needsUpdate = true;
+  return t;
+}
+const mayorFaceTex = await makeMayorFaceTexture();
+
+/* 17-b. 이장님 (엄태구) — 실사 얼굴 메달리온 · 검정 모자 · 빨간 조끼 · 노란 이장 띠 */
 const mayor = { g: new THREE.Group(), x: 4.3, z: 6.0, yaw: Math.PI, hop: 0, baseYaw: 0, phase: 0 };
 {
   const g = mayor.g;
@@ -831,27 +875,27 @@ const mayor = { g: new THREE.Group(), x: 4.3, z: 6.0, yaw: Math.PI, hop: 0, base
   const armR = pivotBox(0.18, 0.54, 0.2, 0xf7f2e6); armR.position.set(0.46, 1.2, 0); g.add(armR);
   put(armL, sph(0.09, 8, 6), lam(0xf2c9a0), 0, -0.56, 0);
   put(armR, sph(0.09, 8, 6), lam(0xf2c9a0), 0, -0.56, 0);
-  // 머리
-  solid(put(g, sph(0.43, 18, 14), lam(0xf2c9a0), 0, 1.67, 0));
-  put(g, new THREE.SphereGeometry(0.445, 16, 10, 0, Math.PI * 2, 0, Math.PI * 0.5), lam(0x17171c), 0, 1.69, 0);
+  // 머리 — 실사 얼굴 사진을 앞면 구형 패치에 '정면 투영(planar)' UV로 감싼다.
+  // (3D 동글이 안경·눈·입·눈썹은 실사 사진에 이미 있으므로 제거)
+  const HEAD_Y = 1.67, HEAD_R = 0.43, FACE_R = 0.452, FACE_A = Math.PI / 3; // 얼굴이 감기는 반각 60°
+  solid(put(g, sph(HEAD_R, 20, 16), lam(0xd2a07e), 0, HEAD_Y, 0));
+  {
+    const faceGeo = new THREE.SphereGeometry(FACE_R, 40, 32, Math.PI / 2 - FACE_A, FACE_A * 2, Math.PI / 2 - FACE_A, FACE_A * 2);
+    const fp = faceGeo.attributes.position, fuv = faceGeo.attributes.uv;
+    const fw = FACE_R * 2 * Math.sin(FACE_A);
+    for (let i = 0; i < fp.count; i++) fuv.setXY(i, 0.5 + fp.getX(i) / fw, 0.5 + fp.getY(i) / fw);
+    fuv.needsUpdate = true;
+    const faceMat = new THREE.MeshBasicMaterial({ map: mayorFaceTex, transparent: true, alphaTest: 0.02, toneMapped: false });
+    colorFx.push({ mat: faceMat, day: new THREE.Color(0xffffff), night: new THREE.Color(0xb7c2de) }); // 밤엔 살짝 가라앉게
+    put(g, faceGeo, faceMat, 0, HEAD_Y, 0).renderOrder = 1;
+  }
+  // 뒤통수·옆머리 (앞쪽 얼굴 창 60°는 비워 둠)
+  put(g, new THREE.SphereGeometry(0.448, 28, 18, Math.PI / 2 + FACE_A, Math.PI * 2 - FACE_A * 2), lam(0x17171c), 0, HEAD_Y, 0);
   // 검정 모자
   solid(put(g, cyl(0.32, 0.41, 0.3, 18), lam(0x17171c), 0, 2.05, 0));
   const brim = solid(put(g, box(0.6, 0.05, 0.36), lam(0x17171c), 0, 1.94, 0.36));
   brim.rotation.x = -0.12;
   solid(put(g, box(0.16, 0.09, 0.02), lam(PAL.yellow), 0, 2.04, 0.41));
-  // 동글이 안경
-  const frame = lam(0x1a1a1a);
-  [-0.16, 0.16].forEach((x) => {
-    const ring = put(g, new THREE.TorusGeometry(0.12, 0.024, 8, 22), frame, x, 1.69, 0.39);
-  });
-  put(g, box(0.1, 0.024, 0.024), frame, 0, 1.69, 0.4);
-  [-0.3, 0.3].forEach((x) => put(g, box(0.02, 0.02, 0.3), frame, x, 1.7, 0.25));
-  faceEyes(g, 1.69, 0.375, 0.16);
-  // 웃는 입
-  const mouth = put(g, new THREE.TorusGeometry(0.08, 0.02, 6, 14, Math.PI), lam(0x7a3a2a), 0, 1.54, 0.405);
-  mouth.rotation.z = Math.PI;
-  // 눈썹
-  [-0.16, 0.16].forEach((x) => { const b = put(g, box(0.11, 0.028, 0.02), lam(0x2a1f18), x, 1.8, 0.4); b.rotation.z = x < 0 ? -0.12 : 0.12; });
 
   let nick = "이장님 엄태구";
   const lb = makeLabel(nick, { h: 0.72, px: 40, bg: "rgba(214,40,40,0.88)", fg: "#FFF7E8" });
