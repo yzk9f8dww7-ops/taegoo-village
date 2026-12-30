@@ -425,6 +425,11 @@ function neonPlane(text, w, h, opt) {
 
 /* ── 9. 소원등 나무 (중앙) ─────────────────────────────────── */
 const clickables = [];   // { root, act }
+function regClick(root, act) {
+  root.userData.act = act;
+  root.traverse((o) => { o.userData.act = act; });
+  clickables.push({ root, act });
+}
 const treeGroup = new THREE.Group();
 {
   const g = treeGroup;
@@ -483,14 +488,14 @@ const treeGroup = new THREE.Group();
   star.position.y = 8.35; g.add(star);
   g.userData.star = star;
   const sg = glowSprite(0xffe27a, 3.2, 0.9); sg.position.set(0, 8.35, 0); g.add(sg);
-  addPointLight(0, 7.2, 0, 0xffd98a, 40, 22);
+  addPointLight(0, 7.2, 0, 0xffd98a, 22, 18);
 
   // 이름표
   const lb = makeLabel("🌳 소원등 나무", { h: 0.78, px: 42 });
   lb.position.y = 10.4; g.add(lb);
 }
 scene.add(treeGroup);
-clickables.push({ root: treeGroup, act: "tree" });
+regClick(treeGroup, "tree");
 
 /* ── 10. 조형물: 마을 게시판 ───────────────────────────────── */
 const boardGroup = new THREE.Group();
@@ -534,7 +539,7 @@ const boardGroup = new THREE.Group();
 boardGroup.position.set(-14, 0, -8);
 boardGroup.rotation.y = Math.atan2(14, 8);
 scene.add(boardGroup);
-clickables.push({ root: boardGroup, act: "board" });
+regClick(boardGroup, "board");
 
 /* ── 11. 조형물: 태구극장 ──────────────────────────────────── */
 const theaterGroup = new THREE.Group();
@@ -604,14 +609,14 @@ const theaterGroup = new THREE.Group();
   const dotMat = new THREE.PointsMaterial({ size: 0.28, map: bulbTex, color: 0xffe9a8, transparent: true, opacity: 0.9, depthWrite: false, blending: THREE.AdditiveBlending, toneMapped: false });
   g.add(new THREE.Points(dotGeo, dotMat));
 
-  addPointLight(0, 5.4, 9.5, 0xff6fb0, 55, 22);
+  addPointLight(-6.5, 5.4, -10.2, 0xff6fb0, 30, 20);
 
   const lb = makeLabel("🎬 태구극장", { h: 0.7, px: 40 });
   lb.position.y = 7.75; g.add(lb);
 }
-theaterGroup.position.set(0, 0, -20);
+theaterGroup.position.set(-6.5, 0, -19.5);
 scene.add(theaterGroup);
-clickables.push({ root: theaterGroup, act: "theater" });
+regClick(theaterGroup, "theater");
 
 /* ── 12. 조형물: 태구 오락실 (서커스 천막) ─────────────────── */
 const arcadeGroup = new THREE.Group();
@@ -651,7 +656,7 @@ const arcadeGroup = new THREE.Group();
   solid(put(g, box(5.6, 1.18, 0.16), lam(0x2a1b3d), 0, 3.05, 4.42));
   const sign = neonPlane("🎪 태구 오락실", 5.25, 1.05, { color: "#FFD23F", glow: "#FF9F1C" });
   sign.position.set(0, 3.05, 4.51); g.add(sign);
-  addPointLight(0, 3.4, 6.4, 0xffa94d, 45, 18);
+  addPointLight(9.36, 3.6, -4.99, 0xffa94d, 26, 16);
 
   const lb = makeLabel("🎪 태구 오락실", { h: 0.68, px: 40 });
   lb.position.y = 8.75; g.add(lb);
@@ -659,7 +664,7 @@ const arcadeGroup = new THREE.Group();
 arcadeGroup.position.set(15, 0, -8);
 arcadeGroup.rotation.y = Math.atan2(-15, 8);
 scene.add(arcadeGroup);
-clickables.push({ root: arcadeGroup, act: "arcade" });
+regClick(arcadeGroup, "arcade");
 
 /* ── 13. 소품: 빨간 우체통 ─────────────────────────────────── */
 const postboxGroup = new THREE.Group();
@@ -688,7 +693,7 @@ const postboxGroup = new THREE.Group();
 postboxGroup.position.set(-10, 0, 9.5);
 postboxGroup.rotation.y = Math.atan2(10, -9.5);
 scene.add(postboxGroup);
-clickables.push({ root: postboxGroup, act: "postbox" });
+regClick(postboxGroup, "postbox");
 
 /* ── 14. 소품: 선물상자 ────────────────────────────────────── */
 const giftGroup = new THREE.Group();
@@ -715,11 +720,11 @@ const giftGroup = new THREE.Group();
 giftGroup.position.set(10.5, 0, 9.5);
 giftGroup.rotation.y = Math.atan2(-10.5, -9.5);
 scene.add(giftGroup);
-clickables.push({ root: giftGroup, act: "gift" });
+regClick(giftGroup, "gift");
 
 /* ── 15. 가로등 ────────────────────────────────────────────── */
 const lampBulbMat = colorFxMat(0xcfc7aa, 0xfff2b0);
-const LAMPS = [[9.96, 5.75], [0, 11.5], [-9.96, 5.75], [-9.96, -5.75], [0, -11.5], [9.96, -5.75]];
+const LAMPS = [[9.96, 5.75], [-9.96, 5.75], [-9.96, -5.75], [9.96, -5.75], [-2.8, 11.6], [2.8, -11.6]];
 LAMPS.forEach(([lx, lz]) => {
   const g = new THREE.Group();
   const pole = lam(0x2b3346);
@@ -858,7 +863,7 @@ const mayor = { g: new THREE.Group(), x: 4.3, z: 6.0, yaw: Math.PI, hop: 0, base
   g.rotation.y = mayor.yaw;
   scene.add(g);
 }
-clickables.push({ root: mayor.g, act: "mayor" });
+regClick(mayor.g, "mayor");
 
 /* 17-c. 흰 강아지 */
 const dog = { g: new THREE.Group(), x: 6.5, z: 8.5, yaw: 0, timer: 0, tx: 6.5, tz: 8.5, phase: 0, speed: 0 };
@@ -886,13 +891,13 @@ const dog = { g: new THREE.Group(), x: 6.5, z: 8.5, yaw: 0, timer: 0, tx: 6.5, t
   g.position.set(dog.x, 0, dog.z);
   scene.add(g);
 }
-clickables.push({ root: dog.g, act: "dog" });
+regClick(dog.g, "dog");
 
 /* ── 18. 충돌 영역 ─────────────────────────────────────────── */
 const PR = 0.42;
 const colliders = [
   { t: "c", x: 0, z: 0, r: 1.55 },
-  { t: "b", x: 0, z: -20, hw: 6.7, hd: 4.8 },
+  { t: "b", x: -6.5, z: -19.5, hw: 6.7, hd: 4.8 },
   { t: "c", x: 15, z: -8, r: 4.75 },
   { t: "c", x: -14, z: -8, r: 2.55 },
   { t: "c", x: -10, z: 9.5, r: 0.85 },
@@ -1382,9 +1387,9 @@ function refreshNightTarget() {
   else if (dnMode === "night") nightTarget = 1;
   else nightTarget = isNightNow() ? 1 : 0;
   const b = $("dnBtn");
-  if (dnMode === "auto") b.textContent = (nightTarget ? "🌙 자동(밤)" : "☀️ 자동(낮)");
-  else if (dnMode === "day") b.textContent = "☀️ 낮 고정";
-  else b.textContent = "🌙 밤 고정";
+  if (dnMode === "auto") b.textContent = (nightTarget ? "🌙 자동·밤" : "☀️ 자동·낮");
+  else if (dnMode === "day") b.textContent = "☀️ 낮";
+  else b.textContent = "🌙 밤";
   b.title = "누를 때마다 자동 → 낮 → 밤 순서로 바뀌어요";
 }
 $("dnBtn").addEventListener("click", () => {
