@@ -489,6 +489,7 @@ const treeGroup = new THREE.Group();
   star.position.y = 8.35; g.add(star);
   g.userData.star = star;
   const sg = glowSprite(0xffe27a, 3.2, 0.9); sg.position.set(0, 8.35, 0); g.add(sg);
+  const halo = glowSprite(0xffd98a, 9.5, 0.42); halo.position.set(0, 5.1, 0); g.add(halo);
   addPointLight(0, 7.2, 0, 0xffd98a, 22, 18);
 
   // 이름표
@@ -1723,8 +1724,8 @@ function tick(now) {
 
   /* 나무 전구 반짝임 · 별 회전 · 선물상자 살짝 들썩 */
   const bm = treeGroup.userData.bulbMat;
-  bm.size = 0.42 + Math.sin(time * 3.1) * 0.06;
-  bm.opacity = (0.62 + 0.38 * nightCur) * (0.82 + 0.18 * Math.sin(time * 2.3));
+  bm.size = 0.44 + 0.2 * nightCur + Math.sin(time * 3.1) * 0.05;
+  bm.opacity = (0.66 + 0.34 * nightCur) * (0.84 + 0.16 * Math.sin(time * 2.3));
   treeGroup.userData.star.rotation.y += dt * 0.8;
   treeGroup.userData.star.position.y = 8.35 + Math.sin(time * 1.9) * 0.06;
   giftGroup.position.y = Math.abs(Math.sin(time * 1.6)) * 0.07;
