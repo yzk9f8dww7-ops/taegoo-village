@@ -533,7 +533,7 @@ function regClick(root, act) {
   clickables.push({ root, act });
 }
 const TREE_X = -11.2, TREE_Z = 5.3, TREE_PLANTER_R = 2.55;
-const SIGN = { x: 2.05, z: 10.4 };   // 입구 길목 오른쪽 동화 푯말 자리
+const SIGN = { x: 2.3, z: 8.9 };   // 입구 길목 오른쪽, 돌 광장 가장자리(전구 말뚝과 겹치지 않는 자리)
 const swayers = [];      // 바람에 살랑거리는 매다는 것들 (촛불 랜턴 · 편지 쪽지)
 const treeGroup = new THREE.Group();
 {
@@ -1031,7 +1031,8 @@ regClick(giftGroup, "gift");
 
 /* ── 15. 가로등 ────────────────────────────────────────────── */
 const lampBulbMat = colorFxMat(0xcfc7aa, 0xfff2b0);
-const LAMPS = [[13.2, 3.2], [-13.4, 9.6], [-9.96, -5.75], [-5.6, 11.9], [5.6, -11.9]];
+/* 편지나무 앞·옆에 있던 검은 가로등 2개((-13.4, 9.6)·(-5.6, 11.9))는 걷어 내고 광장 뒤쪽 가로등만 둔다 */
+const LAMPS = [[13.2, 3.2], [-9.96, -5.75], [5.6, -11.9]];
 LAMPS.forEach(([lx, lz]) => {
   const g = new THREE.Group();
   const pole = lam(0x2b3346);
@@ -1046,10 +1047,13 @@ LAMPS.forEach(([lx, lz]) => {
   scene.add(g);
 });
 
-/* ── 15-b. 입구 길목 전구 줄(알전구) — 길 양옆 잔디 가장자리를 따라 남북으로 ── */
-const stringBulbMat = colorFxMat(0xf2e3c2, 0xffd27a);
+/* ── 15-b. 입구 길목 전구 줄(알전구) — 길 양옆 잔디 가장자리를 따라 남쪽 돌길 끝까지 ── */
+/* 포근한 파스텔 알록달록 전구 색 — 쨍한 원색 없이 은은하게 돌아가며 켜진다 */
+const STRING_PALETTE = [0xffe899, 0xffc999, 0xffb8d1, 0xa8f0d8, 0xa8d8ff, 0xfff2cc];
+const stringBulbMat = new THREE.MeshBasicMaterial({ color: 0xffffff, toneMapped: false });
 const stringBulbGeo = new THREE.SphereGeometry(0.065, 8, 6);
 const stringBulbPositions = [];
+const stringBulbColors = [];
 const wireMat = lam(0x2a2018);
 function addStringLight(ax, ay, az, bx, by, bz, sag, spacing) {
   const A = new THREE.Vector3(ax, ay, az), B = new THREE.Vector3(bx, by, bz);
@@ -1062,13 +1066,15 @@ function addStringLight(ax, ay, az, bx, by, bz, sag, spacing) {
   for (let i = 1; i < n; i++) {
     const p = curve.getPoint(i / n);
     stringBulbPositions.push(p.x, p.y - 0.11, p.z);
+    stringBulbColors.push(STRING_PALETTE[stringBulbColors.length % STRING_PALETTE.length]);
   }
 }
 /* 공중을 가로지르던 전구 줄은 모두 걷어 내고, 입구 돌길 양옆 잔디 가장자리에
-   아담한 원목 기둥을 나란히 세워(좌우 4개씩) 길을 따라 세로로 전구 줄이 이어지게 한다 */
+   아담한 원목 기둥을 나란히 세워 길을 따라 세로로 전구 줄이 이어지게 한다.
+   남쪽 돌길은 연석 끝(z≈29.8)까지 이어지므로 말뚝도 그 끝까지 2.2m 간격으로 세운다 */
 const ENTRANCE_STAKES = [];
 {
-  const STAKE_X = 2.75, STAKE_H = 1.42, stakeZ = [10.0, 12.2, 14.4, 16.6];
+  const STAKE_X = 2.75, STAKE_H = 1.42, stakeZ = [10.0, 12.2, 14.4, 16.6, 18.8, 21.0, 23.2, 25.4, 27.6, 29.8];
   const stakeWood = lam(0x8a5a34, { flatShading: true });
   const stakeWoodD = lam(0x63401f, { flatShading: true });
   const stakeKnob = lam(0xc08a52);
@@ -1087,25 +1093,35 @@ const ENTRANCE_STAKES = [];
       addStringLight(xs, STAKE_H + 0.02, stakeZ[i], xs, STAKE_H + 0.02, stakeZ[i + 1], 0.20, 0.34);
     }
     addPointLight(xs, 1.15, (stakeZ[1] + stakeZ[2]) / 2, 0xffc87a, 5, 5.5);
+    addPointLight(xs, 1.15, (stakeZ[6] + stakeZ[7]) / 2, 0xffc87a, 5, 5.5);
   });
 }
 let stringHaloMat = null;
 {
+  const count = stringBulbPositions.length / 3;
+  const col = new THREE.Color();
   const hg = new THREE.BufferGeometry();
   hg.setAttribute("position", new THREE.Float32BufferAttribute(stringBulbPositions, 3));
-  stringHaloMat = new THREE.PointsMaterial({ size: 0.64, map: bulbTex, color: 0xffc370, transparent: true, opacity: 0, depthWrite: false, blending: THREE.AdditiveBlending, sizeAttenuation: true, toneMapped: false });
+  const haloCols = new Float32Array(count * 3);
+  for (let i = 0; i < count; i++) {
+    col.set(stringBulbColors[i]);
+    haloCols[i * 3] = col.r; haloCols[i * 3 + 1] = col.g; haloCols[i * 3 + 2] = col.b;
+  }
+  hg.setAttribute("color", new THREE.BufferAttribute(haloCols, 3));
+  stringHaloMat = new THREE.PointsMaterial({ size: 0.64, map: bulbTex, vertexColors: true, transparent: true, opacity: 0, depthWrite: false, blending: THREE.AdditiveBlending, sizeAttenuation: true, toneMapped: false });
   glowList.push({ mat: stringHaloMat, base: 0.95 });
   const halos = new THREE.Points(hg, stringHaloMat);
   halos.frustumCulled = false;
   scene.add(halos);
-  const count = stringBulbPositions.length / 3;
   const im = new THREE.InstancedMesh(stringBulbGeo, stringBulbMat, count);
   const dm = new THREE.Object3D();
   for (let i = 0; i < count; i++) {
     dm.position.set(stringBulbPositions[i * 3], stringBulbPositions[i * 3 + 1], stringBulbPositions[i * 3 + 2]);
     dm.updateMatrix(); im.setMatrixAt(i, dm.matrix);
+    im.setColorAt(i, col.set(stringBulbColors[i]));
   }
   im.instanceMatrix.needsUpdate = true;
+  if (im.instanceColor) im.instanceColor.needsUpdate = true;
   scene.add(im);
 }
 
@@ -1276,7 +1292,7 @@ let stringHaloMat = null;
   }
 
   const sg = new THREE.Group();
-  const SIGN_SC = 0.76, SIGN_RY = -0.30;
+  const SIGN_SC = 0.60, SIGN_RY = -0.30;
   sg.scale.setScalar(SIGN_SC);
   const wood = lam(0x9b6a3e, { flatShading: true });
   const woodD = lam(0x6b4425, { flatShading: true });
@@ -1286,8 +1302,6 @@ let stringHaloMat = null;
   const ironD = lam(0x3f3832, { flatShading: true });
   const rockM = lam(0xb1aaa0, { flatShading: true });
   const leafG = [lam(0x5aa356, { flatShading: true }), lam(0x7cc066, { flatShading: true }), lam(0x46894b, { flatShading: true })];
-  const hydM = {};
-  const hm = (c) => hydM[c] || (hydM[c] = lam(c, { flatShading: true }));
 
   /* 받침 돌 · 원목 기둥 (지붕 위로 솟아 구부러진 나무 팔이 된다) */
   const rock = solid(put(sg, new THREE.IcosahedronGeometry(0.26, 0), rockM, -0.40, 0.08, 0.30), true);
@@ -1317,55 +1331,18 @@ let stringHaloMat = null;
     solid(put(sg, box(0.27, 0.085, 0.27), lam(0xf6dfb8), 0.52, 3.50, 0.13));
   }
 
-  /* 앞면 그림 — 아치형 작은 창문 · 빨간 하트 · 잎 · '태구 / 마을' */
+  /* 앞면 그림 — 크림 보드에 '태구 / 마을' 두 줄 글씨만 깔끔하게 (창문·하트·잎 장식 없음) */
   {
-    const sc = document.createElement("canvas"); sc.width = 640; sc.height = 1024;
+    const sc = document.createElement("canvas"); sc.width = 1280; sc.height = 2048;
     const sx = sc.getContext("2d");
-    sx.clearRect(0, 0, 640, 1024);
-    function leafPx(x0, y0, rx, ry, rot, col) {
-      sx.save(); sx.translate(x0, y0); sx.rotate(rot);
-      sx.fillStyle = col; sx.beginPath(); sx.ellipse(0, 0, rx, ry, 0, 0, Math.PI * 2); sx.fill();
-      sx.strokeStyle = "rgba(40,90,40,0.55)"; sx.lineWidth = 4;
-      sx.beginPath(); sx.moveTo(-rx * 0.7, 0); sx.lineTo(rx * 0.7, 0); sx.stroke();
-      sx.restore();
-    }
-    function archPath(cx, cy, w, h) {
-      const hw = w / 2, r = hw;
-      sx.beginPath();
-      sx.moveTo(cx - hw, cy + h / 2);
-      sx.lineTo(cx - hw, cy - h / 2 + r);
-      sx.arc(cx, cy - h / 2 + r, r, Math.PI, 0);
-      sx.lineTo(cx + hw, cy + h / 2);
-      sx.closePath();
-    }
-    const wy = 162;
-    archPath(320, wy, 166, 196);
-    sx.fillStyle = "#a9cdeb"; sx.fill();
-    sx.save(); archPath(320, wy, 166, 196); sx.clip();
-    sx.fillStyle = "rgba(255,255,255,0.55)"; sx.beginPath(); sx.moveTo(248, wy + 100); sx.lineTo(332, wy - 100); sx.lineTo(366, wy - 100); sx.lineTo(282, wy + 100); sx.closePath(); sx.fill();
-    sx.restore();
-    archPath(320, wy, 166, 196);
-    sx.strokeStyle = "#fff6e4"; sx.lineWidth = 20; sx.lineJoin = "round"; sx.stroke();
-    sx.strokeStyle = "#fff6e4"; sx.lineWidth = 14;
-    sx.beginPath(); sx.moveTo(320, wy - 96); sx.lineTo(320, wy + 96); sx.stroke();
-    sx.beginPath(); sx.moveTo(239, wy + 4); sx.lineTo(401, wy + 4); sx.stroke();
-    /* 빨간 하트 (창문 오른쪽) */
-    sx.save(); sx.translate(474, 214); sx.scale(0.82, 0.82);
-    sx.fillStyle = "#ef6b6b";
-    sx.beginPath(); sx.moveTo(0, 34); sx.bezierCurveTo(-52, -6, -46, -52, 0, -24); sx.bezierCurveTo(46, -52, 52, -6, 0, 34); sx.fill();
-    sx.fillStyle = "rgba(255,255,255,0.5)"; sx.beginPath(); sx.ellipse(-18, -14, 9, 6, -0.5, 0, Math.PI * 2); sx.fill();
-    sx.restore();
-    /* 잎 장식 */
-    leafPx(126, 350, 44, 19, -0.55, "#6bb85e");
-    leafPx(78, 404, 38, 17, 0.5, "#8bcf74");
-    leafPx(548, 480, 38, 16, 0.6, "#6bb85e");
-    leafPx(114, 886, 46, 20, -0.35, "#6bb85e");
-    leafPx(68, 848, 38, 17, 0.55, "#8bcf74");
-    /* '태구' / '마을' — 둥글고 진한 갈색 글씨 */
+    sx.clearRect(0, 0, 1280, 2048);
+    /* Jua는 굵기가 한 가지뿐이라 가짜 bold·외곽선을 쓰지 않고, 해상도 2배 캔버스에
+       넉넉한 자간·행간으로 그려 ㅌ·ㅐ·ㄱ·ㅜ 안쪽 구멍까지 또렷하게 보이게 한다 */
     sx.textAlign = "center"; sx.textBaseline = "middle";
-    sx.font = "bold 224px " + FONT_JUA;
-    sx.lineJoin = "round"; sx.strokeStyle = "#6a3c1c"; sx.lineWidth = 8; sx.fillStyle = "#6a3c1c";
-    [["태구", 500], ["마을", 752]].forEach(([t, ty]) => { sx.strokeText(t, 320, ty); sx.fillText(t, 320, ty); });
+    sx.fillStyle = "#6a3c1c";
+    if ("letterSpacing" in sx) sx.letterSpacing = "16px";
+    sx.font = "400 470px " + FONT_JUA;
+    [["태구", 978], ["마을", 1508]].forEach(([t, ty]) => sx.fillText(t, 640, ty));
     const st = new THREE.CanvasTexture(sc); st.colorSpace = THREE.SRGBColorSpace; st.anisotropy = 8;
     const spMat = new THREE.MeshBasicMaterial({ map: st, transparent: true, toneMapped: false });
     colorFx.push({ mat: spMat, day: new THREE.Color(0xffffff), night: new THREE.Color(0x9a948c) });
@@ -1415,41 +1392,6 @@ let stringHaloMat = null;
   }
   solid(put(sg, cyl(0.10, 0.12, 0.055, 10), ironD, LANX, 3.49, LANZ));
   const gl = glowSprite(0xffd27a, 1.7, 0.85); gl.position.set(LANX, 3.64, LANZ + 0.04); sg.add(gl);
-
-  /* 기둥 아래 파스텔 파랑·분홍 수국 꽃송이 (여러 구를 모아 송이처럼) */
-  function hydrangea(cx, cy, cz, R, c1, c2) {
-    solid(put(sg, sph(R * 0.56, 10, 8), hm(c1), cx, cy, cz));
-    for (let i = 0; i < 7; i++) {
-      const a = i / 7 * Math.PI * 2 + cy * 3;
-      solid(put(sg, sph(R * 0.40, 8, 6), hm(i % 2 ? c2 : c1), cx + Math.cos(a) * R * 0.66, cy + Math.sin(a) * R * 0.54, cz + R * (i % 2 ? 0.42 : 0.18)));
-    }
-    for (let i = 0; i < 4; i++) {
-      const a = i / 4 * Math.PI * 2 + 0.6;
-      solid(put(sg, sph(R * 0.36, 8, 6), hm(i % 2 ? c1 : c2), cx + Math.cos(a) * R * 0.36, cy + Math.sin(a) * R * 0.34, cz + R * 0.56));
-    }
-  }
-  hydrangea(-0.26, 0.80, 0.28, 0.28, 0xaed0ff, 0xd0e2ff);
-  hydrangea(0.02, 0.99, 0.22, 0.24, 0xc4dcff, 0xe4efff);
-  hydrangea(0.29, 0.82, 0.26, 0.25, 0xffc2df, 0xffdeed);
-  hydrangea(0.11, 0.64, 0.38, 0.19, 0xaed0ff, 0x9cc0fa);
-  /* 꽃 아래 초록 잎 */
-  [[-0.44, 0.52, 0.24, 0.5], [0.44, 0.56, 0.22, -0.4], [0.0, 0.50, 0.34, 0.1], [-0.16, 0.46, 0.40, -0.2], [0.28, 0.46, 0.40, 0.5], [-0.54, 0.72, 0.18, 0.9], [0.54, 0.74, 0.16, -0.9]].forEach(([lx, ly, lz, rz], i) => {
-    const m = solid(put(sg, sph(0.17, 8, 6), leafG[i % 3], lx, ly, lz));
-    m.scale.set(1.25, 0.42, 0.8); m.rotation.set(0, 0, rz);
-  });
-
-  /* 작은 나무 울타리 (피켓 펜스) */
-  {
-    const fen = lam(0xe9c793, { flatShading: true }), fenL = lam(0xf6dfb4, { flatShading: true }), fenD = lam(0xc79a62, { flatShading: true });
-    const FZ = 0.50;
-    [[-0.76, 0.50], [-0.54, 0.58], [-0.32, 0.50], [0.32, 0.50], [0.54, 0.58], [0.76, 0.50]].forEach(([fx, fh], i) => {
-      const slat = solid(put(sg, box(0.125, fh, 0.055), i % 2 ? fenL : fen, fx, fh / 2 + 0.02, FZ));
-      slat.rotation.y = -fx * 0.34;
-      const tip = solid(put(sg, new THREE.ConeGeometry(0.09, 0.11, 4), i % 2 ? fenL : fen, fx, fh + 0.065, FZ));
-      tip.rotation.y = Math.PI / 4 - fx * 0.34;
-    });
-    [-0.16, 0.30].forEach((ry) => solid(put(sg, box(1.58, 0.06, 0.045), fenD, 0, ry, FZ - 0.035)));
-  }
 
   /* 기둥 발치 작은 풀숲 */
   [[-0.52, 0.56, 0.9], [0.55, 0.50, -0.6], [0.24, 0.60, 0.3], [-0.78, 0.44, -0.5]].forEach(([gx, gz, rz]) => {
