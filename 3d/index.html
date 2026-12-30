@@ -495,7 +495,7 @@ const treeGroup = new THREE.Group();
 
   // 이름표
   const lb = makeLabel("🌳 소원등 나무", { h: 0.92, px: 42 });
-  lb.position.set(0, 6.6, 2.15); g.add(lb);
+  lb.position.set(0, 6.35, 3.95); g.add(lb);
 }
 scene.add(treeGroup);
 regClick(treeGroup, "tree");
@@ -725,7 +725,7 @@ regClick(giftGroup, "gift");
 
 /* ── 15. 가로등 ────────────────────────────────────────────── */
 const lampBulbMat = colorFxMat(0xcfc7aa, 0xfff2b0);
-const LAMPS = [[8.1, 7.6], [-9.96, 5.75], [-9.96, -5.75], [9.96, -5.75], [-5.6, 11.9], [5.6, -11.9]];
+const LAMPS = [[13.2, 3.2], [-9.96, 5.75], [-9.96, -5.75], [9.96, -5.75], [-5.6, 11.9], [5.6, -11.9]];
 LAMPS.forEach(([lx, lz]) => {
   const g = new THREE.Group();
   const pole = lam(0x2b3346);
