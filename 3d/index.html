@@ -10221,7 +10221,8 @@ function updateDog(dt, t, near) {
    25-b. 🌐 동시 접속 (Firebase RTDB village/presence3d · 최대 10명 표시) — 2026-12-31
    - village/presence3d/{clientId} = { nick, x, z, yaw, moving, room, ts }
    - 보일 때만 2.0초 polling · 상태가 바뀔 때만 0.6초 이상 간격으로 쓰기 · 15초 하트비트
-   - 45초 지난 항목은 무시 · 같은 방(room: plaza|theater|arcade)의 다른 엄공만 최근 활동 순 최대 10명까지 표시
+   - 45초 지난 항목은 무시 · 미래 시각 항목(기기 시계가 60초 넘게 앞선 참가자 = 유령 엄공)도 무시 · ts는 서버 시각(.sv timestamp)으로 저장
+   - 같은 방(room: plaza|theater|arcade)의 다른 엄공만 최근 활동 순 최대 10명까지 표시
    - 자리를 뜰 때(pagehide/beforeunload) keepalive DELETE · 오프라인·오류 시 조용히 1인 모드 유지
    ══════════════════════════════════════════════════════════════ */
 Object.assign(EN_TEXT, {
@@ -10262,7 +10263,8 @@ function presenceWrite(force) {
   }
   presence.lastWrite = now; presence.lastBeat = now; presence.lastSig = sig; presence.writes++;
   try {
-    fetch(DB + "/" + PRESENCE_PATH + "/" + presence.id + ".json", { method: "PATCH", headers: { "content-type": "application/json" }, body: JSON.stringify(body), cache: "no-store" })
+    /* 2026-12-31: ts는 Firebase 서버 시각(.sv timestamp)으로 저장 — 기기 시계가 앞서 있어도 유령 엄공이 되지 않는다 */
+    fetch(DB + "/" + PRESENCE_PATH + "/" + presence.id + ".json", { method: "PATCH", headers: { "content-type": "application/json" }, body: JSON.stringify(Object.assign({}, body, { ts: { ".sv": "timestamp" } })), cache: "no-store" })
       .then((r) => { if (!r.ok) throw new Error("HTTP " + r.status); presence.online = true; })
       .catch(() => { presence.fails++; });
   } catch (e) { presence.fails++; }
@@ -10325,7 +10327,9 @@ function presenceApply(v) {
     const e = v[k];
     if (!e || typeof e !== "object") continue;
     const ts = Number(e.ts) || 0;
-    if (now - ts > PRESENCE_STALE_MS) continue;
+    /* 2026-12-31: age >= -60000 && age < 45000 — 지난 항목은 물론, 기기 시계가 앞선 미래 ts 항목(유령 엄공)도 차단 */
+    const age = now - ts;
+    if (!(age >= -60000 && age < PRESENCE_STALE_MS)) continue;
     others.push({ id: k, nick: (typeof e.nick === "string" && e.nick.trim()) ? e.nick.trim().slice(0, 16) : T("엄공"), x: Number(e.x) || 0, z: Number(e.z) || 0, yaw: Number(e.yaw) || 0, moving: !!e.moving, room: (e.room === "theater" || e.room === "arcade") ? e.room : "plaza", ts: ts });
   }
   others.sort((a, b) => b.ts - a.ts);
