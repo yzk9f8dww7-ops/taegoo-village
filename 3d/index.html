@@ -104,6 +104,7 @@
   #bubble .bubble-replay:active{transform:translateY(1px);box-shadow:none}
   #bubble .ny-listen{background:#FF7B54;color:#fff;border-color:rgba(255,255,255,.7);font-weight:700;white-space:nowrap}
   #bubble .ny-listen[hidden]{display:none}
+  #bubble.ny #bubbleText{word-break:keep-all;white-space:nowrap}
 
   /* ── 3D 극장 내부 UI ───────────────────── */
   #exitTheater{position:fixed;top:calc(var(--st) + 52px);left:calc(var(--sl) + 12px);z-index:24;display:inline-flex;align-items:center;gap:5px;
@@ -9298,6 +9299,7 @@ function say(text, ms, who) {
   bubbleWho = who || "mayor";
   bubbleText.textContent = T(text);
   bubbleEl.classList.remove("off");
+  bubbleEl.classList.remove("ny");
   bubbleTimer = (ms || 3600) / 1000;
   const rp = $("bubbleReplay");
   if (rp) rp.hidden = !(bubbleWho === "manager" && mgrLineIdx >= 0);
@@ -9347,6 +9349,7 @@ function newyearGreet(opts) {
   newyear.done = true; newyear.lastAt = Date.now();
   mayor.hop = 0.42;
   say("새해 복 많이 받으세요! 🌅", 12000);
+  bubbleEl.classList.add("ny");   /* 2026-12-31: 모바일 390px에서도 "새해 복 많이 받으세요! 🌅"가 한 줄로 나오게 */
   try { newyearTryPlay(opts.fallback === true); } catch (e) {}
   return true;
 }
