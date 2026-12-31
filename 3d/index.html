@@ -925,7 +925,7 @@
   .nick-actions .btn.primary{background:var(--yellow)}
   .nick-actions .btn.ghost{background:#FFFDF6}
   .nick-note{margin:10px 0 0;font-size:11px;line-height:1.45;color:#6B7C92}
-  /* ── 2026-12-31: 💬 광장 이모지 인사 바 (👋 ❤️ 🎉) — 광장에서만, 좌측 하단(터치 기기에서는 조이스틱 위) ── */
+  /* ── 2026-12-31: 💬 광장 이모지 인사 바 (👋 💙 🎉) — 광장에서만, 좌측 하단(터치 기기에서는 조이스틱 위) ── */
   #emoBar{position:fixed;left:calc(var(--sl) + 12px);bottom:calc(var(--sb) + 22px);z-index:24;display:none;gap:5px;padding:5px;
     border-radius:999px;background:rgba(22,38,58,.40);border:1px solid rgba(255,255,255,.24);box-shadow:0 4px 14px rgba(10,20,40,.22);
     -webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);opacity:0;pointer-events:none;transition:opacity .22s ease, bottom .2s ease}
@@ -985,10 +985,10 @@
   <div id="cnt"></div>
 </div>
 
-<!-- 2026-12-31: 💬 광장 이모지 인사 바 (👋 ❤️ 🎉) — 광장에서만 보이고, 누르면 내 캐릭터 머리 위로 3.5초 둥실 -->
+<!-- 2026-12-31: 💬 광장 이모지 인사 바 (👋 💙 🎉) — 광장에서만 보이고, 누르면 내 캐릭터 머리 위로 3.5초 둥실 -->
 <div id="emoBar" role="group" aria-label="이모지로 인사하기">
   <button type="button" class="emo-btn" data-emo="👋" aria-label="손 흔들며 인사">👋</button>
-  <button type="button" class="emo-btn" data-emo="❤️" aria-label="하트 보내기">❤️</button>
+  <button type="button" class="emo-btn" data-emo="💙" aria-label="하트 보내기">💙</button>
   <button type="button" class="emo-btn" data-emo="🎉" aria-label="축하하기">🎉</button>
 </div>
 
@@ -9808,12 +9808,12 @@ function updateFloaters(dt) {
   }
 }
 
-/* ── 2026-12-31: 💬 광장 이모지 인사 (👋 ❤️ 🎉) ────────────────────────────────────────────────
+/* ── 2026-12-31: 💬 광장 이모지 인사 (👋 💙 🎉) ────────────────────────────────────────────────
    광장에서만 보이는 작고 반투명한 3버튼 바. 누르면 내 캐릭터 머리 위에 캔버스 스프라이트(renderOrder 6)가
    3.5초 동안 둥실 떠올랐다 사라지고, village/presence3d/{id} 기존 payload에 emo + emoTs(.sv timestamp)만
    살짝 실어 보낸다(별도 DB 경로·추가 polling 0). 다른 엄공의 emoTs가 5초 이내로 최근이면 그 상대 머리 위에도
    똑같이 둥실 떠올라 서로 말 없이 인사할 수 있다. */
-const EMO_GREET = ["👋", "❤️", "🎉"];
+const EMO_GREET = ["👋", "💙", "🎉"];
 const EMO_LIFE = 3.5;
 const emoGreet = { lastTap: 0, pendingEmo: "", barOn: false, lifted: false, me: { sp: null, t0: -1, life: EMO_LIFE } };
 function emoMakeSprite() {
