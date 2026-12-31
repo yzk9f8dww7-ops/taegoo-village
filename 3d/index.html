@@ -563,6 +563,29 @@
 @media (max-height:640px) {
 #modalBody .infp-photo img {height:clamp(130px,30vh,230px);height:clamp(130px,30dvh,230px)}
 }
+
+  /* ── 3D 오락실 내부 UI · 게임 플레이 창 (짱오락실) ── 2026-12-31 */
+  body.in-arcade #dnBtn, body.in-arcade #actions, body.in-arcade #hint { display:none !important; }
+  body.in-arcade #exitTheater{border-color:rgba(95,232,200,.85);background:linear-gradient(180deg,rgba(30,22,74,.96),rgba(12,8,32,.96));color:#E9FFF9}
+  #arcadePlay{position:fixed;inset:0;z-index:46;display:none;flex-direction:column;align-items:center;gap:8px;background:rgba(8,4,22,.95);
+    padding:calc(var(--st) + 10px) 10px calc(var(--sb) + 10px)}
+  #arcadePlay.on{display:flex}
+  #arcadePlay .ap-bar{width:min(100%, 980px);display:flex;align-items:center;gap:8px}
+  #apTitle{flex:1;min-width:0;font-size:12.5px;color:rgba(233,255,249,.84);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;text-align:center}
+  #arcadeSlot{width:min(100%, 980px);flex:1 1 auto;min-height:0;border-radius:14px;overflow:hidden;background:#0b0718;
+    border:2px solid #5fe8c8;box-shadow:0 0 0 6px rgba(95,232,200,.08),0 18px 50px rgba(0,0,0,.6)}
+  #arcadeSlot iframe{display:block;width:100%;height:100%;border:0;background:#0b0718}
+  @media(max-width:520px){ #apTitle{display:none} #arcadePlay .ap-bar{justify-content:space-between} }
+  /* 🏆 명예의 전당 모달 (오락실 랭킹 읽기 전용) */
+  #modal .sheet[data-act="hallOfFame"]{max-height:90vh;max-height:90dvh;background:radial-gradient(circle at 50% 0, rgba(255,120,200,.18), transparent 60%),linear-gradient(180deg,#1c1140,#120a2c 58%,#0b061e);border:3px solid #5fe8c8;border-bottom:none;color:#E9FFF9}
+  #modal .sheet[data-act="hallOfFame"] .sheet-head h2{color:#FFE07A;font-family:Jua, Pretendard, sans-serif;text-shadow:0 0 10px rgba(255,120,200,.55)}
+  #modal .sheet[data-act="hallOfFame"] #modalClose{background:#1b1240;color:#E9FFF9;border-color:#3d8a80}
+  #modalBody .hf-sec{margin-top:10px}
+  #modalBody .hf-sec h3{margin:0 0 4px;font-size:14.5px;color:#FFB7E8;font-weight:400}
+  #modalBody .hf-row{display:flex;align-items:baseline;gap:8px;padding:6px 0;border-bottom:1px solid rgba(255,255,255,.1);font-size:13.5px}
+  #modalBody .hf-row .r{flex:0 0 24px;color:#FFD76A;text-align:center}
+  #modalBody .hf-row .n{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  #modalBody .hf-row .v{flex:0 0 auto;font-family:Galmuri11, Jua, sans-serif;font-size:12.5px;color:#8FF5DC}
 </style>
 <script>
   /* 콘솔 오류 점검용 (화면에는 보이지 않음) */
@@ -623,6 +646,14 @@
     <button type="button" class="cp-btn" id="cpStand">일어나기</button>
   </div>
   <div id="cinemaBezel"><div id="cinemaSlot"></div></div>
+</div>
+<div id="arcadePlay" role="dialog" aria-modal="true" aria-label="오락실 게임">
+  <div class="ap-bar">
+    <button type="button" class="cp-btn" id="apBack">← 오락실로</button>
+    <div id="apTitle"></div>
+    <button type="button" class="cp-btn" id="apClose">✕ 나가기</button>
+  </div>
+  <div id="arcadeSlot"></div>
 </div>
 
 <div id="bubble" class="off"><span id="bubbleText"></span><button type="button" id="bubbleReplay" class="bubble-replay" hidden>🔊 다시 듣기</button></div>
@@ -958,6 +989,7 @@ function neonPlane(text, w, h, opt) {
 }
 
 /* ── 8. 바닥 · 돌길 (잔디·돌바닥 질감 텍스처) ───────────────── */
+const EAST_PATH_END_X = 20.4;                      // 2026-12-31: 동서 돌길이 동쪽에서 끝나는 x (여기서부터 잔디 마당 — 바닥 블록보다 먼저 선언)
 const grassTile = makeGrassTex();
 const stoneTile = makeStoneTex();
 function tileMat(tile, rx, ry, tint) {
@@ -970,25 +1002,30 @@ function tileMat(tile, rx, ry, tint) {
   outer.rotation.x = -Math.PI / 2; outer.position.y = -0.06; outer.receiveShadow = true;
   scene.add(outer);
 
-  // 광장 잔디
-  const grass = new THREE.Mesh(new THREE.CircleGeometry(34, 64), tileMat(grassTile, 15, 15, 0xffffff));
+  // 광장 잔디 — 2026-12-31: 동쪽 야외공연장(무대 x≈34~36) 뒤까지 잔디가 이어지게 반경 34 → 44
+  const grass = new THREE.Mesh(new THREE.CircleGeometry(44, 72), tileMat(grassTile, 20, 20, 0xffffff));
   grass.rotation.x = -Math.PI / 2; grass.position.y = 0; grass.receiveShadow = true;
   scene.add(grass);
 
   // 십자 돌길 (남북 · 동서) — 벽돌 질감
   const pathNS = new THREE.Mesh(box(3.4, 0.08, 62), tileMat(stoneTile, 2, 34, 0xf3e8d6));
   pathNS.position.set(0, 0.04, 0); pathNS.receiveShadow = true; scene.add(pathNS);
-  const pathEW = new THREE.Mesh(box(62, 0.08, 3.4), tileMat(stoneTile, 34, 2, 0xf3e8d6));
-  pathEW.position.set(0, 0.042, 0); pathEW.receiveShadow = true; scene.add(pathEW);
+  /* 2026-12-31: 동서 돌길은 동쪽 EAST_PATH_END_X 에서 끝나고 그 너머는 잔디 마당 (야외공연장 벤치·무대) */
+  const ewLen = EAST_PATH_END_X + 31, ewCx = (EAST_PATH_END_X - 31) / 2;
+  const pathEW = new THREE.Mesh(box(ewLen, 0.08, 3.4), tileMat(stoneTile, 28, 2, 0xf3e8d6));
+  pathEW.position.set(ewCx, 0.042, 0); pathEW.receiveShadow = true; scene.add(pathEW);
 
   // 돌길 양옆 연석
   const curbMat = lam(0x9a9283);
   [[1.78, 19.6, 0], [-1.78, 19.6, 0], [1.78, -19.6, 0], [-1.78, -19.6, 0]].forEach(([x, z]) => {
     solid(put(scene, box(0.2, 0.15, 20.4), curbMat, x, 0.06, z), true);
   });
-  [[19.6, 1.78], [19.6, -1.78], [-19.6, 1.78], [-19.6, -1.78]].forEach(([x, z]) => {
-    solid(put(scene, box(20.4, 0.15, 0.2), curbMat, x, 0.06, z), true);
+  const ewCurbEnd = EAST_PATH_END_X + 0.1, ewCurbLen = ewCurbEnd - 9.3, ewCurbCx = (ewCurbEnd + 9.3) / 2;
+  [[ewCurbCx, 1.78, ewCurbLen], [ewCurbCx, -1.78, ewCurbLen], [-19.6, 1.78, 20.4], [-19.6, -1.78, 20.4]].forEach(([x, z, len]) => {
+    solid(put(scene, box(len, 0.15, 0.2), curbMat, x, 0.06, z), true);
   });
+  // 돌길 동쪽 끝 마감 연석 (잔디와의 경계)
+  solid(put(scene, box(0.24, 0.15, 3.76), curbMat, EAST_PATH_END_X + 0.06, 0.06, 0), true);
 
   // 가운데 원형 광장
   const plaza = new THREE.Mesh(new THREE.CylinderGeometry(9, 9, 0.1, 56), tileMat(stoneTile, 8, 8, 0xffe8c8));
@@ -1012,15 +1049,17 @@ const INFP_TRAIL = { x: INFP_POS.x * 0.62, z: INFP_POS.z * 0.62, r: 4.0 };   // 
 const FORTUNE_POS = { x: 17.4, z: 4.4, ry: -2.35 };   // 2026-12-30: 태구 오락실 오른쪽 — 동서 돌길 남쪽 가장자리·가로등 곁
 const VENDING_POS = { x: -7.55, z: -14.55, ry: 0.3 };  // 태구극장 왼쪽 벽 바로 옆(매표소 반대편)
 /* 2026-12-31: 서쪽 전광판 삭제 — 사용자 "서쪽 전광판은 지우자" → 동쪽 돌길 끝 야외공연장 무대 전광판으로 통일 */
-/* 2026-12-31: 🎪 야외공연장 — 동쪽 돌길 끝(별자리 운세 부스 너머) · 서쪽(돌길·광장)을 바라보는 무대 */
-const STAGE_POS = { x: 25.9, z: 0 };              // 무대 중심 (무대 로컬 +z(앞)이 세계 -x(서쪽)을 향한다 · rotation.y = -π/2)
+/* 2026-12-31: 🎪 야외공연장 — 동쪽 돌길이 끝난 뒤 넓은 잔디 마당(돌길 끝 → 잔디 여백 → 벤치 2줄 → 넓은 공연 잔디 → 무대)을 두고
+   훨씬 뒤에 무대 (사용자 "야외무대는 쫌 마니 뒤로 밀어줘" · "돌길이 끝나고 잔디 위에 의자가 있고 조금 뒤에 무대") */
+const STAGE_POS = { x: 34.2, z: 0 };               // 무대 중심 (무대 로컬 +z(앞)이 세계 -x(서쪽)을 향한다 · rotation.y = -π/2)
 const STAGE_DECK_Y = 0.72;                         // 무대 상판 높이
 const STAGE_SCREEN = { y: 2.62, w: 5.76, h: 3.24 }; // 중앙 LED 스크린 (16:9) 중심 높이 · 크기
 const STAGE_SCREEN_X = STAGE_POS.x + 0.88;         // LED 스크린 평면의 세계 x (로컬 z=-0.88)
-const STAGE_BENCH_ROWS = [21.0, 18.9];             // 무대 앞 원목 벤치 두 줄 (x · 앞줄 → 뒷줄)
+const STAGE_BENCH_ROWS = [24.8, 22.7];             // 무대 앞 원목 벤치 두 줄 (x · 앞줄 → 뒷줄) — 돌길 끝 20.4 → 잔디 1.8m → 뒷줄 22.7 · 앞줄 24.8 → 잔디 마당 6.4m → 무대 계단 31.5
 const STAGE_BENCH_Z = 1.62;                         // 가운데 통로(폭 1.24m) 양옆 벤치 중심 z
 const STAGE_BENCH_HALF = 1.0;                       // 벤치 길이 2.0m의 절반
 const STAGE_SEAT_EYE_Y = 1.2;                       // 벤치에 앉았을 때 1인칭 눈높이
+const EAST_LAWN = { x0: 19.6, x1: 31.6, hz: 9.2 };  // 걸어 다닐 수 있는 동쪽 잔디 공연 마당 (광장 r=25 경계를 동쪽으로만 넓힌다)
 const swayers = [];      // 바람에 살랑거리는 매다는 것들 (촛불 랜턴 · 편지 쪽지)
 const treeGroup = new THREE.Group();
 {
@@ -1426,6 +1465,42 @@ const theaterGroup = new THREE.Group();
     const wt = new THREE.CanvasTexture(wc); wt.colorSpace = THREE.SRGBColorSpace; wt.anisotropy = 8;
     const wm = new THREE.Mesh(new THREE.PlaneGeometry(1.16, 1.05), new THREE.MeshBasicMaterial({ map: wt, toneMapped: false }));
     wm.position.set(boothX, 1.72, 4.125); g.add(wm);
+  }
+  /* 2026-12-31: 매표소 창문 스티커 2종 (옛날 극장 매표소) — 왼쪽 위 가로 스티커 + 오른쪽 세로 푯말 */
+  {
+    /* ① 가로 스티커 — "암표판매행위자 발견시 신고하여주십시오." (아이보리 레트로 종이 · 검정/빨강 테두리) */
+    const c1 = document.createElement("canvas"); c1.width = 1024; c1.height = 164;
+    const x1 = c1.getContext("2d");
+    const pg = x1.createLinearGradient(0, 0, 0, 164);
+    pg.addColorStop(0, "#FBF0CF"); pg.addColorStop(0.55, "#F6E7BE"); pg.addColorStop(1, "#EEDBA8");
+    x1.fillStyle = pg; roundRect(x1, 2, 2, 1020, 160, 10); x1.fill();
+    x1.strokeStyle = "#1E1B18"; x1.lineWidth = 7; roundRect(x1, 7, 7, 1010, 150, 8); x1.stroke();
+    x1.strokeStyle = "#B3261E"; x1.lineWidth = 3; roundRect(x1, 16, 16, 992, 132, 5); x1.stroke();
+    const txt1 = "암표판매행위자 발견시 신고하여주십시오.";
+    let f1 = 60; x1.font = f1 + "px " + FONT_JUA; x1.textAlign = "center"; x1.textBaseline = "middle";
+    while (x1.measureText(txt1).width > 940 && f1 > 22) { f1 -= 2; x1.font = f1 + "px " + FONT_JUA; }
+    x1.fillStyle = "#1A1714"; x1.fillText(txt1, 512, 86);
+    const t1 = new THREE.CanvasTexture(c1); t1.colorSpace = THREE.SRGBColorSpace; t1.anisotropy = 8;
+    const st1 = new THREE.Mesh(new THREE.PlaneGeometry(0.9, 0.9 * 164 / 1024), new THREE.MeshBasicMaterial({ map: t1, toneMapped: false }));
+    st1.position.set(boothX - 0.11, 2.135, 4.133); st1.rotation.z = 0.012; g.add(st1);
+
+    /* ② 세로 푯말 — "엄지공주입장가" (세로쓰기 레트로 영화관 표찰) */
+    const c2 = document.createElement("canvas"); c2.width = 128; c2.height = 512;
+    const x2 = c2.getContext("2d");
+    const pg2 = x2.createLinearGradient(0, 0, 0, 512);
+    pg2.addColorStop(0, "#FCF2D6"); pg2.addColorStop(0.5, "#F7E8C2"); pg2.addColorStop(1, "#EDD9A6");
+    x2.fillStyle = pg2; roundRect(x2, 2, 2, 124, 508, 8); x2.fill();
+    x2.strokeStyle = "#1E1B18"; x2.lineWidth = 5; roundRect(x2, 5, 5, 118, 502, 6); x2.stroke();
+    x2.strokeStyle = "#B3261E"; x2.lineWidth = 2.5; roundRect(x2, 12, 12, 104, 488, 4); x2.stroke();
+    x2.fillStyle = "#B3261E"; x2.beginPath(); x2.arc(64, 32, 8, 0, Math.PI * 2); x2.fill();
+    x2.fillStyle = "#1A1714"; x2.textAlign = "center"; x2.textBaseline = "middle";
+    x2.font = "58px " + FONT_JUA;
+    const vs = "엄지공주입장가";
+    for (let i = 0; i < vs.length; i++) x2.fillText(vs[i], 64, 92 + i * 57);
+    x2.strokeStyle = "#B3261E"; x2.lineWidth = 3; x2.beginPath(); x2.moveTo(28, 480); x2.lineTo(100, 480); x2.stroke();
+    const t2 = new THREE.CanvasTexture(c2); t2.colorSpace = THREE.SRGBColorSpace; t2.anisotropy = 8;
+    const st2 = new THREE.Mesh(new THREE.PlaneGeometry(0.155, 0.62), new THREE.MeshBasicMaterial({ map: t2, toneMapped: false }));
+    st2.position.set(boothX + 0.48, 1.8, 4.133); st2.rotation.z = -0.02; g.add(st2);
   }
   solid(put(g, box(1.54, 0.18, 0.44), lam(0x24504e), boothX, 0.98, 4.06));
   solid(put(g, box(1.5, 0.46, 0.24), tealD, boothX, 2.78, 3.94));
@@ -1977,7 +2052,7 @@ let stringHaloMat = null;
     if (Math.hypot(x, z) < 9.4) return true;                             // 광장
     const cs = [[15, -8, 5.4], [-14, -8, 3.2], [10.5, 9.5, 1.9], [4.3, 6, 1.2], [SIGN.x, SIGN.z, 1.5], [TREE_X, TREE_Z, 4.6], [INFP_POS.x, INFP_POS.z, 2.9], [FORTUNE_POS.x, FORTUNE_POS.z, 2.6], [VENDING_POS.x, VENDING_POS.z, 1.4]];
     if (x > -7.8 && x < 7.8 && z > -25.9 && z < -13.8) return true;      // 2층 태구극장
-    if (x > 16.4 && Math.abs(z) < 7.4) return true;                       // 2026-12-31: 동쪽 끝 야외공연장 무대·벤치 자리 (꽃·수풀 두지 않음)
+    if (x > 16.4 && x < STAGE_POS.x + 5.5 && Math.abs(z) < 10.8) return true;   // 2026-12-31: 동쪽 잔디 공연 마당 (돌길 끝 너머 벤치·여백·무대 자리 — 꽃·수풀 두지 않음)
     for (const c of cs) if (Math.hypot(x - c[0], z - c[1]) < c[2]) return true;
     for (const s of ENTRANCE_STAKES) if (Math.hypot(x - s[0], z - s[1]) < 0.8) return true;
     for (const lp of LAMPS) if (Math.hypot(x - lp[0], z - lp[1]) < 0.6) return true;
@@ -2029,11 +2104,11 @@ let stringHaloMat = null;
 
 /* ── 16. 겨울 소나무 (가장자리) ───────────────────────────────
    2026-12-31: 동쪽 돌길 끝(deg 0 · 22.5,0)을 막고 있던 소나무 제거 → 그 자리에 야외공연장 무대를 세우고,
-   무대 양옆 뒤편(29.7, ±7.6)에 소나무 두 그루를 새로 두어 무대를 프레임처럼 감싼다 */
+   무대 양옆 뒤편(STAGE_POS.x + 3.8, ±7.6)에 소나무 두 그루를 새로 두어 무대를 프레임처럼 감싼다 */
 const WINTER_PINES = [0, 30, 60, 120, 150, 180, 210, 240, 300, 330]
   .map((deg, i) => { const a = deg * Math.PI / 180, R = 22.5 + (i % 2) * 1.5; return { deg, x: Math.cos(a) * R, z: Math.sin(a) * R, h: 5.2 + (i % 3) * 0.9, ry: i * 0.9 }; })
   .filter((p) => p.deg !== 0)
-  .concat([{ deg: -1, x: 29.7, z: 7.6, h: 6.6, ry: 0.4 }, { deg: -1, x: 29.7, z: -7.6, h: 6.2, ry: 1.7 }]);
+  .concat([{ deg: -1, x: STAGE_POS.x + 3.8, z: 7.6, h: 6.6, ry: 0.4 }, { deg: -1, x: STAGE_POS.x + 3.8, z: -7.6, h: 6.2, ry: 1.7 }]);
 WINTER_PINES.forEach((p) => {
   const px = p.x, pz = p.z, h = p.h;
   const g = new THREE.Group();
@@ -2085,7 +2160,7 @@ WINTER_PINES.forEach((p) => {
       const r = sr(ring.r0, ring.r1);
       const x = Math.cos(ang) * r, z = Math.sin(ang) * r;
       if (Math.abs(x) < 4.6 || Math.abs(z) < 4.6) continue;   // 돌길이 숲으로 이어지는 길은 비워 둔다
-      if (x > 21.5 && x < 34 && Math.abs(z) < 10.5) continue;  // 2026-12-31: 동쪽 끝 야외공연장 자리 (무대·트러스·윙을 가리지 않게)
+      if (x > 19.5 && x < STAGE_POS.x + 6.2 && Math.abs(z) < 11.6) continue;  // 2026-12-31: 동쪽 잔디 공연 마당 자리 (벤치·무대·트러스·윙·무대 뒤 소나무를 가리지 않게)
       const h = sr(ring.h0, ring.h1);
       if (rnd() < 0.42) conifer(x, z, h); else roundTree(x, z, h);
     }
@@ -3038,6 +3113,184 @@ const MGR_WAYPOINTS = [
 }
 regClick(manager.g, "manager");
 
+/* ── 17-e. 🎬 필모 카메오 관객 피겨 (2026-12-31) ─────────────────
+   - 극장 좌석 7인 + 야외공연장 벤치 3인 — 움직임 없는 정적 로우폴리 캐릭터
+   - 새 텍스처·조명 없이 기존 lam() 재질과 기본 도형만 사용 · 큰 이름표 없음
+   - buildCameoSitter(): 좌석 표면(원점 y=0)에 앉은 자세 · 정면 +z
+   - 카메라(극장 중앙 sitSeat · 벤치 sitBench)를 가리지 않도록 바깥쪽 좌석(통로에서 먼 열)에만 배치 */
+const CAMEO_PLACED = [];
+const CAMEO_PEOPLE = [
+  { id: "kimmincheol", name: "김민철", work: "판소리 복서",
+    jacket: 0x5b8fd6, shirt: 0xf4f1ea, pants: 0x4d7fc4, shoes: 0xf2efe6, stripes: 0xffffff, hair: "short", prop: "popcorn",
+    row: 3, side: -1, col: 1, bench: { row: 0, side: -1 } },
+  { id: "hashimoto", name: "하시모토", work: "밀정",
+    jacket: 0x2f3a2c, shirt: 0x1e241c, pants: 0x2a3226, shoes: 0x14120f, hair: "part28", hairColor: 0x14110f, buttons: 0xd9b45c, skin: 0xeec39a,
+    row: 5, side: 1, col: 4 },
+  { id: "seojihwan", name: "서지환", work: "놀아주는 여자",
+    jacket: 0x16161c, shirt: 0xf4f1ea, pants: 0x16161c, shoes: 0x0f0f12, hair: "short", prop: "teddy",
+    row: 8, side: -1, col: 2, bench: { row: 1, side: -1 } },
+  { id: "parktaegu", name: "박태구", work: "낙원의 밤",
+    jacket: 0x232733, shirt: 0xbfc4cf, pants: 0x1f232d, shoes: 0x0f0f12, hair: "buzz", hairColor: 0x1c1815, prop: "abara", skin: 0xe9bd92,
+    row: 2, side: 1, col: 5 },
+  { id: "leebyeonggu", name: "이병구", work: "판소리 복서",
+    bare: true, trunks: true, pants: 0x16161c, shoes: 0xf0efe8, hair: "buzz", hairColor: 0x191512, prop: "gloves", gloves: true, skin: 0xe3b385,
+    row: 1, side: -1, col: 0 },
+  { id: "kimhyunmin", name: "김현민", work: "조명가게",
+    jacket: 0x33435a, shirt: 0x1d2634, pants: 0x232733, shoes: 0x1a1612, hair: "short", coat: true, prop: "light", skin: 0xf0c8a2,
+    row: 10, side: 1, col: 4 },
+  { id: "gusanggu", name: "구상구", work: "와일드 씽",
+    jacket: 0xb8402f, shirt: 0xffd76a, pants: 0x2a1a2e, shoes: 0x1a1612, hair: "short", hairColor: 0x2c1c12, glasses: true, buttons: 0xffd76a,
+    row: 6, side: -1, col: 1, bench: { row: 1, side: 1 } }
+];
+function buildCameoSitter(o) {
+  const g = new THREE.Group();
+  const skinC = o.skin != null ? o.skin : 0xf0c49a;
+  const skin = lam(skinC);
+  const dark = lam(0x17131f);
+  const pantsM = lam(o.pants != null ? o.pants : 0x23283a);
+  const jacketM = o.jacket != null ? lam(o.jacket) : null;
+  const shirtM = lam(o.shirt != null ? o.shirt : 0xf2efe6);
+  const shoeM = lam(o.shoes != null ? o.shoes : 0x1c1a22);
+  const hairM = lam(o.hairColor != null ? o.hairColor : 0x241812);
+  const legLen = o.legLen != null ? o.legLen : 0.55;
+  const trunksM = lam(0x16161c);
+
+  /* 엉덩이 · 허벅지 · 종아리 · 신발 (의자에 앉은 자세) */
+  solid(put(g, box(o.trunks ? 0.5 : 0.42, 0.2, o.trunks ? 0.46 : 0.34), o.trunks ? trunksM : pantsM, 0, 0.1, 0.02));
+  if (o.trunks) solid(put(g, box(0.5, 0.26, 0.5), trunksM, 0, 0.03, 0.16));
+  [-1, 1].forEach((s) => {
+    solid(put(g, box(0.17, 0.15, 0.42), o.trunks ? trunksM : pantsM, s * 0.115, 0.09, 0.3));
+    solid(put(g, box(0.15, legLen, 0.15), o.trunks ? skin : pantsM, s * 0.115, 0.06 - legLen / 2, 0.47));
+    solid(put(g, box(0.16, 0.09, 0.24), shoeM, s * 0.115, 0.04 - legLen, 0.53));
+  });
+  /* 몸통 */
+  if (o.bare) {
+    solid(put(g, box(0.44, 0.5, 0.26), skin, 0, 0.45, 0.0));
+    solid(put(g, box(0.5, 0.12, 0.24), skin, 0, 0.66, 0.0));
+  } else {
+    const torsoM = jacketM || shirtM;
+    solid(put(g, box(0.46, 0.5, 0.27), torsoM, 0, 0.45, 0.0));
+    if (jacketM) solid(put(g, box(0.13, 0.3, 0.03), shirtM, 0, 0.56, 0.13));
+    if (o.buttons) [0.34, 0.44, 0.54].forEach((by) => solid(put(g, sph(0.022, 6, 5), lam(o.buttons), 0, by, 0.145)));
+    if (o.coat && jacketM) solid(put(g, box(0.5, 0.14, 0.5), jacketM, 0, 0.06, 0.2));
+    if (o.stripes != null) {
+      [-1, 1].forEach((s) => {
+        solid(put(g, box(0.03, 0.42, 0.03), lam(o.stripes), s * 0.235, 0.44, 0.0));
+        solid(put(g, box(0.03, 0.12, 0.36), lam(o.stripes), s * 0.185, 0.12, 0.3));
+      });
+    }
+  }
+  /* 어깨 · 팔 · 손 (상탈이면 피부, 글러브면 검정 큰 글러브) */
+  const sleeveM = o.bare ? skin : (jacketM || shirtM);
+  [-1, 1].forEach((s) => {
+    const sh = solid(put(g, sph(0.105, 10, 8), sleeveM, s * 0.265, 0.64, 0.0));
+    sh.scale.set(1, 0.95, 1);
+    solid(put(g, box(0.11, 0.3, 0.12), sleeveM, s * 0.31, 0.47, 0.04));
+    const fa = solid(put(g, box(0.1, 0.1, 0.32), sleeveM, s * 0.27, 0.31, 0.2));
+    fa.rotation.x = 0.15;
+    const hand = solid(put(g, sph(0.062, 8, 6), o.gloves ? lam(0x111114) : skin, s * 0.22, 0.3, 0.37));
+    if (o.gloves) hand.scale.set(1.35, 1.35, 1.35);
+  });
+  /* 목 · 머리 · 얼굴 */
+  solid(put(g, cyl(0.065, 0.075, 0.12, 8), skin, 0, 0.74, 0.0));
+  const head = solid(put(g, sph(0.2, 16, 12), skin, 0, 0.94, 0.0));
+  head.scale.set(1, 1.05, 0.98);
+  [-1, 1].forEach((s) => solid(put(g, sph(0.045, 8, 6), skin, s * 0.195, 0.93, 0.0)));
+  [-1, 1].forEach((s) => solid(put(g, sph(0.026, 8, 6), dark, s * 0.075, 0.955, 0.185)));
+  if (!o.glasses) solid(put(g, box(0.07, 0.018, 0.02), lam(0x8a4a44), 0, 0.855, 0.19));
+  /* 머리카락 — 세 종류(짧은 머리 · 까까머리 · 2:8 가르마). 이마·눈이 가려지지 않게 정수리만 덮는다 */
+  if (o.hair === "buzz") {
+    /* 박태구 까까머리 — 아주 짧은 삭발: 두상에 딱 붙은 얇은 머리결 */
+    const cap = solid(put(g, new THREE.SphereGeometry(0.204, 16, 8, 0, Math.PI * 2, 0, Math.PI * 0.41), hairM, 0, 0.945, 0.0));
+    cap.scale.set(1, 1.02, 0.99);
+    solid(put(g, box(0.26, 0.028, 0.028), hairM, 0, 1.005, 0.185));
+    [-1, 1].forEach((s) => solid(put(g, box(0.035, 0.11, 0.12), hairM, s * 0.187, 0.985, -0.02)));
+  } else if (o.hair === "part28") {
+    /* 하시모토 2:8 가르마 — 한쪽(오른쪽 2)으로 치우친 살색 가르마 골 + 비대칭 앞머리 */
+    const cap = solid(put(g, new THREE.SphereGeometry(0.218, 16, 10, 0, Math.PI * 2, 0, Math.PI * 0.36), hairM, 0, 0.95, -0.012));
+    cap.scale.set(1, 1.03, 1.0);
+    /* 8쪽(넓은 왼쪽) 앞머리 · 2쪽(좁은 오른쪽) 앞머리 — 가르마 골을 사이에 두고 갈라진다 */
+    const f8 = solid(put(g, box(0.24, 0.085, 0.06), hairM, -0.065, 1.02, 0.135)); f8.rotation.x = -0.32;
+    const f2 = solid(put(g, box(0.065, 0.07, 0.055), hairM, 0.15, 1.015, 0.14)); f2.rotation.x = -0.3;
+    /* 비대칭 옆 볼륨 — 왼쪽은 풍성, 오른쪽은 얇게 */
+    const big = solid(put(g, sph(0.125, 12, 8), hairM, -0.085, 1.06, -0.01)); big.scale.set(1.05, 0.55, 1.1);
+    const sm2 = solid(put(g, sph(0.105, 12, 8), hairM, 0.115, 1.055, -0.01)); sm2.scale.set(0.75, 0.5, 1.0);
+    /* 가르마 골 — 이마 위에서 정수리까지 살색 선 (x=+0.07 → 2:8) : 앞머리 곡면을 따라 뒤로 넘긴다 */
+    const p1 = solid(put(g, box(0.036, 0.17, 0.035), skin, 0.07, 1.06, 0.132)); p1.rotation.x = -0.7;
+    const p2 = solid(put(g, box(0.034, 0.02, 0.16), skin, 0.07, 1.146, 0.0));
+    [-1, 1].forEach((s) => solid(put(g, box(0.04, 0.14, 0.14), hairM, s * 0.19, 0.99, -0.03)));
+  } else {
+    const cap = solid(put(g, new THREE.SphereGeometry(0.214, 16, 10, 0, Math.PI * 2, 0, Math.PI * 0.40), hairM, 0, 0.95, -0.014));
+    cap.scale.set(1, 1.03, 1.0);
+    const fr = solid(put(g, box(0.32, 0.07, 0.06), hairM, 0, 1.02, 0.142)); fr.rotation.x = -0.3;   // 앞머리
+    solid(put(g, box(0.36, 0.24, 0.08), hairM, 0, 0.95, -0.165));    // 뒷머리
+    [-1, 1].forEach((s) => solid(put(g, box(0.045, 0.16, 0.16), hairM, s * 0.19, 0.99, -0.03)));
+  }
+  /* 구상구 선글라스 */
+  if (o.glasses) {
+    solid(put(g, box(0.3, 0.055, 0.03), lam(0x0d0d12), 0, 0.955, 0.19));
+    solid(put(g, box(0.36, 0.02, 0.02), lam(0x0d0d12), 0, 0.99, 0.19));
+  }
+  /* 소품 */
+  if (o.prop === "popcorn") {
+    solid(put(g, cyl(0.095, 0.075, 0.24, 12), lam(0xf6efe0), 0, 0.33, 0.33));
+    solid(put(g, cyl(0.1, 0.096, 0.06, 12), lam(0xd9453d), 0, 0.3, 0.33));
+    solid(put(g, cyl(0.1, 0.096, 0.06, 12), lam(0xd9453d), 0, 0.42, 0.33));
+    [[-0.04, 0.47, 0.31], [0.03, 0.48, 0.35], [0.0, 0.49, 0.3], [-0.06, 0.46, 0.36], [0.06, 0.46, 0.3]].forEach(([px, py, pz]) =>
+      solid(put(g, sph(0.045, 8, 6), lam(0xffe27a), px, py, pz)));
+  } else if (o.prop === "teddy") {
+    const pink = lam(0xf58fb4), pinkD = lam(0xe2739c);
+    const tb = solid(put(g, sph(0.14, 12, 10), pink, 0, 0.33, 0.32)); tb.scale.set(1, 1.05, 0.9);
+    solid(put(g, sph(0.115, 12, 10), pink, 0, 0.52, 0.33));
+    [-1, 1].forEach((s) => solid(put(g, sph(0.045, 8, 6), pinkD, s * 0.085, 0.61, 0.32)));
+    [-1, 1].forEach((s) => solid(put(g, sph(0.05, 8, 6), pink, s * 0.14, 0.34, 0.32)));
+    [-1, 1].forEach((s) => solid(put(g, sph(0.05, 8, 6), pink, s * 0.08, 0.2, 0.4)));
+    solid(put(g, sph(0.035, 8, 6), lam(0xffe9f0), 0, 0.51, 0.43));
+    solid(put(g, sph(0.02, 6, 5), dark, -0.04, 0.555, 0.42));
+    solid(put(g, sph(0.02, 6, 5), dark, 0.04, 0.555, 0.42));
+  } else if (o.prop === "abara") {
+    solid(put(g, cyl(0.06, 0.05, 0.24, 12), lam(0xf3e3c8), 0.22, 0.4, 0.35));
+    solid(put(g, cyl(0.066, 0.066, 0.035, 12), lam(0xfff7ea), 0.22, 0.53, 0.35));
+    const st2 = solid(put(g, cyl(0.012, 0.012, 0.18, 6), lam(0x7ad0b0), 0.245, 0.6, 0.35)); st2.rotation.z = -0.2;
+    solid(put(g, box(0.09, 0.07, 0.03), lam(0xe8a05a), 0.22, 0.42, 0.4));
+  } else if (o.prop === "light") {
+    /* 김현민 — 손에 쥔 작은 따뜻한 빛 (전구 + 빛무리 1개) */
+    put(g, sph(0.07, 12, 10), new THREE.MeshBasicMaterial({ color: 0xffe6a0, toneMapped: false }), 0.22, 0.42, 0.38);
+    solid(put(g, cyl(0.03, 0.035, 0.05, 8), lam(0x5a4a3a), 0.22, 0.34, 0.38));
+    const sm = new THREE.SpriteMaterial({ map: glowTex, color: 0xffcf7a, transparent: true, opacity: 0.8, blending: THREE.AdditiveBlending, depthWrite: false, toneMapped: false });
+    const sp = new THREE.Sprite(sm); sp.scale.set(0.7, 0.7, 1); sp.position.set(0.22, 0.43, 0.4); g.add(sp);
+  }
+  g.scale.setScalar(o.scale != null ? o.scale : 0.9);
+  return g;
+}
+/* 극장 좌석 카메오 — 극장 블록에서 ROWS 를 넘겨 호출한다 (서로 다른 줄 · 통로에서 먼 바깥쪽 열) */
+function placeTheaterCameos(g, ROWS) {
+  const PITCH = 6.7 / 6, seatTopY = 0.65;
+  CAMEO_PEOPLE.forEach((c) => {
+    const f = buildCameoSitter(Object.assign({ legLen: 0.6 }, c));
+    const x = c.side * 5.05 + (c.col - 2.5) * PITCH;
+    const z = ROWS[c.row] + 0.12;
+    f.position.set(x, seatTopY, z);
+    f.rotation.y = Math.PI;                 // 스크린(-z) 쪽을 바라본다
+    g.add(f);
+    CAMEO_PLACED.push({ id: c.id, name: c.name, work: c.work, where: "theater", x, y: seatTopY, z, row: c.row, side: c.side, col: c.col, hair: c.hair || "short", prop: c.prop || null });
+  });
+}
+/* 🎪 야외공연장 벤치 카메오 3인 — 통로·sitBench 시야를 가리지 않는 바깥쪽 끝 자리 */
+{
+  const benchSeatY = 0.04 + 0.46 + 0.025;
+  CAMEO_PEOPLE.forEach((c) => {
+    if (!c.bench) return;
+    const bx = STAGE_BENCH_ROWS[c.bench.row] - 0.02;
+    const bz = c.bench.side * (STAGE_BENCH_Z + 0.72);
+    const f = buildCameoSitter(Object.assign({ legLen: 0.55 }, c));
+    f.position.set(bx, benchSeatY, bz);
+    f.rotation.y = Math.PI / 2;             // 동쪽(+x) 무대를 바라본다
+    scene.add(f);
+    CAMEO_PLACED.push({ id: c.id, name: c.name, work: c.work, where: "bench", x: bx, y: benchSeatY, z: bz, row: c.bench.row, side: c.bench.side, hair: c.hair || "short", prop: c.prop || null });
+  });
+}
+
 /* ── 18. 충돌 영역 ─────────────────────────────────────────── */
 const PR = 0.42;
 const colliders = [
@@ -3063,7 +3316,7 @@ LAMPS.forEach(([lx, lz]) => colliders.push({ t: "c", x: lx, z: lz, r: 0.32 }));
 /* 2026-12-31: 가장자리 겨울 소나무 (WINTER_PINES — 동쪽 deg 0 제거 · 무대 양옆 뒤편 2그루)
    + 16-f·16-g 야외공연장 무대(계단 앞까지)와 앞 원목 벤치 2줄 × 좌우 2개 */
 WINTER_PINES.forEach((p) => colliders.push({ t: "c", x: p.x, z: p.z, r: 0.85 }));
-colliders.push({ t: "b", x: STAGE_POS.x - 0.51, z: 0, hw: 2.21, hd: 5.75 });      // 무대 데크·계단 앞 x 23.18..27.6 · z ±5.75
+colliders.push({ t: "b", x: STAGE_POS.x - 0.51, z: 0, hw: 2.21, hd: 5.75 });      // 무대 데크·계단 앞 (STAGE_POS.x - 2.72 ~ STAGE_POS.x + 1.7) · z ±5.75
 stageBenches.forEach((b) => colliders.push({ t: "b", x: b.x, z: b.z, hw: 0.5, hd: STAGE_BENCH_HALF + 0.06 }));
 
 function resolveCollisions(p, rad) {
@@ -3093,19 +3346,23 @@ function resolveCollisions(p, rad) {
     }
   }
   const d0 = Math.hypot(p.x, p.z);
-  if (d0 > 25) {
-    /* 광장 밖 25m가 한계지만, 숲속 빈터로 물러난 INFP 충전소까지는 캡슐 모양 오솔길 안으로 더 걸어갈 수 있다 */
+  const inEastLawn = p.x >= EAST_LAWN.x0 && p.x <= EAST_LAWN.x1 && Math.abs(p.z) <= EAST_LAWN.hz;
+  if (d0 > 25 && !inEastLawn) {
+    /* 광장 밖 25m가 한계지만 ① 숲속 빈터 INFP 충전소까지의 캡슐 모양 오솔길 ② 동쪽 잔디 공연 마당(EAST_LAWN)은 더 걸어갈 수 있다.
+       허용 구역(25m 원 · 오솔길 캡슐 · 동쪽 잔디 사각형) 중 가장 가까운 곳으로 되밀어 경계를 넘을 때 순간이동하지 않게 */
+    let bx = p.x / d0 * 25, bz = p.z / d0 * 25, bd = d0 - 25;
     const abx = INFP_POS.x - INFP_TRAIL.x, abz = INFP_POS.z - INFP_TRAIL.z;
-    const t = clamp(((p.x - INFP_TRAIL.x) * abx + (p.z - INFP_TRAIL.z) * abz) / (abx * abx + abz * abz), 0, 1);
-    const cx = INFP_TRAIL.x + abx * t, cz = INFP_TRAIL.z + abz * t;
+    const tt = clamp(((p.x - INFP_TRAIL.x) * abx + (p.z - INFP_TRAIL.z) * abz) / (abx * abx + abz * abz), 0, 1);
+    const cx = INFP_TRAIL.x + abx * tt, cz = INFP_TRAIL.z + abz * tt;
     const dx = p.x - cx, dz = p.z - cz, dd = Math.hypot(dx, dz) || 1;
     if (dd > INFP_TRAIL.r) {
-      /* 오솔길 경계와 25m 원 중 더 가까운 쪽으로 되밀린다(경계를 넘을 때 순간이동하지 않게) */
-      const qx = cx + dx / dd * INFP_TRAIL.r, qz = cz + dz / dd * INFP_TRAIL.r;
-      const dCap = Math.hypot(p.x - qx, p.z - qz), dCircle = d0 - 25;
-      if (dCap < dCircle) { p.x = qx; p.z = qz; }
-      else { p.x = p.x / d0 * 25; p.z = p.z / d0 * 25; }
+      const dCap = dd - INFP_TRAIL.r;
+      if (dCap < bd) { bd = dCap; bx = cx + dx / dd * INFP_TRAIL.r; bz = cz + dz / dd * INFP_TRAIL.r; }
     }
+    const rx = clamp(p.x, EAST_LAWN.x0, EAST_LAWN.x1), rz = clamp(p.z, -EAST_LAWN.hz, EAST_LAWN.hz);
+    const dRect = Math.hypot(p.x - rx, p.z - rz);
+    if (dRect < bd) { bx = rx; bz = rz; }
+    p.x = bx; p.z = bz;
   }
 }
 
@@ -3282,6 +3539,74 @@ async function loadStats() {
   } catch (e) { state.stats = null; }
   updateCounts();
 }
+/* ── 🖼 2026-12-31: village/posters 1회 읽기 (읽기 전용 · 로드 후 목록/갤러리/추천작·극장 벽 포스터 갱신) ── */
+async function loadPosters() {
+  try {
+    const v = await dbGetOnce("village/posters", 12000);
+    if (v && typeof v === "object") {
+      for (const id in v) {
+        const val = v[id];
+        if (typeof val === "string" && val) remotePosters[id] = val;
+        else if (val && typeof val === "object" && typeof val.src === "string" && val.src) remotePosters[id] = val.src;
+      }
+    }
+  } catch (e) { /* 오프라인·실패 시 기본 assets 31장 그대로 */ }
+  remotePostersLoaded = true;
+  try { if (modalAct === "theaterList" || modalAct === "galleryPoster" || modalAct === "vending") renderBody(modalAct); } catch (e) {}
+  try { if (window.__vnRepaint) window.__vnRepaint(); } catch (e) {}
+  for (let i = 0; i < posterRefreshHooks.length; i++) { try { posterRefreshHooks[i](); } catch (e) {} }
+}
+/* ── 🏆 2026-12-31: 오락실 명예의 전당 — village/arcadeRankings 읽기 전용 ── */
+const ARCADE_RANK_MODES = [
+  { mode: "dodge", icon: "🧋", label: "아바라 받기" },
+  { mode: "whack", icon: "🔨", label: "뿅뿅 이장님" },
+  { mode: "card_4x4", icon: "🃏", label: "짝 4×4" },
+  { mode: "card_4x8", icon: "🃏", label: "짝 5×6" },
+  { mode: "spot", icon: "🔍", label: "틀린 그림" }
+];
+const arcadeRanks = { loading: false, loaded: false, error: false, rows: { dodge: [], whack: [], card_4x4: [], card_4x8: [], spot: [] } };
+function arcadeFmtMs(ms) { const s = Math.max(0, Math.floor(ms / 1000)); const m = Math.floor(s / 60); return m + ":" + (s % 60 < 10 ? "0" : "") + (s % 60); }
+function arcadeRankVal(mode, r) {
+  return (mode === "dodge" || mode === "whack" || mode === "spot") ? (Number(r.score).toLocaleString("ko-KR") + "점") : (arcadeFmtMs(r.time) + " · " + r.tries + "번");
+}
+async function loadArcadeRanks() {
+  if (arcadeRanks.loading) return;
+  arcadeRanks.loading = true;
+  try {
+    const v = await dbGetOnce("village/arcadeRankings", 9000);
+    const out = { dodge: [], whack: [], card_4x4: [], card_4x8: [], spot: [] };
+    if (v && typeof v === "object") {
+      for (const mode in out) {
+        const rows = v[mode];
+        if (!rows || typeof rows !== "object") continue;
+        for (const k in rows) {
+          const r = rows[k];
+          if (!r || typeof r !== "object") continue;
+          const nick = (typeof r.nick === "string" && r.nick.trim()) ? r.nick.trim().slice(0, 16) : "엄공";
+          const ts = Number(r.ts) || 0;
+          if (mode === "dodge" || mode === "whack" || mode === "spot") {
+            const score = Math.floor(Number(r.score));
+            if (!isFinite(score) || score <= 0) continue;
+            out[mode].push({ id: r.id || k, nick, score, ts });
+          } else {
+            const time = Math.floor(Number(r.time));
+            if (!isFinite(time) || time <= 0) continue;
+            out[mode].push({ id: r.id || k, nick, time, tries: Math.max(1, Math.floor(Number(r.tries)) || 1), ts });
+          }
+        }
+      }
+    }
+    for (const mode in out) {
+      if (mode === "dodge" || mode === "whack" || mode === "spot") out[mode].sort((a, b) => (b.score - a.score) || ((b.ts || 0) - (a.ts || 0)));
+      else out[mode].sort((a, b) => (a.time - b.time) || (a.tries - b.tries) || ((a.ts || 0) - (b.ts || 0)));
+    }
+    arcadeRanks.rows = out;
+    arcadeRanks.loaded = true; arcadeRanks.error = false;
+  } catch (e) { arcadeRanks.error = true; arcadeRanks.loaded = true; }
+  arcadeRanks.loading = false;
+  try { drawHallBoard(); } catch (e) {}
+  try { if (modalAct === "hallOfFame" && !modalEl.classList.contains("off")) renderBody("hallOfFame"); } catch (e) {}
+}
 
 /* ── 21. 모달 ──────────────────────────────────────────────── */
 const modalEl = $("modal"), modalTitle = $("modalTitle"), modalBody = $("modalBody");
@@ -3290,7 +3615,8 @@ const TITLES = {
   tree: "💌 편지나무", board: "📋 마을 게시판", theater: "🎬 태구극장",
   arcade: "🎪 태구 오락실", gift: "🎁 선물상자",
   infp: "🔋 INFP충전소", fortune: "🔮 오늘의 별자리 운세", vending: "🎰 오늘의 추천작",
-  theaterList: "🎬 태구극장 · 전체 작품 목록", galleryPoster: "🖼 태구극장 포스터 갤러리"
+  theaterList: "🎬 태구극장 · 전체 작품 목록", galleryPoster: "🖼 태구극장 포스터 갤러리",
+  hallOfFame: "🏆 태구 오락실 · 명예의 전당"
 };
 function h(tag, cls, text) {
   const e = document.createElement(tag);
@@ -3322,7 +3648,41 @@ const TAU = Math.PI * 2;
 const tr = (v) => v;
 const trf = (t, o) => String(t).replace(/\{(\w+)\}/g, (m, k) => (o && o[k] != null ? o[k] : m));
 const kstTodayStamp = () => todayStamp();
-const PosterStore = { image() { return null; }, isHidden() { return false; } };
+/* ── 🖼 2026-12-31: Firebase `village/posters/` 읽기 전용 연동 (2D 태구마을과 같은 값)
+   - { id: dataURL | https URL | "__NONE__" }. 2D 관리자 모드로 올린 포스터 42장이 3D에도 그대로 보인다.
+   - POSTER_NONE("__NONE__")이면 기본 포스터까지 숨기고 레트로 카드로 그린다. 쓰기·삭제 없이 once GET만 사용 */
+const POSTER_NONE = "__NONE__";
+const remotePosters = {};           // id -> dataURL/URL | "__NONE__"
+let remotePostersLoaded = false;
+const remotePosterImgs = {};        // id -> HTMLImageElement
+function remotePosterImg(id) {
+  const v = remotePosters[id];
+  if (!v || v === POSTER_NONE) return null;
+  if (!remotePosterImgs[id]) {
+    const im = new Image();
+    im.onload = function () { try { if (modalAct === "vending" && window.__vnRepaint) window.__vnRepaint(); } catch (e) {} };
+    im.onerror = function () {};
+    if (/^https?:/i.test(v)) { try { im.crossOrigin = "anonymous"; } catch (e) {} }
+    im.src = v;
+    remotePosterImgs[id] = im;
+  }
+  return remotePosterImgs[id];
+}
+const PosterStore = {
+  image(id) { return id ? remotePosterImg(id) : null; },
+  isHidden(id) { return !!id && remotePosters[id] === POSTER_NONE; }
+};
+/* 이 작품에 실제로 보여 줄 포스터 주소 (Firebase 값 우선 · 없으면 기본 assets · 숨김이면 null) */
+function posterSrc(p) {
+  if (!p) return null;
+  if (p.id && PosterStore.isHidden(p.id)) return null;
+  const rim = p.id ? PosterStore.image(p.id) : null;
+  if (rim) return rim.src;
+  return p.img ? "../" + p.img : null;
+}
+function posterHasRemote(p) { return !!(p && p.id && remotePosters[p.id] && remotePosters[p.id] !== POSTER_NONE); }
+const posterRefreshHooks = [];
+function onPostersRefresh(fn) { posterRefreshHooks.push(fn); }
 const theaterImgs = {};
 function theaterImg(src) {
   if (!theaterImgs[src]) {
@@ -4775,7 +5135,7 @@ function renderBody(act) {
     }
     function vnRefreshThumb() {
       const p = THEATER_POSTERS[vnWin];
-      const src = p && p.img ? "../" + p.img : null;
+      const src = posterSrc(p);
       if (src) { vnThumb.src = src; vnThumb.hidden = false; }
       else { vnThumb.hidden = true; vnThumb.removeAttribute("src"); }
     }
@@ -4820,10 +5180,11 @@ function renderBody(act) {
       const ic = h("span", "fb-ic", "🎬");
       fb.appendChild(ic); fb.appendChild(h("span", "fb-t", p.title));
       th.appendChild(fb);
-      if (p.img) {
+      if (p.img || posterHasRemote(p)) {
         const im = document.createElement("img");
         im.alt = p.title + " 포스터"; im.loading = "lazy"; im.decoding = "async";
-        im.src = "../" + p.img;
+        const psrc = posterSrc(p);
+        if (psrc) im.src = psrc; else im.remove();
         im.onerror = () => { try { im.remove(); } catch (e) {} };
         th.appendChild(im);
       }
@@ -4859,8 +5220,9 @@ function renderBody(act) {
     fb.style.color = p.ink || "#FFF7E8";
     const im = document.createElement("img");
     im.className = "gp-img"; im.alt = p.title + " 포스터"; im.decoding = "async";
-    im.src = "../" + p.img;
-    im.onerror = () => { im.style.display = "none"; fb.hidden = false; };
+    const gsrc = posterSrc(p);
+    if (gsrc) { im.src = gsrc; im.onerror = () => { im.style.display = "none"; fb.hidden = false; }; }
+    else { im.style.display = "none"; fb.hidden = false; }
     stg.appendChild(fb); stg.appendChild(im);
     stg.appendChild(h("span", "gp-count", (galleryIdx + 1) + " / " + total));
     wrap.appendChild(stg);
@@ -4881,6 +5243,27 @@ function renderBody(act) {
     foot.appendChild(cl);
     wrap.appendChild(foot);
     modalBody.appendChild(wrap);
+    modalCleanup = null;
+  } else if (act === "hallOfFame") {
+    /* 🏆 태구 오락실 명예의 전당 — village/arcadeRankings 읽기 전용 (2D 오락실 랭킹과 같은 원본) */
+    modalBody.appendChild(h("p", "lead", "2D 태구 오락실에서 세운 기록 중 역대 베스트 TOP 5예요 · 마을 주민 모두가 함께 봐요 ✨"));
+    if (!arcadeRanks.loaded) { modalBody.appendChild(h("p", "note", "명예의 전당 기록을 불러오는 중이에요...")); loadArcadeRanks(); modalCleanup = null; return; }
+    if (arcadeRanks.error) { modalBody.appendChild(h("p", "note", "지금은 기록을 불러오지 못했어요. 잠시 후 다시 열어 주세요.")); modalCleanup = null; return; }
+    ARCADE_RANK_MODES.forEach((m) => {
+      const sec = h("div", "hf-sec");
+      sec.appendChild(h("h3", null, m.icon + " " + m.label));
+      const rows = (arcadeRanks.rows[m.mode] || []).slice(0, 5);
+      if (!rows.length) sec.appendChild(h("p", "note", "아직 기록이 없어요. 첫 기록의 주인공이 되어 보세요!"));
+      rows.forEach((r, i) => {
+        const row = h("div", "hf-row");
+        row.appendChild(h("span", "r", String(i + 1)));
+        row.appendChild(h("span", "n", r.nick));
+        row.appendChild(h("span", "v", arcadeRankVal(m.mode, r)));
+        sec.appendChild(row);
+      });
+      modalBody.appendChild(sec);
+    });
+    modalBody.appendChild(h("p", "note", "주간 랭킹(매주 월요일 초기화)은 2D 태구마을 오락실에서 실시간으로 이어져요."));
     modalCleanup = null;
   }
 }
@@ -4981,25 +5364,27 @@ let screenCanvas, screenCtx, screenTex;
   put(g, box(HW * 2 + 0.6, H, 0.3), wallBurg, 0, H / 2, ZS + 0.15);
   put(g, box(HW * 2 + 0.6, 0.3, LEN + 0.6), lam(0x11142a), 0, H + 0.15, CZ);
 
-  /* 스크린 프레임 + 대형 스크린 (따뜻하게 은은히 빛나는 태구극장 로고/대표 포스터 슬라이드) */
-  put(g, box(13.4, 6.36, 0.26), lam(0x241318), 0, 3.6, ZN + 0.14);
-  put(g, box(13.7, 0.2, 0.34), lam(0xd9a441), 0, 6.8, ZN + 0.17);
-  put(g, box(13.7, 0.2, 0.34), lam(0xd9a441), 0, 0.4, ZN + 0.17);
-  screenCanvas = document.createElement("canvas"); screenCanvas.width = 1024; screenCanvas.height = 464;
+  /* 스크린 프레임 + 대형 스크린 (2026-12-31 확대: 12×5.3 → 16×6.5 · 캔버스 1280×520 · 커튼은 벽면 양끝에만 슬림하게) */
+  const SCR_W = 16.0, SCR_H = 6.5, SCR_CY = 3.72;
+  interior.screenW = SCR_W; interior.screenCY = SCR_CY;
+  put(g, box(17.3, SCR_H + 0.5, 0.26), lam(0x241318), 0, SCR_CY, ZN + 0.14);
+  put(g, box(17.55, 0.2, 0.34), lam(0xd9a441), 0, SCR_CY + SCR_H / 2 + 0.25, ZN + 0.17);
+  put(g, box(17.55, 0.2, 0.34), lam(0xd9a441), 0, SCR_CY - SCR_H / 2 - 0.25, ZN + 0.17);
+  screenCanvas = document.createElement("canvas"); screenCanvas.width = 1280; screenCanvas.height = 520;
   screenCtx = screenCanvas.getContext("2d");
   screenTex = new THREE.CanvasTexture(screenCanvas); screenTex.colorSpace = THREE.SRGBColorSpace; screenTex.anisotropy = 4;
-  const screenMesh = new THREE.Mesh(new THREE.PlaneGeometry(12, 5.3), new THREE.MeshBasicMaterial({ map: screenTex, toneMapped: false }));
-  screenMesh.position.set(0, 3.6, ZN + 0.285);
+  const screenMesh = new THREE.Mesh(new THREE.PlaneGeometry(SCR_W, SCR_H), new THREE.MeshBasicMaterial({ map: screenTex, toneMapped: false }));
+  screenMesh.position.set(0, SCR_CY, ZN + 0.285);
   screenMesh.userData.act = "theaterList";
   g.add(screenMesh);
   interior.clickables.push({ root: screenMesh, act: "theaterList" });
   /* 스크린 은은한 빛무리 */
   {
     const sm = new THREE.SpriteMaterial({ map: glowTex, color: 0xffc98a, transparent: true, opacity: 0.5, blending: THREE.AdditiveBlending, depthWrite: false, toneMapped: false });
-    const sp = new THREE.Sprite(sm); sp.scale.set(22, 11, 1); sp.position.set(0, 3.6, ZN + 0.5); g.add(sp);
+    const sp = new THREE.Sprite(sm); sp.scale.set(28, 13, 1); sp.position.set(0, SCR_CY, ZN + 0.5); g.add(sp);
   }
 
-  /* 붉은 벨벳 커튼 — 스크린 양옆 + 상단 발란스 */
+  /* 붉은 벨벳 커튼 — 2026-12-31: 스크린을 가리지 않게 벽면 양끝에만 슬림한 장식으로 */
   function makeCurtainTex(folds) {
     const w = 256, h = 512, c = document.createElement("canvas"); c.width = w; c.height = h;
     const x = c.getContext("2d");
@@ -5015,15 +5400,20 @@ let screenCanvas, screenCtx, screenTex;
     }
     const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; return t;
   }
-  const curtainMat = new THREE.MeshBasicMaterial({ map: makeCurtainTex(9), toneMapped: false, color: 0xd9c4c4 });
+  const curtainMat = new THREE.MeshBasicMaterial({ map: makeCurtainTex(6), toneMapped: false, color: 0xd9c4c4 });
   [-1, 1].forEach((side) => {
-    const cu = new THREE.Mesh(new THREE.PlaneGeometry(3.7, 7.3), curtainMat);
-    cu.position.set(side * 7.95, 3.55, ZN + 0.4); g.add(cu);
-    const fold = new THREE.Mesh(new THREE.PlaneGeometry(0.9, 7.3), curtainMat);
-    fold.position.set(side * 6.65, 3.55, ZN + 0.62); fold.rotation.y = side * 0.55; g.add(fold);
+    const cu = new THREE.Mesh(new THREE.PlaneGeometry(1.36, 7.5), curtainMat);
+    cu.position.set(side * 9.3, 3.78, ZN + 0.44); g.add(cu);
+    /* 프레임 옆에 살짝 접혀 붙는 슬림 자락 (스크린 끝 x=±8.0 보다 바깥) */
+    const fold = new THREE.Mesh(new THREE.PlaneGeometry(0.42, 7.5), curtainMat);
+    fold.position.set(side * 8.78, 3.78, ZN + 0.56); fold.rotation.y = side * 0.5; g.add(fold);
+    /* 금빛 타이백 끈 */
+    put(g, box(1.42, 0.12, 0.2), lam(0xd9a441), side * 9.3, 3.74, ZN + 0.5);
+    put(g, sph(0.07, 8, 6), lam(0xd9a441), side * 8.72, 3.74, ZN + 0.62);
   });
   {
-    const w = 1024, h = 96, c = document.createElement("canvas"); c.width = w; c.height = h;
+    /* 상단 발란스 — 스크린 위(SCR_CY + SCR_H/2 = 6.97)보다 위에만 얇게 걸어 화면을 가리지 않는다 */
+    const w = 1024, h = 64, c = document.createElement("canvas"); c.width = w; c.height = h;
     const x = c.getContext("2d");
     const g2 = x.createLinearGradient(0, 0, 0, h);
     g2.addColorStop(0, "#8e1626"); g2.addColorStop(0.62, "#b02336"); g2.addColorStop(1, "#6a0e1c");
@@ -5035,14 +5425,13 @@ let screenCanvas, screenCtx, screenTex;
       x.fillStyle = sh; x.fillRect(fx - 11, 0, 22, h);
     }
     x.globalCompositeOperation = "destination-out";
-    for (let i = 0; i < 16; i++) { x.beginPath(); x.arc((i + 0.5) / 16 * w, h + 7, 19, 0, Math.PI * 2); x.fill(); }
+    for (let i = 0; i < 20; i++) { x.beginPath(); x.arc((i + 0.5) / 20 * w, h + 3, 12, 0, Math.PI * 2); x.fill(); }
     x.globalCompositeOperation = "source-over";
-    x.fillStyle = "#e9c77a"; x.fillRect(0, h - 28, w, 5);
+    x.fillStyle = "#e9c77a"; x.fillRect(0, h - 22, w, 4);
     const vt = new THREE.CanvasTexture(c); vt.colorSpace = THREE.SRGBColorSpace;
-    const val = new THREE.Mesh(new THREE.PlaneGeometry(16.4, 1.5), new THREE.MeshBasicMaterial({ map: vt, toneMapped: false, transparent: true, alphaTest: 0.5 }));
-    val.position.set(0, 6.42, ZN + 0.5); g.add(val);
-    /* 커튼 상단 금빛 끈 장식 라인 */
-    put(g, box(16.6, 0.09, 0.12), lam(0xd9a441), 0, 7.22, ZN + 0.52);
+    const val = new THREE.Mesh(new THREE.PlaneGeometry(17.5, 1.0), new THREE.MeshBasicMaterial({ map: vt, toneMapped: false, transparent: true, alphaTest: 0.5 }));
+    val.position.set(0, 7.72, ZN + 0.5); g.add(val);
+    put(g, box(17.7, 0.08, 0.12), lam(0xd9a441), 0, 8.2, ZN + 0.52);
   }
 
   /* 양옆 빨간 극장 좌석 줄 — 11줄 × 좌우 블록 (충돌체: 통로와 앞줄은 자유롭게 걸어 다닐 수 있다) */
@@ -5086,6 +5475,8 @@ let screenCanvas, screenCtx, screenTex;
     });
   });
   interior.seatRows = ROWS;
+  /* (2026-12-31) 🎬 필모 카메오 관객 7인 — 서로 다른 줄의 바깥쪽 좌석에 드문드문 */
+  placeTheaterCameos(g, ROWS);
 
   /* 양쪽 벽 포스터 갤러리 — 실제 포스터(../assets/posters/...) 액자 */
   /* 양쪽 벽 포스터 액자 12장 — 탭하면 액자별 확대 갤러리(galleryPoster)가 열린다 (목록은 모듈 상단 POSTER_GALLERY) */
@@ -5113,7 +5504,9 @@ let screenCanvas, screenCtx, screenTex;
       } catch (e) {}
     };
     im.onerror = () => {};
-    im.src = "../" + p.img;
+    const gs = posterSrc(p);
+    if (gs) im.src = gs;
+    onPostersRefresh(() => { const s2 = posterSrc(p); if (s2 && posterHasRemote(p) && im.src !== s2) im.src = s2; });
     return t;
   }
   posterPick.forEach((p, i) => {
@@ -5181,7 +5574,7 @@ let screenCanvas, screenCtx, screenTex;
 
   /* 내부 근접 안내 버튼 */
   const N = THEATER_POSTERS.length;
-  interior.nearSpots.push({ act: "theaterList", kind: "b", x: 0, z: ZN + 0.3, hw: 5.8, hd: 0.4, reach: 2.8, label: "🎬 전체 작품 목록 (" + N + "편)" });
+  interior.nearSpots.push({ act: "theaterList", kind: "b", x: 0, z: ZN + 0.3, hw: 7.2, hd: 0.4, reach: 2.8, label: "🎬 전체 작품 목록 (" + N + "편)" });
   interior.nearSpots.push({ act: "exitTheater", kind: "b", x: 0, z: ZS, hw: 1.5, hd: 0.3, reach: 2.2, label: "🚪 마을로 나가기" });
   /* (2026-12-31) 좌석 옆(통로 쪽)으로 다가가면 나타나는 근접 버튼 — 앉을 줄·좌우를 함께 기록 */
   ROWS.forEach((rz, ri) => {
@@ -5194,17 +5587,19 @@ let screenCanvas, screenCtx, screenTex;
   const SLIDE_IDS = ["p02", "p09", "p05", "p07", "p01", "p32", "p12", "p04"];
   interior.slides = SLIDE_IDS.map((id) => THEATER_POSTERS.find((p) => p.id === id)).filter(Boolean);
   function renderSlideCanvas(i) {
+    /* 2026-12-31: 확대 스크린(16×6.5)에 맞춰 슬라이드 캔버스도 1280×520 */
+    const SW = 1280, SH = 520;
     const p = interior.slides[i];
     const c = interior.slideCanvases[i] = interior.slideCanvases[i] || document.createElement("canvas");
-    c.width = 1024; c.height = 464;
+    c.width = SW; c.height = SH;
     const x = c.getContext("2d");
-    let bg = x.createLinearGradient(0, 0, 1024, 464);
+    let bg = x.createLinearGradient(0, 0, SW, SH);
     bg.addColorStop(0, "#3a1220"); bg.addColorStop(0.55, "#200d18"); bg.addColorStop(1, "#120a12");
-    x.fillStyle = bg; x.fillRect(0, 0, 1024, 464);
-    const rg = x.createRadialGradient(700, 120, 10, 700, 220, 460);
+    x.fillStyle = bg; x.fillRect(0, 0, SW, SH);
+    const rg = x.createRadialGradient(880, 130, 10, 880, 250, 540);
     rg.addColorStop(0, "rgba(255,196,120,0.28)"); rg.addColorStop(1, "rgba(255,196,120,0)");
-    x.fillStyle = rg; x.fillRect(0, 0, 1024, 464);
-    const ph = 392, py = 36, pw = Math.round(ph * 2 / 3), px = 46;
+    x.fillStyle = rg; x.fillRect(0, 0, SW, SH);
+    const ph = 436, py = 42, pw = Math.round(ph * 2 / 3), px = 56;
     x.fillStyle = "#0d0810"; x.fillRect(px - 8, py - 8, pw + 16, ph + 16);
     x.strokeStyle = "#e9c77a"; x.lineWidth = 5; x.strokeRect(px - 6, py - 6, pw + 12, ph + 12);
     const im = interior.slideImgs[i];
@@ -5218,33 +5613,43 @@ let screenCanvas, screenCtx, screenTex;
       const gg = x.createLinearGradient(px, py, px + pw, py + ph);
       gg.addColorStop(0, p.bg[0]); gg.addColorStop(1, p.bg[1]);
       x.fillStyle = gg; x.fillRect(px, py, pw, ph);
-      x.fillStyle = p.ink || "#FFF7E8"; x.font = "36px " + FONT_JUA; x.textAlign = "center"; x.textBaseline = "middle";
+      x.fillStyle = p.ink || "#FFF7E8"; x.font = "40px " + FONT_JUA; x.textAlign = "center"; x.textBaseline = "middle";
       x.fillText(p.title, px + pw / 2, py + ph * 0.78);
     }
-    const TX = px + pw + 52, maxW = 1024 - TX - 40;
+    const TX = px + pw + 58, maxW = SW - TX - 46;
     x.textAlign = "left"; x.textBaseline = "alphabetic";
-    x.fillStyle = "#ffd76a"; x.font = "24px " + FONT_GAL;
-    x.fillText("NOW SHOWING · 태구극장", TX, 96);
-    let fs = 96; x.font = fs + "px " + FONT_JUA;
-    while (x.measureText(p.title).width > maxW && fs > 40) { fs -= 4; x.font = fs + "px " + FONT_JUA; }
-    x.fillStyle = "rgba(60,6,10,0.7)"; x.fillText(p.title, TX + 4, 224);
-    x.fillStyle = "#fff4e0"; x.fillText(p.title, TX, 218);
+    x.fillStyle = "#ffd76a"; x.font = "28px " + FONT_GAL;
+    x.fillText("NOW SHOWING · 태구극장", TX, 114);
+    let fs = 112; x.font = fs + "px " + FONT_JUA;
+    while (x.measureText(p.title).width > maxW && fs > 44) { fs -= 4; x.font = fs + "px " + FONT_JUA; }
+    x.fillStyle = "rgba(60,6,10,0.7)"; x.fillText(p.title, TX + 5, 258);
+    x.fillStyle = "#fff4e0"; x.fillText(p.title, TX, 250);
     const meta = p.year + " · " + p.kind + " · " + p.role;
-    let fs2 = 36; x.font = fs2 + "px " + FONT_JUA;
-    while (x.measureText(meta).width > maxW && fs2 > 20) { fs2 -= 2; x.font = fs2 + "px " + FONT_JUA; }
-    x.fillStyle = "#ffd76a"; x.fillText(meta, TX, 302);
-    x.fillStyle = "rgba(255,231,168,0.78)"; x.font = "24px " + FONT_JUA;
-    x.fillText("🎬 태구극장 · 필모그래피 " + THEATER_POSTERS.length + "편", TX, 396);
+    let fs2 = 42; x.font = fs2 + "px " + FONT_JUA;
+    while (x.measureText(meta).width > maxW && fs2 > 22) { fs2 -= 2; x.font = fs2 + "px " + FONT_JUA; }
+    x.fillStyle = "#ffd76a"; x.fillText(meta, TX, 344);
+    x.fillStyle = "rgba(255,231,168,0.78)"; x.font = "28px " + FONT_JUA;
+    x.fillText("🎬 태구극장 · 필모그래피 " + THEATER_POSTERS.length + "편", TX, 452);
     x.fillStyle = "rgba(255,255,255,0.05)";
-    for (let k = 0; k < 16; k++) x.fillRect(0, k * 29, 1024, 2);
+    for (let k = 0; k < 18; k++) x.fillRect(0, k * 29, SW, 2);
+    // 스크린 오른쪽 아래 은은한 모서리 빛
+    x.fillStyle = "rgba(255,214,122,0.08)"; x.fillRect(SW - 360, 0, 360, SH);
   }
   interior.slides.forEach((p, i) => {
     renderSlideCanvas(i);
     const im = new Image();
     im.onload = () => { try { renderSlideCanvas(i); interior.screenDirty = true; } catch (e) {} };
     im.onerror = () => {};
-    im.src = "../" + p.img;
+    const ss = posterSrc(p);
+    if (ss) im.src = ss;
     interior.slideImgs[i] = im;
+  });
+  onPostersRefresh(() => {
+    interior.slides.forEach((p, i) => {
+      if (!posterHasRemote(p)) return;
+      const im = interior.slideImgs[i], ss = posterSrc(p);
+      if (im && ss && im.src !== ss) im.src = ss;
+    });
   });
   drawScreenCompose(1);
 }
@@ -5252,15 +5657,15 @@ let screenCanvas, screenCtx, screenTex;
 /* 스크린 캔버스 합성 (이전 슬라이드 → 다음 슬라이드 페이드) */
 function drawScreenCompose(k) {
   const x = screenCtx;
-  x.fillStyle = "#120810"; x.fillRect(0, 0, 1024, 464);
+  x.fillStyle = "#120810"; x.fillRect(0, 0, 1280, 520);
   const pr = interior.screenPrev >= 0 ? interior.slideCanvases[interior.screenPrev] : null;
   const cu = interior.slideCanvases[interior.screenCur];
   if (pr) { x.globalAlpha = 1; x.drawImage(pr, 0, 0); }
   if (cu) { x.globalAlpha = pr ? k : 1; x.drawImage(cu, 0, 0); }
   x.globalAlpha = 1;
-  const vg = x.createRadialGradient(512, 232, 180, 512, 232, 620);
+  const vg = x.createRadialGradient(640, 260, 200, 640, 260, 780);
   vg.addColorStop(0, "rgba(0,0,0,0)"); vg.addColorStop(1, "rgba(0,0,0,0.42)");
-  x.fillStyle = vg; x.fillRect(0, 0, 1024, 464);
+  x.fillStyle = vg; x.fillRect(0, 0, 1280, 520);
   screenTex.needsUpdate = true;
 }
 const SCREEN_HOLD = 5.2, SCREEN_FADE = 0.9;
@@ -5307,15 +5712,7 @@ function resolveInterior(p, rad) {
 }
 
 function withTheaterFade(fn) {
-  if (interior.busy) return;
-  interior.busy = true;
-  const fade = $("fade");
-  fade.classList.add("on");
-  setTimeout(() => {
-    try { fn(); } finally {
-      setTimeout(() => { fade.classList.remove("on"); interior.busy = false; }, 90);
-    }
-  }, 320);
+  withFade(interior, fn);
 }
 function placePlayerInTheater() {
   player.x = interior.spawn.x; player.z = interior.spawn.z; player.speed = 0; player.faceYaw = Math.PI;
@@ -5326,7 +5723,7 @@ function placePlayerInTheater() {
   camera.lookAt(look);
 }
 function enterTheater() {
-  if (interior.on || stageSeat.on) return;   // 2026-12-31: 야외공연장 벤치에 앉아 있을 땐 극장 진입 금지
+  if (interior.on || stageSeat.on || arcadeInt.on || arcadeInt.busy) return;   // 2026-12-31: 야외공연장 벤치·오락실 내부에서는 극장 진입 금지
   closeModal();
   withTheaterFade(() => {
     interior.on = true;
@@ -5575,6 +5972,537 @@ function playStageVideo(i) {
   stageVideoIdx = i;
 }
 
+/* ══════════════════════════════════════════════════════════════
+   21-e. 🕹 3D 태구 오락실 내부 — "짱오락실" 컨셉 (2026-12-31)
+   - 극장 내부와 같은 구조: 바깥 산책 중엔 그리지 않고(arcadeScene 미사용),
+     입장하면 바깥 씬·말풍선을 숨기고 arcadeScene 을 렌더한다 · ← 마을로 나가기
+   - 네온(코랄·민트·골드 — MeshBasic 발광, 실시간 PointLight 는 2개만) · 체크 바닥
+   - 옛날 오락기 6대 (게임 4대는 2D 태구마을 오락실 게임과 iframe 으로 연결 + 장식 2대)
+   - 오락기 옆 농구게임 패널(HOOP CHALLENGE) 조형물 · 명예의 전당 게시판(village/arcadeRankings 읽기 전용)
+   ══════════════════════════════════════════════════════════════ */
+const arcadeInt = {
+  on: false, busy: false,
+  HW: 6.5, ZN: -11, ZS: 11, H: 5.2,
+  xMin: -5.95, xMax: 5.95, zMin: -10.25, zMax: 10.25,
+  spawn: { x: 0, z: 5.2 }, exitZ: 10.1,
+  cols: [], nearSpots: [], clickables: [], cabs: []
+};
+const arcadeScene = new THREE.Scene();
+arcadeScene.background = new THREE.Color(0x120a26);
+arcadeScene.fog = new THREE.FogExp2(0x160c30, 0.010);
+let arcadeHallCanvas = null, arcadeHallTex = null;
+const ARCADE_GAMES_2D = {
+  cardmatch: { icon: "🃏", title: "엄태구 카드 짝 맞추기", frameBtn: "game-cardmatch" },
+  abara: { icon: "🧋", title: "민철이의 아바라 받기", frameBtn: "game-abara" },
+  whack: { icon: "🔨", title: "뿅뿅 이장님 찾기", frameBtn: "game-whack" },
+  spot: { icon: "🔍", title: "엄태구 틀린 그림 찾기", frameBtn: "game-spot" }
+};
+const arcadePlay = { open: false, cabId: null, frame: null };
+
+/* 게임 오락기 화면 아트 (256×192 캔버스 · 새 텍스처 없이 캔버스만) */
+function cabDrawCard(g, W, H) {
+  g.fillStyle = "#121a3e"; g.fillRect(0, 0, W, H);
+  g.fillStyle = "#2b2f6a"; g.fillRect(0, 0, W, 24);
+  g.fillStyle = "#ffd76a"; g.font = "15px " + FONT_GAL; g.textAlign = "center"; g.textBaseline = "middle";
+  g.fillText("CARD MATCH · 4×4", W / 2, 13);
+  const cols = 4, rows = 3, cw = 46, ch = 46, gx = (W - cols * cw - (cols - 1) * 8) / 2, gy = 34;
+  const cs2 = ["#ff8fba", "#fff1d8", "#8fd8f5", "#c9b6ff", "#ffe27a", "#7ee0b5"];
+  for (let r = 0; r < rows; r++) for (let c = 0; c < cols; c++) {
+    const x0 = gx + c * (cw + 8), y0 = gy + r * (ch + 7);
+    const faceUp = (r === 1 && (c === 1 || c === 2));
+    g.fillStyle = faceUp ? "#fff7e8" : cs2[(r * 4 + c) % cs2.length];
+    roundRect(g, x0, y0, cw, ch, 7); g.fill();
+    g.strokeStyle = "rgba(0,0,0,.35)"; g.lineWidth = 2; roundRect(g, x0, y0, cw, ch, 7); g.stroke();
+    g.fillStyle = faceUp ? "#e2456a" : "rgba(255,255,255,.6)"; g.font = "24px " + FONT_JUA;
+    g.fillText(faceUp ? "♥" : "?", x0 + cw / 2, y0 + ch / 2 + 2);
+  }
+}
+function cabDrawAbara(g, W, H) {
+  const bg = g.createLinearGradient(0, 0, 0, H); bg.addColorStop(0, "#16224e"); bg.addColorStop(1, "#0b1230");
+  g.fillStyle = bg; g.fillRect(0, 0, W, H);
+  [[50, 52], [110, 38], [172, 64], [212, 108], [70, 112]].forEach(([cx, cy]) => {
+    g.fillStyle = "#e8b880"; roundRect(g, cx - 13, cy - 15, 26, 30, 6); g.fill();
+    g.fillStyle = "#fff4e0"; roundRect(g, cx - 14, cy - 20, 28, 8, 4); g.fill();
+    g.fillStyle = "#7ad0b0"; g.fillRect(cx + 2, cy - 30, 4, 14);
+  });
+  g.fillStyle = "#20202c"; g.beginPath(); g.arc(178, 142, 13, 0, Math.PI * 2); g.fill();
+  g.strokeStyle = "#ffb347"; g.lineWidth = 3; g.beginPath(); g.moveTo(183, 131); g.lineTo(192, 122); g.stroke();
+  g.fillStyle = "#ff8fba"; roundRect(g, 104, 156, 46, 34, 8); g.fill();
+  g.fillStyle = "#f6c9a0"; g.beginPath(); g.arc(127, 148, 13, 0, Math.PI * 2); g.fill();
+  g.fillStyle = "#2b1d16"; g.beginPath(); g.arc(127, 142, 13, Math.PI, 0); g.fill();
+  g.fillStyle = "#ffd76a"; g.font = "17px " + FONT_GAL; g.textAlign = "left"; g.textBaseline = "middle"; g.fillText("SCORE 14750", 10, 18);
+}
+function cabDrawWhack(g, W, H) {
+  g.fillStyle = "#1f4630"; g.fillRect(0, 0, W, H);
+  g.fillStyle = "#2d5f40"; g.fillRect(0, 0, W, 26);
+  g.fillStyle = "#ffe27a"; g.font = "15px " + FONT_GAL; g.textAlign = "center"; g.textBaseline = "middle";
+  g.fillText("WHACK-A-MAYOR · 30s", W / 2, 14);
+  for (let r = 0; r < 2; r++) for (let c = 0; c < 3; c++) {
+    const cx = 50 + c * 78, cy = 84 + r * 76;
+    g.fillStyle = "#3b2a18"; g.beginPath(); g.ellipse(cx, cy + 14, 30, 14, 0, 0, Math.PI * 2); g.fill();
+    if ((r + c) % 2 === 0) {
+      g.fillStyle = "#f6c9a0"; g.beginPath(); g.arc(cx, cy, 16, 0, Math.PI * 2); g.fill();
+      g.fillStyle = "#2b1d16"; g.beginPath(); g.arc(cx, cy - 4, 16, Math.PI, 0); g.fill();
+      g.fillStyle = "#111"; g.fillRect(cx - 9, cy - 2, 4, 4); g.fillRect(cx + 5, cy - 2, 4, 4);
+    }
+  }
+  g.strokeStyle = "#d9a441"; g.lineWidth = 5; g.beginPath(); g.moveTo(206, 172); g.lineTo(232, 152); g.stroke();
+  g.fillStyle = "#ff6a4d"; g.fillRect(222, 136, 28, 15);
+}
+function cabDrawSpot(g, W, H) {
+  g.fillStyle = "#16263a"; g.fillRect(0, 0, W, H);
+  g.fillStyle = "#ffd76a"; g.font = "14px " + FONT_GAL; g.textAlign = "center"; g.textBaseline = "middle";
+  g.fillText("SPOT THE DIFFERENCE", W / 2, 16);
+  [[26, 32], [136, 32]].forEach(([x0, y0], i) => {
+    g.fillStyle = "#fff7e8"; roundRect(g, x0, y0, 94, 124, 8); g.fill();
+    g.fillStyle = "#8fd8f5"; g.fillRect(x0 + 8, y0 + 8, 78, 62);
+    g.fillStyle = "#f6c9a0"; g.beginPath(); g.arc(x0 + 47, y0 + 44, 17, 0, Math.PI * 2); g.fill();
+    g.fillStyle = "#2b1d16"; g.beginPath(); g.arc(x0 + 47, y0 + 39, 17, Math.PI, 0); g.fill();
+    g.fillStyle = "#ff8fba"; roundRect(g, x0 + 27, y0 + 64, 40, 28, 6); g.fill();
+    if (i === 1) { g.fillStyle = "#ffd23f"; g.beginPath(); g.arc(x0 + 68, y0 + 98, 9, 0, Math.PI * 2); g.fill(); }
+  });
+  g.strokeStyle = "#ffd23f"; g.lineWidth = 4; g.beginPath(); g.arc(176, 150, 16, 0, Math.PI * 2); g.stroke();
+  g.beginPath(); g.moveTo(188, 162); g.lineTo(200, 174); g.stroke();
+}
+function cabDrawSpace(g, W, H) {
+  g.fillStyle = "#0a0f2e"; g.fillRect(0, 0, W, H);
+  for (let i = 0; i < 40; i++) { g.fillStyle = "rgba(255,255,255," + (0.3 + (i % 4) * 0.15) + ")"; g.fillRect((i * 53) % W, (i * 37) % H, 2, 2); }
+  g.fillStyle = "#ff8a6a"; g.beginPath(); g.moveTo(128, 44); g.lineTo(160, 128); g.lineTo(128, 112); g.lineTo(96, 128); g.closePath(); g.fill();
+  g.fillStyle = "#5fe8c8"; g.beginPath(); g.moveTo(128, 64); g.lineTo(140, 104); g.lineTo(128, 96); g.lineTo(116, 104); g.closePath(); g.fill();
+  g.fillStyle = "#ffd76a"; g.font = "18px " + FONT_GAL; g.textAlign = "center"; g.textBaseline = "middle"; g.fillText("SPACE TAEGOO", W / 2, 166);
+}
+function cabDrawRacer(g, W, H) {
+  g.fillStyle = "#101a34"; g.fillRect(0, 0, W, H);
+  g.fillStyle = "#25305c"; g.beginPath(); g.moveTo(64, H); g.lineTo(108, 66); g.lineTo(148, 66); g.lineTo(192, H); g.closePath(); g.fill();
+  g.strokeStyle = "#ffd76a"; g.lineWidth = 4; g.setLineDash([14, 12]); g.beginPath(); g.moveTo(128, 76); g.lineTo(128, H); g.stroke(); g.setLineDash([]);
+  g.fillStyle = "#e2454d"; roundRect(g, 104, 96, 48, 28, 6); g.fill();
+  g.fillStyle = "#8fd8f5"; g.fillRect(112, 102, 32, 10);
+  g.fillStyle = "#111"; g.fillRect(100, 122, 13, 12); g.fillRect(143, 122, 13, 12);
+  g.fillStyle = "#5fe8c8"; g.font = "18px " + FONT_GAL; g.textAlign = "center"; g.textBaseline = "middle"; g.fillText("TAEGU GP", W / 2, 22);
+}
+function cabDrawHoop(g, W, H) {
+  const bg = g.createLinearGradient(0, 0, W, H);
+  bg.addColorStop(0, "#241048"); bg.addColorStop(0.55, "#3a1660"); bg.addColorStop(1, "#131a4a");
+  g.fillStyle = bg; g.fillRect(0, 0, W, H);
+  const rg = g.createRadialGradient(360, 250, 20, 360, 250, 480);
+  rg.addColorStop(0, "rgba(255,200,120,.5)"); rg.addColorStop(1, "rgba(255,200,120,0)");
+  g.fillStyle = rg; g.fillRect(0, 0, W, H);
+  g.strokeStyle = "#ffd76a"; g.lineWidth = 14; roundRect(g, 10, 10, W - 20, H - 20, 26); g.stroke();
+  g.strokeStyle = "rgba(255,122,106,.85)"; g.lineWidth = 5; roundRect(g, 30, 30, W - 60, H - 60, 18); g.stroke();
+  g.textAlign = "center"; g.textBaseline = "middle";
+  g.shadowColor = "#ff7b3d"; g.shadowBlur = 24;
+  g.font = "92px " + FONT_JUA; g.fillStyle = "#ffe07a"; g.fillText("HOOP CHALLENGE", W / 2, 108);
+  g.shadowBlur = 0;
+  g.font = "32px " + FONT_GAL; g.fillStyle = "#8ff5dc"; g.fillText("★ BASKETBALL ARCADE · 1P 2P · 60 SEC ★", W / 2, 180);
+  g.fillStyle = "#f4f2ea"; roundRect(g, 120, 234, 360, 250, 12); g.fill();
+  g.strokeStyle = "#e2454d"; g.lineWidth = 10; roundRect(g, 120, 234, 360, 250, 12); g.stroke();
+  g.lineWidth = 8; g.strokeRect(245, 322, 110, 86);
+  g.strokeStyle = "#ff8a2a"; g.lineWidth = 12; g.beginPath(); g.ellipse(300, 452, 62, 18, 0, 0, Math.PI * 2); g.stroke();
+  g.strokeStyle = "rgba(255,255,255,.85)"; g.lineWidth = 3;
+  for (let i = 0; i < 7; i++) { g.beginPath(); g.moveTo(240 + i * 20, 460); g.lineTo(266 + i * 11, 530); g.stroke(); }
+  g.fillStyle = "#f2792a"; g.beginPath(); g.arc(720, 330, 78, 0, Math.PI * 2); g.fill();
+  g.strokeStyle = "#5a2410"; g.lineWidth = 6;
+  g.beginPath(); g.arc(720, 330, 78, 0, Math.PI * 2); g.stroke();
+  g.beginPath(); g.moveTo(642, 330); g.lineTo(798, 330); g.stroke();
+  g.beginPath(); g.moveTo(720, 252); g.lineTo(720, 408); g.stroke();
+  g.beginPath(); g.ellipse(720, 330, 34, 78, 0, 0, Math.PI * 2); g.stroke();
+  /* 불꽃 스트리크 */
+  g.fillStyle = "rgba(255,122,77,.85)";
+  [[560, 380], [580, 400], [600, 420]].forEach(([fx2, fy2], i) => { g.beginPath(); g.moveTo(fx2, fy2); g.lineTo(fx2 + 70, fy2 - 30); g.lineTo(fx2 + 60, fy2 + 14 - i * 12); g.closePath(); g.fill(); });
+  g.fillStyle = "rgba(8,6,24,.72)"; g.fillRect(30, H - 112, W - 60, 82);
+  g.fillStyle = "#ffd76a"; g.font = "36px " + FONT_JUA; g.fillText("🏀 공을 골대에 넣어 점수를 쌓아라! · RETRO ARCADE CLASSIC", W / 2, H - 72);
+}
+{
+  const HW = arcadeInt.HW, ZN = arcadeInt.ZN, ZS = arcadeInt.ZS, H = arcadeInt.H, CZ = (ZN + ZS) / 2, LEN = ZS - ZN;
+  /* 조명 — 앰비언트 + 방향광 1 + 포인트 2 (실시간 PointLight 남발 금지) */
+  arcadeScene.add(new THREE.AmbientLight(0xffe6ff, 0.92));
+  const aDir = new THREE.DirectionalLight(0xffd6f0, 0.9);
+  aDir.position.set(2.5, 6.2, 7); aDir.target.position.set(0, 0.9, -4);
+  arcadeScene.add(aDir); arcadeScene.add(aDir.target);
+  const aPt1 = new THREE.PointLight(0xff8a5a, 26, 26, 1.6); aPt1.position.set(0, 4.3, 2.5); arcadeScene.add(aPt1);
+  const aPt2 = new THREE.PointLight(0x5fe8c8, 18, 24, 1.6); aPt2.position.set(0, 4.2, -7.5); arcadeScene.add(aPt2);
+
+  const neonMint = new THREE.MeshBasicMaterial({ color: 0x5fe8c8, toneMapped: false });
+  const neonCoral = new THREE.MeshBasicMaterial({ color: 0xff7a6a, toneMapped: false });
+  const neonGold = new THREE.MeshBasicMaterial({ color: 0xffd76a, toneMapped: false });
+  function staticGlow(color, scale, opacity, x, y, z) {
+    const sm = new THREE.SpriteMaterial({ map: glowTex, color, transparent: true, opacity, blending: THREE.AdditiveBlending, depthWrite: false, toneMapped: false });
+    const sp = new THREE.Sprite(sm); sp.scale.set(scale, scale, 1); sp.position.set(x, y, z); arcadeScene.add(sp); return sp;
+  }
+
+  /* 체크 바닥 (어두운 보랏빛 체크) */
+  const fcv = document.createElement("canvas"); fcv.width = fcv.height = 128;
+  const fc2 = fcv.getContext("2d");
+  fc2.fillStyle = "#1b1038"; fc2.fillRect(0, 0, 128, 128);
+  fc2.fillStyle = "#26194e"; fc2.fillRect(0, 0, 64, 64); fc2.fillRect(64, 64, 64, 64);
+  fc2.fillStyle = "rgba(255,255,255,0.05)"; fc2.fillRect(0, 0, 128, 3);
+  fc2.fillStyle = "rgba(95,232,200,0.12)"; fc2.fillRect(0, 62, 128, 2); fc2.fillRect(62, 0, 2, 128);
+  const floorTex = new THREE.CanvasTexture(fcv); floorTex.colorSpace = THREE.SRGBColorSpace;
+  floorTex.wrapS = floorTex.wrapT = THREE.RepeatWrapping; floorTex.repeat.set(13, 22);
+  const floor = new THREE.Mesh(new THREE.PlaneGeometry(HW * 2 + 0.6, LEN + 0.6), lam(0xffffff, { map: floorTex }));
+  floor.rotation.x = -Math.PI / 2; floor.position.set(0, 0, CZ); arcadeScene.add(floor);
+
+  /* 중앙 통로 카펫 + 민트 네온 라인 */
+  const runner = new THREE.Mesh(new THREE.PlaneGeometry(2.3, LEN - 3.2), lam(0x2a1258));
+  runner.rotation.x = -Math.PI / 2; runner.position.set(0, 0.012, CZ); arcadeScene.add(runner);
+  [-1.2, 1.2].forEach((x) => put(arcadeScene, box(0.055, 0.02, LEN - 3.2), neonMint, x, 0.024, CZ));
+
+  /* 벽·천장 */
+  const wallM = lam(0x1d1244), wallD = lam(0x140c32), ceilM = lam(0x0f0a26);
+  [-1, 1].forEach((s) => put(arcadeScene, box(0.3, H, LEN + 0.6), wallM, s * (HW + 0.15), H / 2, CZ));
+  put(arcadeScene, box(HW * 2 + 0.6, H, 0.3), wallD, 0, H / 2, ZN - 0.15);
+  put(arcadeScene, box(HW * 2 + 0.6, H, 0.3), wallM, 0, H / 2, ZS + 0.15);
+  put(arcadeScene, box(HW * 2 + 0.6, 0.3, LEN + 0.6), ceilM, 0, H + 0.15, CZ);
+  [-1, 1].forEach((s) => {
+    put(arcadeScene, box(0.05, 0.06, LEN - 0.6), neonMint, s * (HW - 0.02), 0.1, CZ);
+    put(arcadeScene, box(0.05, 0.05, LEN - 0.6), neonCoral, s * (HW - 0.02), 2.62, CZ);
+  });
+  put(arcadeScene, box(HW * 2 - 0.6, 0.06, 0.05), neonMint, 0, 0.1, ZN + 0.02);
+  put(arcadeScene, box(HW * 2 - 0.6, 0.06, 0.05), neonCoral, 0, 0.1, ZS - 0.02);
+  /* 천장 네온 튜브 4개 */
+  [[-6.0, neonCoral], [-1.5, neonGold], [3.0, neonMint], [7.5, neonCoral]].forEach(([z, m]) => {
+    put(arcadeScene, box(4.6, 0.07, 0.12), m, 0, H - 0.42, z);
+  });
+
+  /* 벽면 네온 사인 — TAEGOO ARCADE · 태구 오락실 · INSERT COIN */
+  {
+    const sg1 = neonPlane("TAEGOO ARCADE", 7.0, 0.95, { color: "#FF8A6A", glow: "#ff4d6a", gal: true });
+    sg1.position.set(0, 4.42, ZN + 0.22); arcadeScene.add(sg1);
+    const sg2 = neonPlane("태구 오락실", 3.6, 0.95, { color: "#7CF5DC", glow: "#1fd0b0" });
+    sg2.position.set(HW - 0.22, 3.6, -8.0); sg2.rotation.y = -Math.PI / 2; arcadeScene.add(sg2);
+    const sg3 = neonPlane("INSERT COIN", 2.2, 0.5, { color: "#FFD76A", glow: "#ffb347", gal: true });
+    sg3.position.set(HW - 0.22, 3.0, -8.0); sg3.rotation.y = -Math.PI / 2; arcadeScene.add(sg3);
+    staticGlow(0xff6a8a, 9, 0.32, 0, 4.4, ZN + 0.5);
+    staticGlow(0x5fe8c8, 6, 0.28, HW - 0.5, 3.4, -8.0);
+  }
+
+  /* ── 옛날 오락기 캐비닛 빌더 ── */
+  function makeCabinet(spec) {
+    const g2 = new THREE.Group();
+    const bodyM = lam(spec.body), accentM = lam(spec.accent), darkM = lam(0x120e24);
+    solid(put(g2, box(1.0, 0.1, 0.8), darkM, 0, 0.05, 0));
+    solid(put(g2, box(0.94, 0.86, 0.72), bodyM, 0, 0.53, 0));
+    [-1, 1].forEach((s) => {
+      put(g2, box(0.02, 0.56, 0.52), accentM, s * 0.478, 0.52, 0.02);
+      put(g2, box(0.02, 0.1, 0.34), neonMint, s * 0.482, 0.16, 0.02);
+    });
+    const deck = solid(put(g2, box(0.98, 0.12, 0.44), accentM, 0, 1.02, 0.26)); deck.rotation.x = 0.3;
+    solid(put(g2, box(0.94, 0.88, 0.36), bodyM, 0, 1.56, -0.17));
+    put(g2, box(0.86, 0.68, 0.05), darkM, 0, 1.58, 0.005);
+    const sc = document.createElement("canvas"); sc.width = 256; sc.height = 192;
+    spec.screen(sc.getContext("2d"), 256, 192);
+    const st = new THREE.CanvasTexture(sc); st.colorSpace = THREE.SRGBColorSpace; st.anisotropy = 4;
+    const scr = new THREE.Mesh(new THREE.PlaneGeometry(0.7, 0.525), new THREE.MeshBasicMaterial({ map: st, toneMapped: false }));
+    scr.position.set(0, 1.58, 0.035); g2.add(scr);
+    solid(put(g2, box(0.98, 0.3, 0.18), darkM, 0, 2.14, -0.03));
+    const mc = document.createElement("canvas"); mc.width = 512; mc.height = 160;
+    const mx = mc.getContext("2d");
+    mx.fillStyle = spec.marquee || "#2a1650"; mx.fillRect(0, 0, 512, 160);
+    mx.strokeStyle = spec.mqBorder || "#ffd76a"; mx.lineWidth = 8; roundRect(mx, 6, 6, 500, 148, 16); mx.stroke();
+    mx.textAlign = "center"; mx.textBaseline = "middle";
+    mx.fillStyle = spec.mqInk || "#fff3d0";
+    let mfs = 60; mx.font = mfs + "px " + FONT_JUA;
+    while (mx.measureText(spec.label).width > 460 && mfs > 26) { mfs -= 2; mx.font = mfs + "px " + FONT_JUA; }
+    mx.fillText(spec.label, 256, 86);
+    const mt = new THREE.CanvasTexture(mc); mt.colorSpace = THREE.SRGBColorSpace; mt.anisotropy = 4;
+    const mq = new THREE.Mesh(new THREE.PlaneGeometry(0.9, 0.28), new THREE.MeshBasicMaterial({ map: mt, toneMapped: false }));
+    mq.position.set(0, 2.14, 0.065); g2.add(mq);
+    /* 조이스틱 · 버튼 3개 · 코인 슬롯 */
+    const js = solid(put(g2, cyl(0.018, 0.022, 0.15, 8), darkM, -0.24, 1.15, 0.26)); js.rotation.x = 0.2;
+    put(g2, sph(0.055, 10, 8), bas(0xff4d5e), -0.24, 1.24, 0.29);
+    [[0.02, 0xd6a53a], [0.16, 0x3fd6b0], [0.30, 0xff8f4d]].forEach(([bx, col]) => put(g2, cyl(0.05, 0.055, 0.045, 10), bas(col), bx, 1.1, 0.27));
+    put(g2, box(0.32, 0.16, 0.03), darkM, 0, 0.42, 0.365);
+    put(g2, box(0.05, 0.1, 0.02), bas(0xffd76a), 0, 0.43, 0.385);
+    if (ARCADE_GAMES_2D[spec.id]) put(g2, box(0.6, 0.06, 0.04), bas(0x6affc0), 0, 2.32, 0.0);
+    return g2;
+  }
+  const CAB_DEFS = [
+    { id: "cardmatch", label: "🃏 카드 짝 맞추기", body: 0xe86a9a, accent: 0xffb7d2, marquee: "#4a1a3a", screen: cabDrawCard, x: -6.12, z: -4.4, rot: Math.PI / 2 },
+    { id: "abara", label: "🧋 아바라 받기", body: 0xc9884a, accent: 0xf2c58c, marquee: "#3a2414", screen: cabDrawAbara, x: -6.12, z: 0.0, rot: Math.PI / 2 },
+    { id: "space", label: "🚀 SPACE TAEGOO", body: 0x3b4bc8, accent: 0x7f8ef0, marquee: "#141a4a", mqInk: "#9fe9ff", screen: cabDrawSpace, x: -6.12, z: 4.4, rot: Math.PI / 2 },
+    { id: "whack", label: "🔨 뿅뿅 이장님", body: 0x3fa35a, accent: 0x86d69a, marquee: "#143a22", screen: cabDrawWhack, x: 6.12, z: -4.4, rot: -Math.PI / 2 },
+    { id: "spot", label: "🔍 틀린 그림 찾기", body: 0x2f8f9a, accent: 0x86d3da, marquee: "#12333a", screen: cabDrawSpot, x: 6.12, z: 0.0, rot: -Math.PI / 2 },
+    { id: "racer", label: "🏎 TAEGU GP", body: 0xc0392b, accent: 0xf08a7a, marquee: "#4a1414", mqInk: "#ffe07a", screen: cabDrawRacer, x: 6.12, z: 4.4, rot: -Math.PI / 2 }
+  ];
+  CAB_DEFS.forEach((d) => {
+    const cab = makeCabinet(d);
+    cab.position.set(d.x, 0, d.z);
+    cab.rotation.y = d.rot;
+    cab.traverse((m) => { m.userData.act = "arcadeCab"; m.userData.cabId = d.id; });
+    arcadeScene.add(cab);
+    arcadeInt.clickables.push({ root: cab, act: "arcadeCab" });
+    arcadeInt.cabs.push({ id: d.id, label: d.label, playable: !!ARCADE_GAMES_2D[d.id], x: d.x, z: d.z });
+    arcadeInt.cols.push({ x: d.x, z: d.z, hw: 0.42, hd: 0.55 });
+    arcadeInt.nearSpots.push({ act: "arcadeCab", kind: "b", x: d.x, z: d.z, hw: 0.42, hd: 0.55, reach: 0.85, cabId: d.id, label: (ARCADE_GAMES_2D[d.id] ? "🕹 " + d.label + " 플레이" : "🕹 " + d.label + " (점검 중)") });
+  });
+
+  /* ── 오락기 옆 농구게임 패널 (HOOP CHALLENGE) — 왼쪽 벽 북쪽 + 3D 골대·공 조형물 ── */
+  {
+    put(arcadeScene, box(0.12, 2.92, 4.42), lam(0x2a1448), -HW + 0.1, 2.35, -8.0);
+    const hc = document.createElement("canvas"); hc.width = 1024; hc.height = 660;
+    cabDrawHoop(hc.getContext("2d"), 1024, 660);
+    const ht = new THREE.CanvasTexture(hc); ht.colorSpace = THREE.SRGBColorSpace; ht.anisotropy = 8;
+    const hp = new THREE.Mesh(new THREE.PlaneGeometry(4.2, 2.71), new THREE.MeshBasicMaterial({ map: ht, toneMapped: false }));
+    hp.position.set(-HW + 0.17, 2.35, -8.0); hp.rotation.y = Math.PI / 2;
+    hp.userData.act = "arcadeHoop";
+    arcadeScene.add(hp);
+    arcadeInt.clickables.push({ root: hp, act: "arcadeHoop" });
+    /* 3D 골대(백보드·림·그물) + 공 장식 — 패널에 그린 골대 자리(z≈-7.1, y≈1.9)에 맞춰 살짝 튀어나오게 */
+    put(arcadeScene, box(0.06, 1.05, 1.5), lam(0xf4f2ea), -HW + 0.28, 2.24, -7.13);
+    put(arcadeScene, box(0.065, 0.07, 1.52), lam(0xe2454d), -HW + 0.26, 2.76, -7.13);
+    put(arcadeScene, box(0.065, 0.07, 1.52), lam(0xe2454d), -HW + 0.26, 1.72, -7.13);
+    put(arcadeScene, box(0.065, 0.5, 0.06), lam(0xe2454d), -HW + 0.26, 2.24, -7.13 - 0.44);
+    put(arcadeScene, box(0.065, 0.5, 0.06), lam(0xe2454d), -HW + 0.26, 2.24, -7.13 + 0.44);
+    const rim = put(arcadeScene, new THREE.TorusGeometry(0.3, 0.035, 8, 24), bas(0xff8a2a), -HW + 0.56, 1.86, -7.13);
+    rim.rotation.x = Math.PI / 2;
+    const net = new THREE.Mesh(new THREE.ConeGeometry(0.29, 0.44, 14, 4, true), new THREE.MeshBasicMaterial({ color: 0xffffff, wireframe: true, transparent: true, opacity: 0.75, toneMapped: false }));
+    net.position.set(-HW + 0.56, 1.62, -7.13); arcadeScene.add(net);
+    const ball = solid(put(arcadeScene, sph(0.17, 16, 12), lam(0xf2792a), -HW + 0.72, 2.62, -7.72));
+    const seam = put(arcadeScene, new THREE.TorusGeometry(0.171, 0.012, 6, 20), lam(0x5a2410), -HW + 0.72, 2.62, -7.72);
+    seam.rotation.y = Math.PI / 4;
+    arcadeInt.nearSpots.push({ act: "arcadeHoop", kind: "b", x: -HW + 0.45, z: -8.0, hw: 0.6, hd: 2.0, reach: 0.95, label: "🏀 HOOP CHALLENGE 구경" });
+  }
+
+  /* ── 🏆 명예의 전당 게시판 (뒷벽 중앙) — village/arcadeRankings 읽기 전용 ── */
+  {
+    put(arcadeScene, box(6.1, 3.0, 0.14), lam(0x2a1650), 0, 2.35, ZN + 0.07);
+    put(arcadeScene, box(6.26, 0.1, 0.18), neonGold, 0, 3.86, ZN + 0.08);
+    put(arcadeScene, box(6.26, 0.1, 0.18), neonGold, 0, 0.84, ZN + 0.08);
+    arcadeHallCanvas = document.createElement("canvas"); arcadeHallCanvas.width = 1300; arcadeHallCanvas.height = 600;
+    arcadeHallTex = new THREE.CanvasTexture(arcadeHallCanvas); arcadeHallTex.colorSpace = THREE.SRGBColorSpace; arcadeHallTex.anisotropy = 8;
+    const board = new THREE.Mesh(new THREE.PlaneGeometry(5.8, 5.8 * 600 / 1300), new THREE.MeshBasicMaterial({ map: arcadeHallTex, toneMapped: false }));
+    board.position.set(0, 2.35, ZN + 0.16); board.userData.act = "hallOfFame";
+    arcadeScene.add(board);
+    arcadeInt.clickables.push({ root: board, act: "hallOfFame" });
+    drawHallBoard();
+  }
+
+  /* ── 출구 문 (남쪽 입구 벽) ── */
+  {
+    const exitGroup = new THREE.Group();
+    const doorMat = lam(0x2a1c4a);
+    [-0.62, 0.62].forEach((dx) => {
+      put(exitGroup, box(1.14, 2.9, 0.12), doorMat, dx, 1.45, ZS - 0.06);
+      put(exitGroup, box(0.8, 1.1, 0.06), lam(0x140e2c), dx, 1.8, ZS - 0.13);
+    });
+    put(exitGroup, box(2.9, 0.16, 0.2), neonGold, 0, 3.05, ZS - 0.09);
+    const ec = document.createElement("canvas"); ec.width = 512; ec.height = 128;
+    const ex = ec.getContext("2d");
+    ex.fillStyle = "#0d3a2c"; roundRect(ex, 4, 4, 504, 120, 20); ex.fill();
+    ex.strokeStyle = "#7dffd0"; ex.lineWidth = 6; roundRect(ex, 10, 10, 492, 108, 16); ex.stroke();
+    ex.font = "54px " + FONT_JUA; ex.textAlign = "center"; ex.textBaseline = "middle";
+    ex.fillStyle = "#9dffe0"; ex.fillText("🚪 출구 · 마을로", 256, 68);
+    const et = new THREE.CanvasTexture(ec); et.colorSpace = THREE.SRGBColorSpace;
+    const sign = new THREE.Mesh(new THREE.PlaneGeometry(1.7, 0.42), new THREE.MeshBasicMaterial({ map: et, toneMapped: false }));
+    sign.position.set(0, 3.42, ZS - 0.2); sign.rotation.y = Math.PI; exitGroup.add(sign);
+    exitGroup.traverse((o) => { o.userData.act = "arcadeExit"; });
+    arcadeScene.add(exitGroup);
+    arcadeInt.clickables.push({ root: exitGroup, act: "arcadeExit" });
+  }
+
+  /* 내부 근접 안내 버튼 */
+  arcadeInt.nearSpots.push({ act: "arcadeExit", kind: "b", x: 0, z: ZS, hw: 1.5, hd: 0.3, reach: 2.2, label: "🚪 마을로 나가기" });
+  arcadeInt.nearSpots.push({ act: "hallOfFame", kind: "b", x: 0, z: ZN + 0.25, hw: 2.9, hd: 0.3, reach: 1.4, label: "🏆 명예의 전당 보기" });
+}
+
+/* 🏆 명예의 전당 게시판 캔버스 그리기 (arcadeHallCanvas · arcadeRanks 를 사용) */
+function drawHallBoard() {
+  const c = arcadeHallCanvas; if (!c) return;
+  const x = c.getContext("2d"), W = c.width, H = c.height;
+  const bg = x.createLinearGradient(0, 0, 0, H);
+  bg.addColorStop(0, "#1b1140"); bg.addColorStop(1, "#0d0824");
+  x.fillStyle = bg; x.fillRect(0, 0, W, H);
+  x.strokeStyle = "#ffd76a"; x.lineWidth = 10; roundRect(x, 8, 8, W - 16, H - 16, 26); x.stroke();
+  x.strokeStyle = "rgba(95,232,200,.7)"; x.lineWidth = 3; roundRect(x, 24, 24, W - 48, H - 48, 18); x.stroke();
+  x.textAlign = "center"; x.textBaseline = "middle";
+  x.shadowColor = "#ffb347"; x.shadowBlur = 24;
+  x.font = "72px " + FONT_JUA; x.fillStyle = "#ffe07a";
+  x.fillText("🏆 명예의 전당", W / 2, 84);
+  x.shadowBlur = 0;
+  x.font = "24px " + FONT_GAL; x.fillStyle = "#8ff5dc";
+  x.fillText("TAEGOO ARCADE · HALL OF FAME", W / 2, 136);
+  const modes = ARCADE_RANK_MODES;
+  const n = modes.length, padX = 44, colW = (W - padX * 2) / n;
+  const top = 176, bottom = H - 40;
+  modes.forEach((m, i) => {
+    const cx = padX + colW * i + colW / 2;
+    x.fillStyle = "rgba(255,255,255,0.06)"; roundRect(x, padX + colW * i + 8, top, colW - 16, bottom - top, 16); x.fill();
+    x.fillStyle = "#ffb7e8"; x.font = "27px " + FONT_JUA; x.fillText(m.icon + " " + m.label, cx, top + 30);
+    x.fillStyle = "rgba(255,255,255,.25)"; x.fillRect(padX + colW * i + 20, top + 52, colW - 40, 2);
+    const rows = (arcadeRanks.rows[m.mode] || []).slice(0, 3);
+    if (!arcadeRanks.loaded) { x.fillStyle = "rgba(255,255,255,.5)"; x.font = "22px " + FONT_JUA; x.fillText("불러오는 중…", cx, top + 110); }
+    else if (!rows.length) { x.fillStyle = "rgba(255,255,255,.45)"; x.font = "22px " + FONT_JUA; x.fillText("기록 없음", cx, top + 110); }
+    else rows.forEach((r, k) => {
+      const y = top + 96 + k * 96;
+      x.textAlign = "left";
+      x.fillStyle = ["#ffd76a", "#e0e6f5", "#e8a06a"][k]; x.font = "34px " + FONT_JUA;
+      x.fillText((k + 1) + ".", padX + colW * i + 20, y);
+      x.fillStyle = "#fff7e8"; x.font = "26px " + FONT_JUA;
+      let nm = r.nick; while (x.measureText(nm).width > colW - 92 && nm.length > 1) nm = nm.slice(0, -1);
+      x.fillText(nm + (nm.length < r.nick.length ? "…" : ""), padX + colW * i + 50, y);
+      x.fillStyle = "#8ff5dc"; x.font = "23px " + FONT_GAL;
+      x.fillText(arcadeRankVal(m.mode, r), padX + colW * i + 26, y + 38);
+      x.textAlign = "center";
+    });
+  });
+  if (arcadeHallTex) arcadeHallTex.needsUpdate = true;
+}
+
+/* 내부 충돌 — 오락기 박스 + 방 경계 */
+function resolveArcade(p, rad) {
+  const b = arcadeInt;
+  for (let i = 0; i < b.cols.length; i++) {
+    const c = b.cols[i];
+    const cx = clamp(p.x, c.x - c.hw, c.x + c.hw);
+    const cz = clamp(p.z, c.z - c.hd, c.z + c.hd);
+    const dx = p.x - cx, dz = p.z - cz;
+    const d = Math.hypot(dx, dz);
+    if (d < rad) {
+      if (d > 1e-4) { p.x = cx + dx / d * rad; p.z = cz + dz / d * rad; }
+      else {
+        const l = p.x - (c.x - c.hw), r = (c.x + c.hw) - p.x, t = p.z - (c.z - c.hd), bt = (c.z + c.hd) - p.z;
+        const m = Math.min(l, r, t, bt);
+        if (m === l) p.x = c.x - c.hw - rad; else if (m === r) p.x = c.x + c.hw + rad;
+        else if (m === t) p.z = c.z - c.hd - rad; else p.z = c.z + c.hd + rad;
+      }
+    }
+  }
+  p.x = clamp(p.x, b.xMin, b.xMax);
+  p.z = clamp(p.z, b.zMin, b.zMax);
+}
+
+function withFade(flagObj, fn) {
+  if (flagObj.busy) return;
+  flagObj.busy = true;
+  const fade = $("fade");
+  fade.classList.add("on");
+  setTimeout(() => {
+    try { fn(); } finally {
+      setTimeout(() => { fade.classList.remove("on"); flagObj.busy = false; }, 90);
+    }
+  }, 320);
+}
+function placePlayerInArcade() {
+  player.x = arcadeInt.spawn.x; player.z = arcadeInt.spawn.z; player.speed = 0; player.faceYaw = Math.PI;
+  player.g.position.set(player.x, 0, player.z); player.g.rotation.y = Math.PI;
+  cam.yaw = 0; cam.pitch = 0.085; cam.distT = cam.dist = cam.base;
+  look.set(player.x, 1.35, player.z);
+  camera.position.set(look.x, look.y + cam.dist * Math.sin(cam.pitch), look.z + cam.dist * Math.cos(cam.pitch));
+  camera.lookAt(look);
+}
+function enterArcade() {
+  if (arcadeInt.on || arcadeInt.busy || interior.on || interior.busy || stageSeat.on) return;
+  closeModal();
+  withFade(arcadeInt, () => {
+    arcadeInt.on = true;
+    document.body.classList.add("in-arcade");
+    $("exitTheater").hidden = false;
+    bubbleTimer = 0; bubbleEl.classList.add("off");
+    try { voiceEl.pause(); } catch (e) {}
+    try { mgrVoiceEl.pause(); } catch (e) {}
+    walkTarget = null;
+    arcadeScene.add(player.g);
+    placePlayerInArcade();
+    updateNearBtn();
+    toast("🕹 태구 오락실에 들어왔어요");
+    loadArcadeRanks();
+  });
+}
+function exitArcade() {
+  if (!arcadeInt.on) return;
+  closeArcadeGame();
+  closeModal();
+  withFade(arcadeInt, () => {
+    arcadeInt.on = false;
+    document.body.classList.remove("in-arcade");
+    $("exitTheater").hidden = true;
+    bubbleTimer = 0; bubbleEl.classList.add("off");
+    try { mgrVoiceEl.pause(); } catch (e) {}
+    walkTarget = null;
+    scene.add(player.g);
+    /* 오락실 천막 입구 앞으로 복귀 */
+    const e = ENTRANCES.arcade;
+    player.x = e.x; player.z = e.z; player.speed = 0; player.faceYaw = e.faceYaw;
+    player.g.position.set(player.x, 0, player.z); player.g.rotation.y = e.faceYaw;
+    cam.yaw = e.yaw; cam.pitch = 0.085; cam.distT = cam.dist = cam.base;
+    look.set(player.x, 1.35, player.z);
+    camera.position.set(look.x, look.y + cam.dist * Math.sin(cam.pitch), look.z + cam.dist * Math.cos(cam.pitch));
+    camera.lookAt(look);
+    updateNearBtn();
+    toast("🌳 마을로 돌아왔어요");
+  });
+}
+
+/* ── 게임 플레이 창 (2D 태구마을 오락실 게임과 iframe 연결 · 닫으면 iframe 제거) ── */
+function openArcadeGame(cabId) {
+  const gm = ARCADE_GAMES_2D[cabId];
+  if (!gm) { toast("🕹 이 오락기는 지금 점검 중이에요 — 다른 오락기를 골라 보세요"); return; }
+  const ov = $("arcadePlay"), slot = $("arcadeSlot");
+  if (!ov || !slot) return;
+  if (arcadePlay.frame) closeArcadeGame();
+  $("apTitle").textContent = gm.icon + " " + gm.title + " · 2D 태구마을 오락실과 이어져요";
+  slot.innerHTML = "";
+  const fr = document.createElement("iframe");
+  fr.title = gm.title; fr.setAttribute("allow", "autoplay; fullscreen");
+  let jumped = false;
+  const jumpToGame = () => {
+    if (jumped) return true;
+    try {
+      const w = fr.contentWindow, d = fr.contentDocument;
+      if (!w || !d) return false;
+      if (w.__village && typeof w.__village.openArcade === "function") {
+        w.__village.openArcade();
+        jumped = true;
+        /* 2D 오락실 모달은 연 직후 360ms 안의 클릭을 무시하므로(오터치 방지) 잠깐 뒤에 그 게임 카드를 누른다 */
+        setTimeout(() => { try { const b2 = d.getElementById(gm.frameBtn); if (b2) b2.click(); } catch (e) {} }, 480);
+        return true;
+      }
+    } catch (e) {}
+    return false;
+  };
+  fr.addEventListener("load", () => {
+    if (!jumpToGame()) {
+      let tries = 0;
+      const t = setInterval(() => { tries++; if (jumpToGame() || tries > 40) clearInterval(t); }, 250);
+    }
+  });
+  fr.src = "../index.html";
+  slot.appendChild(fr);
+  arcadePlay.open = true; arcadePlay.cabId = cabId; arcadePlay.frame = fr;
+  ov.classList.add("on");
+}
+function closeArcadeGame() {
+  const ov = $("arcadePlay"), slot = $("arcadeSlot");
+  const fr = slot ? slot.querySelector("iframe") : null;
+  if (fr) { try { fr.src = "about:blank"; } catch (e) {} }
+  if (slot) slot.innerHTML = "";
+  arcadePlay.open = false; arcadePlay.cabId = null; arcadePlay.frame = null;
+  if (ov) ov.classList.remove("on");
+}
+
+/* 2026-12-31: 건물 입구(문 앞) — 멀리서 극장·오락실을 누르면 입구로 걸어 이동, 가까이서 문을 누르거나 근접 버튼으로 입장 */
+const ENTRANCES = {
+  theater: { x: 0, z: -13.25, faceYaw: Math.PI, yaw: 0 },
+  arcade: { x: 9.88, z: -5.27, faceYaw: 2.06, yaw: -1.081 }
+};
+function walkToEntrance(act) {
+  const e = ENTRANCES[act]; if (!e) return;
+  walkTarget = { x: e.x, z: e.z };
+  toast(act === "theater" ? "🎬 태구극장 입구로 걸어갑니다 — 다가가서 문을 누르거나 ‘들어가기’를 누르세요" : "🕹 태구 오락실 입구로 걸어갑니다 — 다가가서 문을 누르거나 ‘들어가기’를 누르세요", 2800);
+}
+function nearSpotAct(act) {
+  const spots = interior.on ? interior.nearSpots : (arcadeInt.on ? arcadeInt.nearSpots : NEAR_SPOTS);
+  for (let i = 0; i < spots.length; i++) {
+    const s = spots[i];
+    if (s.act !== act) continue;
+    let d;
+    if (s.kind === "c") d = Math.hypot(player.x - s.x, player.z - s.z) - s.r;
+    else d = Math.hypot(Math.max(Math.abs(player.x - s.x) - s.hw, 0), Math.max(Math.abs(player.z - s.z) - s.hd, 0));
+    if (d <= s.reach) return true;
+  }
+  return false;
+}
+
 /* ── 22. 이장님 인사 · 목소리 · 하트/아바라 ─────────────────── */
 const MENTES = [
   { text: "어, 처음 오셨어요? 마을에서 뵙네요.", audio: "../assets/voice_cheoeum_v2.m4a" },
@@ -5621,8 +6549,8 @@ function playVoice(url) {
 const bubbleEl = $("bubble"), bubbleText = $("bubbleText");
 let bubbleTimer = 0, bubbleWho = "mayor";
 function say(text, ms, who) {
-  /* 2026-12-31 버그 수정: 극장 내부(또는 야외공연장 벤치에 앉음)에서 바깥 관리인·이장의 말풍선이 떠다니지 않게 */
-  if (interior.on || interior.busy || stageSeat.on) return;
+  /* 2026-12-31 버그 수정: 극장·오락실 내부(또는 야외공연장 벤치에 앉음)에서 바깥 관리인·이장의 말풍선이 떠다니지 않게 */
+  if (interior.on || interior.busy || stageSeat.on || arcadeInt.on || arcadeInt.busy) return;
   bubbleWho = who || "mayor";
   bubbleText.textContent = text;
   bubbleEl.classList.remove("off");
@@ -5917,6 +6845,7 @@ const tmpV = new THREE.Vector3();
 
 const keys = {};
 window.addEventListener("keydown", (e) => {
+  if (arcadePlay.open) { if (e.code === "Escape") { e.preventDefault(); closeArcadeGame(); } return; }   // 🕹 게임 플레이 창이 열려 있으면 3D 이동 키는 무시
   if (modalAct === "galleryPoster" && modalEl.classList.contains("off") === false) {
     if (e.code === "ArrowLeft") { e.preventDefault(); stepPosterGallery(-1); return; }
     if (e.code === "ArrowRight") { e.preventDefault(); stepPosterGallery(1); return; }
@@ -5944,14 +6873,14 @@ let lastPick = null;   // (2026-12-31) 직전에 탭한 조형물의 상세 정�
 function pickAt(cx, cy) {
   ndc.set((cx / window.innerWidth) * 2 - 1, -(cy / window.innerHeight) * 2 + 1);
   raycaster.setFromCamera(ndc, camera);
-  const list = interior.on ? interior.clickables : clickables;
+  const list = interior.on ? interior.clickables : (arcadeInt.on ? arcadeInt.clickables : clickables);
   const roots = list.map((c) => c.root);
   const hits = raycaster.intersectObjects(roots, true);
   if (hits.length && hits[0].distance < 70) {
     let o = hits[0].object;
     const hitObj = o;
     while (o && !o.userData.act) o = o.parent;
-    if (o) { lastPick = { act: o.userData.act, row: hitObj.userData.seatRow, side: hitObj.userData.seatSide, posterIdx: hitObj.userData.posterIdx, point: hits[0].point }; return o.userData.act; }
+    if (o) { lastPick = { act: o.userData.act, row: hitObj.userData.seatRow, side: hitObj.userData.seatSide, posterIdx: hitObj.userData.posterIdx, cabId: hitObj.userData.cabId || o.userData.cabId || null, point: hits[0].point }; return o.userData.act; }
   }
   lastPick = null;
   return null;
@@ -5965,7 +6894,12 @@ function groundPointAt(cx, cy) {
       if (pt.x > interior.xMin - 0.2 && pt.x < interior.xMax + 0.2 && pt.z > interior.zMin - 0.2 && pt.z < interior.zMax + 0.2) return pt;
       return null;
     }
-    if (Math.hypot(pt.x, pt.z) <= 25) return pt;
+    if (arcadeInt.on) {
+      if (pt.x > arcadeInt.xMin - 0.2 && pt.x < arcadeInt.xMax + 0.2 && pt.z > arcadeInt.zMin - 0.2 && pt.z < arcadeInt.zMax + 0.2) return pt;
+      return null;
+    }
+    const inLawn = pt.x >= EAST_LAWN.x0 && pt.x <= EAST_LAWN.x1 && Math.abs(pt.z) <= EAST_LAWN.hz;
+    if (Math.hypot(pt.x, pt.z) <= 25 || inLawn) return pt;
   }
   return null;
 }
@@ -5973,8 +6907,25 @@ function interact(act, spot) {
   if (act === "mayor") { greet(); return; }
   if (act === "manager") { greetManager(); return; }
   if (act === "dog") { toast("🐶 멍멍! 꼬리를 살랑살랑 흔들어요"); dog.happy = 3; dog.timer = 0; return; }
-  if (act === "theater") { enterTheater(); return; }
+  /* 2026-12-31: 멀리서 극장·오락실 건물을 누르면 바로 입장하지 않고 입구 앞까지 걸어간다.
+     가까이서(근접 버튼 또는 문 클릭)만 안으로 입장 */
+  if (act === "theater") {
+    if (spot || nearSpotAct("theater")) enterTheater(); else walkToEntrance("theater");
+    return;
+  }
+  if (act === "arcade") {
+    if (spot || nearSpotAct("arcade")) enterArcade(); else walkToEntrance("arcade");
+    return;
+  }
   if (act === "exitTheater") { exitTheater(); return; }
+  if (act === "arcadeExit") { exitArcade(); return; }
+  if (act === "arcadeCab") {
+    const id = (spot && spot.cabId) || (lastPick && lastPick.cabId) || null;
+    openArcadeGame(id);
+    return;
+  }
+  if (act === "hallOfFame") { openModal("hallOfFame"); return; }
+  if (act === "arcadeHoop") { toast("🏀 HOOP CHALLENGE — 오늘은 구경만! 슛 신은 좋아요"); return; }
   if (act === "theaterList") { openModal("theaterList"); return; }
   if (act === "galleryPoster") { openPosterGallery(lastPick && typeof lastPick.posterIdx === "number" ? lastPick.posterIdx : 0); return; }
   if (act === "sitBench") {
@@ -5993,8 +6944,9 @@ function interact(act, spot) {
 /* ── 26-b. 근접 안내 버튼 — 상호작용 지점 반경 안으로 가면 화면 하단 중앙에 알약형 버튼 ── */
 const mgrSpot = { act: "manager", kind: "c", x: manager.x, z: manager.z, r: 0.75, reach: 3.2, label: "💬 소년태구께 말 걸기" };
 const NEAR_SPOTS = [
-  { act: "theater", kind: "box", x: 0, z: -19.5, hw: 7.1, hd: 5.4, reach: 2.4, label: "🎬 극장 들어가기" },
-  { act: "arcade", kind: "c", x: 15, z: -8, r: 4.75, reach: 2.2, label: "🎪 오락실 들어가기" },
+  /* 2026-12-31: 극장은 정문 앞 계단 쪽에만 가까이 갔을 때 ‘들어가기’가 뜬다 (멀리서 건물 클릭 → 입구로 걸어 이동) */
+  { act: "theater", kind: "box", x: 0, z: -14.35, hw: 4.6, hd: 0.8, reach: 1.5, label: "🎬 태구극장 들어가기" },
+  { act: "arcade", kind: "c", x: 15, z: -8, r: 4.75, reach: 2.2, label: "🕹 태구 오락실 들어가기" },
   { act: "infp", kind: "c", x: INFP_POS.x, z: INFP_POS.z, r: 2.25, reach: 2.4, label: "🔋 충전소 들어가기" },
   { act: "fortune", kind: "c", x: FORTUNE_POS.x, z: FORTUNE_POS.z, r: 1.6, reach: 2.2, label: "🔮 운세 보기" },
   { act: "vending", kind: "c", x: VENDING_POS.x, z: VENDING_POS.z, r: 0.85, reach: 2.0, label: "🎰 추천작 뽑기" },
@@ -6011,12 +6963,12 @@ const nearBtnEl = $("nearBtn");
 let nearSpotCur = null;
 nearBtnEl.addEventListener("click", (e) => { e.stopPropagation(); if (nearSpotCur && modalEl.classList.contains("off")) interact(nearSpotCur.act, nearSpotCur); });
 function updateNearBtn() {
-  if (interior.seat.on || stageSeat.on) {
+  if (interior.seat.on || stageSeat.on || arcadePlay.open) {
     if (nearSpotCur) { nearSpotCur = null; nearBtnEl.classList.remove("show"); }
     return;
   }
   let best = null, bestD = 1e9;
-  const spots = interior.on ? interior.nearSpots : NEAR_SPOTS;
+  const spots = interior.on ? interior.nearSpots : (arcadeInt.on ? arcadeInt.nearSpots : NEAR_SPOTS);
   for (let i = 0; i < spots.length; i++) {
     const s = spots[i];
     let d;
@@ -6038,6 +6990,7 @@ function updateNearBtn() {
 
 function handleTap(cx, cy) {
   if (modalEl.classList.contains("off") === false) return;
+  if (arcadePlay.open) return;                    // 🕹 게임 플레이 창이 열려 있으면 3D 탭 무시
   if (interior.seat.on || stageSeat.on) return;   // 앉아 있을 땐 하단 패널·재생 오버레이의 버튼으로만 조작
   const act = pickAt(cx, cy);
   if (act) {
@@ -6167,8 +7120,8 @@ function updateManager(dt, t) {
   const dxp = player.x - manager.x, dzp = player.z - manager.z;
   const dp = Math.hypot(dxp, dzp);
   if (manager.hop > 0) manager.hop = Math.max(0, manager.hop - dt);
-  /* 극장 안에 있을 때는 마을 산책을 멈춘다 */
-  if (interior.on) {
+  /* 극장 안에 있을 때는 마을 산책을 멈춘다 (오락실 내부도 동일) */
+  if (interior.on || arcadeInt.on) {
     manager.moving = false;
     manager.speed += (0 - manager.speed) * (1 - Math.exp(-dt * 8));
     manager.phase += dt * 1.4;
@@ -6295,7 +7248,7 @@ function tick(now) {
   }
 
   /* 내 캐릭터 이동 */
-  const inp = (interior.seat.on || stageSeat.on) ? [0, 0] : getMoveInput();   // 앉아 있을 땐 이동 입력 무시
+  const inp = (interior.seat.on || stageSeat.on || arcadePlay.open) ? [0, 0] : getMoveInput();   // 앉아 있거나 오락실 게임 창이 열려 있으면 이동 입력 무시
   let moving = false, dirX = 0, dirZ = 0;
   const fwdX = -Math.sin(cam.yaw), fwdZ = -Math.cos(cam.yaw);
   const rightX = Math.cos(cam.yaw), rightZ = -Math.sin(cam.yaw);
@@ -6305,7 +7258,7 @@ function tick(now) {
     const l = Math.hypot(dirX, dirZ) || 1;
     dirX /= l; dirZ /= l;
     walkTarget = null; moving = true;
-  } else if (walkTarget && !interior.seat.on && !stageSeat.on) {
+  } else if (walkTarget && !interior.seat.on && !stageSeat.on && !arcadePlay.open) {
     const tx = walkTarget.x - player.x, tz = walkTarget.z - player.z;
     const d = Math.hypot(tx, tz);
     if (d < 0.25) walkTarget = null;
@@ -6317,6 +7270,8 @@ function tick(now) {
     player.z += dirZ * player.speed * dt;
     if (interior.on) {
       resolveInterior(player, PR);
+    } else if (arcadeInt.on) {
+      resolveArcade(player, PR);
     } else {
       resolveCollisions(player, PR);
       /* 관리인 소년태구와는 서로 파고들지 않게 */
@@ -6329,8 +7284,9 @@ function tick(now) {
   } else {
     player.phase += dt * 1.6;
   }
-  /* 극장 내부 출구 문 앞까지 걸어 나가면 마을로 복귀 */
+  /* 극장·오락실 내부 출구 문 앞까지 걸어 나가면 마을로 복귀 */
   if (interior.on && !interior.seat.on && player.z > interior.exitZ && !interior.busy) exitTheater();
+  if (arcadeInt.on && !arcadePlay.open && player.z > arcadeInt.exitZ && !arcadeInt.busy) exitArcade();
   player.g.rotation.y = angleLerp(player.g.rotation.y, player.faceYaw, 1 - Math.exp(-dt * 12));
   const amt = clamp(player.speed / 3.7, 0, 1);
   player.g.position.set(player.x, Math.abs(Math.sin(player.phase)) * 0.05 * amt, player.z);
@@ -6341,7 +7297,7 @@ function tick(now) {
 
   /* 이장님: 가까우면 내 쪽을 바라보고, 인사하면 살짝 폴짝 (2026-12-31: 극장 안·야외공연장 좌석에서는 바깥 이장 인사 금지) */
   const dm = Math.hypot(player.x - mayor.x, player.z - mayor.z);
-  nearMayor = !interior.on && !interior.busy && !stageSeat.on && dm < 3.6;
+  nearMayor = !interior.on && !interior.busy && !stageSeat.on && !arcadeInt.on && !arcadeInt.busy && dm < 3.6;
   /* 가까이(9m 안) 있으면 이장님이 보는 사람(카메라) 쪽으로 천천히 얼굴을 돌리고, 멀면 입구 길 쪽 기본 자세 */
   const targetYaw = dm < 9 ? Math.atan2(camera.position.x - mayor.x, camera.position.z - mayor.z) : mayor.baseYaw;
   mayor.yaw = angleLerp(mayor.yaw, targetYaw, 1 - Math.exp(-dt * 4));
@@ -6414,12 +7370,28 @@ function tick(now) {
   }
 
   /* 카메라 — 거리·시선·위치 모두 천천히 따라가 멀미 나지 않게 (머리 살짝 위에서 앞을 수평으로 바라봄) */
+  /* 2026-12-31: 좌석에 앉았을 때 확대된 대형 스크린(16×6.5)이 최대한 들어오게 화각 자동 조절 · 일어나면 기본 화각으로 */
+  {
+    const baseFovVal = ASPECT() < 0.8 ? 74 : (ASPECT() < 1.25 ? 56 : 50);
+    if (interior.seat.on) {
+      const stf = interior.seat;
+      const dScr = Math.max(1.5, Math.hypot(stf.x, (stf.z + 0.2) - (interior.ZN + 0.3)));
+      const hH = Math.atan(((interior.screenW || 16) / 2 + 0.25) / dScr);
+      const wantF = clamp(2 * Math.atan(Math.tan(hH) / ASPECT()) * 180 / Math.PI, baseFovVal, 84);
+      camera.fov += (wantF - camera.fov) * (1 - Math.exp(-dt * 5));
+      camera.updateProjectionMatrix();
+    } else if (Math.abs(camera.fov - baseFovVal) > 0.05) {
+      camera.fov += (baseFovVal - camera.fov) * (1 - Math.exp(-dt * 8));
+      if (Math.abs(camera.fov - baseFovVal) < 0.05) camera.fov = baseFovVal;
+      camera.updateProjectionMatrix();
+    }
+  }
   cam.dist += (cam.distT - cam.dist) * (1 - Math.exp(-dt * 5.5));
   if (interior.seat.on) {
     /* (2026-12-31) 좌석에 앉음 — 좌석 눈높이로 내려가 스크린 정중앙을 정면으로 바라본다 (천천히 이동) */
     const st = interior.seat;
     desired.set(st.x, SEAT_EYE_Y, st.z + 0.2);
-    look.lerp(seatLook.set(0, 3.05, interior.ZN + 0.3), 1 - Math.exp(-dt * 6.5));
+    look.lerp(seatLook.set(0, 3.62, interior.ZN + 0.3), 1 - Math.exp(-dt * 6.5));
   } else if (stageSeat.on) {
     /* (2026-12-31) 🎪 야외공연장 벤치에 앉음 — 벤치 눈높이로 내려가 무대 LED 스크린을 정면으로 바라본다 */
     desired.set(stageSeat.camX, STAGE_SEAT_EYE_Y, stageSeat.seatZ);
@@ -6428,13 +7400,18 @@ function tick(now) {
     tmpV.set(player.x, 1.35, player.z);
     look.lerp(tmpV, 1 - Math.exp(-dt * 6.5));
     const cp = Math.cos(cam.pitch), sp = Math.sin(cam.pitch);
-    const effDist = interior.on ? cam.dist : camObstruct(look.x, look.z, Math.sin(cam.yaw), Math.cos(cam.yaw), cam.dist);
+    const effDist = (interior.on || arcadeInt.on) ? cam.dist : camObstruct(look.x, look.z, Math.sin(cam.yaw), Math.cos(cam.yaw), cam.dist);
     desired.set(look.x + effDist * cp * Math.sin(cam.yaw), Math.max(1.0, look.y + effDist * sp), look.z + effDist * cp * Math.cos(cam.yaw));
     if (interior.on) {
       /* 극장 벽 밖으로 카메라가 빠지지 않도록 방 안으로 가둔다 */
       desired.x = clamp(desired.x, -9.6, 9.6);
       desired.z = clamp(desired.z, -13.9, 16.1);
       desired.y = clamp(desired.y, 1.0, 7.9);
+    } else if (arcadeInt.on) {
+      /* 오락실 벽 밖으로 카메라가 빠지지 않도록 방 안으로 가둔다 */
+      desired.x = clamp(desired.x, -6.0, 6.0);
+      desired.z = clamp(desired.z, -10.4, 10.85);
+      desired.y = clamp(desired.y, 1.0, 4.9);
     }
   }
   camera.position.lerp(desired, 1 - Math.exp(-dt * 6));
@@ -6442,8 +7419,8 @@ function tick(now) {
   /* 극장 내부 스크린 슬라이드 */
   updateScreen(dt);
 
-  /* 말풍선 따라가기 · 타이머 — 2026-12-31: 극장 내부·야외공연장 좌석에서는 바깥 말풍선을 아예 숨긴다 */
-  if (interior.on || stageSeat.on || interior.busy) {
+  /* 말풍선 따라가기 · 타이머 — 2026-12-31: 극장·오락실 내부·야외공연장 좌석에서는 바깥 말풍선을 아예 숨긴다 */
+  if (interior.on || stageSeat.on || interior.busy || arcadeInt.on || arcadeInt.busy) {
     bubbleTimer = 0;
     if (!bubbleEl.classList.contains("off")) { bubbleEl.classList.add("off"); bubbleEl.style.opacity = "0"; }
   } else {
@@ -6465,7 +7442,7 @@ function tick(now) {
     }
   }
 
-  renderer.render(interior.on ? theaterInterior : scene, camera);
+  renderer.render(interior.on ? theaterInterior : (arcadeInt.on ? arcadeScene : scene), camera);
 }
 renderer.setAnimationLoop(tick);
 
@@ -6474,6 +7451,7 @@ loadWishes();
 loadBoard();
 loadLetters();
 loadStats();
+loadPosters();      // 🖼 2026-12-31: village/posters 1회 읽기 (읽기 전용 · 기본 포스터 31장 + 관리자 업로드분)
 
 /* 숨은 점검용 (테스트 자동화에서 상태를 읽을 때) */
 window.__3d = {
@@ -6523,7 +7501,34 @@ window.__3d = {
   playStageVideo(i) { playStageVideo(i); },
   openPoster(i) { openPosterGallery(i); },
   stepPoster(d) { stepPosterGallery(d); },
-  pick(cx, cy) { const a = pickAt(cx, cy); return { act: a, lastPick: lastPick ? { act: lastPick.act, posterIdx: lastPick.posterIdx, row: lastPick.row, side: lastPick.side } : null }; },
+  pick(cx, cy) { const a = pickAt(cx, cy); return { act: a, lastPick: lastPick ? { act: lastPick.act, posterIdx: lastPick.posterIdx, row: lastPick.row, side: lastPick.side, cabId: lastPick.cabId || null } : null }; },
+  /* 2026-12-31: 🕹 오락실 내부 · 필모 카메오 · Firebase 포스터 · 건물 입장 이동 점검용 */
+  get arcade() { return { on: arcadeInt.on, busy: arcadeInt.busy, x: player.x, z: player.z, cabs: arcadeInt.cabs.map((c) => ({ id: c.id, label: c.label, playable: c.playable, x: c.x, z: c.z })), nearSpots: arcadeInt.nearSpots.map((s) => ({ act: s.act, label: s.label, cabId: s.cabId || null })), clickables: arcadeInt.clickables.map((c) => c.act), playing: arcadePlay.open, cabId: arcadePlay.cabId, exitZ: arcadeInt.exitZ }; },
+  get arcadePlay() { const fr = document.querySelector("#arcadeSlot iframe"); let fw = null; try { fw = fr ? fr.contentWindow : null; } catch (e) {} return { open: arcadePlay.open, cabId: arcadePlay.cabId, hasIframe: !!fr, iframeSrc: fr ? fr.src : null, iframeCount: document.querySelectorAll("#arcadeSlot iframe").length, title: $("apTitle").textContent, frameVillage: !!(fw && fw.__village && typeof fw.__village.openArcade === "function"), frameArcadeOpen: (function () { try { const m = fr.contentDocument.getElementById("arcadeModal"); return !!(m && !m.hidden); } catch (e) { return null; } })(), frameGameView: (function () { try { const d = fr.contentDocument; const ids = ["arcadeGame", "arcadeDodge", "arcadeWhack", "arcadeSpot"]; return ids.filter((id) => { const el = d.getElementById(id); return el && !el.hidden; }); } catch (e) { return null; } })() }; },
+  enterArcade() { enterArcade(); },
+  exitArcade() { exitArcade(); },
+  openArcadeGame(id) { openArcadeGame(id); },
+  closeArcadeGame() { closeArcadeGame(); },
+  get hallFame() {
+    const o = {}; Object.keys(arcadeRanks.rows).forEach((k) => { o[k] = arcadeRanks.rows[k].length; });
+    return { loaded: arcadeRanks.loaded, error: arcadeRanks.error, counts: o, top: Object.keys(arcadeRanks.rows).reduce((a, k) => { a[k] = arcadeRanks.rows[k][0] || null; return a; }, {}), modalOpen: modalAct === "hallOfFame" && !modalEl.classList.contains("off"), modalSections: document.querySelectorAll("#modalBody .hf-sec").length, modalRows: document.querySelectorAll("#modalBody .hf-row").length };
+  },
+  get posters() {
+    const ids = Object.keys(remotePosters);
+    return { loaded: remotePostersLoaded, remoteCount: ids.length, noneCount: ids.filter((k) => remotePosters[k] === POSTER_NONE).length, total: THEATER_POSTERS.length, withPoster: THEATER_POSTERS.filter((p) => !!posterSrc(p)).length, remoteUsed: THEATER_POSTERS.filter((p) => posterHasRemote(p)).length, ids: ids.slice(0, 60) };
+  },
+  get modal() {
+    const cards = document.querySelectorAll("#modalBody .fl-card");
+    const imgs = document.querySelectorAll("#modalBody .fl-card .fl-thumb img");
+    const gp = document.querySelector("#modalBody .gp-img");
+    return { act: modalAct, open: !modalEl.classList.contains("off"), cards: cards.length, imgs: imgs.length, imgsLoaded: Array.from(imgs).filter((i) => i.complete && i.naturalWidth > 0).length, headImgs: Array.from(imgs).slice(0, 4).map((i) => i.src.slice(0, 32)), galImg: gp ? gp.src.slice(0, 32) : null, galLoaded: gp ? (gp.complete && gp.naturalWidth > 0) : false, galHidden: gp ? gp.style.display === "none" : null, vnThumb: (function () { const t = document.getElementById("vnThumb"); return t ? { hidden: t.hidden, src: (t.getAttribute("src") || "").slice(0, 32) } : null; })() };
+  },
+  get cameos() { return { count: CAMEO_PLACED.length, list: CAMEO_PLACED.map((c) => ({ id: c.id, name: c.name, where: c.where, x: Math.round(c.x * 100) / 100, y: Math.round(c.y * 100) / 100, z: Math.round(c.z * 100) / 100, row: c.row, side: c.side, col: c.col, hair: c.hair, prop: c.prop })) }; },
+  get screen() { return { w: interior.screenW || 16, cy: interior.screenCY || 3.72, fov: Math.round(camera.fov * 10) / 10, slideW: interior.slideCanvases[0] ? interior.slideCanvases[0].width : 0, slideH: interior.slideCanvases[0] ? interior.slideCanvases[0].height : 0, screenCanvasW: screenCanvas ? screenCanvas.width : 0, screenCanvasH: screenCanvas ? screenCanvas.height : 0 }; },
+  get bounds() { return { eastLawn: EAST_LAWN, pathEnd: EAST_PATH_END_X, stage: STAGE_POS, benches: STAGE_BENCH_ROWS.slice(), walkTarget: walkTarget ? { x: walkTarget.x, z: walkTarget.z } : null }; },
+  testCollide(x, z) { const p = { x, z }; resolveCollisions(p, PR); return p; },
+  testArcadeCollide(x, z) { const p = { x, z }; resolveArcade(p, PR); return p; },
+  get nearSpot() { return nearSpotCur ? { act: nearSpotCur.act, label: nearSpotCur.label, cabId: nearSpotCur.cabId || null } : null; },
   placeNpc(who, x, z) {
     if (who === "manager" && typeof x === "number" && typeof z === "number") { manager.x = x; manager.z = z; manager.wait = 9999; manager.moving = false; manager.speed = 0; manager.g.position.set(x, 0, z); }
     else if (who === "dog" && typeof x === "number" && typeof z === "number") { dog.x = x; dog.z = z; dog.tx = x; dog.tz = z; dog.timer = 9999; dog.happy = 0; dog.greet = 0; dog.g.position.set(x, 0, z); }
@@ -6532,7 +7537,10 @@ window.__3d = {
 };
 
 /* 극장 내부 UI 버튼 */
-$("exitTheater").addEventListener("click", (e) => { e.stopPropagation(); exitTheater(); });
+$("exitTheater").addEventListener("click", (e) => { e.stopPropagation(); if (arcadeInt.on) exitArcade(); else exitTheater(); });
+/* 🕹 오락실 게임 플레이 창 버튼 */
+$("apBack").addEventListener("click", (e) => { e.stopPropagation(); closeArcadeGame(); });
+$("apClose").addEventListener("click", (e) => { e.stopPropagation(); closeArcadeGame(); });
 $("filmListBtn").addEventListener("click", (e) => { e.stopPropagation(); if (interior.on) openModal("theaterList"); });
 $("filmListBtn").textContent = "🎬 전체 작품 목록 (" + THEATER_POSTERS.length + "편)";
 /* 좌석 패널 · 영상 재생 오버레이 버튼 */
