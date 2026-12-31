@@ -173,6 +173,26 @@
   .seat-video .sv-title{font-size:14.5px;line-height:1.2;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
   .seat-video .sv-sub{font-size:11.5px;line-height:1.2;color:rgba(255,231,168,.78);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
   @media(max-width:430px){ #seatPanel .sp-tag small{display:none} }
+  /* ── 2026-12-31: 좌석 하단 바 — 🎬 영상 고르기(밝은 골드) · 🚶 일어서기(반투명 어두운 알약) ──
+     앉으면 목록 창을 자동으로 열지 않고 자리 시선(스크린/무대)만 깨끗하게. 🎬 영상 고르기를 누르면 목록 창이 열리고 바는 숨으며,
+     창을 닫으면(✕) 다시 자리 시선 + 하단 바 상태로 돌아온다. */
+  #seatBar{position:fixed;left:50%;bottom:calc(var(--sb) + 16px);transform:translateX(-50%);z-index:28;display:none;align-items:center;gap:10px;max-width:calc(100vw - 20px)}
+  body.in-seat #seatBar, body.in-stage-seat #seatBar{display:flex}
+  body.seat-list-open #seatBar{display:none !important}
+  #seatBar button{font-family:inherit;cursor:pointer;white-space:nowrap;-webkit-tap-highlight-color:transparent}
+  #seatBar .sb-pick{min-height:46px;padding:11px 22px;border-radius:999px;border:1.5px solid #fff0bd;font-size:15.5px;font-weight:800;letter-spacing:-.2px;color:#1a140a;
+    background:linear-gradient(180deg,#ffd466,#ffb833);box-shadow:0 6px 18px rgba(0,0,0,.5),0 0 0 2px rgba(255,184,51,.28),inset 0 1px 0 rgba(255,255,255,.6);
+    text-shadow:0 1px 0 rgba(255,255,255,.35)}
+  #seatBar .sb-pick:active{transform:scale(.97)}
+  #seatBar .sb-stand{min-height:44px;padding:10px 17px;border-radius:999px;border:1px solid rgba(255,255,255,.3);font-size:14px;font-weight:600;color:rgba(255,255,255,.94);
+    background:rgba(16,11,22,.62);box-shadow:0 4px 14px rgba(0,0,0,.38);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
+  #seatBar .sb-stand:active{transform:scale(.97)}
+  #standBtn, #stageStandBtn{padding:7px 10px;font-size:13px;font-weight:700;line-height:1}
+  @media(max-width:430px){
+    #seatBar{gap:8px}
+    #seatBar .sb-pick{min-height:44px;padding:10px 18px;font-size:14.5px}
+    #seatBar .sb-stand{min-height:44px;padding:9px 14px;font-size:13px}
+  }
   /* ── 3D: 🎪 야외공연장 벤치 앉기 · 공식 비하인드 영상 목록 패널 (2026-12-31) ── */
   body.in-stage-seat #top, body.in-stage-seat #joy, body.in-stage-seat #actions, body.in-stage-seat #nearBtn,
   body.in-stage-seat #hint, body.in-stage-seat #bubble, body.in-stage-seat #exitTheater, body.in-stage-seat #filmListBtn{display:none !important}
@@ -349,6 +369,16 @@
 #modalBody .bi-link{display:block;margin-top:4px;padding:13px 14px;border-radius:16px;background:linear-gradient(180deg,#D8433A,#B8302A);color:#FFFFFF;font-weight:700;font-size:15px;line-height:1.2;text-align:center;text-decoration:none;box-shadow:0 4px 0 #8A211D;transition:transform .12s ease, box-shadow .12s ease}
 #modalBody .bi-link:active{transform:translateY(2px);box-shadow:0 2px 0 #8A211D}
 #modalBody .bi-note{margin:0;font-size:11.5px;line-height:1.45;color:#5D7263;text-align:center;word-break:keep-all}
+/* 2026-12-31: 🎬 빅이슈 영상 — 공식 홈페이지 버튼 바로 아래 THE BIGISSUE KOREA 공식 2편 직접 리스트 */
+#modalBody .bi-videos{display:flex;flex-direction:column;gap:6px;margin-top:2px}
+#modalBody .bi-videos-title{font-size:13px;font-weight:700;color:#1F5E3C;letter-spacing:-.2px}
+#modalBody .bi-video{display:flex;align-items:center;gap:10px;width:100%;text-align:left;font-family:inherit;color:#FFF7E8;cursor:pointer;
+  padding:8px 10px;border-radius:14px;border:1px solid rgba(31,94,60,.35);background:linear-gradient(180deg,#2f7a50,#1f5e3c);box-shadow:0 2px 0 rgba(20,80,45,.45)}
+#modalBody .bi-video:active{transform:translateY(1px)}
+#modalBody .bi-video .sv-play{flex:0 0 auto;width:34px;height:34px;border-radius:50%;display:flex;align-items:center;justify-content:center;background:linear-gradient(180deg,#ffd76a,#e0a63a);color:#2a1218;font-size:13px;box-shadow:0 3px 10px rgba(0,0,0,.3)}
+#modalBody .bi-video .sv-txt{min-width:0;display:flex;flex-direction:column;gap:2px}
+#modalBody .bi-video .sv-title{font-size:14px;line-height:1.2;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#modalBody .bi-video .sv-sub{font-size:11.5px;line-height:1.2;color:rgba(255,231,168,.85);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 #modal .sheet[data-act="vending"] #modalBody, #modal .sheet[data-act="fortune"] #modalBody, #modal .sheet[data-act="infp"] #modalBody{padding-bottom:6px}
 /* ── 3D: 태구극장 전체 작품 목록 (필모 79편 · 제목/연도·플랫폼·배역명만) ── */
 #modal .sheet[data-act="theaterList"]{max-height:92vh;max-height:92dvh;background:radial-gradient(circle at 50% 0, rgba(255,196,120,.2), transparent 60%),linear-gradient(180deg,#1F3B4A,#132733 58%,#0D1A22);border:3.5px solid #E9C77A;border-bottom:none;color:#FFE7A8}
@@ -946,7 +976,7 @@
 <div id="seatPanel" role="region" aria-label="극장 좌석 영상 목록">
   <div class="sp-head">
     <div class="sp-tag">🎬 태구극장 <small>보고 싶은 영상을 골라 보세요</small></div>
-    <button type="button" id="standBtn">일어나기</button>
+    <button type="button" id="standBtn" aria-label="영상 목록 닫기">✕</button>
   </div>
   <div class="sp-tabs" id="seatTabs" role="tablist" aria-label="태구극장 영상 분류">
     <button type="button" class="sp-tab on" role="tab" aria-selected="true" data-tab="trailer" id="seatTabTrailer">🎬 예고편</button>
@@ -958,7 +988,7 @@
 <div id="stagePanel" role="region" aria-label="야외공연장 공식 비하인드 영상 목록">
   <div class="sp-head">
     <div class="sp-tag">🎪 야외공연장 <small>엄태구 공식 비하인드 · 보고 싶은 영상을 골라 보세요</small></div>
-    <button type="button" id="stageStandBtn">일어나기</button>
+    <button type="button" id="stageStandBtn" aria-label="영상 목록 닫기">✕</button>
   </div>
   <div class="sp-tabs" id="stageTabs" role="tablist" aria-label="야외공연장 영상 분류">
     <button type="button" class="sp-tab on" role="tab" aria-selected="true" data-tab="teamhope" id="stageTabTeamhope">🏢 팀홉</button>
@@ -969,6 +999,10 @@
     <button type="button" class="sp-tab" role="tab" aria-selected="false" data-tab="ads" id="stageTabAds">📺 뮤비/광고</button>
   </div>
   <div id="stageList" role="tabpanel"></div>
+</div>
+<div id="seatBar" role="group" aria-label="좌석 메뉴">
+  <button type="button" class="sb-pick" id="seatBarPick">🎬 영상 고르기</button>
+  <button type="button" class="sb-stand" id="seatBarStand">🚶 일어서기</button>
 </div>
 <div id="cinemaPlayer" role="dialog" aria-modal="true" aria-label="영상 재생">
   <div class="cp-bar">
@@ -1076,6 +1110,10 @@ const EN_TEXT = {
   "전체 작품 목록 열기": "Open all works list",
   "극장 좌석 영상 목록": "Theater seat video list",
   "일어나기": "Stand Up",
+  "🎬 영상 고르기": "🎬 Watch Videos",
+  "🚶 일어서기": "🚶 Stand Up",
+  "영상 목록 닫기": "Close video list",
+  "좌석 메뉴": "Seat menu",
   "🎬 태구극장": "🎬 Taegoo Theater",
   "보고 싶은 영상을 골라 보세요": "Pick a video to watch",
   "태구극장 영상 분류": "Theater video categories",
@@ -1089,7 +1127,7 @@ const EN_TEXT = {
   "🏢 팀홉": "🏢 TEAMHOPE",
   "📸 화보·인터뷰": "📸 Photo·Interview",
   "🎤 홍보·비하인드": "🎤 Promo·Behind",
-  "🛠️ 단순노동": "🛠️ Simple Labor",
+  "🛠️ 단순노동": "🛠️ Workman",
   "🎉 예능": "🎉 Variety",
   "📺 뮤비/광고": "📺 MVs·Ads",  "영상 재생": "Video player",
   "← 목록으로": "← Back to List",
@@ -1364,6 +1402,7 @@ const EN_TEXT = {
   "배우 엄태구도 판매 도우미 ‘빅돔’으로 나서 홈리스의 자립을 응원했어요.": "Actor Um Tae-goo also joined as a guest vendor, ‘Big-dom’, to cheer on their independence.",
   "한 권을 살 때마다 판매원의 오늘 하루가 조금 더 든든해집니다.": "Every copy you buy makes a vendor's day a little steadier.",
   "빅이슈 홈페이지 열기 ↗": "Open The Big Issue Website ↗",
+  "🎬 빅이슈 영상": "🎬 Big Issue Videos",
   "공식 홈페이지에서 빅이슈의 이야기와 잡지·판매원 소식을 만나 보세요.": "Visit the official site to read the stories behind The Big Issue, its magazine and its vendors.",
   /* 토스트 · 안내 */
   "🎬 태구극장에 들어왔어요": "🎬 Welcome to Taegoo Theater",
@@ -4334,13 +4373,45 @@ const mayor = { g: new THREE.Group(), x: 0.9, z: -6.2, yaw: Math.PI, hop: 0, bas
   solid(put(g, sph(HEAD_R, 26, 18), charLam(skinC), 0, HEAD_Y, 0));
   // 작은 귀 2개 (머리카락 밖으로 살짝 보이게 머리에 붙임)
   [-1, 1].forEach((sgn) => { const ear = put(g, sph(0.062, 12, 10), charLam(0xf7dfd1), sgn * 0.34, 1.62, -0.01); ear.scale.set(0.48, 0.86, 0.72); });
-  // 머리카락 — 정수리 둥근 캡 + 뒷목·귀밑까지 감싸는 둥근 사이드·백 캡
-  // 2026-12-31: 사용자 피드백(IMG_9309) — 뒷목에 튀어나오던 ‘맥가이버 뒷머리 혹’(hairNape) 삭제.
-  //   대신 뒤·옆 캡(hairBack)을 목덜미까지 매끄럽게 내려 하나의 둥근 실루엣으로 마무리한다.
-  const hairTop = put(g, new THREE.SphereGeometry(0.351, 28, 14, 0, Math.PI * 2, 0, Math.PI * 0.47), charLam(hairC), 0, HEAD_Y, 0);
-  const hairBack = put(g, new THREE.SphereGeometry(0.353, 28, 18, Math.PI / 2 + 1.0, Math.PI * 2 - 2.0, 0, Math.PI * 0.80), charLam(hairC), 0, HEAD_Y, 0);
-  // 앞머리 밴드 (2D의 깔끔한 앞머리 라인) — 이마 위를 부드럽게 덮는다
-  const hairFringe = put(g, new THREE.SphereGeometry(0.352, 24, 8, Math.PI / 2 - 1.12, 2.24, Math.PI * 0.33, Math.PI * 0.115), charLam(hairC), 0, HEAD_Y, 0);
+  // 머리카락 — 2026-12-31: ✂️ ‘최양락 단발’ 탈출 → 깔끔한 남자 숏컷(댄디컷)
+  //   · 머리 구(HEAD_R 0.34)와 동심인 매끄러운 헤어 껍질 1장(헤어라인 곡선 밖은 잘라낸 격자) — 정수리·옆·뒤를 빈틈없이 감싼다(뒤통수 빔·혹 없음).
+  //   · 헤어라인: 앞 이마는 살짝 드러내고(y≈1.86) · 귀 위는 바짝 올리고(귀가 다 보이게 y≈1.70) · 귀 뒤~목덜미는 짧게 둥글려 마무리(y≈1.50, 목덜미까지 덮던 단발 자락 삭제).
+  //   · 두께는 정수리에서 살짝 두툼(1.8cm) → 헤어라인 가장자리는 머리에 바짝(6mm) 붙어 테두리가 떠 보이지 않는다.
+  const MAYOR_HAIRLINE = [   // [β(rad · 0=정면 이마, π/2=귀 옆, π=뒤통수), 헤어라인 높이 y]
+    [0.00, 1.815], [0.34, 1.820], [0.66, 1.798], [0.92, 1.752], [1.08, 1.704],
+    [1.22, 1.672], [1.40, 1.702], [1.70, 1.706], [1.84, 1.668], [1.98, 1.600],
+    [2.20, 1.560], [2.56, 1.532], [2.95, 1.512], [Math.PI, 1.500]
+  ];
+  (function () {
+    const NU = 112, NV = 26, R_TOP = 0.358, R_EDGE = 0.346;
+    const yAt = (b) => {        // Catmull-Rom 완만 보간 + 이마 앞쪽만 살짝 옆으로 흐르는 숏 가르마 비대칭
+      const a = Math.abs(b), L = MAYOR_HAIRLINE;
+      let k = 0; while (k < L.length - 2 && a > L[k + 1][0]) k++;
+      const p0 = L[Math.max(0, k - 1)], p1 = L[k], p2 = L[k + 1], p3 = L[Math.min(L.length - 1, k + 2)];
+      const t = (a - p1[0]) / (p2[0] - p1[0]), t2 = t * t, t3 = t2 * t;
+      const y = 0.5 * ((2 * p1[1]) + (-p0[1] + p2[1]) * t + (2 * p0[1] - 5 * p1[1] + 4 * p2[1] - p3[1]) * t2 + (-p0[1] + 3 * p1[1] - 3 * p2[1] + p3[1]) * t3);
+      const cw = Math.max(0, Math.cos(b));
+      return y - 0.034 * Math.sin(b) * cw * cw;
+    };
+    const pos = [], idx = [];
+    for (let i = 0; i <= NU; i++) {
+      const b = -Math.PI + (2 * Math.PI * i) / NU;
+      const thMax = Math.acos(Math.max(-0.98, Math.min(0.98, (yAt(b) - HEAD_Y) / R_EDGE)));
+      for (let j = 0; j <= NV; j++) {
+        const u = j / NV, th = thMax * u, su = u * u * (3 - 2 * u);
+        const r = R_TOP + (R_EDGE - R_TOP) * su;       // 정수리 두툼(1.8cm) → 헤어라인 가장자리는 머리에 바짝(6mm)
+        pos.push(r * Math.sin(b) * Math.sin(th), r * Math.cos(th), r * Math.cos(b) * Math.sin(th));
+      }
+    }
+    for (let i = 0; i < NU; i++) for (let j = 0; j < NV; j++) {
+      const a = i * (NV + 1) + j, b2 = (i + 1) * (NV + 1) + j, c = b2 + 1, d = a + 1;
+      idx.push(a, d, b2, b2, d, c);
+    }
+    const geo = new THREE.BufferGeometry();
+    geo.setAttribute("position", new THREE.Float32BufferAttribute(pos, 3));
+    geo.setIndex(idx); geo.computeVertexNormals();
+    put(g, geo, charLam(hairC), 0, HEAD_Y, 0);
+  })();
   // 둥근 검정 안경 테 2개 + 브릿지 + 안경다리
   const frameMat = charLam(0x20242c);
   [-1, 1].forEach((sgn) => {
@@ -4840,7 +4911,9 @@ LAMPS.forEach(([lx, lz]) => colliders.push({ t: "c", x: lx, z: lz, r: 0.32 }));
    + 16-f·16-g 야외공연장 무대(계단 앞까지)와 앞 원목 벤치 2줄 × 좌우 2개 */
 WINTER_PINES.forEach((p) => colliders.push({ t: "c", x: p.x, z: p.z, r: 0.85 }));
 colliders.push({ t: "b", x: STAGE_POS.x - 0.51, z: 0, hw: 2.21, hd: 5.75 });      // 무대 데크·계단 앞 (STAGE_POS.x - 2.72 ~ STAGE_POS.x + 1.7) · z ±5.75
-stageBenches.forEach((b) => colliders.push({ t: "b", x: b.x, z: b.z, hw: 0.5, hd: STAGE_BENCH_HALF + 0.06 }));
+/* 2026-12-31: 🪑 야외공연장 벤치 4개 충돌 박스 — 좌석(등받이~앞판) 크기 그대로 막아 걸어서 통과하지 못한다
+   (가운데 통로(z=0 · 유효 폭 ±0.15)와 서쪽 앞자리 walkToSpot(bx-1.2)는 비워 둠 · 일어서기 좌표 (bx, 0)도 통로 안이라 끼이지 않는 안전 좌표) */
+stageBenches.forEach((b) => colliders.push({ t: "b", x: b.x - 0.04, z: b.z, hw: 0.42, hd: STAGE_BENCH_HALF + 0.05 }));
 
 function resolveCollisions(p, rad, skip) {
   for (const c of colliders) {
@@ -7195,6 +7268,30 @@ function renderBody(act) {
     const a = h("a", "bi-link", T("빅이슈 홈페이지 열기 ↗"));
     a.href = "https://bigissue.kr/"; a.target = "_blank"; a.rel = "noopener noreferrer";
     card.appendChild(a);
+    /* 2026-12-31: 🎬 빅이슈 영상 — THE BIGISSUE KOREA 공식 2편을 홈페이지 버튼 바로 아래에 두고, 탭하면 마을 영상 플레이어(openCinema)로 바로 재생 */
+    {
+      const BI_VIDEOS = [
+        { id: "U7kPZMyb5bI", title: "빅이슈 코리아 · 엄태구 커버 인터뷰 메이킹", sub: "THE BIGISSUE KOREA · 5:12" },
+        { id: "fMKuRZMyeN4", title: "빅이슈 코리아 · 엄태구 빅돔 후기", sub: "THE BIGISSUE KOREA · 3:14" },
+        { id: "_cHQ2l1iR3I", title: "\"스스로 일어설 수 있게끔 손 잡아 주는 일\" 배우 엄태구 빅돔 후기", sub: "THE BIGISSUE KOREA" },
+        { id: "t-N7N2LPDqs", title: "\"엄태구가 왜이리 따뜻해..\" 빅돔 후기", sub: "THE BIGISSUE KOREA" }
+      ];
+      const bv = h("div", "bi-videos");
+      bv.appendChild(h("div", "bi-videos-title", T("🎬 빅이슈 영상")));
+      BI_VIDEOS.forEach((v, i) => {
+        const b = h("button", "bi-video");
+        b.type = "button"; b.dataset.videoId = v.id;
+        b.setAttribute("aria-label", v.title + " 재생");
+        const pl = h("span", "sv-play", "▶");
+        const tx = h("span", "sv-txt");
+        tx.appendChild(h("span", "sv-title", v.title));
+        tx.appendChild(h("span", "sv-sub", v.sub));
+        b.appendChild(pl); b.appendChild(tx);
+        b.addEventListener("click", (e) => { e.stopPropagation(); openCinema(v, i, "bigissue"); });
+        bv.appendChild(b);
+      });
+      card.appendChild(bv);
+    }
     card.appendChild(h("p", "bi-note", T("공식 홈페이지에서 빅이슈의 이야기와 잡지·판매원 소식을 만나 보세요.")));
     modalBody.appendChild(card);
     modalCleanup = null;
@@ -8251,7 +8348,7 @@ function exitTheater() {
     destroyCinemaPlayer();
     interior.seat.on = false;
     document.body.classList.remove("in-seat");
-    $("seatPanel").classList.remove("show");
+    seatListShow("seatPanel", false);
     player.g.visible = true;
   }
   withTheaterFade(() => {
@@ -8323,8 +8420,17 @@ function destroyCinemaPlayer() {
 }
 function closeCinemaPlayer() {
   destroyCinemaPlayer();
-  if (interior.seat.on) $("seatPanel").classList.add("show");
-  else if (stageSeat.on) $("stagePanel").classList.add("show");
+  if (interior.seat.on) seatListShow("seatPanel", true);
+  else if (stageSeat.on) seatListShow("stagePanel", true);
+}
+/* 2026-12-31: 착석 중 하단 바(#seatBar) ↔ 영상 목록 창(#seatPanel/#stagePanel) 전환
+   - 앉으면 목록 창은 자동으로 열지 않는다(자리 시선이 스크린/무대에 그대로 맞춰짐) → 하단 바만 보인다
+   - 🎬 영상 고르기 → 목록 창 열림(바 숨김) · 창 안 ✕ → 목록 닫고 자리 시선 + 하단 바로 복귀 */
+function seatListShow(id, on) {
+  const p = $(id); if (!p) return;
+  p.classList.toggle("show", on !== false);
+  const open = $("seatPanel").classList.contains("show") || $("stagePanel").classList.contains("show");
+  document.body.classList.toggle("seat-list-open", open);
 }
 /* 유튜브 영상 하나를 공용 금테 베젤(#cinemaPlayer)에 올린다 — 극장 좌석·야외공연장 벤치가 같이 쓴다 */
 function openCinema(v, idx, mode) {
@@ -8347,7 +8453,7 @@ function playCinemaVideo(i) {
   const v = seatTabList()[i];
   if (!v || !interior.seat.on) return;
   openCinema(v, i, "theater");
-  $("seatPanel").classList.remove("show");
+  seatListShow("seatPanel", false);
 }
 function sitOnSeat(row, side, col) {
   if (!interior.on || interior.seat.on || interior.busy) return;
@@ -8363,7 +8469,7 @@ function sitOnSeat(row, side, col) {
   cam.yaw = 0;
   document.body.classList.add("in-seat");
   $("exitTheater").hidden = true;
-  $("seatPanel").classList.add("show");
+  seatListShow("seatPanel", false);   // 2026-12-31: 앉자마자 목록 창을 열지 않는다 — 자리 시선만 깨끗하게, 영상은 하단 🎬 영상 고르기로
   if (nearSpotCur) { nearSpotCur = null; nearBtnEl.classList.remove("show"); }
 }
 function standUpFromSeat() {
@@ -8372,7 +8478,7 @@ function standUpFromSeat() {
   destroyCinemaPlayer();
   s.on = false;
   document.body.classList.remove("in-seat");
-  $("seatPanel").classList.remove("show");
+  seatListShow("seatPanel", false);
   if (interior.on) {
     $("exitTheater").hidden = false;
     player.g.visible = true;
@@ -8601,14 +8707,14 @@ function sitOnBench(row, side) {
   cam.yaw = -Math.PI / 2; cam.pitch = 0.1; cam.distT = cam.dist = cam.base;   // 일어서면 그대로 무대 쪽을 바라보게
   document.body.classList.add("in-stage-seat");
   if (nearSpotCur) { nearSpotCur = null; nearBtnEl.classList.remove("show"); }
-  $("stagePanel").classList.add("show");
+  seatListShow("stagePanel", false);   // 2026-12-31: 앉자마자 목록 창을 열지 않는다 — 무대 시선만 깨끗하게, 영상은 하단 🎬 영상 고르기로
 }
 function standUpFromBench() {
   if (!stageSeat.on) return;
   destroyCinemaPlayer();
   stageSeat.on = false;
   document.body.classList.remove("in-stage-seat");
-  $("stagePanel").classList.remove("show");
+  seatListShow("stagePanel", false);
   player.g.visible = true;
   player.x = STAGE_BENCH_ROWS[stageSeat.row]; player.z = 0;   // 앉았던 줄의 가운데 통로에 선다
   /* 2026-12-31: 일어나면 무대(동쪽 +x)가 아니라 돌길·광장(서쪽 −x) 쪽을 등지고 바라본다 — 극장 문을 나올 때처럼 */
@@ -8620,7 +8726,7 @@ function playStageVideo(i) {
   const v = stageTabList()[i];
   if (!v || !stageSeat.on) return;
   openCinema(v, i, "stage");
-  $("stagePanel").classList.remove("show");
+  seatListShow("stagePanel", false);
   stageVideoIdx = i;
 }
 
@@ -9712,6 +9818,7 @@ window.addEventListener("keydown", (e) => {
   if (e.code === "Escape") {
     if (mapOpen) { setMapOpen(false); return; }
     if ($("cinemaPlayer").classList.contains("on")) { closeCinemaPlayer(); return; }
+    if (document.body.classList.contains("seat-list-open")) { seatListShow(stageSeat.on ? "stagePanel" : "seatPanel", false); return; }   // 열린 목록 창을 먼저 닫고 자리 시선으로
     if (stageSeat.on) { standUpFromBench(); return; }
     if (interior.seat.on) { standUpFromSeat(); return; }
     closeModal(); return;
@@ -10263,7 +10370,9 @@ function presencePillUpdate() {
   } catch (e) {}
 }
 function presencePayload() {
-  return { nick: presenceNick(), x: Math.round(player.x * 100) / 100, z: Math.round(player.z * 100) / 100, yaw: Math.round(player.g.rotation.y * 100) / 100, moving: player.speed > 0.3, room: presence.room, ts: Date.now() };
+  /* 2026-12-31: 벤치에 앉아 있는 동안에는 앉은 자리(벤치 좌석 안) 대신 그 줄 가운데 통로 좌표를 알린다 — 다른 엄공 화면에 내 아바타가 벤치를 뚫고 서 있는 것처럼 보이지 않게 */
+  const px = stageSeat.on ? STAGE_BENCH_ROWS[stageSeat.row] : player.x, pz = stageSeat.on ? 0 : player.z;
+  return { nick: presenceNick(), x: Math.round(px * 100) / 100, z: Math.round(pz * 100) / 100, yaw: Math.round(player.g.rotation.y * 100) / 100, moving: player.speed > 0.3, room: presence.room, ts: Date.now() };
 }
 function presenceWrite(force) {
   const now = performance.now();
@@ -10305,12 +10414,16 @@ function presenceMakeRemote(o) {
   const g = new THREE.Group();
   const legL = pivotCapsule(0.115, 0.27, 0x2b3a55); legL.position.set(-0.155, 0.54, 0); g.add(legL);
   const legR = pivotCapsule(0.115, 0.27, 0x2b3a55); legR.position.set(0.155, 0.54, 0); g.add(legR);
-  const body = solid(put(g, new THREE.CylinderGeometry(0.215, 0.335, 0.56, 18), charLam(PAL.yellow), 0, 0.88, 0), true);
+  /* 2026-12-31: 다른 엄공 니트 색 — o.id 해시로 순한 파스텔 7색 중 하나(상의·밑단 같은 톤, 밑단만 살짝 진하게) */
+  const RCOL = [0xf2d16b, 0x9ad8c6, 0x9ec5e8, 0xf2b5c4, 0xc9b8ea, 0xf3c19d, 0xefe6d2];
+  let rh = 0; for (let i = 0; i < o.id.length; i++) rh = (rh * 31 + o.id.charCodeAt(i)) >>> 0;
+  const rCloth = RCOL[rh % RCOL.length], rHem = new THREE.Color(rCloth).multiplyScalar(0.86).getHex();
+  const body = solid(put(g, new THREE.CylinderGeometry(0.215, 0.335, 0.56, 18), charLam(rCloth), 0, 0.88, 0), true);
   body.scale.set(1.05, 1, 0.78);
-  const hem = put(g, new THREE.TorusGeometry(0.33, 0.035, 8, 24), charLam(0xe4b12c), 0, 0.605, 0);
+  const hem = put(g, new THREE.TorusGeometry(0.33, 0.035, 8, 24), charLam(rHem), 0, 0.605, 0);
   hem.rotation.x = Math.PI / 2; hem.scale.set(1.05, 0.78, 1);
-  const armL = pivotCapsule(0.095, 0.27, PAL.yellow); armL.position.set(-0.35, 1.04, 0); armL.rotation.z = -0.1; g.add(armL);
-  const armR = pivotCapsule(0.095, 0.27, PAL.yellow); armR.position.set(0.35, 1.04, 0); armR.rotation.z = 0.1; g.add(armR);
+  const armL = pivotCapsule(0.095, 0.27, rCloth); armL.position.set(-0.35, 1.04, 0); armL.rotation.z = -0.1; g.add(armL);
+  const armR = pivotCapsule(0.095, 0.27, rCloth); armR.position.set(0.35, 1.04, 0); armR.rotation.z = 0.1; g.add(armR);
   put(armL, sph(0.085, 8, 6), charLam(0xf2c9a0), 0, -0.48, 0);
   put(armR, sph(0.085, 8, 6), charLam(0xf2c9a0), 0, -0.48, 0);
   solid(put(g, sph(0.39, 18, 14), charLam(0xf2c9a0), 0, 1.50, 0));
@@ -11047,10 +11160,13 @@ $("apClose").addEventListener("click", (e) => { e.stopPropagation(); closeArcade
 $("filmListBtn").addEventListener("click", (e) => { e.stopPropagation(); if (interior.on) openModal("theaterList"); });
 $("filmListBtn").textContent = "🎬 전체 작품 목록 (" + THEATER_POSTERS.length + "편)";
 /* 좌석 패널 · 영상 재생 오버레이 버튼 */
-$("standBtn").addEventListener("click", (e) => { e.stopPropagation(); standUpFromSeat(); });
+$("standBtn").addEventListener("click", (e) => { e.stopPropagation(); seatListShow("seatPanel", false); });      /* 2026-12-31: ✕ = 목록 닫고 자리 시선 + 하단 바로 복귀 */
 $("cpBack").addEventListener("click", (e) => { e.stopPropagation(); closeCinemaPlayer(); });
 $("cpStand").addEventListener("click", (e) => { e.stopPropagation(); if (stageSeat.on) standUpFromBench(); else standUpFromSeat(); });
-$("stageStandBtn").addEventListener("click", (e) => { e.stopPropagation(); standUpFromBench(); });
+$("stageStandBtn").addEventListener("click", (e) => { e.stopPropagation(); seatListShow("stagePanel", false); });
+/* 2026-12-31: 착석 중 하단 바 — 🎬 영상 고르기 → 목록 창 열기 · 🚶 일어서기 → 실제로 일어나기 */
+$("seatBarPick").addEventListener("click", (e) => { e.stopPropagation(); if (stageSeat.on) seatListShow("stagePanel", true); else if (interior.seat.on) seatListShow("seatPanel", true); });
+$("seatBarStand").addEventListener("click", (e) => { e.stopPropagation(); if (stageSeat.on) standUpFromBench(); else standUpFromSeat(); });
 /* 2026-12-31: 극장·야외공연장 목록 3탭 버튼 */
 document.querySelectorAll("#seatTabs .sp-tab").forEach((b) => b.addEventListener("click", (e) => { e.stopPropagation(); setSeatTab(b.dataset.tab); }));
 document.querySelectorAll("#stageTabs .sp-tab").forEach((b) => b.addEventListener("click", (e) => { e.stopPropagation(); setStageTab(b.dataset.tab); }));
