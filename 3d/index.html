@@ -9,7 +9,7 @@
 <!-- OG_START -->
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="엄태구 마을">
-<meta property="og:title" content="우리 마을 이장님은 엄태구">
+<meta property="og:title" content="엄태구 마을로 오세요">
 <meta property="og:description" content="엄태구 이장님이 계신 우리 마을 · 아바라 조공하고, 전광판 구경하고, 편지도 남겨 보세요 🧋">
 <meta property="og:image" content="https://yzk9f8dww7-ops.github.io/taegoo-village/assets/og_taegoo_3d_v1.jpg">
 <meta property="og:image:secure_url" content="https://yzk9f8dww7-ops.github.io/taegoo-village/assets/og_taegoo_3d_v1.jpg">
@@ -23,11 +23,11 @@
 <meta name="twitter:image:alt" content="눈 내리는 3D 태구마을 광장 · 이장 엄태구와 소년태구, 말티즈, 태구극장과 편지나무">
 <link rel="apple-touch-icon" href="../assets/mayor-face.jpg">
 <!-- OG_END -->
-<title>🌳 3D 태구마을 · 1단계 시험판</title>
+<title>🌳 3D 태구마을 · 엄태구 마을로 오세요</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E🌳%3C/text%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Jua&family=Noto+Sans+KR:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Jua&family=Noto+Sans+KR:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
   @font-face{
     font-family:"Galmuri11";
@@ -1521,7 +1521,9 @@ if (!THREE) {
 /* ── 1. 글꼴 미리 로드 (캔버스 간판 글씨용) ─────────────────── */
 try {
   await Promise.race([
-    Promise.all([document.fonts.load('40px "Jua"'), document.fonts.load('40px "Galmuri11"')]),
+    Promise.all([document.fonts.load('40px "Jua"'), document.fonts.load('40px "Galmuri11"'),
+      document.fonts.load('700 40px "Noto Sans KR"', "이장 엄태구 관리인 소년태구 엄공 멍멍"),
+      document.fonts.load('700 62px "Noto Sans KR"', "멍멍")]),
     new Promise((r) => setTimeout(r, 2500))
   ]);
 } catch (e) {}
@@ -1529,6 +1531,13 @@ try {
 /* ── 2. 상수 · 팔레트 ───────────────────────────────────────── */
 const FONT_JUA = 'Jua, "Apple SD Gothic Neo", "Malgun Gothic", sans-serif';
 const FONT_GAL = 'Galmuri11, Jua, sans-serif';
+/* 2026-12-31: 머리 위 이름표·말풍선 전용 — Jua 한국어 서브셋에 빠진 글자(고·앉 등)만 Windows 에서 Malgun Gothic 굵은 글씨로
+   튀어 보이던 문제 → 굵은 Noto Sans KR(700)로 통일하고, 글꼴이 준비되면 다시 그려 needsUpdate 한다 */
+const FONT_TAG = '"Noto Sans KR", "Apple SD Gothic Neo", "Malgun Gothic", "Noto Sans CJK KR", sans-serif';
+const TAG_REDRAWS = [];
+function redrawAllTags() {
+  for (let i = 0; i < TAG_REDRAWS.length; i++) { try { TAG_REDRAWS[i](); } catch (e) {} }
+}
 const PAL = {
   navy: 0x16263A, paper: 0xFFF7E8, sky: 0x8FD8F5, yellow: 0xFFD23F, pink: 0xFF8FBA,
   tan: 0xEFC58A, grass: 0x6d8c58, stone: 0xd6c5a6, wood: 0x8B5A2B, red: 0xD62828
@@ -1804,7 +1813,7 @@ function drawLabelBulbs(x, W, H, m) {
 function makeLabel(text, opt) {
   opt = opt || {};
   const px = opt.px || 40;
-  const font = px + "px " + FONT_JUA;
+  const font = "700 " + px + "px " + FONT_TAG;
   const c = document.createElement("canvas");
   let x = c.getContext("2d");
   x.font = font;
@@ -1814,27 +1823,37 @@ function makeLabel(text, opt) {
   const SS = opt.bulbs ? 2 : 1;      /* 전구 장식이 있으면 2배 해상도로 그려 반짝임을 곱게 (스프라이트 비율·크기는 그대로) */
   c.width = W * SS; c.height = H * SS;
   x = c.getContext("2d");
-  x.scale(SS, SS);
-  x.font = font; x.textAlign = "center"; x.textBaseline = "middle";
-  x.fillStyle = opt.bg || "rgba(22,38,58,0.80)";
-  roundRect(x, 4, m, W - 8, H - 2 * m, H * 0.4); x.fill();
-  x.lineWidth = 3; x.strokeStyle = opt.border || "rgba(255,255,255,0.30)";
-  roundRect(x, 5.5, m + 1.5, W - 11, H - 2 * m - 3, H * 0.4 - 2); x.stroke();
-  if (opt.bulbs) drawLabelBulbs(x, W, H, m);
-  x.fillStyle = opt.fg || "#FFF7E8";
-  x.fillText(text, W / 2, H / 2 + 2);
+  const paint = function () {
+    x.setTransform(1, 0, 0, 1, 0, 0);
+    x.clearRect(0, 0, c.width, c.height);
+    x.scale(SS, SS);
+    x.font = font; x.textAlign = "center"; x.textBaseline = "middle";
+    x.fillStyle = opt.bg || "rgba(22,38,58,0.80)";
+    roundRect(x, 4, m, W - 8, H - 2 * m, H * 0.4); x.fill();
+    x.lineWidth = 3; x.strokeStyle = opt.border || "rgba(255,255,255,0.30)";
+    roundRect(x, 5.5, m + 1.5, W - 11, H - 2 * m - 3, H * 0.4 - 2); x.stroke();
+    if (opt.bulbs) drawLabelBulbs(x, W, H, m);
+    x.fillStyle = opt.fg || "#FFF7E8";
+    x.fillText(text, W / 2, H / 2 + 2);
+  };
+  paint();
   const tex = new THREE.CanvasTexture(c); tex.colorSpace = THREE.SRGBColorSpace; tex.anisotropy = 4;
   const mat = new THREE.SpriteMaterial({ map: tex, transparent: true, depthWrite: false, toneMapped: false });
   const sp = new THREE.Sprite(mat);
   const hgt = opt.h || 0.58;
   sp.scale.set(hgt * W / H, hgt, 1);
-  sp.userData.label = { text: text, opt: opt };
+  sp.userData.label = { text: text, opt: opt, alive: true };
+  /* 이 이름표 글씨에 실제로 쓰인 한국어 서브셋을 콕 집어 불러오고(임의 닉네임 대응), 준비되면 다시 그려 needsUpdate */
+  const reg = function () { const ld = sp.userData.label; if (ld && ld.alive) { try { paint(); tex.needsUpdate = true; } catch (e) {} } };
+  TAG_REDRAWS.push(reg);
+  try { if (document.fonts && document.fonts.load) document.fonts.load(font, text).then(reg).catch(function () {}); } catch (e) {}
   return sp;
 }
 /* 이름표 글자만 바꿔 다시 그린다 (KR/EN 전환용 — 크기·색·전구 장식 그대로) */
 function relabelSprite(sp, text) {
   const ld = sp && sp.userData && sp.userData.label;
   if (!ld) return;
+  ld.alive = false;
   const rebuilt = makeLabel(text, ld.opt || {});
   try { if (sp.material && sp.material.map) sp.material.map.dispose(); } catch (e) {}
   sp.material = rebuilt.material;
@@ -2257,13 +2276,15 @@ const theaterGroup = new THREE.Group();
     solid(put(g, box(0.84, 0.2, 0.84), gold, x, 4.24, colZ));
   });
 
-  /* 중앙 출입문 (따뜻한 유리빛) */
+  /* 중앙 출입문 (따뜻한 유리빛) — 2026-12-31: 문틀이 석재 하단 띠에 가려 1m 위에서 뚝 끊겨 보이던 것 수정
+     → 문틀을 바닥·계단(y=0)까지 내려 붙이고 석재 띠 앞으로 0.03 당김 + 옆기둥·가운데 기둥·가로대를 살짝 얇게 + 밤에도 따뜻한 청동나무빛 0x4a3228 */
   const warmGlass = colorFxMat(0xd2a25c, 0xffe6a8);
-  solid(put(g, box(3.0, 3.5, 0.26), darkWood, 0, 1.95, 3.86));
-  solid(put(g, box(2.56, 3.15, 0.18), warmGlass, 0, 1.88, 3.95));
-  solid(put(g, box(0.09, 3.15, 0.22), darkWood, 0, 1.88, 3.99));
-  solid(put(g, box(2.72, 0.11, 0.22), darkWood, 0, 3.12, 3.99));
-  [0.24, -0.24].forEach((x) => solid(put(g, cyl(0.035, 0.035, 0.36, 6), gold, x, 1.8, 4.05)));
+  const doorFrame = lam(0x4a3228, { emissive: 0x2e1c14, emissiveIntensity: 0.55 });
+  solid(put(g, box(2.90, 3.62, 0.26), doorFrame, 0, 1.81, 3.92));          // 바깥 문틀: y 0~3.62 · 옆기둥 0.17(0.22→0.17) · 앞면 4.05
+  solid(put(g, box(2.56, 3.15, 0.18), warmGlass, 0, 1.88, 3.98));          // 빛나는 문짝 유리 (앞면 4.07)
+  solid(put(g, box(0.07, 3.15, 0.22), doorFrame, 0, 1.88, 4.02));          // 가운데 세로 기둥 (0.09→0.07)
+  solid(put(g, box(2.62, 0.09, 0.22), doorFrame, 0, 3.12, 4.02));          // 위쪽 가로대 (0.11→0.09)
+  [0.24, -0.24].forEach((x) => solid(put(g, cyl(0.035, 0.035, 0.36, 6), gold, x, 1.8, 4.08)));
 
   /* 매표소 창구 */
   const boothX = 3.55;
@@ -3760,8 +3781,6 @@ const bigGomGroup = new THREE.Group();
     [-1, 1].forEach((s) => { solid(put(g2, sph(0.037, 10, 8), black, s * 0.17, 2.005, 0.404)); });
     const nose = solid(put(g2, sph(0.058, 12, 10), black, 0, 1.945, 0.438)); nose.scale.set(1.15, 0.82, 0.62);
     { const mo = put(g2, new THREE.TorusGeometry(0.05, 0.012, 6, 16, Math.PI), black, 0, 1.895, 0.455); mo.rotation.x = 0.30; mo.rotation.z = Math.PI; }
-    // 이마의 작은 베이지 패치
-    { const patch = put(g2, box(0.115, 0.055, 0.03), lam(0xd9c6a4), -0.075, 2.118, 0.437); patch.rotation.x = -0.32; patch.rotation.y = -0.10; }
     // 빨간 BIG ISSUE 야구모자 — 돔(캔버스 텍스처로 정면 흰 글씨) + 챙
     {
       /* 빨간 야구모자 돔 (SphereGeometry 위쪽 43%) */
@@ -4076,6 +4095,7 @@ try {
           stageScreenTex.needsUpdate = true;
         }
         for (let i = 0; i < stageTextRedraws.length; i++) { try { stageTextRedraws[i](); } catch (e) {} }
+        redrawAllTags();
       } catch (e) {}
     }).catch(function () {});
   }
@@ -4455,9 +4475,10 @@ const dogBark = { t: 0, age: 0, cd: 0, dur: 2.2, cooldown: 7.5, dist: 2.6, sprit
   x.beginPath(); x.moveTo(112, 108); x.lineTo(128, 148); x.lineTo(144, 108); x.closePath();
   x.fillStyle = "rgba(255,251,242,0.97)"; x.fill();
   x.beginPath(); x.moveTo(112, 110); x.lineTo(128, 148); x.lineTo(144, 110); x.stroke();
-  x.font = "62px " + FONT_JUA; x.textAlign = "center"; x.textBaseline = "middle";
+  x.font = "700 62px " + FONT_TAG; x.textAlign = "center"; x.textBaseline = "middle";
   x.fillStyle = "#7a3f1c"; x.fillText("멍멍", 128, 62);
   const tex = new THREE.CanvasTexture(c); tex.colorSpace = THREE.SRGBColorSpace;
+  try { if (document.fonts && document.fonts.load) document.fonts.load("700 62px " + FONT_TAG, "멍멍").then(function () { try { x.font = "700 62px " + FONT_TAG; x.fillText("멍멍", 128, 62); tex.needsUpdate = true; } catch (e) {} }).catch(function () {}); } catch (e) {}
   const mat = new THREE.SpriteMaterial({ map: tex, transparent: true, depthTest: false, depthWrite: false, toneMapped: false });
   const sp = new THREE.Sprite(mat);
   sp.position.set(0, 1.30, 0);
@@ -8460,7 +8481,7 @@ const STAGE_TABS = {
     { id: "2WrU5CZwA2U", title: "구해줘2 [장도연의 타로뷰] 엄태구X이솜X김영민", sub: "OCN · 공식 · SAVE ME 2 EP.0" },
     { id: "nu_F1xVxJwE", title: "엄태구와 오지 않는 까눌레를 기다리며", sub: "빠더너스 BDNS · 공식" }
   ],
-  /* ── 📺 뮤비/광고 (공식 MV 2편 + 공식 광고 8편 = 10편 · 전부 oEmbed HTTP 200 + author_name 확인 · @TEAMHOPE_ent 영상은 🏢 팀홉 탭으로) ── */
+  /* ── 📺 뮤비/광고 (공식 MV 2편 + 공식 광고 9편 = 11편 · 전부 oEmbed HTTP 200 + author_name 확인 · @TEAMHOPE_ent 영상은 🏢 팀홉 탭으로) ── */
   ads: [
     /* 2026-12-31: 공식 MV 2편 — 제목 앞 [MV] (홍보·비하인드에서 이동) */
     { id: "W5D3I5FL1vA", title: "[MV] 적재(JUKJAE) '그리워' MV", sub: "적재 JUKJAE Official · 4:33 · 공식 MV" },
@@ -8473,7 +8494,9 @@ const STAGE_TABS = {
     { id: "Gccs5SkweWY", title: "KT · 엄태구의 역대급 JUMP!", sub: "KT · 0:46 · 광고" },
     { id: "YL4-eBU8now", title: "[에오스 블랙] 사전예약 TVC - 엄태구 치욕편 (Full.Ver)", sub: "에오스 블랙 · 광고" },
     { id: "nAjco--07SU", title: "[지쿠×태구] 저는 I가 99%예요｜통행에 방해되지 않는 구석을 좋아해요", sub: "지쿠_GCOO · 풀버전 광고" },
-    { id: "SURg3Uv6G0Y", title: "INFP 지쿠와 INFP 태구의 만남｜지쿠 광고 촬영 메이킹필름", sub: "지쿠_GCOO · 메이킹필름" }
+    { id: "SURg3Uv6G0Y", title: "INFP 지쿠와 INFP 태구의 만남｜지쿠 광고 촬영 메이킹필름", sub: "지쿠_GCOO · 메이킹필름" },
+    /* 2026-12-31: 쿠팡이츠 공식 광고 — 차승원·엄태구·채수빈 편 (oEmbed HTTP 200 · author_name '쿠팡이츠' 확인) */
+    { id: "l7wnnLvq_U4", title: "쿠팡이츠 '당연한 이야기' 캠페인_치킨 편 30” (차승원, 엄태구, 채수빈)", sub: "쿠팡이츠 · 0:30 · 광고" }
   ]
 };
 let stageTab = "teamhope";
@@ -9261,6 +9284,8 @@ const NEWYEAR_WINDOWS = [
 ];
 const newyear = { done: false, armed: false, pillTimer: 0, lastAt: 0, plays: 0 };
 function newyearWindow(d) {
+  /* 2026-12-31: ?testny=1 로 지금 바로 미리 듣기(테스트) — 평소 URL 에서는 날짜 창 전엔 100% false */
+  try { if (new URLSearchParams(location.search).get("testny") === "1") return "test"; } catch (e) {}
   const t = (d || new Date()).getTime();
   for (let i = 0; i < NEWYEAR_WINDOWS.length; i++) if (t >= NEWYEAR_WINDOWS[i].from && t <= NEWYEAR_WINDOWS[i].to) return NEWYEAR_WINDOWS[i].key;
   return null;
@@ -10921,7 +10946,7 @@ function setLang(lang) {
   I18N.lang = next;
   try { window.localStorage.setItem(LANG_KEY, next); } catch (e) {}
   document.documentElement.lang = next === "en" ? "en" : "ko";
-  document.title = next === "en" ? "🌳 Taegoo Village 3D · Ijang Taegoo" : "🌳 태구마을 3D · 우리 마을 이장님은 엄태구";
+  document.title = next === "en" ? "🌳 Taegoo Village 3D · Ijang Taegoo" : "🌳 태구마을 3D · 엄태구 마을로 오세요";
   stopI18nObserver();   /* 2026-12-31: disconnect만 하면 변수가 남아 KO→EN 재전환 때 observer가 다시 안 켜지던 버그 수정 */
   try { walkI18n(document.body, next); } finally { if (next === "en") startI18nObserver(); }
   /* 이름표(캔버스 스프라이트) — 글자만 바꿔 다시 그린다 */
