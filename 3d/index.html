@@ -8460,7 +8460,7 @@ const STAGE_TABS = {
     { id: "isiKzW6LxG8", title: "EP.19 JOB것들! 오해원 왔다!!", sub: "워크맨-Workman · 23:41 · 해원" },
     { id: "CWJSWzM4aQk", title: "EP.20 최종회 · 은채야 놀자", sub: "워크맨-Workman · 32:50 · 홍은채·SPAGHETTI" }
   ],
-  /* ── 🎉 예능 (살롱드립2·장도바리바리·유퀴즈·바퀴달린집·타로뷰·까눌레 = 18편 — 전부 oEmbed HTTP 200 + author_name 공식 채널 확인) ── */
+  /* ── 🎉 예능 (살롱드립2·장도바리바리·유퀴즈·바퀴달린집·타로뷰·까눌레·톡이나 할까 = 19편 — 전부 oEmbed HTTP 200 + author_name 공식 채널 확인) ── */
   variety: [
     /* TEO 테오 공식 예능 — 살롱드립2 EP.67 (oEmbed HTTP 200 · author_name 'TEO 테오') */
     { id: "o6KT6xuUaI0", title: "살롱드립2 EP.67 · 김희원·엄태구·김설현", sub: "TEO 테오 · 공식 예능 인터뷰" },
@@ -8482,7 +8482,9 @@ const STAGE_TABS = {
     { id: "leAO_ZIhI3c", title: "[#바퀴달린집] 뭐라고 태구야? 잘 안 들려 · 극내향형 엄태구의 우당탕탕 바달집 적응기", sub: "tvN D ENT · 13:39 · 바퀴 달린 집" },
     { id: "tHG2ukyI064", title: "엄태구가 이런 말을..? 이틀 차 되니 긴장이 풀리기 시작한 엄태구의 농담", sub: "디글 :Diggle · 18:07 · 바다건너 바퀴달린 집 북해도편" },
     { id: "2WrU5CZwA2U", title: "구해줘2 [장도연의 타로뷰] 엄태구X이솜X김영민", sub: "OCN · 공식 · SAVE ME 2 EP.0" },
-    { id: "nu_F1xVxJwE", title: "엄태구와 오지 않는 까눌레를 기다리며", sub: "빠더너스 BDNS · 공식" }
+    { id: "nu_F1xVxJwE", title: "엄태구와 오지 않는 까눌레를 기다리며", sub: "빠더너스 BDNS · 공식" },
+    /* 스발바르 저장고 공식 예능 — 톡이나 할까 (oEmbed HTTP 200 · author_name '스발바르 저장고') */
+    { id: "2vg9Ycd1AlE", title: "파워 내향형 배우 엄태구와 가장 편하게 인터뷰하는 법 [톡이나 할까]", sub: "스발바르 저장고 · 예능" }
   ],
   /* ── 📺 뮤비/광고 (공식 MV 2편 + 공식 광고 12편 = 14편 · 전부 oEmbed HTTP 200 + author_name 확인 · @TEAMHOPE_ent 영상은 🏢 팀홉 탭으로) ── */
   ads: [
@@ -9450,7 +9452,7 @@ function toast(text, ms) {
 
 const actionsEl = $("actions"), cntEl = $("cnt");
 let actionsTimer = 0;
-function showActions(sec) { actionsTimer = sec || 12; actionsEl.classList.add("show"); }
+function showActions(sec) { actionsTimer = (sec === undefined ? 12 : sec); actionsEl.classList.add("show"); }
 function hideActions() { actionsTimer = 0; actionsEl.classList.remove("show"); }
 
 const todayStamp = () => {
@@ -10545,6 +10547,8 @@ function tick(now) {
   if (nearMayor && !prevNear) {
     say(pickOne(NEAR_LINES), 2600);
     showActions(0); // 근처에 있는 동안 계속 보이게 (아래에서 다시 판단)
+  } else if (!nearMayor && prevNear) {
+    hideActions(); // 2026-12-31: 이장 곁을 떠나면 우측하단 하트·아바라 패널 즉시 숨김
   }
   prevNear = nearMayor;
   if (nearMayor) actionsEl.classList.add("show");
