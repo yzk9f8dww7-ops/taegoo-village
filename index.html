@@ -4679,7 +4679,7 @@ const MGR_WAYPOINTS = [
 regClick(manager.g, "manager");
 
 /* ── 17-e. 🎬 필모 카메오 관객 피겨 (2026-12-31) ─────────────────
-   - 극장 좌석 7인 + 야외공연장 벤치 3인 — 움직임 없는 정적 로우폴리 캐릭터
+   - 극장 좌석 10인 + 야외공연장 벤치 3인 — 움직임 없는 정적 로우폴리 캐릭터
    - 새 텍스처·조명 없이 기존 lam() 재질과 기본 도형만 사용 · 큰 이름표 없음
    - buildCameoSitter(): 좌석 표면(원점 y=0)에 앉은 자세 · 정면 +z
    - 카메라(극장 중앙 sitSeat · 벤치 sitBench)를 가리지 않도록 바깥쪽 좌석(통로에서 먼 열)에만 배치 */
@@ -4705,7 +4705,17 @@ const CAMEO_PEOPLE = [
     row: 10, side: 1, col: 4 },
   { id: "gusanggu", name: "구상구", work: "와일드 씽",
     jacket: 0xb8402f, shirt: 0xffd76a, pants: 0x2a1a2e, shoes: 0x1a1612, hair: "short", hairColor: 0x2c1c12, glasses: true, buttons: 0xffd76a,
-    row: 6, side: -1, col: 1, bench: { row: 1, side: 1 } }
+    row: 6, side: -1, col: 1, bench: { row: 1, side: 1 } },
+  /* (2026-12-31) 🎬 추가 카메오 3인 — 빈 줄(0·4·7) 양옆 벽 쪽 자리 · 낮은 채도 캐주얼 톤 · 기존 팝콘 소품 재활용 */
+  { id: "taesik", name: "태식", work: "숲",
+    jacket: 0x4e6a52, shirt: 0xe9e8d8, pants: 0x37473c, shoes: 0x24211c, hair: "short", hairColor: 0x2a1d14, prop: "popcorn",
+    row: 0, side: 1, col: 4 },
+  { id: "parkjungsa", name: "박 중사", work: "택시운전사",
+    jacket: 0x6b6a4a, shirt: 0x8f8a63, pants: 0x55563e, shoes: 0x1e1c18, hair: "buzz", hairColor: 0x1b1712, buttons: 0xc9b98a, skin: 0xe8bb8f,
+    row: 4, side: -1, col: 0 },
+  { id: "jojaeho", name: "조경호", work: "홈타운",
+    jacket: 0x4a5c70, shirt: 0xdde4ea, pants: 0x2a313a, shoes: 0x17181c, hair: "short", hairColor: 0x1e1813, prop: "popcorn",
+    row: 7, side: 1, col: 5 }
 ];
 function buildCameoSitter(o) {
   const g = new THREE.Group();
@@ -8061,7 +8071,7 @@ let screenCanvas, screenCtx, screenTex;
     });
   });
   interior.seatRows = ROWS;
-  /* (2026-12-31) 🎬 필모 카메오 관객 7인 — 서로 다른 줄의 바깥쪽 좌석에 드문드문 */
+  /* (2026-12-31) 🎬 필모 카메오 관객 10인 — 서로 다른 줄의 바깥쪽 좌석에 드문드문 */
   placeTheaterCameos(g, ROWS);
 
   /* 양쪽 벽 포스터 갤러리 — 실제 포스터(./assets/posters/...) 액자 */
