@@ -621,7 +621,7 @@
   #modalBody .bd-tab:active{transform:translateY(1px)}
   #modalBody .bd-form{display:flex;flex-direction:column;gap:6px;margin:8px 0 10px;padding:10px;border-radius:14px;background:rgba(255,255,255,.08);border:1px solid var(--line)}
   #modalBody .bd-form input,#modalBody .bd-form textarea{width:100%;box-sizing:border-box;font-family:inherit;font-size:13.5px;color:var(--navy);background:#FFF7E8;border:1.5px solid rgba(22,38,58,.22);border-radius:10px;padding:8px 10px;outline:none;user-select:text;-webkit-user-select:text}
-  #modalBody .bd-form textarea{min-height:62px;resize:vertical;line-height:1.5}
+  #modalBody .bd-form textarea{min-height:62px;resize:vertical;line-height:1.5;font-family:"Noto Sans KR","Apple SD Gothic Neo","Malgun Gothic",sans-serif;font-weight:400}
   #modalBody .bd-form .bd-row{display:flex;gap:6px;align-items:center}
   #modalBody .bd-form .bd-row input{flex:1;min-width:0}
   #modalBody .bd-form .bd-count{flex:0 0 auto;font-size:11px;opacity:.68}
@@ -638,14 +638,14 @@
   #modalBody .bd-post{padding:9px 0;border-bottom:1px solid rgba(255,255,255,.12)}
   #modalBody .bd-post:last-child{border-bottom:none}
   #modalBody .bd-post.notice{padding:10px 11px;margin-bottom:7px;border:1px solid rgba(255,210,63,.4);border-radius:12px;background:rgba(255,210,63,.09)}
-  #modalBody .bd-post .tx{margin:0;font-size:13.5px;line-height:1.5;word-break:break-word;overflow-wrap:anywhere;white-space:pre-wrap}
+  #modalBody .bd-post .tx{margin:0;font-size:13.5px;line-height:1.5;word-break:break-word;overflow-wrap:anywhere;white-space:pre-wrap;font-family:"Noto Sans KR","Apple SD Gothic Neo","Malgun Gothic",sans-serif;font-weight:400}
   #modalBody .bd-post .meta{display:flex;align-items:center;gap:6px;margin-top:3px;font-size:11px;opacity:.7}
   #modalBody .bd-post .meta .pin{color:#FFD23F;opacity:.95}
   #modalBody .bd-post .bd-del{margin-left:auto}
   /* 2026-12-31: 공지 📌 고정(pinned) 배지 + 굵은 제목 줄 */
   #modalBody .bd-post.notice.pinned{border-color:rgba(255,214,122,.88);background:rgba(255,210,63,.17);box-shadow:inset 0 0 0 1px rgba(255,214,122,.22)}
-  #modalBody .bd-post .pin-badge{display:inline-flex;align-items:center;gap:3px;margin:0 0 6px;padding:3px 9px;border-radius:999px;font-size:11.5px;line-height:1.15;font-weight:700;color:#2A1B5E;background:linear-gradient(180deg,#FFE58A,#FFD23F);box-shadow:0 1px 0 rgba(0,0,0,.28)}
-  #modalBody .bd-post .bd-title{margin:0 0 5px;font-size:16px;line-height:1.35;font-weight:700;color:#FFE9A8;word-break:keep-all;overflow-wrap:anywhere}
+  #modalBody .bd-post .pin-badge{display:inline-flex;align-items:center;gap:3px;margin:0 0 6px;padding:3px 9px;border-radius:999px;font-size:11.5px;line-height:1.15;font-weight:400;color:#2A1B5E;background:linear-gradient(180deg,#FFE58A,#FFD23F);box-shadow:0 1px 0 rgba(0,0,0,.28)}
+  #modalBody .bd-post .bd-title{margin:0 0 5px;font-size:16px;line-height:1.35;font-weight:400;color:#FFE9A8;word-break:keep-all;overflow-wrap:anywhere}
   #modalBody .bd-form .bd-check{display:flex;align-items:center;gap:6px;font-size:12.5px;color:#FFE9A8;cursor:pointer;white-space:nowrap}
   #modalBody .bd-form .bd-check input{width:16px;height:16px;margin:0;accent-color:#FFD23F;cursor:pointer}
   #modalBody .bd-form .bd-title-input{width:100%;font-family:inherit;font-size:14px;color:var(--navy);background:#FFF7E8;border:1.5px solid rgba(22,38,58,.22);border-radius:10px;padding:9px 10px;outline:none;user-select:text;-webkit-user-select:text}
@@ -675,11 +675,11 @@
   .letter-paper .lp-head{display:flex;align-items:baseline;justify-content:space-between;gap:8px;padding-right:48px;margin-bottom:8px;
     font-size:12.5px;line-height:18px;color:#8a6236}
   .letter-paper .lp-head b{font-weight:400;font-size:15px;color:#5a3418}
-  .letter-paper .lp-body{margin:0;font-size:15.5px;line-height:var(--lh);color:#4a3418;white-space:pre-wrap;word-break:break-word;overflow-wrap:anywhere;min-height:calc(var(--lh) * 5);user-select:text;-webkit-user-select:text}
+  .letter-paper .lp-body{margin:0;font-size:15.5px;line-height:var(--lh);color:#4a3418;white-space:pre-wrap;word-break:break-word;overflow-wrap:anywhere;min-height:calc(var(--lh) * 5);user-select:text;-webkit-user-select:text;font-family:"Noto Sans KR","Apple SD Gothic Neo","Malgun Gothic",sans-serif;font-weight:400}
   .letter-paper .lp-fields{display:flex;flex-direction:column;gap:0}
   .letter-paper .lp-name{width:100%;box-sizing:border-box;font-family:inherit;font-size:15px;line-height:var(--lh);height:var(--lh);color:#5a3418;background:transparent;border:none;border-bottom:1px solid rgba(186,150,100,.5);outline:none;padding:0;margin:0 0 6px;user-select:text;-webkit-user-select:text}
   .letter-paper .lp-name::placeholder,.letter-paper .lp-area::placeholder{color:rgba(138,98,54,.5)}
-  .letter-paper .lp-area{display:block;width:100%;box-sizing:content-box;min-height:calc(var(--lh) * 6);font-family:inherit;font-size:15.5px;line-height:var(--lh);color:#4a3418;background:transparent;border:none;outline:none;resize:none;padding:0;margin:0;overflow:hidden;user-select:text;-webkit-user-select:text}
+  .letter-paper .lp-area{display:block;width:100%;box-sizing:content-box;min-height:calc(var(--lh) * 6);font-family:"Noto Sans KR","Apple SD Gothic Neo","Malgun Gothic",sans-serif;font-weight:400;font-size:15.5px;line-height:var(--lh);color:#4a3418;background:transparent;border:none;outline:none;resize:none;padding:0;margin:0;overflow:hidden;user-select:text;-webkit-user-select:text}
   .letter-paper .lp-count{margin:2px 0 4px;text-align:right;font-size:11.5px;line-height:1.3;color:#9a7440}
   .letter-paper .lp-name.lp-pw{width:62%;margin-top:2px}
   .letter-paper .lp-icons{display:flex;gap:5px;margin:8px 0 0;padding-top:8px;border-top:1px solid rgba(186,150,100,.4)}
@@ -3856,7 +3856,7 @@ async function loadNotices() {
       for (const k in v) {
         const p = v[k];
         if (!p || typeof p !== "object" || typeof p.text !== "string" || !p.text) continue;
-        rows.push({ id: p.id || k, nick: (typeof p.nick === "string" && p.nick.trim()) ? p.nick.trim() : "이장 엄태구", text: p.text, ts: Number(p.ts) || 0, title: (typeof p.title === "string") ? p.title.trim() : "", pinned: p.pinned === true });
+        rows.push({ id: p.id || k, nick: (typeof p.nick === "string" && p.nick.trim()) ? p.nick.trim() : "소년태구", text: p.text, ts: Number(p.ts) || 0, title: (typeof p.title === "string") ? p.title.trim() : "", pinned: p.pinned === true });
       }
       /* 2026-12-31: pinned===true 공지가 무조건 최상단, 그다음 ts 최신순 */
       rows.sort((a, b) => (Number(b.pinned) - Number(a.pinned)) || (b.ts - a.ts));
@@ -5407,8 +5407,8 @@ function renderNoticeTab() {
     /* 공지 작성 폼 — 실제 등록 직전에 관리자 세션을 다시 검증한다 */
     const form = h("div", "bd-form");
     const row1 = h("div", "bd-row");
-    const nick = document.createElement("input"); nick.type = "text"; nick.maxLength = 16; nick.placeholder = "작성자 (이장 엄태구)"; nick.setAttribute("aria-label", "작성자");
-    if (boardUI.noticeNick === null) boardUI.noticeNick = "이장 엄태구";
+    const nick = document.createElement("input"); nick.type = "text"; nick.maxLength = 16; nick.placeholder = "작성자 (소년태구)"; nick.setAttribute("aria-label", "작성자");
+    if (boardUI.noticeNick === null) boardUI.noticeNick = "소년태구";
     nick.value = boardUI.noticeNick;
     const count = h("span", "bd-count", "");
     row1.appendChild(nick); row1.appendChild(count);
@@ -5435,7 +5435,7 @@ function renderNoticeTab() {
     submit.addEventListener("click", async () => {
       if (boardUI.busy) return;
       if (!admin3dOn()) { toast("🔑 관리자 인증이 필요해요"); boardUI.noticeMsg = "관리자 인증 세션이 없어요. 다시 인증해 주세요."; renderBody("board"); return; }
-      const nk = nick.value.trim() || "이장 엄태구", tx = ta.value.trim();
+      const nk = nick.value.trim() || "소년태구", tx = ta.value.trim();
       if (!tx) { boardUI.noticeMsg = "공지 내용을 적어 주세요."; msg.textContent = boardUI.noticeMsg; ta.focus(); return; }
       boardUI.busy = true; submit.disabled = true; submit.textContent = "등록 중..."; boardUI.noticeMsg = ""; msg.textContent = "";
       try {
@@ -8666,7 +8666,7 @@ window.__3d = {
   get billboard() { return { ready: billboardCtl.ready, idx: billboardCtl.idx, timer: billboardCtl.timer, interval: BILLBOARD_INTERVAL, ids: BILLBOARD_IDS.slice(), current: billboardCtl.current ? Object.assign({}, billboardCtl.current, { src: billboardCtl.current.src && billboardCtl.current.src.length > 80 ? billboardCtl.current.src.slice(0, 70) + "…(dataURL)" : billboardCtl.current.src }) : null }; },
   billboardShow(i) { billboardShow(i); },
   billboardNext() { billboardShow(billboardCtl.idx + 1); },
-  get boardUI() { return { tab: boardUI.tab, adminOn: admin3dOn(), freeRows: state.board && state.board.rows ? state.board.rows.length : null, noticeRows: state.notices && state.notices.rows ? state.notices.rows.length : null, tabs: Array.from(modalBody.querySelectorAll(".bd-tab")).map((b) => b.textContent), hasForm: !!modalBody.querySelector(".bd-form"), noticeDeleteBtns: modalBody.querySelectorAll(".bd-post.notice .bd-del").length, freeDeleteBtns: modalBody.querySelectorAll(".bd-post:not(.notice) .bd-del").length, hasAdminAuthBtn: !!Array.from(modalBody.querySelectorAll(".bd-btn")).find((b) => b.textContent.indexOf("관리자 인증") >= 0), adminMsg: (modalBody.querySelector(".bd-msg") || {}).textContent || null }; },
+  get boardUI() { return { tab: boardUI.tab, adminOn: admin3dOn(), noticeNick: boardUI.noticeNick, freeRows: state.board && state.board.rows ? state.board.rows.length : null, noticeRows: state.notices && state.notices.rows ? state.notices.rows.length : null, tabs: Array.from(modalBody.querySelectorAll(".bd-tab")).map((b) => b.textContent), hasForm: !!modalBody.querySelector(".bd-form"), noticeDeleteBtns: modalBody.querySelectorAll(".bd-post.notice .bd-del").length, freeDeleteBtns: modalBody.querySelectorAll(".bd-post:not(.notice) .bd-del").length, hasAdminAuthBtn: !!Array.from(modalBody.querySelectorAll(".bd-btn")).find((b) => b.textContent.indexOf("관리자 인증") >= 0), adminMsg: (modalBody.querySelector(".bd-msg") || {}).textContent || null }; },
   setBoardTab(tab) { boardUI.tab = tab === "notice" ? "notice" : "free"; if (modalAct === "board") renderBody("board"); },
   adminAuth(pw) { if (String(pw) === ADMIN_PW_2D) { setAdmin3d(true); if (modalAct === "board") renderBody("board"); return true; } return false; },
   adminSet(on) { setAdmin3d(!!on); if (modalAct === "board") renderBody("board"); },
