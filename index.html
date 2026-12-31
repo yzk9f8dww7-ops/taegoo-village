@@ -1838,9 +1838,12 @@ function makeLabel(text, opt) {
   };
   paint();
   const tex = new THREE.CanvasTexture(c); tex.colorSpace = THREE.SRGBColorSpace; tex.anisotropy = 4;
-  const mat = new THREE.SpriteMaterial({ map: tex, transparent: true, depthWrite: false, toneMapped: false });
+  /* 2026-12-31(IMG_9329): 이름표는 깊이 테스트(depthTest: true)로 앞사람·건물에 가려지되, 조끼 사진(renderOrder 0)보다
+     나중에 그려지도록 renderOrder 를 높여(5) 사진이 이름표 글자 위를 덮지 않게 한다 */
+  const mat = new THREE.SpriteMaterial({ map: tex, transparent: true, depthTest: true, depthWrite: false, toneMapped: false });
   const sp = new THREE.Sprite(mat);
   const hgt = opt.h || 0.58;
+  sp.renderOrder = 5;
   sp.scale.set(hgt * W / H, hgt, 1);
   sp.userData.label = { text: text, opt: opt, alive: true };
   /* 이 이름표 글씨에 실제로 쓰인 한국어 서브셋을 콕 집어 불러오고(임의 닉네임 대응), 준비되면 다시 그려 needsUpdate */
@@ -4303,7 +4306,9 @@ const mayor = { g: new THREE.Group(), x: 0.9, z: -6.2, yaw: Math.PI, hop: 0, bas
         크기 비율은 PNG 원본의 naturalWidth / naturalHeight 그대로 — 왜곡·크롭 0%.
         높이: 앞면 0.44m · 뒷면 0.37m (위아래 빨간 조끼 여백이 예쁘게 남도록 중앙 y=0.90) ── */
   {
-    const photoMat = new THREE.MeshBasicMaterial({ map: mayorPhotoTex, transparent: true, alphaTest: 0.08, depthWrite: false, toneMapped: false });
+    /* 2026-12-31(IMG_9329): 조끼 사진은 일반 몸통 표면 — 깊이 테스트를 켜고 renderOrder 는 기본(0)으로 둔다.
+       (renderOrder 2 + Sprite 이름표 renderOrder 0 이면 이름표가 먼저 그려진 뒤 사진이 나중에 덮어 이름표 글자를 가림) */
+    const photoMat = new THREE.MeshBasicMaterial({ map: mayorPhotoTex, transparent: true, alphaTest: 0.08, depthTest: true, depthWrite: false, toneMapped: false });
     colorFx.push({ mat: photoMat, day: new THREE.Color(0xffffff), night: new THREE.Color(0xc9d2e6) });
     const pr = (mayorPhotoTex.userData && mayorPhotoTex.userData.ratio) || (330 / 512);
     /* 조끼 몸통(원뿔대)은 위로 갈수록 z 가 줄어든다 → 평면을 같은 기울기로 살짝 눕혀 배지가 조끼를 평행하게 따라가게 */
@@ -4316,7 +4321,7 @@ const mayor = { g: new THREE.Group(), x: 0.9, z: -6.2, yaw: Math.PI, hop: 0, bas
       const m = new THREE.Mesh(new THREE.PlaneGeometry(w, h), photoMat);
       if (front) { m.position.set(0, yC, z); m.rotation.x = lean; }
       else { m.position.set(0, yC, -z); m.rotation.y = Math.PI; m.rotation.x = -lean; } /* 뒷면은 기울기 반대 */
-      m.renderOrder = 2;
+      m.renderOrder = 0;
       g.add(m); return m;
     }
     photoBadge(true, 0.44, 0.90);   /* 앞면 가슴 — 높이 0.44m (약 0.284 × 0.44m) */
