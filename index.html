@@ -940,6 +940,12 @@
   /* OG 공유 썸네일 캡처용 — 화면 UI 숨김 */
   body.shot-mode #top, body.shot-mode #hint, body.shot-mode #joy, body.shot-mode #actions, body.shot-mode #nearBtn,
   body.shot-mode #bubble, body.shot-mode #toast, body.shot-mode #loading, body.shot-mode #nickGate { display:none !important; }
+  /* 2027-01-01: iOS Safari에서 body의 -webkit-touch-callout:none 때문에 입력칸 붙여넣기 메뉴가 막히는 현상 해제 */
+  input, textarea, [contenteditable="true"], #modalBody .bd-post .tx, #modalBody .bd-cmt-text {
+    user-select: text;
+    -webkit-user-select: text;
+    -webkit-touch-callout: default;
+  }
 </style>
 <script>
   /* 콘솔 오류 점검용 (화면에는 보이지 않음) */
