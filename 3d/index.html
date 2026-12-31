@@ -4336,11 +4336,6 @@ const mayor = { g: new THREE.Group(), x: 0.9, z: -6.2, yaw: Math.PI, hop: 0, bas
   put(armL, sph(0.09, 10, 8), charLam(0xfce9dc), 0, -0.53, 0);
   put(armR, sph(0.09, 10, 8), charLam(0xfce9dc), 0, -0.53, 0);
   // (2026-12-31) 오른팔 노란 완장/고리 제거 — IMG_9290 에서 팔 바깥으로 삐져나와 보이던 노란 띠 삭제
-  // 발끝에 작은 검정 구두
-  [-0.17, 0.17].forEach((sx) => {
-    const shoe = solid(put(g, sph(0.13, 12, 8), charLam(0x1a1c24), sx, 0.075, 0.06));
-    shoe.scale.set(1.05, 0.58, 1.5);
-  });
   /* ── 옷에 큼직하게: 이장님 투명 누끼 사진(assets/mayor-face-cutout.png) — 2026-12-31
         크림 프레임·흰 배경 없이 조끼 앞·뒤 중앙에 평평한 PlaneGeometry 로 살짝 띄워 붙인다.
         크기 비율은 PNG 원본의 naturalWidth / naturalHeight 그대로 — 왜곡·크롭 0%.
@@ -4618,11 +4613,6 @@ const MGR_WAYPOINTS = [
   });
   put(armL, sph(0.085, 10, 8), charLam(SKIN), 0, -0.50, 0);
   put(armR, sph(0.085, 10, 8), charLam(SKIN), 0, -0.50, 0);
-  /* 발끝에 작은 검정 구두 */
-  [-0.16, 0.16].forEach((sx) => {
-    const shoe = solid(put(g, sph(0.125, 12, 8), charLam(0x1a1c24), sx, 0.07, 0.06));
-    shoe.scale.set(1.05, 0.58, 1.5);
-  });
   /* 머리 — 귀여운 둥근 얼굴 (점 눈 · 미소) */
   const HEAD_Y = 1.62, HEAD_R = 0.335;
   solid(put(g, sph(HEAD_R, 22, 16), charLam(SKIN), 0, HEAD_Y, 0));
