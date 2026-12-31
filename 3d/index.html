@@ -1728,19 +1728,21 @@ const theaterGroup = new THREE.Group();
         bx.fillStyle = sub; bx.font = "400 22px " + FONT_JUA;
         bx.fillText("★ 태구극장 ★", px + pw / 2, py + ph - 30);
       }
-      /* 2D 태구극장과 같은 형식 — 제목 / 2024 · JTBC · 서지환 / 윤현우 */
-      const TX = px + pw + 46;
-      const maxW = 1280 - TX - 36;
+      /* 2D 태구극장과 같은 형식 — 제목 / 2024 · JTBC · 서지환 / 윤현우
+         2026-12-31: 오른쪽 크림 영역(포스터 오른쪽 끝 px+pw ~ 빨간 테두리 안쪽 오른쪽 끝)의 정중앙에 가운데 정렬 */
+      const INNER_R = 1280 - 15;                       /* 빨간 테두리(strokeRect 8..1272 · lineWidth 14) 안쪽 오른쪽 끝 */
+      const CX = (px + pw + INNER_R) / 2;              /* 포스터 오른쪽 끝과 프레임 안쪽 끝의 정중앙 */
+      const maxW = (INNER_R - (px + pw)) - 56;         /* 양쪽 여백 28px씩 뺀 글자 최대 폭 */
       const title = (p && p.title) || "";
       const meta = p ? [p.year, p.kind, p.role].filter(Boolean).join(" · ") : "";
-      bx.textAlign = "left"; bx.textBaseline = "alphabetic";
+      bx.textAlign = "center"; bx.textBaseline = "alphabetic";
       let fs = 148; bx.font = "400 " + fs + "px " + FONT_JUA;
       while (title && bx.measureText(title).width > maxW && fs > 60) { fs -= 4; bx.font = "400 " + fs + "px " + FONT_JUA; }
-      bx.fillStyle = "rgba(120,40,30,0.28)"; bx.fillText(title, TX + 4, 210);
-      bx.fillStyle = "#c0392b"; bx.fillText(title, TX, 204);
+      bx.fillStyle = "rgba(120,40,30,0.28)"; bx.fillText(title, CX + 4, 210);
+      bx.fillStyle = "#c0392b"; bx.fillText(title, CX, 204);
       let fs2 = 56; bx.font = "400 " + fs2 + "px " + FONT_JUA;
       while (meta && bx.measureText(meta).width > maxW && fs2 > 30) { fs2 -= 2; bx.font = "400 " + fs2 + "px " + FONT_JUA; }
-      bx.fillStyle = "#7b2d26"; bx.fillText(meta, TX, 300);
+      bx.fillStyle = "#7b2d26"; bx.fillText(meta, CX, 300);
     };
     const btex = new THREE.CanvasTexture(bc); btex.colorSpace = THREE.SRGBColorSpace; btex.anisotropy = 8;
     billboardCtl.tex = btex;
@@ -3060,7 +3062,8 @@ const player = { g: new THREE.Group(), x: 0, z: 15.0, faceYaw: Math.PI, speed: 0
 }
 
 /* 17-b-0. 이장님 옷 사진 텍스트처 — 2D 태구마을과 같은 원본 ../assets/mayor-face.jpg 를
-   잘리지 않게 전체(정사각) 그대로 크림색 사진 테두리에 담아 조끼 앞·뒤에 큼직하게 출력한다. */
+   잘리지 않게 전체(정사각) 그대로 크림색 사진 테두리에 담는다.
+   2026-12-31: 캔버스도 사진 원본의 실제 naturalWidth / naturalHeight 비율 그대로 잡아 왜곡 0% */
 async function makeMayorPhotoTexture() {
   const img = new Image();
   img.decoding = "async";
@@ -3073,28 +3076,35 @@ async function makeMayorPhotoTexture() {
     ]);
     ok = img.naturalWidth > 0;
   } catch (e) { ok = false; }
-  const c = document.createElement("canvas"); c.width = c.height = 512;
+  /* 비율 = naturalWidth / naturalHeight (mayor-face.jpg 는 220×220 → 1:1) */
+  const ratio = ok ? (img.naturalWidth / img.naturalHeight) : 1;
+  const BASE = 512;
+  const cw = ratio >= 1 ? BASE : Math.max(1, Math.round(BASE * ratio));
+  const ch = ratio >= 1 ? Math.max(1, Math.round(BASE / ratio)) : BASE;
+  const c = document.createElement("canvas"); c.width = cw; c.height = ch;
   const x = c.getContext("2d");
-  /* 크림색 사진 프레임 (금빛 테두리) */
-  x.fillStyle = "#fff7e8"; roundRect(x, 0, 0, 512, 512, 48); x.fill();
-  x.strokeStyle = "#d9a441"; x.lineWidth = 12; roundRect(x, 10, 10, 492, 492, 40); x.stroke();
-  x.strokeStyle = "rgba(255,255,255,.85)"; x.lineWidth = 4; roundRect(x, 24, 24, 464, 464, 30); x.stroke();
-  const pad = 38, box = 512 - pad * 2;
-  x.save(); roundRect(x, pad, pad, box, box, 24); x.clip();
+  const rr = Math.round(Math.min(cw, ch) * 0.094);   /* 모서리 둥글기 (512 → 48) */
+  /* 크림색 사진 프레임 (금빛 테두리) — 네 모서리까지 꽉 채워 투명 구멍이 없게 */
+  x.fillStyle = "#fff7e8"; roundRect(x, 0, 0, cw, ch, rr); x.fill();
+  x.fillStyle = "#fff7e8"; x.fillRect(rr, 0, cw - rr * 2, ch); x.fillRect(0, rr, cw, ch - rr * 2);
+  x.strokeStyle = "#d9a441"; x.lineWidth = 12; roundRect(x, 10, 10, cw - 20, ch - 20, rr); x.stroke();
+  x.strokeStyle = "rgba(255,255,255,.85)"; x.lineWidth = 4; roundRect(x, 24, 24, cw - 48, ch - 48, Math.round(rr * 0.64)); x.stroke();
+  const pad = 38, bw = cw - pad * 2, bh = ch - pad * 2;
+  x.save(); roundRect(x, pad, pad, bw, bh, 24); x.clip();
   if (ok) {
-    /* 비율 유지 · contain (한쪽이 짧으면 나머지는 크림 여백으로 — 사진이 절대 잘리지 않는다) */
-    const ir = img.naturalWidth / Math.max(1, img.naturalHeight);
-    let dw = box, dh = box;
-    if (ir > 1) dh = box / ir; else if (ir < 1) dw = box * ir;
-    x.fillStyle = "#fff7e8"; x.fillRect(pad, pad, box, box);
-    x.drawImage(img, pad + (box - dw) / 2, pad + (box - dh) / 2, dw, dh);
+    /* 비율 유지 · contain (한쪽이 짧으면 나머지는 크림 여백으로 — 사진이 절대 잘리거나 늘어나지 않는다) */
+    let dw = bw, dh = bh;
+    if (ratio > bw / bh) dh = bw / ratio; else dw = bh * ratio;
+    x.fillStyle = "#fff7e8"; x.fillRect(pad, pad, bw, bh);
+    x.drawImage(img, pad + (bw - dw) / 2, pad + (bh - dh) / 2, dw, dh);
   } else {
-    x.fillStyle = "#ffd3b0"; x.fillRect(pad, pad, box, box);
+    x.fillStyle = "#ffd3b0"; x.fillRect(pad, pad, bw, bh);
   }
   x.restore();
   const t = new THREE.CanvasTexture(c);
   t.colorSpace = THREE.SRGBColorSpace;
-  t.anisotropy = Math.min(8, renderer.capabilities.getMaxAnisotropy ? renderer.capabilities.getMaxAnisotropy() : 4);
+  t.anisotropy = Math.min(16, renderer.capabilities.getMaxAnisotropy ? renderer.capabilities.getMaxAnisotropy() : 4);
+  t.userData = { ratio: ratio, natural: [img.naturalWidth || 0, img.naturalHeight || 0] };
   t.needsUpdate = true;
   return t;
 }
@@ -3126,29 +3136,32 @@ const mayor = { g: new THREE.Group(), x: MAYOR_HOME.x, z: MAYOR_HOME.z, yaw: Mat
   const armR = pivotCapsule(0.095, 0.31, 0xf7f2e6); armR.position.set(0.30, 1.20, 0); armR.rotation.z = 0.16; g.add(armR);
   put(armL, sph(0.09, 10, 8), charLam(0xffd3b0), 0, -0.53, 0);
   put(armR, sph(0.09, 10, 8), charLam(0xffd3b0), 0, -0.53, 0);
-  // 왼팔 노란 완장 (2D 이장님처럼) — 작은 노란 띠
-  { const cuff = put(armL, new THREE.TorusGeometry(0.096, 0.026, 8, 18), charLam(0xffd23f), 0, -0.26, 0); cuff.rotation.x = Math.PI / 2; }
+  // (2026-12-31) 오른팔 노란 완장/고리 제거 — IMG_9290 에서 팔 바깥으로 삐져나와 보이던 노란 띠 삭제
   // 발끝에 작은 검정 구두
   [-0.17, 0.17].forEach((sx) => {
     const shoe = solid(put(g, sph(0.13, 12, 8), charLam(0x1a1c24), sx, 0.075, 0.06));
     shoe.scale.set(1.05, 0.58, 1.5);
   });
-  /* ── 옷에 큼직하게: 이장님 사진(2D 원본 mayor-face.jpg) — 조끼 앞·뒤에 비율 그대로 둘러 감은 사진 패널 ── */
+  /* ── 옷에 큼직하게: 이장님 사진(2D 원본 mayor-face.jpg) — 2026-12-31: 조끼 곡면을 따라 휘던 원통 래핑을 걷어내고
+        조끼 앞·뒤 중앙에 평평한 사각 PlaneGeometry 배지(프레임 포함)를 살짝 띄워 붙인다.
+        크기 비율은 사진 원본의 naturalWidth / naturalHeight 그대로 — 왜곡·크롭 0% ── */
   {
     const photoMat = new THREE.MeshBasicMaterial({ map: mayorPhotoTex, toneMapped: false });
     colorFx.push({ mat: photoMat, day: new THREE.Color(0xffffff), night: new THREE.Color(0xc9d2e6) });
-    function photoPanel(thetaCenter, arc, yC, hgt) {
-      const rTop = 0.235 + (1.24 - (yC + hgt / 2)) / 0.66 * 0.12 + 0.012;
-      const rBot = 0.235 + (1.24 - (yC - hgt / 2)) / 0.66 * 0.12 + 0.012;
-      const geo = new THREE.CylinderGeometry(rTop, rBot, hgt, 20, 1, true, thetaCenter - arc / 2, arc);
-      const m = new THREE.Mesh(geo, photoMat);
-      m.position.set(0, yC, 0); m.scale.set(1, 1, 0.80);
+    const pr = (mayorPhotoTex.userData && mayorPhotoTex.userData.ratio) || 1;
+    /* 조끼 몸통(원뿔대)은 위로 갈수록 z 가 줄어든다 → 평면을 같은 기울기로 살짝 눕혀 배지가 조끼를 평행하게 따라가게 */
+    const lean = -Math.atan(0.80 * 0.12 / 0.66);
+    function photoBadge(front, w, yC, gap) {
+      const h = w / pr;                                   /* 사진 원본 비율 그대로 (정사각 → w = h) */
+      const r = 0.235 + (1.24 - yC) / 0.66 * 0.12;        /* 그 높이에서 조끼 몸통의 반지름 */
+      const z = r * 0.80 + gap + 0.012;                   /* 조끼 표면 앞으로 조금 띄워 z 충돌 없이 */
+      const m = new THREE.Mesh(new THREE.PlaneGeometry(w, h), photoMat);
+      if (front) { m.position.set(0, yC, z); m.rotation.x = lean; }
+      else { m.position.set(0, yC, -z); m.rotation.y = Math.PI; m.rotation.x = lean; }
       g.add(m); return m;
     }
-    /* 앞면 가슴 — 큼직하게 (호 길이 약 0.45m × 높이 0.42m, 정사각 사진 비율 그대로) */
-    photoPanel(0, 1.50, 0.935, 0.42);
-    /* 뒷면 — 조금 작게 */
-    photoPanel(Math.PI, 1.15, 0.94, 0.36);
+    photoBadge(true, 0.40, 0.935, 0.022);   /* 앞면 가슴 — 큼직하게 (0.40 × 0.40m) */
+    photoBadge(false, 0.34, 0.94, 0.022);    /* 뒷면 — 조금 작게 (0.34 × 0.34m) */
   }
   /* ── 머리: 2D 마을 이장님 얼굴 그대로 (피부 #FFD3B0 · 검정 머리 #23262E · 둥근 검정 안경 · 미소 · 볼터치) ── */
   const HEAD_Y = 1.67, HEAD_R = 0.34;
@@ -5271,7 +5284,7 @@ function renderNoticeTab() {
   /* 관리자 인증 — 2D와 같은 비밀번호(ADMIN_PW)로 검증, 인증 전에는 작성·삭제 버튼 자체가 없다 */
   if (!admin3dOn()) {
     const bar = h("div", "bd-admin");
-    bar.appendChild(h("span", "grow", "🔒 공지사항은 관리자(이장님)만 작성·삭제할 수 있어요"));
+    bar.appendChild(h("span", "grow", "🔒 공지사항은 관리인(소년태구)만 작성·삭제할 수 있어요"));
     if (!boardUI.adminOpen) {
       const btn = h("button", "bd-btn", "🔑 관리자 인증"); btn.type = "button";
       btn.addEventListener("click", () => { boardUI.adminOpen = true; boardUI.adminMsg = ""; renderBody("board"); });
@@ -5320,7 +5333,7 @@ function renderNoticeTab() {
     nick.value = boardUI.noticeNick;
     const count = h("span", "bd-count", "");
     row1.appendChild(nick); row1.appendChild(count);
-    const ta = document.createElement("textarea"); ta.maxLength = 500; ta.placeholder = "이장님이 전하는 마을 공지를 적어 주세요 (최대 500자)"; ta.setAttribute("aria-label", "공지 내용");
+    const ta = document.createElement("textarea"); ta.maxLength = 500; ta.placeholder = "관리인 소년태구가 전하는 마을 공지를 적어 주세요 (최대 500자)"; ta.setAttribute("aria-label", "공지 내용");
     ta.value = boardUI.noticeText;
     const paintCount = () => { count.textContent = ta.value.length + " / 500"; }; paintCount();
     nick.addEventListener("input", () => { boardUI.noticeNick = nick.value; });
@@ -5354,7 +5367,7 @@ function renderNoticeTab() {
   if (state.notices === undefined) { modalBody.appendChild(h("p", "lead", "공지사항을 불러오는 중이에요...")); return; }
   if (state.notices === null) { modalBody.appendChild(h("p", "note", "지금은 공지사항을 불러오지 못했어요. 잠시 후 다시 열어 주세요.")); return; }
   const rows = state.notices.rows;
-  modalBody.appendChild(h("p", "lead", "📢 이장님이 전하는 마을 공지사항 " + rows.length + "개"));
+  modalBody.appendChild(h("p", "lead", "📢 관리인 소년태구가 전하는 마을 공지사항 " + rows.length + "개"));
   if (!rows.length) { modalBody.appendChild(h("p", "note", "아직 등록된 공지가 없어요.")); return; }
   const list = h("ul", "bd-list");
   rows.forEach((p) => list.appendChild(boardPostNode(p, true)));
