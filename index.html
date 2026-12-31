@@ -4268,7 +4268,9 @@ const MAYOR_WAYPOINTS = [
   [1.0, 5.8], [1.2, 13.0], [1.0, 21.0], [0.2, 13.0], [0.0, 5.8],
   [-3.5, 1.4], [-11.5, 0.6], [-20.0, 0.2], [-11.5, -0.5], [-3.6, -1.4], [-1.0, -6.2]
 ];
-const mayor = { g: new THREE.Group(), x: 0.9, z: -6.2, yaw: Math.PI, hop: 0, baseYaw: 0, holdYaw: 0, phase: 0, speed: 0, moving: false, tx: 3.6, tz: -1.6, wait: 1.6, wp: 2 };
+/* 2026-12-31: 이장·관리인은 곁을 지나가도 멈추지 않고, 직접 클릭(탭)했을 때만 이 시간(초)만큼 멈춰 플레이어를 바라보며 인사한다 */
+const NPC_GREET_STOP_SEC = 4.0;
+const mayor = { g: new THREE.Group(), x: 0.9, z: -6.2, yaw: Math.PI, hop: 0, baseYaw: 0, holdYaw: 0, phase: 0, speed: 0, moving: false, tx: 3.6, tz: -1.6, wait: 1.6, wp: 2, greetTimer: 0 };
 {
   const g = mayor.g;
   const legMat = 0x1f2433;
@@ -4493,7 +4495,7 @@ const dogBark = { t: 0, age: 0, cd: 0, dur: 2.2, cooldown: 7.5, dist: 2.6, sprit
 
 /* 17-d. 관리인 '소년태구' — 새마을 운동 컨셉 (초록 새마을 모자 · 초록/노랑 새마을 조끼 활동복)
    광장·돌길을 이장 엄태구와 겹치지 않는 별도 경로로 천천히 산책한다. */
-const manager = { g: new THREE.Group(), x: -11.5, z: -0.5, yaw: -1.5, hop: 0, phase: 0, wp: 1, wait: 1.4, speed: 0, moving: false };
+const manager = { g: new THREE.Group(), x: -11.5, z: -0.5, yaw: -1.5, hop: 0, phase: 0, wp: 1, wait: 1.4, speed: 0, moving: false, greetTimer: 0 };
 /* 2026-12-31: 십자 돌길(서→남→동→북 · 반시계) 전체를 천천히 돈다 — 선물상자 데크 앞 · 남쪽 입구 길 · 야외공연장 입구 · 태구극장 앞까지
    (이장 엄태구는 반대 방향인 북→동→남→서 순서로 돌아 서로 엇갈리고, 시작 위치도 서로 떨어져 있다) */
 const MGR_WAYPOINTS = [
@@ -9447,6 +9449,7 @@ function greetManager() {
   say(MGR_LINES[mgrLineIdx], 5600, "manager");
   playMgrVoice(mgrLineIdx);
   manager.hop = 0.34;
+  manager.greetTimer = NPC_GREET_STOP_SEC;   /* 2026-12-31: 직접 클릭했을 때만 잠깐 멈춰 플레이어를 바라보며 인사 */
 }
 const bubbleReplayBtn = $("bubbleReplay");
 if (bubbleReplayBtn) bubbleReplayBtn.addEventListener("click", (e) => {
@@ -9583,6 +9586,7 @@ function greet() {
   say(m.text, 4400);
   playVoice(m.audio);
   mayor.hop = 0.38;
+  mayor.greetTimer = NPC_GREET_STOP_SEC;   /* 2026-12-31: 직접 클릭했을 때만 잠깐 멈춰 플레이어를 바라보며 인사 */
   showActions(14);
 }
 function sendHeart() {
@@ -10013,8 +10017,8 @@ function getMoveInput() {
 /* ── 24-b. 관리인 소년태구 산책 (2026-12-31: 십자 돌길 전체 경유 · 반시계) ── */
 function updateManager(dt, t) {
   const dxp = player.x - manager.x, dzp = player.z - manager.z;
-  const dp = Math.hypot(dxp, dzp);
   if (manager.hop > 0) manager.hop = Math.max(0, manager.hop - dt);
+  if (manager.greetTimer > 0) manager.greetTimer = Math.max(0, manager.greetTimer - dt);
   /* 극장·오락실 내부·야외공연장 좌석에서는 마을 산책을 멈춘다 */
   if (interior.on || arcadeInt.on || interior.busy || arcadeInt.busy || stageSeat.on) {
     manager.moving = false;
@@ -10025,10 +10029,11 @@ function updateManager(dt, t) {
     return;
   }
   const wp = MGR_WAYPOINTS[manager.wp];
-  const greetStop = dp < 3.0;   // 플레이어가 가까이(3m 안) 오면 잠시 멈춰 바라본다
+  /* 2026-12-31: 곁을 지나가도 멈추지 않는다 — 직접 클릭(탭)했을 때(greetTimer)만 잠깐 멈춰 플레이어를 바라본다 */
+  const greeting = manager.greetTimer > 0;
   if (manager.wait > 0) manager.wait -= dt;
   let sp = 0;
-  if (manager.wait <= 0 && !greetStop) {
+  if (manager.wait <= 0 && !greeting) {
     const dx = wp[0] - manager.x, dz = wp[1] - manager.z;
     const dd = Math.hypot(dx, dz);
     if (dd < 0.4) {
@@ -10054,8 +10059,7 @@ function updateManager(dt, t) {
   } else {
     manager.moving = false;
     manager.phase += dt * 1.4;
-    if (greetStop) manager.yaw = angleLerp(manager.yaw, Math.atan2(dxp, dzp), 1 - Math.exp(-dt * 5));
-    else if (dp < 3.0) manager.yaw = angleLerp(manager.yaw, Math.atan2(camera.position.x - manager.x, camera.position.z - manager.z), 1 - Math.exp(-dt * 2.5));
+    if (greeting) manager.yaw = angleLerp(manager.yaw, Math.atan2(dxp, dzp), 1 - Math.exp(-dt * 6));
   }
   manager.speed += ((manager.moving ? 0.66 : 0) - manager.speed) * (1 - Math.exp(-dt * 8));
   const amt = clamp(manager.speed / 0.66, 0, 1);
@@ -10070,12 +10074,12 @@ function updateManager(dt, t) {
 
 /* ── 24-c. 🚶 이장 엄태구 산책 (2026-12-31: 십자 돌길 전체 경유 · 시계 방향) ──────────────
    - 북(태구극장 앞) → 동(야외공연장 입구) → 남(입구 길) → 서(선물상자 데크 앞) 순서로 천천히 돈다
-   - 플레이어가 가까이(dm < 3.1) 오면 멈춰서 플레이어를 바라본다 · 시선 추적도 dp < 3.0 일 때만
+   - 2026-12-31: 곁에 와도 멈추지 않고 산책을 이어 간다 · 직접 클릭(탭)했을 때만 greetTimer(4초) 동안 멈춰 플레이어를 바라본다
    - hop 점프·말풍선·충돌체 모두 실시간 mayor.x/z 연동 */
 function updateMayor(dt, t, near) {
   const dxp = player.x - mayor.x, dzp = player.z - mayor.z;
-  const dp = Math.hypot(dxp, dzp);
   if (mayor.hop > 0) mayor.hop = Math.max(0, mayor.hop - dt);
+  if (mayor.greetTimer > 0) mayor.greetTimer = Math.max(0, mayor.greetTimer - dt);
   /* 극장·오락실 내부·야외공연장 좌석에서는 광장 산책을 멈춘다 */
   if (interior.on || arcadeInt.on || interior.busy || arcadeInt.busy || stageSeat.on) {
     mayor.moving = false; mayor.speed += (0 - mayor.speed) * (1 - Math.exp(-dt * 8));
@@ -10088,8 +10092,10 @@ function updateMayor(dt, t, near) {
   }
   if (mayor.wait > 0) mayor.wait -= dt;
   let sp = 0, wantYaw = null;
-  if (near) {
-    /* 플레이어가 가까이 오면 멈춰서 플레이어를 바라본다 */
+  /* 2026-12-31: 곁에 와도 멈추지 않고 자기 돌판길 산책을 그대로 지나쳐 간다 — 시선 추적(camera.position)도 자동으로 켜지 않는다.
+     직접 클릭(탭)했을 때(greetTimer)만 잠깐 멈춰 플레이어를 바라본다. */
+  const greeting = mayor.greetTimer > 0;
+  if (greeting) {
     sp = 0; wantYaw = Math.atan2(dxp, dzp);
   } else {
     const wp = MAYOR_WAYPOINTS[mayor.wp];
@@ -10103,7 +10109,6 @@ function updateMayor(dt, t, near) {
       } else sp = 0.62;
     }
     if (sp > 0) { wantYaw = Math.atan2(dx, dz); mayor.holdYaw = wantYaw; }
-    else if (dp < 3.0) wantYaw = Math.atan2(camera.position.x - mayor.x, camera.position.z - mayor.z);
     else wantYaw = mayor.holdYaw;
   }
   if (sp > 0) {
@@ -10124,7 +10129,7 @@ function updateMayor(dt, t, near) {
     mayor.phase += dt * 1.6;
   }
   mayor.speed += ((sp > 0 ? sp : 0) - mayor.speed) * (1 - Math.exp(-dt * 8));
-  if (wantYaw != null) mayor.yaw = angleLerp(mayor.yaw, wantYaw, 1 - Math.exp(-dt * (near ? 5.5 : 4.5)));
+  if (wantYaw != null) mayor.yaw = angleLerp(mayor.yaw, wantYaw, 1 - Math.exp(-dt * (greeting ? 6.5 : 4.5)));
   const amt = clamp(mayor.speed / 0.62, 0, 1);
   const hopK = mayor.hop > 0 ? Math.sin((1 - mayor.hop / 0.38) * Math.PI) : 0;
   mayor.g.position.set(mayor.x, Math.abs(Math.sin(mayor.phase)) * 0.035 * amt + hopK * 0.28 + Math.sin(t * 1.8) * 0.012, mayor.z);
@@ -10559,7 +10564,7 @@ function tick(now) {
   player.armL.rotation.x = -Math.sin(player.phase) * 0.52 * amt;
   player.armR.rotation.x = Math.sin(player.phase) * 0.52 * amt;
 
-  /* 이장님: 돌길 산책 · 가까이(dm<3.1) 오면 멈춰서 바라보고, 인사하면 살짝 폴짝 (2026-12-31) */
+  /* 이장님: 돌길 산책 — 곁에 와도 멈추지 않고 지나가고, 직접 클릭(말 걸기)했을 때만 4초 멈춰 플레이어를 바라보며 인사 (2026-12-31) */
   const dm = Math.hypot(player.x - mayor.x, player.z - mayor.z);
   nearMayor = !interior.on && !interior.busy && !stageSeat.on && !arcadeInt.on && !arcadeInt.busy && dm < 3.1;
   updateMayor(dt, time, nearMayor);
@@ -10817,7 +10822,7 @@ updateBgmBtn();
 window.__3d = {
   ready: true,
   acts: clickables.map((c) => c.act),
-  get mayorInfo() { return { x: mayor.x, z: mayor.z, yaw: mayor.yaw, tx: mayor.tx, tz: mayor.tz, moving: mayor.moving, speed: mayor.speed, wait: mayor.wait, home: MAYOR_HOME, wanderR: MAYOR_WANDER_R, distToHome: Math.hypot(mayor.x - MAYOR_HOME.x, mayor.z - MAYOR_HOME.z), near: nearMayor, collider: { x: mayorCollider.x, z: mayorCollider.z }, spot: { x: mayorSpot.x, z: mayorSpot.z } }; },
+  get mayorInfo() { return { x: mayor.x, z: mayor.z, yaw: mayor.yaw, tx: mayor.tx, tz: mayor.tz, moving: mayor.moving, speed: mayor.speed, wait: mayor.wait, greetTimer: mayor.greetTimer, home: MAYOR_HOME, wanderR: MAYOR_WANDER_R, distToHome: Math.hypot(mayor.x - MAYOR_HOME.x, mayor.z - MAYOR_HOME.z), near: nearMayor, collider: { x: mayorCollider.x, z: mayorCollider.z }, spot: { x: mayorSpot.x, z: mayorSpot.z } }; },
   mayorSim(sec) { const n = Math.max(1, Math.round((sec || 1) / 0.05)), out = []; for (let i = 0; i < n; i++) { const dm = Math.hypot(player.x - mayor.x, player.z - mayor.z); updateMayor(0.05, i * 0.05, dm < 3.1); if (i % 20 === 0) out.push({ t: Math.round(i * 0.05), x: Math.round(mayor.x * 100) / 100, z: Math.round(mayor.z * 100) / 100, wp: mayor.wp, moving: mayor.moving, speed: Math.round(mayor.speed * 100) / 100, distToHome: Math.round(Math.hypot(mayor.x - MAYOR_HOME.x, mayor.z - MAYOR_HOME.z) * 100) / 100, r: Math.round(Math.hypot(mayor.x, mayor.z) * 100) / 100 }); } return out; },
   get giftInfo() { return { x: GIFT_POS.x, z: GIFT_POS.z, scale: GIFT_SCALE, deckR: GIFT_DECK_R, deckH: GIFT_DECK_H, posY: giftGroup.position.y, colliderR: GIFT_COLLIDER_R, pine180: WINTER_PINES.some((p) => p.deg === 180), near: NEAR_SPOTS.filter((s) => s.act === "gift").map((s) => ({ x: s.x, z: s.z, r: s.r })) }; },
   get mapState() { return { open: mapOpen, btnText: mapBtn.textContent, ariaExpanded: mapBtn.getAttribute("aria-expanded"), panelOff: mapPanel.classList.contains("off"), hasSvg: !!MAP_STATE.svg, locTransform: MAP_STATE.loc ? MAP_STATE.loc.getAttribute("transform") : null, markers: MAP_STATE.svg ? Array.from(MAP_STATE.svg.querySelectorAll("text")).map((t) => t.textContent) : [] }; },
@@ -10863,7 +10868,7 @@ window.__3d = {
   approach(act, row, point) { return approachPoint(act, row, point); },
   get info() { const gl = renderer.getContext(); return { lost: gl.isContextLost(), textures: renderer.info.memory.textures, geometries: renderer.info.memory.geometries }; },
   get cam() { return { yaw: cam.yaw, pitch: cam.pitch, dist: cam.dist, distT: cam.distT, base: cam.base, pitchMin: CAM_PITCH_MIN, pitchMax: CAM_PITCH_MAX, distMin: CAM_DIST_MIN, distMax: CAM_DIST_MAX, pos: { x: camera.position.x, y: camera.position.y, z: camera.position.z } }; },
-  get manager() { return { x: manager.x, z: manager.z, yaw: manager.yaw, moving: manager.moving, line: mgrLineIdx, lineText: mgrLineIdx >= 0 ? MGR_LINES[mgrLineIdx] : "", bagLeft: mgrBag.cards.length, lines: MGR_LINES.length, voices: MGR_VOICES.length, pairs: MGR_LINES.map((t, i) => ({ text: t, voice: MGR_VOICES[i] || null })), labelH: manager.label ? manager.label.scale.y : null, labelW: manager.label ? manager.label.scale.x : null, labelY: manager.label ? manager.label.position.y : null, bodyScale: manager.bodyWrap ? manager.bodyWrap.scale.x : 1, bodyMaxY: (function () { try { return Math.round(new THREE.Box3().setFromObject(manager.bodyWrap).max.y * 1000) / 1000; } catch (e) { return null; } })(), bodyMinY: (function () { try { return Math.round(new THREE.Box3().setFromObject(manager.bodyWrap).min.y * 1000) / 1000; } catch (e) { return null; } })() }; },
+  get manager() { return { x: manager.x, z: manager.z, yaw: manager.yaw, moving: manager.moving, greetTimer: manager.greetTimer, line: mgrLineIdx, lineText: mgrLineIdx >= 0 ? MGR_LINES[mgrLineIdx] : "", bagLeft: mgrBag.cards.length, lines: MGR_LINES.length, voices: MGR_VOICES.length, pairs: MGR_LINES.map((t, i) => ({ text: t, voice: MGR_VOICES[i] || null })), labelH: manager.label ? manager.label.scale.y : null, labelW: manager.label ? manager.label.scale.x : null, labelY: manager.label ? manager.label.position.y : null, bodyScale: manager.bodyWrap ? manager.bodyWrap.scale.x : 1, bodyMaxY: (function () { try { return Math.round(new THREE.Box3().setFromObject(manager.bodyWrap).max.y * 1000) / 1000; } catch (e) { return null; } })(), bodyMinY: (function () { try { return Math.round(new THREE.Box3().setFromObject(manager.bodyWrap).min.y * 1000) / 1000; } catch (e) { return null; } })() }; },
   get theater() { return { on: interior.on, busy: interior.busy, x: player.x, z: player.z, slides: interior.slides.length, cur: interior.screenCur, nearSpots: interior.nearSpots.map((s) => s.act), clickables: interior.clickables.map((c) => c.act), seat: interior.seat.on ? { on: true, row: interior.seat.row, side: interior.seat.side, col: interior.seat.col, x: interior.seat.x, z: interior.seat.z } : { on: false }, seatRows: interior.seatRows.slice() }; },
   get seat() { return interior.seat.on ? { on: true, row: interior.seat.row, side: interior.seat.side, col: interior.seat.col, x: interior.seat.x, z: interior.seat.z } : { on: false }; },
   get cinema() {
