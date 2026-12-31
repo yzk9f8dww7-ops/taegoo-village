@@ -10,7 +10,7 @@
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E🌳%3C/text%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Jua&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Jua&family=Noto+Sans+KR:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
   @font-face{
     font-family:"Galmuri11";
@@ -122,14 +122,19 @@
   .sp-tab.on{background:linear-gradient(180deg,#ffd76a,#e0a63a);color:#2a1218;border-color:rgba(255,214,122,.95);font-weight:700;box-shadow:0 3px 10px rgba(224,166,58,.3)}
   #stagePanel .sp-tab.on{background:linear-gradient(180deg,#ffe08a,#e0a63a);border-color:rgba(255,214,122,.95)}
   @media(max-width:430px){ .sp-tabs{gap:4px} .sp-tab{font-size:11.5px;padding:8px 2px;border-radius:11px;letter-spacing:-.4px} }
-  /* ── 2026-12-31: 야외공연장 5탭 — flex-wrap 으로 3+2 두 줄 (390px에서도 글씨가 잘리지 않게) ── */
-  #stageTabs{flex-wrap:wrap}
-  #stageTabs .sp-tab{flex:1 1 30%;min-width:0}
+  /* ── 2026-12-31: 야외공연장 6탭 — 3+3 두 줄 완벽 대칭 (팀홉·화보·홍보 / 단순노동·예능·뮤비·광고 · 390px에서도 글씨가 잘리지 않게) ── */
+  #stageTabs{flex-wrap:wrap;row-gap:5px}
+  #stageTabs .sp-tab{flex:1 1 calc((100% - 10px) / 3);max-width:calc((100% - 10px) / 3);min-width:0}
   #stageTabs .sp-tab.on{box-shadow:0 3px 10px rgba(224,166,58,.3)}
   html[lang="en"] #stageTabs .sp-tab{letter-spacing:-.1px}
   html[lang="en"] .sp-tab{letter-spacing:-.2px}
-  /* ── 2026-12-31: KR / EN 토글 (우상단 · 낮/밤 버튼 옆) ── */
+  @media(max-width:430px){
+    #stageTabs{row-gap:4px}
+    #stageTabs .sp-tab{flex:1 1 calc((100% - 8px) / 3);max-width:calc((100% - 8px) / 3);font-size:11px;padding:8px 1px;letter-spacing:-.5px}
+  }
+  /* ── 2026-12-31: KR / EN 토글 (우상단 · 낮/밤 버튼 옆) + 🔊/🔇 BGM 토글 ── */
   #topRight{display:flex;align-items:center;gap:6px;pointer-events:none}
+  #bgmBtn{padding:8px 10px;font-size:14px;line-height:1.1;letter-spacing:0}
   #langBtn{display:inline-flex;align-items:center;gap:4px;font-weight:700;letter-spacing:.4px;padding:8px 11px}
   #langBtn .lt{opacity:.5;transition:opacity .15s ease}
   #langBtn .lt.on{opacity:1;color:#FFD76A}
@@ -251,6 +256,47 @@
     border:1px solid var(--line);color:var(--paper);text-decoration:none;font-size:13.5px}
   #modalBody .gift-link:active{background:rgba(255,255,255,.2)}
   #modalBody .gift-link small{display:block;font-size:11px;opacity:.7;margin-top:2px}
+  /* ── 2026-12-31: 🎁 선물상자 모달 (2D 선물상자와 같은 실제 카드 3종 — 카톡 테마 2종 · 데스크탑 위젯 · PC 시메지) ── */
+  #modalBody .gift-sub{margin:2px 0 10px;font-size:12.5px;line-height:1.5;opacity:.86}
+  #modalBody .gift-card{border-radius:16px;padding:12px;background:rgba(255,255,255,.08);border:1px solid var(--line)}
+  #modalBody .gift-card + .gift-card{margin-top:10px}
+  #modalBody .gift-head{display:flex;align-items:center;gap:9px}
+  #modalBody .gift-ico{flex:0 0 36px;height:36px;border-radius:11px;display:flex;align-items:center;justify-content:center;font-size:19px;background:#FFE3A0}
+  #modalBody .gift-ico.widget{background:#C9B8FF}
+  #modalBody .gift-ico.shimeji{background:#FFD0A8}
+  #modalBody .gift-card h3{margin:0;font-family:Jua, Pretendard, "Apple SD Gothic Neo", sans-serif;font-weight:400;font-size:15.5px;line-height:1.3;color:#FFF3D6}
+  #modalBody .gift-num{color:#FFB1CC}
+  #modalBody .gift-tag{margin:2px 0 0;font-size:11px;line-height:1.3;color:#BFE0FF;opacity:.85}
+  #modalBody .kt-previews{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px;margin-top:9px}
+  #modalBody .kt-previews figure{margin:0;text-align:center}
+  #modalBody .kt-previews a{display:block}
+  #modalBody .kt-previews img{width:100%;height:auto;display:block;border-radius:9px;border:1px solid var(--line);background:#0f1a2a}
+  #modalBody .kt-previews figcaption{margin-top:3px;font-size:11px;opacity:.82}
+  #modalBody .gift-desc{margin:8px 0 0;font-size:12px;line-height:1.5;opacity:.92}
+  #modalBody .gift-actions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px;margin-top:9px}
+  #modalBody .gift-actions .btn{display:flex;align-items:center;justify-content:center;text-align:center;padding:10px 8px;border-radius:12px;font-size:12px;line-height:1.3;text-decoration:none;color:var(--paper);background:rgba(255,255,255,.12);border:1.5px solid var(--line)}
+  #modalBody .gift-actions .btn.primary{background:linear-gradient(180deg,#FFD86B,#F4A93C);color:#1E2A3E;border-color:transparent;font-weight:600;box-shadow:0 3px 0 rgba(0,0,0,.25)}
+  #modalBody .gift-actions .btn.ghost{background:rgba(255,255,255,.14);color:var(--paper);border-color:var(--line);box-shadow:none}
+  #modalBody .gift-actions .btn.primary, #modalBody .gift-actions .btn.ghost{font-family:"Noto Sans KR","Apple SD Gothic Neo","Malgun Gothic",sans-serif}
+  #modalBody .gift-actions .btn:active{transform:translateY(1px)}
+  #modalBody .gift-thumb{display:block;width:100%;height:auto;margin-top:9px;border-radius:10px;border:1px solid var(--line);background:#0f1a2a}
+  #modalBody .kt-tip{margin:9px 0 0;padding:8px 10px;border-radius:10px;background:rgba(255,214,122,.12);border:1px dashed rgba(255,214,122,.5);font-size:11px;line-height:1.5;color:#FFE9B8}
+  #modalBody .kt-share{margin:8px 0 0;font-size:11px;line-height:1.6;color:#DCEBFF}
+  #modalBody .kt-share-btn{margin-left:5px;padding:6px 9px;border-radius:999px;border:1px solid var(--line);background:rgba(255,255,255,.12);color:var(--paper);font-family:inherit;font-size:11px;cursor:pointer}
+  #modalBody .gift-steps{margin-top:9px;padding:9px 10px;border-radius:11px;background:rgba(143,216,245,.10);border:1.5px dashed rgba(143,216,245,.45)}
+  #modalBody .gift-steps-title{margin:0 0 5px;font-family:Jua, Pretendard, "Apple SD Gothic Neo", sans-serif;font-size:13.5px;line-height:1.3;color:#FFE7A8}
+  #modalBody .gift-steps ol{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:4px}
+  #modalBody .gift-steps li{display:flex;align-items:flex-start;gap:6px;font-size:11.5px;line-height:1.45;color:#E6F1FF}
+  #modalBody .gift-steps li .n{flex:0 0 17px;height:17px;margin-top:1px;border-radius:50%;background:#FFD76A;color:#16263A;font-family:Galmuri11,"Courier New",monospace;font-size:10px;line-height:17px;text-align:center}
+  #modalBody .gift-steps-foot{margin:6px 0 0;font-size:10.5px;line-height:1.45;opacity:.72}
+  #modalBody .gift-direct{margin-top:8px;font-size:11px;line-height:1.5;color:#DCEBFF}
+  #modalBody .gift-direct summary{cursor:pointer;font-weight:600;color:#FFD76A}
+  #modalBody .gift-direct p{margin:5px 0 0;word-break:break-all}
+  #modalBody .gift-direct a{color:#9ED8FF;text-underline-offset:2px}
+  #modalBody .gift-more{margin:8px 0 0;text-align:center}
+  #modalBody .gift-more a{font-size:11.5px;font-weight:600;color:#FFD76A;text-underline-offset:2px}
+  #modalBody .gift-note{margin:11px 0 0;font-size:10.5px;line-height:1.45;opacity:.72;text-align:center}
+  @media (max-width:350px){ #modalBody .gift-actions{grid-template-columns:1fr} }
   @media(min-width:720px){
     #modal{align-items:center}
     .sheet{border-radius:22px;max-height:70vh;padding:18px 20px}
@@ -663,6 +709,28 @@
   #modalBody .bd-post .meta{display:flex;align-items:center;gap:6px;margin-top:3px;font-size:11px;opacity:.7}
   #modalBody .bd-post .meta .pin{color:#FFD23F;opacity:.95}
   #modalBody .bd-post .bd-del{margin-left:auto}
+  /* ── 2026-12-31: 💬 자유 게시판 댓글 펼침 · 입력창 (또렷한 Noto Sans KR) ── */
+  #modalBody .bd-post.has-cmt{cursor:pointer;border-radius:10px;padding-left:6px;padding-right:6px;margin-left:-6px;margin-right:-6px;transition:background .15s ease}
+  #modalBody .bd-post.has-cmt:hover{background:rgba(255,255,255,.05)}
+  #modalBody .bd-post.has-cmt.cmt-open{background:rgba(255,255,255,.07)}
+  #modalBody .bd-cmt-chev{margin-left:auto;font-size:11px;line-height:1;opacity:.85}
+  #modalBody .bd-cmt-wrap{margin-top:9px;padding:9px 10px;border-radius:12px;background:rgba(10,18,32,.55);border:1px solid rgba(255,255,255,.14);cursor:default}
+  #modalBody .bd-cmt-list{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:4px}
+  #modalBody .bd-cmt{display:flex;flex-wrap:wrap;align-items:baseline;gap:3px 6px;padding:5px 0;border-bottom:1px dashed rgba(255,255,255,.1);font-size:12.5px;line-height:1.45;font-family:"Noto Sans KR","Apple SD Gothic Neo","Malgun Gothic",sans-serif;font-weight:400}
+  #modalBody .bd-cmt:last-child{border-bottom:none}
+  #modalBody .bd-cmt.reply{padding-left:12px}
+  #modalBody .bd-cmt-nick{flex:0 0 auto;font-weight:600;color:#FFE08A}
+  #modalBody .bd-cmt-ts{flex:0 0 auto;font-size:10.5px;opacity:.6;font-weight:400}
+  #modalBody .bd-cmt-text{flex:1 1 100%;color:#F4F8FF;word-break:break-word;overflow-wrap:anywhere;white-space:pre-wrap;font-weight:400}
+  #modalBody .bd-cmt-empty{margin:2px 0 4px;font-size:12px;opacity:.72;font-weight:400}
+  #modalBody .bd-cmt-form{margin-top:8px}
+  #modalBody .bd-cmt-row{display:flex;gap:5px;align-items:center}
+  #modalBody .bd-cmt-row input{min-width:0;font-family:"Noto Sans KR","Apple SD Gothic Neo","Malgun Gothic",sans-serif;font-size:12.5px;font-weight:400;color:var(--navy);background:#FFF7E8;border:1.5px solid rgba(22,38,58,.22);border-radius:9px;padding:7px 9px;outline:none;user-select:text;-webkit-user-select:text}
+  #modalBody .bd-cmt-row input:first-child{flex:0 0 86px}
+  #modalBody .bd-cmt-row input:nth-child(2){flex:1 1 auto}
+  #modalBody .bd-cmt-go{padding:8px 11px;border-radius:9px;font-size:12.5px;font-weight:500}
+  #modalBody .bd-cmt-msg{margin:4px 0 0;font-size:11px;color:#FFC5B8}
+  #modalBody .bd-cmt-msg:empty{display:none}
   /* 2026-12-31: 공지 📌 고정(pinned) 배지 + 굵은 제목 줄 */
   #modalBody .bd-post.notice.pinned{border-color:rgba(255,214,122,.88);background:rgba(255,210,63,.17);box-shadow:inset 0 0 0 1px rgba(255,214,122,.22)}
   #modalBody .bd-post .pin-badge{display:inline-flex;align-items:center;gap:3px;margin:0 0 6px;padding:3px 9px;border-radius:999px;font-size:11.5px;line-height:1.15;font-weight:400;color:#2A1B5E;background:linear-gradient(180deg,#FFE58A,#FFD23F);box-shadow:0 1px 0 rgba(0,0,0,.28)}
@@ -736,6 +804,29 @@
   @keyframes apSpin{to{transform:rotate(360deg)}}
   #arcadeSlot .ap-load b{font-weight:400;font-size:15px;color:#FFE07A;text-shadow:0 0 10px rgba(255,120,200,.55)}
   #arcadeSlot .ap-load small{font-size:11.5px;opacity:.75}
+  /* ═══════════════════════════════════════════════════════════════
+     2026-12-31: UI 패널 폰트 뭉개짐 박멸 — Jua + 인조 볼드를 버리고 또렷한 Noto Sans KR 계열(400~600)로 통일
+     (좌석 패널 #seatPanel · 야외공연장 #stagePanel · 영상 재생 #cinemaPlayer · 오락실 #arcadePlay · 상단·토스트·지도 포함)
+     ═══════════════════════════════════════════════════════════════ */
+  #top, #top .gpill, #hint, #actions, #actions *, #cnt, .abtn, #nearBtn, #exitTheater, #filmListBtn,
+  #seatPanel, #seatPanel *, #stagePanel, #stagePanel *,
+  #cinemaPlayer, #cinemaPlayer *, #arcadePlay, #arcadePlay *, #arcadeSlot *,
+  #bubble, #bubble *, #toast, #mapPanel, #mapPanel *, #loading {
+    font-family: "Noto Sans KR", "Apple SD Gothic Neo", "Malgun Gothic", "Noto Sans CJK KR", sans-serif;
+    -webkit-font-smoothing: antialiased;
+  }
+  #top, #hint, #actions, #nearBtn, #exitTheater, #filmListBtn, #seatPanel, #stagePanel,
+  #cinemaPlayer, #arcadePlay, #bubble, #toast, #mapPanel, #loading { font-weight: 400; }
+  #seatPanel .sp-tab, #stagePanel .sp-tab { font-weight: 500; }
+  #seatPanel .sp-tab.on, #stagePanel .sp-tab.on { font-weight: 600; }
+  #seatPanel .sp-tag, #stagePanel .sp-tag { font-weight: 500; }
+  #seatPanel .sp-tag small, #stagePanel .sp-tag small { font-weight: 400; }
+  .seat-video .sv-title, .stage-video .sv-title { font-weight: 500; }
+  .seat-video .sv-sub, .stage-video .sv-sub { font-weight: 400; }
+  #standBtn, #stageStandBtn, .cp-btn, #apBack, #apClose, .gpill { font-weight: 500; }
+  #cpTitle, #apTitle, #cnt, #hint { font-weight: 400; }
+  #langBtn { font-weight: 600; }
+  #langBtn .sep { font-weight: 400; }
 </style>
 <script>
   /* 콘솔 오류 점검용 (화면에는 보이지 않음) */
@@ -755,6 +846,7 @@
 <div id="top">
   <button type="button" class="gpill" id="mapBtn" aria-expanded="false" aria-controls="mapPanel" aria-label="마을 지도 펼치기">🗺 MAP</button>
   <div id="topRight">
+    <button type="button" class="gpill" id="bgmBtn" aria-label="배경음악 끄기" aria-pressed="true" title="배경음악 켜기 / 끄기">🔊</button>
     <button type="button" class="gpill" id="langBtn" aria-label="언어 바꾸기 (한국어 / English)" title="KR / EN"><span class="lt" data-lt="ko">KR</span><span class="sep">/</span><span class="lt" data-lt="en">EN</span></button>
     <button type="button" class="gpill" id="dnBtn" aria-label="낮과 밤 바꾸기">☀️ 자동</button>
   </div>
@@ -798,6 +890,7 @@
     <button type="button" class="sp-tab on" role="tab" aria-selected="true" data-tab="teamhope" id="stageTabTeamhope">🏢 팀홉</button>
     <button type="button" class="sp-tab" role="tab" aria-selected="false" data-tab="magazine" id="stageTabMagazine">📸 화보·인터뷰</button>
     <button type="button" class="sp-tab" role="tab" aria-selected="false" data-tab="promo" id="stageTabPromo">🎤 홍보·비하인드</button>
+    <button type="button" class="sp-tab" role="tab" aria-selected="false" data-tab="simplelabor" id="stageTabSimplelabor">🛠️ 단순노동</button>
     <button type="button" class="sp-tab" role="tab" aria-selected="false" data-tab="variety" id="stageTabVariety">🎉 예능</button>
     <button type="button" class="sp-tab" role="tab" aria-selected="false" data-tab="ads" id="stageTabAds">📺 뮤비/광고</button>
   </div>
@@ -872,14 +965,16 @@ const EN_TEXT = {
   "🌳 3D 태구마을을 준비하고 있어요...": "🌳 Getting Taegoo Village 3D ready...",
   "잠시만 기다려 주세요": "Just a moment, please",
   "🌳 3D 태구마을 · 1단계 시험판": "🌳 Taegoo Village 3D · Preview",
-  "3D 태구마을 광장": "3D Taegoo Village Plaza",
+  "배경음악 켜기 / 끄기": "Toggle background music",
+  "배경음악 켜기": "Turn background music on",
+  "배경음악 끄기": "Turn background music off",  "3D 태구마을 광장": "3D Taegoo Village Plaza",
   "마을 지도 펼치기": "Open village map",
   "낮과 밤 바꾸기": "Toggle day / night",
   "언어 바꾸기 (한국어 / English)": "Switch language (Korean / English)",
   "드래그로 둘러보기 · 바닥을 콕 누르면 걸어가요 · 조형물을 누르면 열려요": "Drag to look around · Tap the ground to walk · Tap a structure to open it",
   "드래그로 둘러보기 · 두 손가락으로 확대 · 바닥을 콕 누르면 걸어가요 · 조형물을 누르면 열려요": "Drag to look around · Pinch to zoom · Tap the ground to walk · Tap a structure to open it",
   "이동 조이스틱": "Move joystick",
-  "이장님께 마음 보내기": "Send love to the Mayor",
+  "이장님께 마음 보내기": "Send love to Ijang Taegoo",
   "💖 하트": "💖 Heart",
   "🧋 아바라": "🧋 Abara",
   "마을로 나가기": "Back to village",
@@ -896,14 +991,14 @@ const EN_TEXT = {
   "🍿 명장면·클립": "🍿 Scenes & Clips",
   "야외공연장 공식 비하인드 영상 목록": "Outdoor stage official behind-the-scenes video list",
   "🎪 야외공연장": "🎪 Outdoor Stage",
-  "엄태구 공식 비하인드 · 보고 싶은 영상을 골라 보세요": "Um Tae-goo official behind-the-scenes · Pick a video to watch",
+  "엄태구 공식 비하인드 · 보고 싶은 영상을 골라 보세요": "Um Taegoo official behind-the-scenes · Pick a video to watch",
   "야외공연장 영상 분류": "Outdoor stage video categories",
   "🏢 팀홉": "🏢 TEAMHOPE",
   "📸 화보·인터뷰": "📸 Photo·Interview",
   "🎤 홍보·비하인드": "🎤 Promo·Behind",
+  "🛠️ 단순노동": "🛠️ Simple Labor",
   "🎉 예능": "🎉 Variety",
-  "📺 뮤비/광고": "📺 MVs·Ads",
-  "영상 재생": "Video player",
+  "📺 뮤비/광고": "📺 MVs·Ads",  "영상 재생": "Video player",
   "← 목록으로": "← Back to List",
   "유튜브에서 열기 ↗": "Open on YouTube ↗",
   "오락실 게임": "Arcade game",
@@ -936,8 +1031,8 @@ const EN_TEXT = {
   "🌙 밤": "🌙 Night",
   "누를 때마다 자동 → 낮 → 밤 순서로 바뀌어요": "Press to cycle: Auto → Day → Night",
   /* 근접 안내 버튼 */
-  "💬 소년태구께 말 걸기": "💬 Talk to Boy Tae-goo",
-  "💬 이장님께 말 걸기": "💬 Talk to the Mayor",
+  "💬 소년태구께 말 걸기": "💬 Talk to Sonyeon Taegoo",
+  "💬 이장님께 말 걸기": "💬 Talk to Ijang Taegoo",
   "🎬 태구극장 들어가기": "🎬 Enter Taegoo Theater",
   "🕹 태구 오락실 들어가기": "🕹 Enter Taegoo Arcade",
   "🔋 충전소 들어가기": "🔋 Enter Charging Station",
@@ -953,12 +1048,12 @@ const EN_TEXT = {
   "🧋 아바라 받기": "🧋 Catch Abara",
   "🃏 카드 짝 맞추기 4×4": "🃏 Card Match 4×4",
   "🃏 카드 짝 맞추기 5×6": "🃏 Card Match 5×6",
-  "🔨 뿅뿅 이장님": "🔨 Whack-a-Mayor",
+  "🔨 뿅뿅 이장님": "🔨 Whack-a-Ijang",
   "🔍 틀린 그림 찾기": "🔍 Spot the Difference",
-  /* 이장 · 소년태구 대사 */
-  "이장 엄태구": "Mayor Um Tae-goo",
-  "관리인 소년태구": "Manager Boy Tae-goo",
-  "To. 이장 엄태구": "To. Mayor Um Tae-goo",
+  /* 이장 · 소년태구 대사 (EN 모드에선 영문 번역 대신 한글 발음 표기: Ijang Taegoo / Sonyeon Taegoo) */
+  "이장 엄태구": "Ijang Taegoo",
+  "관리인 소년태구": "Sonyeon Taegoo",
+  "To. 이장 엄태구": "To. Ijang Taegoo",
   "어, 처음 오셨어요? 마을에서 뵙네요.": "Oh, is this your first time? Good to see you in the village.",
   "너 오빠 얼굴 보고 좋아해?": "Do you like seeing oppa's face?",
   "그러게요...": "I know, right...",
@@ -978,11 +1073,11 @@ const EN_TEXT = {
   "또 오셨네요, 반가워요.": "You're back again — good to see you.",
   "마을 산책 중이세요?": "Out for a walk around the village?",
   "여기 계세요, 제가 찾아왔어요.": "There you are — I came to find you.",
-  "안녕하세요! 마을 관리인 소년태구입니다 🧢": "Hello! I'm Boy Tae-goo, the village manager 🧢",
-  "이장님 찾으러 오셨나요? 아바라 좋아하시니 한 잔 챙겨 가세요!": "Here to see the Mayor? He loves abara, so grab a cup for him!",
-  "이장님은 지금쯤 광장 쪽을 산책하고 계실 거예요. 천천히 따라가 보세요!": "The Mayor is probably wandering around the plaza by now. Follow along slowly!",
+  "안녕하세요! 마을 관리인 소년태구입니다 🧢": "Hello! I'm Sonyeon Taegoo, the village manager 🧢",
+  "이장님 찾으러 오셨나요? 아바라 좋아하시니 한 잔 챙겨 가세요!": "Here to see Ijang Taegoo? He loves abara, so grab a cup for him!",
+  "이장님은 지금쯤 광장 쪽을 산책하고 계실 거예요. 천천히 따라가 보세요!": "Ijang Taegoo is probably wandering around the plaza by now. Follow along slowly!",
   "마을이 처음이시죠? 화면을 콕 누르면 그쪽으로 걸어가요 🧢": "First time in the village? Tap the screen and you'll walk that way 🧢",
-  "우리 이장님 오늘도 잘생겼죠!": "Isn't our Mayor handsome today too!",
+  "우리 이장님 오늘도 잘생겼죠!": "Isn't our Ijang Taegoo handsome today too!",
   /* 모달 제목 */
   "💌 편지나무": "💌 Letter Tree",
   "📋 마을 게시판": "📋 Village Board",
@@ -1021,7 +1116,16 @@ const EN_TEXT = {
   "📌 자유 게시판에 글이 올라갔어요!": "📌 Your post is up on the Free Board!",
   "저장이 안 됐어요. 잠시 뒤 다시 시도해 주세요.": "Couldn't save. Please try again in a moment.",
   "아직 게시판이 조용해요. 첫 글을 남겨 보세요!": "The board is quiet for now. Be the first to post!",
-  "🔒 공지사항은 관리인(소년태구)만 작성·삭제할 수 있어요": "🔒 Only the manager (Boy Tae-goo) can write and delete notices",
+  /* 💬 자유 게시판 댓글 */
+  "댓글 (120자까지)": "Comment (up to 120 chars)",
+  "댓글 내용": "Comment text",
+  "등록": "Post",
+  "등록 중...": "Posting...",
+  "아직 댓글이 없어요. 첫 댓글을 남겨 보세요!": "No comments yet. Be the first to comment!",
+  "닉네임과 댓글을 둘 다 적어 주세요.": "Please enter both a nickname and a comment.",
+  "💬 댓글을 남겼어요": "💬 Comment posted",
+  "댓글을 저장하지 못했어요. 잠시 뒤 다시 시도해 주세요.": "Couldn't save the comment. Please try again in a moment.",
+  "🔒 공지사항은 관리인(소년태구)만 작성·삭제할 수 있어요": "🔒 Only Sonyeon Taegoo (manager) can write and delete notices",
   "🔑 관리자 인증": "🔑 Admin sign-in",
   "관리자 비밀번호 4자리": "4-digit admin password",
   "관리자 비밀번호": "Admin password",
@@ -1032,9 +1136,9 @@ const EN_TEXT = {
   "🔓 관리자 인증됨 · 공지사항을 작성하고 삭제할 수 있어요": "🔓 Admin signed in · You can write and delete notices",
   "인증 끄기": "Sign out",
   "🔒 관리자 인증을 끌었어요": "🔒 Admin signed out",
-  "작성자 (소년태구)": "Author (Boy Tae-goo)",
+  "작성자 (소년태구)": "Author (Sonyeon Taegoo)",
   "작성자": "Author",
-  "관리인 소년태구가 전하는 마을 공지를 적어 주세요 (최대 500자)": "Write a village notice from Boy Tae-goo, the manager (up to 500 characters)",
+  "관리인 소년태구가 전하는 마을 공지를 적어 주세요 (최대 500자)": "Write a village notice from Sonyeon Taegoo (manager, up to 500 characters)",
   "공지 내용": "Notice text",
   "제목 (선택 · 예: 마을 소개)": "Title (optional · e.g. Village Guide)",
   "공지 제목": "Notice title",
@@ -1095,23 +1199,67 @@ const EN_TEXT = {
   "짝 4×4": "Match 4×4",
   "짝 5×6": "Match 5×6",
   "틀린 그림": "Spot the Difference",
-  "뿅뿅 이장님": "Whack-a-Mayor",
-  "엄태구 배우의 79편 필모그래피가 걸릴 극장이에요. 지금은 1단계 시범 버전이라 간판만 반짝이고 있어요 🎬": "A theater for Um Tae-goo's 79-title filmography. This is a stage-one preview, so only the marquee is shining for now 🎬",
+  "뿅뿅 이장님": "Whack-a-Ijang",
+  "엄태구 배우의 79편 필모그래피가 걸릴 극장이에요. 지금은 1단계 시범 버전이라 간판만 반짝이고 있어요 🎬": "A theater for Um Taegoo's 79-title filmography. This is a stage-one preview, so only the marquee is shining for now 🎬",
   "간판에 미리 걸어 둔 대표작": "Signature work on the marquee",
   "정식 전환 시 79편 필모 연동 + 포스터 감상이 열릴 예정이에요.": "In the full version, all 79 titles and poster browsing will open.",
   "서커스 천막 안에서 마을 오락실이 열릴 예정이에요 🎪": "The village arcade will open under the circus tent 🎪",
-  "엄태구 카드 짝 맞추기 4×4 · 4×8": "Um Tae-goo Card Match 4×4 · 5×6",
+  "엄태구 카드 짝 맞추기 4×4 · 4×8": "Um Taegoo Card Match 4×4 · 5×6",
   "민철이의 아바라 받기": "Min-cheol's Abara Catch",
-  "뿅뿅 이장님 찾기": "Whack-a-Mayor",
+  "뿅뿅 이장님 찾기": "Whack-a-Ijang",
   "정식 전환 시 기존 오락실 게임·랭킹과 이어질 예정이에요. 지금은 마을 홈에서 즐길 수 있어요!": "In the full version it will connect to the arcade games and rankings. For now, enjoy them from the village home!",
   "선물상자에 담긴 마을 선물들이에요 🎁": "Village gifts inside the gift box 🎁",
-  "📱 엄태구 아이폰 카카오톡 테마 2종": "📱 Um Tae-goo iPhone KakaoTalk themes (2)",
-  "다크 · 일반 모드": "Dark · Light mode",
+  /* 🎁 선물상자 모달 (2D 선물상자와 같은 실제 카드 3종) */
+  "마을을 산책하다 만난 선물 상자예요. 마음에 드는 선물을 골라 챙겨 가세요!": "A gift box you met while strolling the village. Pick a gift you like and take it!",
+  "📱 엄태구 아이폰 카카오톡 테마 2종": "📱 Um Taegoo iPhone KakaoTalk themes (2)",
+  "다크 · 일반(라이트) · iPhone 카카오톡 .ktheme · v6": "Dark · Light · iPhone KakaoTalk .ktheme · v6",
+  "🌙 다크모드": "🌙 Dark mode",
+  "☀️ 일반모드": "☀️ Light mode",
+  "엄태구 다크모드 카카오톡 테마 미리보기 — 친구목록, 채팅방, 잠금화면": "Um Taegoo dark mode KakaoTalk theme preview — friends list, chat room, lock screen",
+  "엄태구 일반모드 카카오톡 테마 미리보기 — 친구목록, 채팅방, 잠금화면": "Um Taegoo light mode KakaoTalk theme preview — friends list, chat room, lock screen",
+  "엄태구 마을 · @sonyeon_taegoo의 아이폰 카카오톡 테마예요. 친구목록·채팅방·잠금화면 배경과 하단 탭바 얼굴 5종, 🧋 아바라 비밀번호 버튼까지 들어 있어요. (아이폰 전용)": "An iPhone KakaoTalk theme from Taegoo Village · @sonyeon_taegoo. It includes friends list, chat room and lock screen backgrounds, 5 faces on the bottom tab bar, and a 🧋 abara passcode button. (iPhone only)",
+  "🌙 다크모드 받기 (.ktheme)": "🌙 Download Dark mode (.ktheme)",
+  "☀️ 일반모드 받기 (.ktheme)": "☀️ Download Light mode (.ktheme)",
+  "💡 버튼을 누르면 사파리의 \"다운로드하시겠습니까?\" 창이 떠요. \"다운로드\"를 누르면 아이폰 '파일' 앱 → 다운로드에 저장돼요. 인스타그램·카카오톡 앱 안에서 열었다면 ··· → 'Safari에서 열기'로 열어 주세요!": "💡 Tapping a button shows Safari's \"Do you want to download?\" prompt. Tap \"Download\" and it is saved to the iPhone Files app → Downloads. If you opened it inside Instagram or KakaoTalk, use ··· → 'Open in Safari'!",
+  "⬆️ 공유 시트로 카톡에 바로 보내기": "⬆️ Send straight to KakaoTalk via the share sheet",
+  "🌙 다크": "🌙 Dark",
+  "☀️ 일반": "☀️ Light",
+  "📲 아이폰 설치 방법": "📲 How to install on iPhone",
+  "원하는 테마(.ktheme) 받기": "Download the theme (.ktheme) you want",
+  "아이폰 '파일' 앱(또는 사파리 다운로드)에서 받은 파일 열기": "Open the downloaded file in the iPhone Files app (or Safari Downloads)",
+  "공유(⬆️) 버튼을 눌러 '카카오톡' 선택": "Tap Share (⬆️) and choose KakaoTalk",
+  "카카오톡에서 '테마 적용하기' 누르기": "Tap 'Apply theme' in KakaoTalk",
+  "아이폰 전용 · 카카오톡 '나와의 채팅'으로 보내 눌러도 적용돼요. 잠금화면 테마는 카카오톡 화면 잠금(비밀번호 4자리)을 켜면 보여요.": "iPhone only · Sending it to KakaoTalk's 'Chat with myself' and tapping it there also applies it. The lock screen theme shows when KakaoTalk screen lock (4-digit passcode) is on.",
+  "다운로드가 안 될 때 — 직접 링크": "Download not working? — Direct links",
+  "🔤 이름이 안 나오면 영문 파일명으로:": "🔤 If the name doesn't show, use the English filename:",
+  "테마 자세히 보기 · 공유용 페이지 →": "See theme details · share page →",
   "🖥️ 김민철 데스크탑 위젯": "🖥️ Kim Min-cheol desktop widget",
-  "회사 PC용 웹 위젯": "Web widget for work PCs",
-  "🧢 김민철 PC 시메지": "🧢 Kim Min-cheol PC shimeji",
-  "화면 위를 돌아다니는 시메지": "Shimeji that wanders your screen",
+  "행복하시9, 건강하시9 · 디데이 · 메모 · 할 일": "Happily, Healthily · D-day · Memo · To-do",
+  "김민철 데스크탑 위젯 미리보기": "Kim Min-cheol desktop widget preview",
+  "아장아장 걸어다니는 김민철 펫과 디데이·빠른 메모·오늘 할 일이 있는 작은 창이에요. 브라우저에서 바로 열거나 HTML 파일 하나로 내려받아 소장할 수 있어요.": "A little window with a toddling Kim Min-cheol pet, a D-day, quick memo and today's to-do. Open it right in your browser or save it as a single HTML file.",
+  "바로 열기": "Open now",
+  "⬇️ HTML 파일 저장": "⬇️ Save HTML file",
+  "🧢 김민철 PC 시메지 46종": "🧢 Kim Min-cheol PC Shimeji (46)",
+  "바탕화면 펫 · 윈도우 Shimeji-ee": "Desktop pet · Windows Shimeji-ee",
+  "김민철 PC 시메지 46종 미리보기": "Kim Min-cheol PC Shimeji (46) preview",
+  "바탕화면을 돌아다니고 벽도 타고 아바라도 마시는 파란 츄리닝 김민철 시메지 46종 세트예요.": "A 46-pose set of Kim Min-cheol in a blue tracksuit — wandering your desktop, climbing walls and sipping abara.",
+  "미리보기 · 사용법": "Preview · How to use",
+  "⬇️ ZIP 파일 내려받기": "⬇️ Download ZIP file",
+  "세 선물 모두 무료예요 · 카톡 테마는 아이폰에서, 위젯·시메지는 컴퓨터 브라우저에서 열려요": "All three gifts are free · KakaoTalk themes on iPhone, widget and shimeji on a computer browser",
+  "다운로드 창이 뜨면 '다운로드'를 눌러 주세요! (주소창 ↓ 아이콘에서 확인)": "When the download prompt appears, tap 'Download'! (Check the ↓ icon in the address bar)",
+  "다운로드를 시작해요! 받은 파일을 확인해 주세요": "Starting the download! Please check the saved file",
+  "인스타그램·카카오톡 앱 안에서는 파일 받기가 막힐 수 있어요 — ··· → 'Safari에서 열기'로 열어 주세요!": "Downloads can be blocked inside Instagram or KakaoTalk — use ··· → 'Open in Safari'!",
+  "⬆️ 파일 준비 중…": "⬆️ Preparing file…",
+  "공유 시트를 열지 못했어요. '받기' 버튼으로 받아 주세요!": "Couldn't open the share sheet. Please use the download button instead!",
   "지금은 마을 선물상자에 담긴 것들을 미리 보여 드려요.": "Here's a preview of what's inside the village gift box.",
+  /* 근접 전 거리 안내 (멀리서 클릭 → 그 앞으로 걸어가기) */
+  "🎁 선물상자 앞으로 걸어갑니다 — 다가가서 ‘선물상자 열기’를 누르세요": "🎁 Walking to the gift box — go closer and tap ‘Open the Gift Box’",
+  "💌 편지나무 앞으로 걸어갑니다 — 다가가서 ‘편지나무 보기’를 누르세요": "💌 Walking to the Letter Tree — go closer and tap ‘View Letter Tree’",
+  "📋 게시판 앞으로 걸어갑니다 — 다가가서 ‘게시판 보기’를 누르세요": "📋 Walking to the board — go closer and tap ‘View Village Board’",
+  "🔋 충전소 앞으로 걸어갑니다 — 다가가서 ‘충전소 들어가기’를 누르세요": "🔋 Walking to the Charging Station — go closer and tap ‘Enter Charging Station’",
+  "🔮 별자리 운세 앞으로 걸어갑니다 — 다가가서 ‘운세 보기’를 누르세요": "🔮 Walking to the Fortune Booth — go closer and tap ‘See Today's Fortune’",
+  "🎰 추천작 자판기 앞으로 걸어갑니다 — 다가가서 ‘추천작 뽑기’를 누르세요": "🎰 Walking to the Pick Machine — go closer and tap ‘Draw a Pick’",
+  "🪑 벤치 앞으로 걸어갑니다 — 다가가서 ‘벤치에 앉기’를 누르세요": "🪑 Walking to the bench — go closer and tap ‘Sit on the Bench’",
   /* 토스트 · 안내 */
   "🎬 태구극장에 들어왔어요": "🎬 Welcome to Taegoo Theater",
   "🕹 태구 오락실에 들어왔어요": "🕹 Welcome to Taegoo Arcade",
@@ -1129,6 +1277,15 @@ const EN_TEXT = {
   "🔄 다시 방전! 15%부터 천천히 충전해요": "🔄 Reset! Charging slowly from 15%"
 };
 
+/* ── 2026-12-31: 2D 태구마을(2d/index.html)의 영문 사전 이식 — 별자리 운세 전체 · INFP 충전소 · 추천작 자판기 설명문을
+   EN 모드에서도 2D처럼 영어로 표시 (작품 제목·배역·구분은 한글 유지 규칙에 따라 제외, 3D 기존 번역은 우선) ── */
+Object.assign(EN_TEXT, {"순한맛":"Mild","반반":"Half & Half","매운맛":"Spicy","1라운드 순한맛 → 2라운드 반반 → 3라운드 매운맛! · 사진 속 다른 곳 4~5곳":"Round 1 Mild → Round 2 Half & Half → Round 3 Spicy! · Find 4–5 differences in each photo","어두운 골목 끝, 불이 켜진 가게엔 저마다의 사연이 산다.":"At the end of a dark alley, the lit shop holds a story for everyone.","무뚝뚝한 형사도, 아이 앞에선 웃음이 먼저 나온다.":"Even a gruff detective smiles first in front of a child.","한 번 발을 들이면 돌아올 수 없는 섬, 그 섬의 밤.":"An island you can never leave once you set foot on it — and its night.","경성의 안개 속, 웃는 얼굴이 제일 위험하다. 대종상 남우조연상.":"In the fog of Gyeongseong, the smiling face is the most dangerous. Best Supporting Actor, Grand Bell Awards.","무너진 서울, 살아남은 사람들만의 규칙이 시작된다.":"A collapsed Seoul begins its rules for the survivors only.","이길 수 없어도 끝까지 서 있는 남자, 그 이름을 기억하게 된다.":"A man who keeps standing even when he cannot win — you will remember his name.","성을 지키는 건 칼이 아니라 사람이라는 것을 보여 준다.":"Shows that what defends the fortress is people, not swords.","지워진 기억 속에서도, 너를 찾는 마음은 남아 있다.":"Even in erased memories, the heart that searches for you remains.","무대에 다시 서는 날, 20년 만의 앙코르가 시작된다.":"The day he stands on stage again, a 20-year-awaited encore begins.","웨이브 머리에 턱시도, 카메오로 등장한 미남 스타.":"Wavy hair and a tuxedo — a handsome star in a cameo.","고향으로 돌아온 형사, 마을의 침묵이 먼저 그를 맞는다.":"A detective returns home; the village's silence greets him first.","기도 소리 가득한 마을, 그 안에서 아무도 말하지 못한 것.":"A village full of prayers, and what no one there could say.","주먹 끝에 소리 한 자락을 얹은 사내의 이야기.":"The story of a man who set a note of pansori at the tip of his fist.","어른이 된다는 건, 서툰 마음을 들키는 일.":"Growing up means letting your clumsy heart show.","검문소에서 그는 군인이 아니라 사람이었다.":"At the checkpoint, he was a person, not a soldier.","문자와 통화로 가까워지는 사이, 사랑은 시작된다.":"Between texts and calls, love begins.","저승으로 간 죄인 봉식에게 100년의 극형을 내리는 염라대왕 — 흑백 판타지 블랙코미디. 부산국제영화제 출품 · 엄태화 감독 공동 편집.":"King Yeomra sentences the sinner Bong-sik to 100 years of torment in the underworld — a black-and-white fantasy black comedy. Busan International Film Festival · co-edited by director Um Tae-hwa.","인천 골목 끝, 살아남으려면 먼저 물러서지 않는 것.":"At the end of an Incheon alley, surviving means never stepping back first.","청춘의 심장이 두근거리는 소리, 그 소음 같은 사랑.":"The pounding of a youthful heart — a love as noisy as that sound.","누구나 그들 각자의 보금자리를 찾아 헤맨다.":"Everyone wanders in search of their own little home.","아무 말도 하지 않는 것이 이 집의 유일한 규칙.":"Saying nothing is the only rule of this house.","가시 돋친 마음으로도 누군가는 안아 보고 싶다.":"Even with a thorn-covered heart, someone wants to hold it.","코트 위에서만은 물러서지 않는 법을 가르치는 남자.":"A man who teaches that on the court, you never back down.","현관 벨이 울린 밤, 택배 상자 안에 다른 것이 들었다.":"The night the doorbell rings, something else is inside the parcel.","숲은 잊게 해 주지 않는다, 들어간 사람의 이야기를.":"The forest never lets you forget — the story of who went in.","얼굴은 보이지 않아도, 목소리만으로 남는 사람.":"An unseen face, a person who remains by voice alone.","파출소 창밖 어수선한 밤, 먼저 달려가는 사람.":"A restless night outside the police box; the one who runs first.","시골 마을에 숨은 공작원, 웃음 뒤에 임무가 있다.":"A hidden agent in a country village — a mission behind the smile.","교실 뒷자리 그 이름, 20년 뒤에도 그대로 남아 있다.":"That name in the back seat of the classroom stays the same, 20 years later.","금지된 것일수록 더 선명하게 기억되는 법.":"The forbidden is remembered more vividly.","남의 기억을 들여다보는 기술, 끝내 읽히지 않는 마음 하나.":"A technology that reads another's memory — and one heart that stays unreadable.","사라진 남편을 쫓는 여자, 그 곁에 낯선 남자가 스친다.":"A woman chases her missing husband; a stranger brushes past her side.","첫 단편영화 — 가을의 끝자락에 선 스무 살의 풍경.":"His first short film — a twenty-year-old at the tail end of autumn.","복수극 한복판, 스쳐 가는 경찰 한 컷.":"In the middle of a revenge tale, a passing shot of a police officer.","오래된 친구를 향한 서툰 마음 — 대학 시절 주연 단편.":"A clumsy heart for an old friend — a college-era starring short.","이름 없이 남은 단편 한 편의 미스터리.":"The mystery of a short film left without a name.","엄태구를 배우로 만든 공포 영화 — 데뷔작.":"The horror film that made Um Tae Goo an actor — his debut.","정처 없이 떠도는 청춘들의 길 위에서.":"On the road of youths wandering without a destination.","막걸리 한 잔이 오가는 포장마차의 작은 배역.":"A small role at a pojangmacha where a cup of makgeolli passes.","드라마 첫 스케치 — 알록달록 꽃비서 한 컷.":"His first drama sketch — a colorful shot as a flower secretary.","국내 최초 IPTV 드라마 — 이름이 곧 배역인 사건.":"Korea's first IPTV drama — the case where the name is the role.","햇살 좋은 날의 첫 주연 — 빛이 좋은 시간.":"His first leading role on a sunny day — A Time of Good Light.","그림과 비밀이 오가는 골목의 룸살롱 매니저.":"A lounge manager in the alley where paintings and secrets pass.","밤의 거리, 모자를 눌러쓴 의문의 남자.":"On the night street, a mysterious man with his hat pulled low.","사고 현장을 누비는 렉카기사 — 웃음의 한 조각.":"A tow-truck driver racing accident scenes — a slice of laughter.","종이비행기처럼 떠나는 동환의 여행 — 주연작.":"Dong-hwan's journey departing like a paper plane — a starring film.","찬란한 유산 한 모퉁이, 시비 걸던 손님.":"At a corner of Brilliant Legacy, the customer picking a fight.","형제의 이야기 한복판, 달려오는 경찰.":"In the middle of a brothers' story, a police officer running in.","탐나는 섬, 어린 전치용의 첫 등장.":"The island of Tamra, young Jeon Chi-yong's first appearance.","조선의 밤, 몽룡 곁을 지키는 그림자.":"A night in Joseon, the shadow staying by Mong-ryong's side.","괴물을 쫓는 밤, 조명 꺼진 복도 위의 형사.":"The night chasing a monster, a detective in a dark corridor.","심야 라디오 전파 너머, 사건을 쫓는 엄 형사.":"Beyond the late-night radio waves, Detective Um chases the case.","홍상수 감독의 액자 속, 서툰 대학 시절.":"Inside Hong Sang-soo's frame, clumsy college days.","밤을 위한 춤 한 곡, 미술 선생님으로.":"One dance for the night, as an art teacher.","안양이라는 도시를 누비는 영화 스태프 3.":"Film staff No. 3 roaming the city of Anyang.","보육원 출신 김형식 — 어두운 멜로 한가운데.":"Kim Hyeong-sik from an orphanage — in the middle of a dark melodrama.","어느 회사의 사내 — 스파이의 근황을 묻다.":"An employee of some company — asking after a spy's whereabouts.","뜨거운 여름 촬영장의 조감독.":"An assistant director on a hot summer film set.","구장을 울린 한 방 — 텍사스안타!":"One swing that rocked the ballpark — a Texas hit!","무서운데 설레는 연애 — 마술쇼를 준비하는 피디.":"A scary yet fluttering romance — a PD preparing a magic show.","특수본의 마른 옹박 — 범죄 도시를 뒤쫓다.":"The skinny Ong-bak of the task force — chasing a city of crime.","이름 그대로 엄태구 — 완벽한 스파이.":"Um Tae Goo, just as his name says — a perfect spy.","뜨거운 적도의 끝, 조폭 사채업자로.":"At the end of the hot equator, as a gangster loan shark.","습지처럼 깊은 마음의 대학 선배.":"A college senior with a heart as deep as a wetland.","미술과 사랑 사이 — 단막극 첫 주연.":"Between art and love — his first leading role in a one-act drama.","지옥을 달리는 파발 — 경출.":"The night messenger racing through hell — Gyeong-chul.","웹툰 미생의 시작 — 환영.":"The beginning of the webtoon Misaeng — Hwan-yeong.","인상 깊은 악역 도꾸 — 감격시대의 얼굴.":"The memorable villain Dokku — the face of Inspiring Generation.","열여덟의 경계에 선 종범.":"Jong-beom standing on the edge of eighteen.","추한 사랑 — 우정출연한 회사 동기.":"Ugly Love — a coworker in a friendly cameo.","조선 저택의 비밀 — 하녀들 속 치복.":"The secret of a Joseon mansion — Chi-bok in Maids.","꺼진 불빛, 살인캠프의 동우.":"Lights out, Dong-woo at the murder camp.","묵묵히 자리를 지키는 이승준 의경.":"Riot policeman Lee Seung-jun quietly holding his post.","베테랑 한 판, 이종격투 수행원.":"One round of Veteran, as an MMA cornerman.","당신을 위한 맞춤형 영화 — 필름 마스터.":"A movie tailored for you — the film master.","마트 시식코너의 깜짝 행인 — 특별출연.":"A surprise passerby at a mart sample corner — a special appearance.","나홍진 감독의 스마트폰 단편 — C.":"Director Na Hong-jin's smartphone short — C.","1980년대 무법 도시의 느와르 — 조직원 쌩닭.":"A noir in a lawless 1980s city — gang member Saeng-dak.","미정":"TBA","엄태화 감독의 신작 호러 — 형을 응원하러 깜짝 합류.":"Director Um Tae-hwa's new horror — a surprise join to support his brother.","양자리":"Aries","황소자리":"Taurus","쌍둥이자리":"Gemini","게자리":"Cancer","사자자리":"Leo","처녀자리":"Virgo","천칭자리":"Libra","전갈자리":"Scorpio","사수자리":"Sagittarius","염소자리":"Capricorn","물병자리":"Aquarius","물고기자리":"Pisces","불":"Fire","흙":"Earth","공기":"Air","물":"Water","화성":"Mars","금성":"Venus","수성":"Mercury","달":"Moon","태양":"Sun","명왕성":"Pluto","목성":"Jupiter","토성":"Saturn","천왕성":"Uranus","해왕성":"Neptune","불꽃처럼 먼저 뛰어드는 용기":"The courage to leap in first, like a flame","천천히 그러나 단단하게 쌓는 힘":"The strength to build slowly but surely","말과 재치가 반짝이는 유연함":"Flexibility with sparkling words and wit","사람을 따뜻하게 감싸는 다정함":"A tenderness that warmly embraces people","무대 위에서 빛나는 자신감":"Confidence that shines on stage","세심하게 다듬고 정리하는 지혜":"The wisdom to refine and organize with care","균형과 멋을 아는 부드러운 품격":"A gentle grace that knows balance and style","한 번 마음먹으면 끝까지 파고드는 집중력":"Focus that dives to the end once decided","더 넓은 세상을 향해 쏘아 올리는 낙천":"Optimism that launches toward a wider world","한 걸음씩 정상에 오르는 성실함":"Diligence that climbs to the top one step at a time","남다른 상상력과 자유로운 시선":"Uncommon imagination and a free gaze","꿈과 감성이 깊어지는 섬세함":"Delicacy that deepens dreams and sensibility","갑":"Gi","을":"Eul","병":"Byeong","정":"Jeong","무":"Mu","기":"Gi","경":"Gyeong","신":"Sin","임":"Im","계":"Gye","목":"Wood","화":"Fire","토":"Earth","금":"Metal","수":"Water","푸른":"Blue","붉은":"Red","노란":"Yellow","하얀":"White","검은":"Black","큰 나무":"great tree","풀과 덩굴":"grass and vines","촛불":"candlelight","큰 산":"great mountain","기름진 밭":"fertile field","보검":"treasured sword","보석":"jewel","큰 바다":"great sea","새벽 이슬":"dawn dew","자":"Ja","축":"Chuk","인":"In","묘":"Myo","진":"Jin","사":"Sa","오":"O","미":"Mi","유":"Yu","술":"Sul","해":"Hae","쥐":"Rat","소":"Ox","호랑이":"Tiger","토끼":"Rabbit","용":"Dragon","뱀":"Snake","말":"Horse","양":"Sheep","원숭이":"Monkey","닭":"Rooster","개":"Dog","돼지":"Pig","나무 기운이 불씨를 활짝 키워 주는 날":"A day when wood energy makes the fire spark bloom","활활 타오르는 불 기운이 힘을 보태는 날":"A day when roaring fire energy adds its strength","뜨거운 기운을 흙이 차분히 다잡아 주는 날":"A day when earth calmly settles the fiery energy","쇠 기운이 불을 다듬어 결실로 바꾸는 날":"A day when metal energy tempers fire into fruition","물 기운이 불을 잠시 가라앉히는 날":"A day when water energy cools the fire for a while","나무 기운이 흙을 파고들어 분주한 날":"A day when wood energy digs into earth, keeping you busy","불 기운이 흙을 따뜻하게 데워 주는 날":"A day when fire energy warmly heats the earth","흙이 흙을 만나 든든하게 쌓이는 날":"A day when earth meets earth and builds up solidly","쇠 기운이 흙에서 보석을 캐내는 날":"A day when metal energy mines jewels from the earth","물 기운이 흙을 적셔 마음이 무거워지기 쉬운 날":"A day when water soaks the earth and the heart may feel heavy","나무 기운을 타고 바람이 산뜻하게 부는 날":"A day when the wind blows fresh on wood energy","불 기운으로 공기가 밝게 데워지는 날":"A day when fire energy warms the air brightly","흙 기운이 바람을 잠시 붙잡아 주는 날":"A day when earth energy holds the wind for a while","쇠 기운이 바람을 맑고 또렷하게 해 주는 날":"A day when metal energy makes the wind clear and crisp","물 기운이 바람에 시원한 숨을 불어넣는 날":"A day when water energy breathes cool air into the wind","나무 기운을 만나 물이 새 생명을 키우는 날":"A day when water meets wood energy and nurtures new life","불 기운이 물을 부쩍 데워 기운이 흩날리기 쉬운 날":"A day when fire energy heats the water, scattering energy easily","흙 기운이 물길을 막아 답답해지기 쉬운 날":"A day when earth blocks the waterway, easily feeling stuffy","쇠 기운이 샘물을 맑게 길어 올리는 날":"A day when metal energy draws clear spring water","물이 물을 만나 깊고 넓게 흐르는 날":"A day when water meets water and flows deep and wide","기다리던 소식이 별빛을 타고 찾아와요. 오늘은 먼저 연락해 보세요.":"The news you've been waiting for arrives on starlight. Reach out first today.","작은 용기가 큰 행운의 문을 열어요. 평소 망설이던 그 한마디를 건네 보세요.":"A little courage opens the door to big luck. Say the words you've been hesitating over.","마음이 자주 머무는 곳에 좋은 기운이 모여요. 지금 좋아하는 일에 마음을 다해 보세요.":"Good energy gathers where your heart often rests. Give your all to what you love now.","서두르지 않아도 순서대로 풀려요. 한 가지씩 차분히 정리하면 복이 따라와요.":"No need to rush; things unravel in order. Tidy up one at a time and luck follows.","뜻밖의 만남이 오늘의 기분을 바꿔 놓아요. 웃으며 인사 한 번 건네 보세요.":"An unexpected encounter changes your mood today. Say hello with a smile.","고민하던 일에 실마리가 보이기 시작해요. 메모 한 줄이 큰 도움이 돼요.":"A clue starts to show in what worried you. One line of notes will help a lot.","쉬어 가는 마음이 내일의 힘이 돼요. 오늘은 나를 위한 작은 간식을 챙겨 보세요.":"A resting heart becomes tomorrow's strength. Treat yourself to a small snack today.","주변을 살펴보면 숨어 있던 행운이 눈에 들어와요. 평소와 다른 길로 한 번 걸어 보세요.":"Look around and hidden luck catches your eye. Try walking a different way than usual.","말 한마디가 사람의 마음을 움직여요. 칭찬을 아끼지 말고 표현해 보세요.":"One word moves a person's heart. Don't hold back your praise — say it out loud.","작은 계획이 반짝반짝 빛을 발해요. 오늘 할 일을 딱 세 개만 적어 보세요.":"A small plan sparkles brightly. Write down just three things to do today.","기분 좋은 변화의 바람이 불어와요. 새로움이 두렵지 않은 날이에요.":"A pleasant wind of change blows in. A day when new things don't feel scary.","지나간 일은 훌훌 털어 버리세요. 오늘의 별은 앞을 비춰 주고 있어요.":"Shake off what has passed. Today's stars are lighting the road ahead.","뜻밖의 칭찬이 들어와 기분이 좋아져요. 겸손히 감사 한마디를 전해 보세요.":"Unexpected praise lifts your mood. Reply with a humble thank you.","돈보다 마음이 풍성해지는 날이에요. 나눔이 두 배의 기쁨으로 돌아와요.":"A day when your heart grows richer than your wallet. Sharing returns as double joy.","오래 미뤄 둔 연락 하나를 넣기 좋은 날이에요. 반가운 답이 곧 올 거예요.":"A good day to send that long-delayed message. A welcome reply will come soon.","생각이 많은 날일수록 몸을 먼저 움직여 보세요. 산책 한 바퀴가 답을 줘요.":"The more you overthink, the more you should move first. One lap of a walk gives the answer.","오늘의 선택은 내일의 자신감이 돼요. 작더라도 결정하고 나아가세요.":"Today's choice becomes tomorrow's confidence. Decide, however small, and move on.","꿈속 같은 좋은 아이디어가 떠오르는 날이에요. 바로 적어 두면 큰 재산이 돼요.":"A dreamlike good idea surfaces today. Write it down at once and it becomes a treasure.","사람 사이의 균형이 중요해지는 날이에요. 양보 한 스푼이 평화를 가져와요.":"Balance between people matters today. One spoonful of concession brings peace.","뜨거운 마음이 전해지는 날이에요. 좋아하는 마음을 솔직하게 표현해 보세요.":"A day when a warm heart reaches others. Express your fondness honestly.","예상치 못한 작은 보너스가 기다리고 있어요. 즐거운 마음으로 하루를 시작하세요.":"An unexpected little bonus awaits. Start the day with a light heart.","오늘은 속도를 조금 늦춰 보세요. 천천히 보면 놓쳤던 좋은 것들이 보여요.":"Slow down a little today. Going slowly reveals the good things you missed.","기분을 북돋아 줄 사람이 곁에 있어요. 고맙다는 말을 전해 보세요.":"Someone who lifts your spirits is near. Tell them thank you.","집중력이 활짝 깨어나는 날이에요. 가장 중요한 일을 오전에 해내면 만족스러워요.":"Your focus wakes up fully today. Finish the most important task in the morning and you'll be satisfied.","작은 실수가 오히려 좋은 방향으로 이끌어요. 유연하게 받아들이면 행운이 돼요.":"A small mistake leads somewhere better. Take it flexibly and it becomes luck.","별들이 응원하고 있어요. 오늘의 나를 믿고 한 걸음 더 가 보세요.":"The stars are cheering for you. Trust yourself and take one more step.","마음의 정리가 필요한 날이에요. 책상 위 한 곳만 치워도 숨이 트여요.":"A day that calls for tidying your mind. Clearing one spot on your desk lets you breathe.","예전에 베푼 친절이 다시 돌아오는 날이에요. 따뜻한 마음이 행운을 불러요.":"Kindness you showed before comes back today. A warm heart calls in luck.","새로운 사람과의 대화에서 힌트를 얻어요. 귀를 기울여 들어 보세요.":"A conversation with someone new gives a hint. Listen closely.","욕심을 조금 내려놓으면 마음이 가벼워져요. 있는 그대로에 감사해 보세요.":"Let go of a little greed and your heart lightens. Be grateful for things as they are.","기대하지 않았던 곳에서 즐거운 일이 생겨요. 발길 닿는 대로 가 보세요.":"Something pleasant happens where you least expect it. Follow your feet.","오늘은 스스로에게 칭찬 한마디를 해 주세요. 잘하고 있어요, 충분히 빛나고 있어요.":"Give yourself a word of praise today. You're doing well — you shine enough.","작은 저축이 든든함을 만들어요. 오늘 한 번 지출을 점검해 보세요.":"Small savings build security. Check your spending once today.","사랑하는 사람과의 시간이 보약이 돼요. 함께 웃을 일을 만들어 보세요.":"Time with loved ones is the best medicine. Make something to laugh about together.","하늘의 기운이 당신 편이에요. 자신 있게 첫걸음을 떼면 길이 열려요.":"The energy of the sky is on your side. Take the first step confidently and the way opens.","복잡한 생각은 별에 맡기고 잠시 쉬어 가세요. 답은 이미 가슴속에 있어요.":"Leave tangled thoughts to the stars and rest a while. The answer is already in your heart.","자주 만나는 사람에게 더 다정하게 대해 보세요. 관계가 한 뼘 깊어져요.":"Be a little kinder to those you see often. The bond deepens by an inch.","새로운 취미를 시작하기 좋은 날이에요. 작은 흥미가 큰 기쁨이 돼요.":"A good day to start a new hobby. A small interest becomes a big joy.","마음먹은 대로 술술 풀리는 날이에요. 기회가 왔을 때 망설이지 마세요.":"A day when things go smoothly as you intend. Don't hesitate when the chance comes.","오늘의 약속은 지켜질 거예요. 설레는 마음으로 기다려 보세요.":"Today's promise will be kept. Wait with a fluttering heart.","나를 아껴 주는 시간이 필요해요. 좋아하는 노래 한 곡을 들어 보세요.":"You need time to care for yourself. Listen to a favorite song.","뜻밖의 도움이 손을 내밀어요. 부끄러워 말고 고맙게 받아들이세요.":"Unexpected help reaches out. Don't be shy — accept it with thanks.","작지만 확실한 성취감을 맛보는 날이에요. 해낸 일을 스스로 축하해 주세요.":"A day to taste small but certain accomplishment. Celebrate what you did.","마음이 맞는 사람과 통하는 날이에요. 솔직한 대화가 관계를 따뜻하게 해요.":"A day when you click with a kindred spirit. Honest talk warms the bond.","오늘 뿌린 씨앗은 한 달 뒤에 꽃이 돼요. 꾸준함이 최고의 행운이에요.":"The seed you plant today flowers in a month. Consistency is the best luck.","별빛이 길을 밝혀 주는 날이에요. 어두워도 걱정 말고 걸어가 보세요.":"Starlight lights your path today. Even if it's dark, walk on without worry.","기분 전환에 좋은 날이에요. 평소 안 가 봤던 가게에 들러 보세요.":"A good day for a change of mood. Drop by a shop you've never tried.","오늘 하루도 당신의 편이에요. 웃는 얼굴로 시작하면 복이 두 배가 돼요.":"Today is on your side too. Start with a smile and luck doubles.","평소보다 마음이 부드러워지는 날이에요.":"Your heart grows softer than usual today.","짝사랑이라면 작은 표정 변화가 좋은 신호예요.":"If it's a secret crush, a small change in expression is a good sign.","오래된 인연에서 설레는 기분이 되살아나요.":"An old bond brings back a fluttering feeling.","솔직하게 마음을 표현할수록 관계가 가까워져요.":"The more honestly you express your feelings, the closer you grow.","상대의 말을 끝까지 들어 주면 마음의 문이 열려요.":"Listening to their words to the end opens the door to their heart.","만나지 못해도 메시지 한 줄이 기분 좋은 온기를 남겨요.":"Even without meeting, one message leaves a pleasant warmth.","선을 넘지 않는 다정함이 매력으로 보이는 날이에요.":"Gentle kindness that doesn't cross the line looks attractive today.","오늘은 내 마음을 먼저 들여다봐 주세요. 답이 보여요.":"Look into your own heart first today. The answer shows.","친구에게서 시작된 인연이 뜻밖의 설렘으로 번져요.":"A bond that starts from a friend spreads into unexpected excitement.","사소한 약속을 지키는 성실함이 사랑을 키워요.":"Sincerity in keeping small promises grows love.","기분 좋은 추억 한 가지를 함께 나누면 더 가까워져요.":"Share one happy memory and you grow closer.","상대의 장점을 말로 칭찬해 주면 사이가 한 뼘 자라요.":"Praising their strengths aloud grows the relationship an inch.","익숙한 사이일수록 고마움을 말로 표현해 보세요.":"The closer you are, the more you should say your thanks aloud.","설레는 기대를 조금만 내려놓으면 편안한 마음이 와요.":"Let go of a little of the fluttering expectation and ease arrives.","의외의 취향이 통해서 대화가 즐거워지는 날이에요.":"A surprising shared taste makes conversation delightful today.","오늘은 받기보다 먼저 챙겨 주는 쪽이 되어 보세요.":"Today, be the one who cares first rather than receives first.","마음 가는 대로 솔직하게 말하면 오해가 풀려요.":"Speak honestly from the heart and misunderstandings clear up.","따뜻한 한마디를 건네 보세요.":"Say a warm word to someone.","좋아하는 노래를 함께 들어 보세요.":"Listen to a favorite song together.","귀여운 이모티콘 하나가 분위기를 살려요.":"One cute emoji livens the mood.","오늘은 약속 시간보다 5분 먼저 도착해 보세요.":"Arrive five minutes early to your appointment today.","고맙다는 말을 두 번 해 보세요.":"Say thank you twice.","새는 돈을 막는 눈이 생기는 날이에요.":"A day when you spot where money leaks.","작은 지출을 아끼면 적지 않은 돈이 모여요.":"Saving small expenses adds up to no small sum.","지인이 알려 준 알뜰 정보가 도움이 돼요.":"Money-saving tips from an acquaintance help today.","충동구매만 참으면 지갑이 든든해져요.":"Just hold back impulse buys and your wallet gets fuller.","미뤄 둔 구독을 정리하기 좋은 날이에요.":"A good day to sort out subscriptions you put off.","예상하지 못한 작은 수입이 들어올 수 있어요.":"A small unexpected income may come in.","오늘 산 물건은 오래 쓸 물건이에요. 안목을 믿으세요.":"What you buy today is made to last. Trust your eye.","할부보다 일시불이 유리한 날이에요.":"Paying in full beats installments today.","가계부를 한 번 들여다보면 돈의 흐름이 보여요.":"Take one look at your ledger and see where money flows.","비교해 보고 사면 백 원이라도 더 아껴요.":"Compare before buying and you save even a little more.","저축 한 푼이 마음의 여유를 만들어요.":"One coin of savings creates peace of mind.","식비를 조금만 아끼면 기분 좋은 여윳돈이 생겨요.":"Save a little on food and pleasant pocket money appears.","큰 지출은 하루만 더 생각해 보세요. 현명해져요.":"Think on a big purchase one more day. You'll be wiser.","나눔에 쓴 돈은 더 큰 복으로 돌아와요.":"Money spent on sharing returns as bigger luck.","중고로 팔 수 있는 물건을 점검해 보면 좋아요.":"Good to check what could be sold secondhand.","오늘은 카드보다 현금이 절약에 도움이 돼요.":"Cash helps you save more than cards today.","알뜰 쿠폰을 챙겨 보세요. 소소한 즐거움이 생겨요.":"Grab a saving coupon. Small joys follow.","영수증을 한 번 확인해 보세요.":"Check your receipt once.","오늘은 커피 한 잔 값을 아껴 보세요.":"Save the price of a cup of coffee today.","장바구니는 하루 묵혀 두고 결정해 보세요.":"Leave it in your cart for a day before deciding.","작은 동전을 모으기 시작해 보세요.":"Start collecting small coins.","가격을 한 곳만 더 비교해 보세요.":"Compare prices at just one more place.","몸이 가볍게 느껴지는 상쾌한 날이에요.":"A refreshing day when your body feels light.","물 한 잔을 자꾸 마셔 주면 컨디션이 좋아져요.":"Keep sipping water and you'll feel better.","조금 일찍 잠자리에 들면 내일이 개운해요.":"Go to bed a little early and tomorrow feels fresh.","따뜻한 차 한 잔이 몸을 포근하게 감싸 줘요.":"A warm cup of tea wraps your body in comfort.","가벼운 스트레칭으로 어깨를 펴 주세요.":"Stretch lightly and open up your shoulders.","소화가 잘 되는 음식이 오늘의 보약이에요.":"Easy-to-digest food is today's medicine.","컨디션이 좋으니 평소보다 한 걸음 더 걸어 보세요.":"Feeling good — walk one step more than usual.","목과 어깨를 따뜻하게 해 주면 훨씬 편안해져요.":"Warming your neck and shoulders brings much comfort.","눈을 잠시 쉬게 해 주면 머리가 맑아져요.":"Rest your eyes a moment and your head clears.","규칙적으로 먹는 세 끼가 몸을 든든하게 해요.":"Three regular meals keep your body strong.","햇살을 10분만 쬐어도 기분이 밝아져요.":"Ten minutes of sunlight brightens your mood.","카페인은 오후 늦게 멀리해 보세요. 숙면에 좋아요.":"Avoid caffeine late in the afternoon. Good for deep sleep.","몸이 보내는 작은 신호에 귀 기울여 보세요.":"Listen to the small signals your body sends.","미지근한 물로 샤워하면 피로가 풀려요.":"A lukewarm shower melts fatigue away.","과식만 피하면 속이 편안한 날이에요.":"Just avoid overeating and your stomach stays comfortable.","깊게 숨을 쉬어 보세요. 마음까지 편안해져요.":"Take a deep breath. Even your mind finds ease.","좋아하는 과일 한 조각이 활력을 줘요.":"One slice of a favorite fruit gives you energy.","오늘 물 두 잔은 꼭 챙겨 드세요.":"Be sure to have two glasses of water today.","5분만 눈을 감고 쉬어 보세요.":"Close your eyes and rest for just five minutes.","식사 후 10분 산책을 추천해요.":"A 10-minute walk after meals is recommended.","잠들기 전 휴대폰을 잠시 내려놓아 보세요.":"Put your phone down for a while before bed.","따뜻한 물로 손을 씻어 주세요.":"Wash your hands with warm water.","오늘도 마을에 와 줘서 고마워! 별이 아주 밝게 빛난대.":"Thanks for coming to the village today! The stars are shining so bright.","너라면 잘할 수 있어. 이장님이 보증해!":"You can do it. I guarantee it!","하루가 힘들어도 밥은 꼭 챙겨 먹자. 약속!":"However hard the day is, let's make sure to eat. Promise!","오늘의 행운은 이미 너에게 와 있어. 자신 있게 가 보자.":"Today's luck is already with you. Go for it with confidence.","웃는 얼굴이 최고야. 오늘도 활짝 웃어 보자!":"A smiling face is the best. Let's smile big today too!","별자리가 응원하듯, 나도 너를 응원해.":"As the constellation cheers, so do I cheer for you.","작은 일에도 감사해 하는 네가 참 멋져.":"You who are grateful for small things are truly wonderful.","오늘 하루도 수고 많았어. 따뜻한 거 마시고 푹 쉬어.":"You worked hard today too. Have something warm and rest well.","걱정은 별에 맡기고, 지금 할 수 있는 것에 집중해 보자.":"Leave worries to the stars and focus on what you can do now.","네 속도대로 가도 괜찮아. 이장님이 기다려 줄게.":"It's fine to go at your own pace. I'll wait for you.","빨간 조끼 입은 날처럼, 오늘은 기분 좋은 일이 생길 거야.":"Like a red-vest day, something nice will happen today.","잘하고 있어. 스스로를 너무 몰아세우지 마.":"You're doing well. Don't push yourself too hard.","오늘의 너는 어제보다 한 뼘 더 자랐어. 대단해!":"Today you grew an inch more than yesterday. Amazing!","마음에 드는 색 옷을 입으면 운이 더 좋아진대. 한번 입어 봐.":"Wearing a color you love brings even better luck. Try it on.","하늘의 기운이 네 편이야. 용기 내서 한 걸음만 내디뎌 보자.":"The sky's energy is on your side. Take just one brave step.","고민이 있다면 잠깐 마을 산책해. 별이 답을 알려 줄 거야.":"If something worries you, take a short walk around the village. The stars will tell you the answer.","네가 웃으면 마을 전체가 환해져. 오늘도 웃어 주라!":"When you smile, the whole village lights up. Smile today too!","아바라 한 잔의 여유를 가져도 좋은 날이야.":"A good day to enjoy the ease of one cup of iced vanilla latte.","지치면 쉬어 가. 쉬는 것도 용기야.":"When you're tired, rest. Resting is also courage.","작은 행운을 놓치지 마. 오늘은 평소보다 눈을 크게 뜨고!":"Don't miss the small luck. Keep your eyes wider open than usual today!","내가 그렇게 좋아? 그만큼 너도 좋은 사람이야!":"You like me that much? You're just as good a person!","오늘은 네가 주인공이야. 자신감을 가져!":"Today, you're the star. Have confidence!","뜻밖의 좋은 소식이 들려올 거야. 마음의 준비를 해 둬.":"Unexpected good news will arrive. Get ready in your heart.","따뜻한 말 한마디가 오늘의 복을 불러와. 누군가에게 건네 보자.":"One warm word calls in today's luck. Say it to someone.","별이 말하길, 오늘의 너는 빛난대. 나도 그렇게 생각해.":"The stars say you shine today. I think so too.","밥 잘 먹고, 물 잘 마시고, 푹 자는 게 최고의 행운 비법이야.":"Eating well, drinking water, and sleeping soundly are the best luck secrets.","네가 자랑스러워. 오늘도 최선을 다하는 모습이 보여.":"I'm proud of you. I can see you giving your best today too.","기분이 가라앉으면 하늘을 한 번 올려다봐. 내가 거기 있을게.":"When you feel down, look up at the sky once. I'll be there.","오늘의 한 걸음이 내일의 멋진 날을 만들어. 같이 가자!":"Today's step makes tomorrow wonderful. Let's go together!","행운의 숫자를 기억해 두고, 좋은 일에 한 번 써 봐.":"Remember your lucky number and use it once for something good.","늦었다고 생각될 때가 가장 빠른 때야. 지금 시작해도 좋아!":"The moment you think it's late is the earliest time. Starting now is fine!","으하하하, 크게 한번 웃고 시작하자! 오늘도 좋은 날이 될 거야.":"Hahaha, let's start with a big laugh! Today will be a good day too.","라벤더 퍼플":"Lavender Purple","별빛 골드":"Starlight Gold","체리 블로섬":"Cherry Blossom","미드나잇 네이비":"Midnight Navy","민트 그린":"Mint Green","아바라 밀크티":"Iced Vanilla Latte","코랄 핑크":"Coral Pink","스카이 블루":"Sky Blue","크림 화이트":"Cream White","포레스트 그린":"Forest Green","선셋 오렌지":"Sunset Orange","딥 버건디":"Deep Burgundy","오전 7~9시":"7–9 AM","오전 9~11시":"9–11 AM","오전 11시~오후 1시":"11 AM–1 PM","오후 1~3시":"1–3 PM","오후 3~5시":"3–5 PM","오후 5~7시":"5–7 PM","저녁 7~9시":"7–9 PM","밤 9~11시":"9–11 PM","따뜻한 아바라 한 잔 🧋":"A warm cup of vanilla latte 🧋","별 모양 머리핀 ⭐":"A star-shaped hairpin ⭐","포근한 목도리 🧣":"A cozy scarf 🧣","손편지 한 장 ✉️":"A handwritten letter ✉️","작은 화분 🪴":"A small potted plant 🪴","노란 우산 ☂️":"A yellow umbrella ☂️","반짝이는 반지 💍":"A sparkling ring 💍","새 수첩 📒":"A new notebook 📒","귤 한 알 🍊":"A tangerine 🍊","좋아하는 노래 🎧":"A favorite song 🎧","초콜릿 한 조각 🍫":"A piece of chocolate 🍫","향기로운 양초 🕯️":"A fragrant candle 🕯️","동화책 한 권 📖":"A storybook 📖","따뜻한 차 한 잔 🍵":"A warm cup of tea 🍵","오늘의 기운이 잔잔하게 흐르는 날":"A day when today's energy flows gently","엄공":"Umgong","크리스마스 카페에 선 이장님 엄태구":"Village Chief standing at a Christmas cafe","크리스마스":"Christmas","메리 크리스마스, 엄공 여러분":"Merry Christmas, Umgong!","빨간 봉사 조끼를 입고 셀카를 찍은 이장님":"The Village Chief taking a selfie in a red volunteer vest","봉사 조끼":"Volunteer vest","추운 날도 더운 날도 빨간 조끼":"Red vest, hot or cold","브이 포즈를 한 이장님 엄태구":"Village Chief flashing a peace sign","브이 포즈":"Peace sign","오늘도 마을은 평화롭습니다":"Peace in the village today","활짝 웃고 있는 이장님 엄태구":"Village Chief with a big smile","활짝":"Big smile","웃음은 이 마을 특산품":"Laughter is our specialty","빨간 조끼를 입은 이장님 엄태구":"Village Chief in a red vest","빨간 조끼":"Red vest","이장님 하면 역시 빨간 조끼":"Red vest: Village Chief's mark","‘그러게요’ 표정을 짓는 이장님 엄태구":"Village Chief with that 'you've got a point' look","그러게요":"You've got a point","곤란한 질문엔 ‘그러게요…’":"Awkward question: 'Well…'","카페에 서 있는 이장님 엄태구":"Village Chief standing at a cafe","카페에서":"At the cafe","마을 카페에서 잠깐 쉬는 중":"A short break at the cafe","기자회견에 참석한 이장님 엄태구":"Village Chief at a press conference","기자회견":"Press conference","느와르 세계관 최강자, 본체는 순둥이":"Noir's strongest — a softie","안경 쓰고 브이 포즈를 한 이장님 엄태구":"Village Chief in glasses flashing a peace sign","안경 브이":"Glasses peace","오늘은 안경 낀 이장님":"Village Chief in glasses today","빅이슈 조끼를 입고 눈 감고 혀를 내민 이장님":"The Village Chief in a Big Issue vest, eyes shut, tongue out","빅이슈 조끼":"Big Issue vest","장난기 가득한 하루":"A day full of mischief","빨간 조끼를 입고 안경을 쓴 채 부드럽게 웃는 이장님 엄태구":"Village Chief in a red vest and glasses, smiling softly","그렇게 좋아?":"You like it that much?","빨간 조끼 입은 날의 이장님":"Village Chief's red-vest day","안경을 쓰고 위를 바라보는 이장님 엄태구":"Village Chief in glasses looking up","위를 보는 이장님":"Village Chief looking up","내 영상은 그만 보고 내일 출근":"Stop watching, work tomorrow","안경을 쓰고 환하게 웃는 이장님 엄태구":"Village Chief in glasses, beaming","으하하하":"Hahaha","웃음이 터진 하루":"A day when laughter burst out","생일 축하 현수막 앞에서 선물 상자들을 두고 서 있는 이장님":"The Village Chief standing by gift boxes in front of a birthday banner","생일카페":"Birthday cafe","생일카페에서 인사하는 이장님":"The Village Chief greeting at his birthday cafe","무대에서 마이크를 들고 이야기하는 이장님":"The Village Chief talking with a mic on stage","무대 위":"On stage","마이크 잡은 이장님":"The Village Chief holding the mic","앉아서 머리를 만지며 카메라를 보는 이장님":"The Village Chief sitting, touching his hair, looking at the camera","촬영장":"Film set","머리 만지며 한 컷":"One shot touching his hair","어두운 배경에서 무표정하게 앞을 보는 이장님":"The Village Chief staring ahead, expressionless, on a dark background","무표정":"Deadpan","이 얼굴로 뭘 해도":"With this face, whatever he does","야외에서 턱을 들고 미소 짓는 이장님":"The Village Chief outdoors, chin up, smiling","햇살 미소":"Sunshine smile","햇살 아래 미소":"A smile under the sunlight","앞치마를 두르고 웃으며 요리하는 이장님":"The Village Chief in an apron, laughing while cooking","앞치마":"Apron","앞치마 두른 날":"An apron day","안경을 쓰고 그릇을 든 채 웃는 이장님":"The Village Chief in glasses laughing with a bowl in hand","한 입":"One bite","안경 쓰고 한 입":"Glasses and a bite","생일카페 무대에서 선물 상자들 앞에 앉은 이장님":"The Village Chief seated before gift boxes on the birthday cafe stage","생일 무대":"Birthday stage","생일 무대 인사":"Greetings from the birthday stage","흰 티를 입고 손을 입가에 대고 생각하는 이장님":"The Village Chief in a white tee, hand to his mouth, thinking","생각 중":"Thinking","무슨 생각 중일까":"What's he thinking about?","안경을 쓰고 두 손을 모은 채 웃는 이장님":"The Village Chief in glasses smiling with hands folded","두 손 미소":"Folded-hands smile","두 손 모은 미소":"A smile with folded hands","전광판에 새로 올린 이장님 사진":"Newly uploaded Village Chief photo on the billboard","새 사진":"New photo","한 번 더 인사":"Say hello again","바닐라라테 좋아합니다":"I like vanilla latte","여기 앉아 계세요, 제가 찾아왔어요.":"Stay seated here — I came to you.","마을 게시판에 한 줄 남기고 가실래요? 이장님께 편지쓰는 우체통도 있어요":"Care to leave a line on the village board? There's also a mailbox for letters to the Village Chief","안녕하세요! 마을 관리인입니다 🧢":"Hello! I'm the village keeper 🧢","찾으시는 게 있으면 말씀하세요!":"Let me know if you're looking for something!","이장님은 저쪽으로 산책 가셨어요~":"The Village Chief went for a walk over that way~","이장님 목소리에 귀가 녹아요...":"The Village Chief's voice melts my ears...","아니 웃을 때 왜 이렇게 무해하시죠?":"Seriously, why does he look so harmless when he smiles?","오늘도 아바라 드셨으려나 🧋":"Did he have his iced vanilla latte today too? 🧋","느와르 찍으시다 웃으시면 유죄...":"Smiling after a noir — that's a crime...","우리 마을 복지가 최고야 ㅠㅠ":"Our village welfare is the best ㅠㅠ","동굴 보이스 미쳤다 진짜...":"That cavernous voice is unreal...","이장님 걸음걸이만 봐도 하루가 좋아요":"Just seeing how the Village Chief walks makes my day","마을 회의 언제 하세요? 저 매일 갈래요":"When is the village meeting? I'll come every day","그 눈빛으로 순찰하시면 반칙이에요":"Patrolling with those eyes is unfair","오늘 조공할 아바라 미리 주문해 둘까요?":"Shall we pre-order today's iced vanilla latte offering?","멍! 🐾":"Woof! 🐾","멍멍! 🐾":"Woof woof! 🐾","멍! 멍! 🐾":"Woof! Woof! 🐾","🔮 별자리 운세":"🔮 Fortune","매표":"Tickets","오늘의 추천작":"Today's Pick","우체통":"Mailbox","🕹️ 태구 오락실":"🕹️ Taegoo Arcade","엄태구 마을":"Taegoo Village","★ 엄태구 이장님":"★ Village Chief","🧢 소년태구":"🧢 Sonyeon Taegoo","머리 장식":"Hats","손 소품":"Hand items","반려/이펙트":"Pets/Effects","산타 모자":"Santa hat","새마을 모자":"Saemaul hat","토끼 귀":"Bunny ears","꽃핀":"Flower pin","왕관":"Crown","아바라 컵":"Iced Vanilla Latte cup","하트 응원봉":"Heart lightstick","네잎클로버":"Four-leaf clover","별 요술봉":"Star wand","따라다니는 흰 강아지":"White puppy companion","반짝이 별 오라":"Sparkling star aura","장착 없음":"Not equipped","해제":"Remove","장착 중 ✓":"Equipped ✓","장착":"Equip","인사하기":"Say hello","하트 보내기":"Send a heart","아바라 조공":"Offer Iced Vanilla Latte","소년태구와 인사하기":"Greet Sonyeon Taegoo","전광판 구경하기":"View billboard","태구극장 들어가기":"Enter Taegoo Cinema","이장님께 편지쓰기":"Write to the Village Chief","선물 상자 열기":"Open gift box","오늘의 별자리 운세":"Today's fortune","태구 오락실 들어가기":"Enter Taegoo Arcade","응원 트리 불빛 켜기":"Light the cheer tree","이장님께 더 가까이 가야 해요!":"Get closer to the Village Chief!","소년태구에게 더 가까이 가야 해요!":"Get closer to Sonyeon Taegoo!","가까이 걸어가야 열려요!":"Walk closer to open this!"," · 🎙 이장님 실제 목소리":" · 🎙 The Village Chief's real voice","오늘은 하트 10번이면 충분해요! 내일 또 보내 주세요 💖":"10 hearts a day is plenty! Send more tomorrow 💖","오늘은 아바라 5잔이면 충분해요! 내일 또 한 잔 부탁해요 ☕":"5 cups of iced vanilla latte a day is plenty! One more tomorrow ☕","효과음 끄기":"Turn sound effects off","효과음 켜기":"Turn sound effects on","🔔 마을 효과음을 켰어요":"🔔 Village sound effects on","🔕 마을 효과음을 껐어요":"🔕 Village sound effects off","한 번 더":"One more","사진":"Photo","등록된 전광판 사진이 없어요":"No billboard photos yet","이장님 사진":"Village Chief photo","🔓 관리자":"🔓 Admin","🔑 관리자":"🔑 Admin","🔓 관리자 모드 · 전광판 사진을 추가·교체·삭제할 수 있어요":"🔓 Admin mode · add, replace, or delete billboard photos","🔑 관리자로 먼저 인증해 주세요":"Please sign in as admin (🔑) first","사진첩을 열 수 없어요":"Can't open the photo library","바꿀 사진이 없어요":"No photo to replace","📷 사진 다듬는 중…":"📷 Polishing photo…","이 사진은 열 수 없어요. JPG·PNG로 다시 골라 주세요.":"Can't open this photo. Please pick a JPG or PNG.","저장 공간이 부족해요. 사진을 하나 지우고 다시 넣어 주세요.":"Not enough storage. Delete a photo and try again.","지울 사진이 없어요":"No photo to delete","정말 삭제?":"Delete?","🗑 전광판에서 사진을 지웠어요":"🗑 Photo removed from the billboard","지우지 못했어요. 잠시 뒤 다시 해 주세요.":"Couldn't delete. Please try again shortly.","📷 포스터 사진 교체":"📷 Replace poster","📷 포스터 사진 넣기":"📷 Add poster photo","🔓 관리자 모드 · 포스터 사진을 넣고 지울 수 있어요":"🔓 Admin mode · add or delete poster photos","등록된 포스터가 없어요":"No poster registered","기본 포스터로 돌아가요":"back to the default poster","레트로 포스터로 돌아가요":"back to the retro poster","🛑 스톱!":"🛑 Stop!","🎞️ 두구두구…":"🎞️ Drumroll…","오늘은 이 작품 어때요?":"How about this one today?","🔄 다시 돌리기":"🔄 Spin again","버튼을 눌러 오늘의 추천작을 뽑아 보세요":"Press the button to draw today's pick","엄태구 마을 · UM TAE GOO VILLAGE":"UM TAE GOO VILLAGE","입주민증":"Resident Card","보낸 하트":"Hearts sent","조공한 아바라":"Iced Vanilla Lattes","발급일":"Issued","회원번호":"Member No.","태구마을 주민":"Taegoo Village Resident","태구극장 · 아바라 카페 · 마을 게시판에서 통용":"Valid at Taegoo Cinema · Vanilla Latte Cafe · Village Board","엄태구 마을 입주민증":"Um Tae Goo Village Resident Card","방금 전":"Just now","🔓 관리자 모드 · 글·댓글·포스터·편지를 관리할 수 있어요":"🔓 Admin mode · manage posts, comments, posters, and letters","비밀번호가 없는 글은 관리자(🔑)만 지울 수 있어요":"Posts without a password can only be deleted by the admin (🔑)","비번 4자리":"4-digit PIN","삭제":"Delete","틀렸어요":"Wrong","답글":"Reply","댓글":"Comment","비번 4자리(선택)":"4-digit PIN (optional)","닉네임과 내용을 둘 다 적어 주세요.":"Please fill in both nickname and content.","↳ 답글을 남겼어요":"↳ Reply posted","엄공 주민":"Umgong resident","↳ 답글":"↳ Reply","답글 남기기":"Post reply","댓글 남기기":"Post comment","🗑️ 글을 삭제했어요":"🗑️ Post deleted","삭제가 안 됐어요. 다시 시도해 주세요.":"Couldn't delete. Please try again.","아직 붙은 글이 없어요. 첫 한 줄을 남겨 보세요!":"No posts yet. Leave the first line!","닉네임과 마을 소식을 둘 다 적어 주세요.":"Please fill in both nickname and village news.","📌 게시판에 글이 붙었어요!":"📌 Your post is on the board!","글이 잘 붙었네요. 우리 마을 게시판은 이렇게 쓰는 거예요.":"Nicely posted. That's how our village board works.","저장이 안 됐어요. 잠시 뒤에 다시 남겨 주세요.":"Couldn't save. Please post again shortly.","펼치기":"Expand","접기":"Collapse","카드 뒤집기":"Flip card","짝 맞춘 카드":"Matched card","첫 클리어 기록이 저장됐어요!":"First clear record saved!","엄태구 카드 짝 맞추기":"Um Tae Goo Card Match","사진 카드를 뒤집어 같은 사진 두 장을 찾아요 · 4×4(16장) / 5×6(30장)":"Flip photo cards to find two of the same · 4×4 (16 cards) / 5×6 (30 cards)","떨어지는 아바라를 받아 점수를 쌓아요 · 💣 폭탄은 피하기! (❤️ 목숨 3개)":"Catch falling iced vanilla lattes to score · avoid 💣 bombs! (❤️ 3 lives)","30초 동안 구멍에서 튀어나오는 이장님을 뿅뿅! · 🧋 황금 이장님 +30 · 💣 폭탄 -20":"Whack the Village Chief popping out of holes for 30 seconds! · 🧋 Golden Village Chief +30 · 💣 Bomb -20","아바라 냠냠!":"Iced Vanilla Latte yum!","아바라 최고!":"Iced Vanilla Latte is the best!","냠냠 행복!":"Yum yum, happy!","또 왔어?!":"Another one?!","오늘도 아바라!":"Iced Vanilla Latte again today!","콤보 ×":"Combo ×","연속 캐치 ×":"Catch streak ×","아바라 행진 ×":"Iced Vanilla Latte parade ×","으악! 💥":"Aaah! 💥","목숨 -1":"Life -1","⭐ 점수를 내면 마을 포인트가 적립돼요!":"⭐ Scoring earns village points!","뿅!":"Bonk!","뿅뿅!":"Bonk bonk!","잡았다!":"Gotcha!","이장님!":"Village Chief!","뿅뿅뿅!":"Bonk bonk bonk!","황금 이장님! 🧋":"Golden Village Chief! 🧋","아바라 이장님!":"Iced Vanilla Latte Chief!","황금 뿅뿅!":"Golden bonk!","⭐ 이장님을 잡으면 마을 포인트가 쌓여요!":"⭐ Whacking the Village Chief earns village points!","익명 엄공":"Anonymous Umgong","아직 기록이 없어요. 민철이의 아바라 받기에 도전해 첫 1위를 차지해 보세요!":"No records yet. Try Mincheol's Iced Vanilla Latte Catch and take first place!","아직 기록이 없어요. 뿅뿅 이장님 찾기에 도전해 첫 1위를 차지해 보세요!":"No records yet. Try Whack the Village Chief and take first place!","아직 기록이 없어요. 엄태구 카드 짝 맞추기에 도전해 첫 1위를 차지해 보세요!":"No records yet. Try Um Tae Goo Card Match and take first place!","🗑️ 기록을 삭제했어요":"🗑️ Record deleted","🏆 랭킹 등록":"🏆 Submit score","랭킹에 올릴 닉네임을 적어 주세요.":"Enter a nickname for the leaderboard.","등록 중…":"Submitting…","✓ 등록 완료":"✓ Submitted","🏆 실시간 랭킹판에 올렸어요! (오락실 메뉴 → 🏆 실시간 랭킹판)":"🏆 Added to the live leaderboard! (Arcade menu → 🏆 Live Leaderboard)","등록이 안 됐어요. 잠시 뒤 다시 시도해 주세요.":"Couldn't submit. Please try again shortly.","응원 불빛 삭제":"Delete cheer light","🗑️ 응원 불빛을 껐어요":"🗑️ Cheer light turned off","아직 걸린 응원이 없어요. 첫 불빛을 켜서 트리를 밝혀 주세요! 🎄":"No cheers yet. Light the first bulb and brighten the tree! 🎄","닉네임과 응원 한 줄을 둘 다 적어 주세요.":"Please fill in both nickname and your one-line cheer.","🎄 응원 불빛을 하나 켰어요!":"🎄 You lit a cheer light!","편지 삭제":"Delete letter","🗑️ 편지를 지웠어요":"🗑️ Letter removed","첫 편지를 넣어 주세요. 이장님이 제일 먼저 읽으실지도 몰라요!":"Send the first letter. The Village Chief might read it first!","닉네임과 편지 내용을 둘 다 적어 주세요.":"Please fill in both nickname and the letter.","📮 이장님 우체통에 편지를 넣었어요!":"📮 Letter dropped in the Village Chief's mailbox!","낮 마을로 바꾸기":"Switch to day village","밤 마을로 바꾸기":"Switch to night village","🌙 밤 마을이에요 · 가로등이 켜졌어요":"🌙 It's night in the village · streetlights are on","☀️ 낮 마을이에요":"☀️ It's daytime in the village","🔊 마을 배경음악을 켰어요":"🔊 Village music on","🔇 마을 배경음악을 껐어요":"🔇 Village music off","🎀 환영 보너스 ⭐ 30P! 상단 꾸미기에서 꾸며 보세요":"🎀 Welcome bonus ⭐ 30P! Try dressing up from the top button","0점":"0 pts","16장 · 8쌍":"16 cards · 8 pairs","2026.12.21 (월)":"2026.12.21 (Mon)","2종":"×2","3.21 ~ 4.19 · 불의 별자리 · 수호성 화성":"3.21 ~ 4.19 · Fire sign · Ruler Mars","30장 · 15쌍":"30 cards · 15 pairs","46종":"×46","4×4 기본":"4×4 Basic","5×6 전체":"5×6 Full","72점":"72 pts","79편":"79 films","WASD · 방향키 이동 / 화면 클릭 = 걸어가기":"WASD / Arrow keys to move · click the screen to walk","··· → 'Safari에서 열기'":"··· → 'Open in Safari'","‹ › 버튼이나 좌우로 밀어서 넘겨 보세요":"Use ‹ › or swipe left and right to browse","← 오락실":"← Arcade","⏰ 행운의 시간":"⏰ Lucky hour","⏱ 경과 시간":"⏱ Time","★ 이장님":"★ Village Chief","✦ 총":"✦ Total","➕ 새 사진 추가":"➕ Add new photo","⭐ 모으는 법 · 오락실 게임 · 이장님 인사(+5) · 하트(+2) · 아바라 조공(+10) · 응원 트리 불빛(+15)":"⭐ How to earn · Arcade games · Village Chief greeting (+5) · Heart (+2) · Iced Vanilla Latte offering (+10) · Cheer tree light (+15)","같은 날 · 같은 별자리면 언제 열어도 같은 운세예요 · 날짜가 바뀌면 자동으로 새 운세가 열려요":"Same day, same sign — the same fortune whenever you open it · A new fortune opens automatically when the date changes","개의 응원 불빛":" cheers","건강운":"Health","게시판":"Board","게임 오버!":"Game over!","고마워요":"Thanks!","관리자(🔑)로 사진을 넣으면 마을 극장 간판에도 같이 걸려요.":"Photos added as admin (🔑) also appear on the village cinema sign.","관리자로 새 사진을 올려 주세요":"Ask the admin to upload a new photo","광장 빨간 우체통에 넣은 편지는 엄공들이 같이 읽어요.":"Letters dropped in the red mailbox at the plaza are read by everyone.","구멍에서 튀어나오는 이장님을 뿅뿅! · 일반 이장님 +10 (콤보 보너스 최대 +10) · 🧋 황금 이장님 +30 · 💣 폭탄 -20":"Whack the Village Chief popping out of holes! · Village Chief +10 (combo bonus up to +10) · 🧋 Golden Village Chief +30 · 💣 Bomb -20","그냥 엄공으로 들어갈래요":"Just enter as an Umgong","금전운":"Money","김민철 PC 시메지":"Kim Min-cheol PC Shimeji","김민철 데스크탑 위젯":"Kim Min-cheol Desktop Widget","꾸미기 ·":"Dress-up ·","끄기":"Off","끌어서 이동 · 🧋 아바라 +10 · 💣 폭탄 피하기":"Drag to move · 🧋 Iced Vanilla Latte +10 · 💣 Avoid bombs","나중에 입주민증·게시판에서 언제든 바꿀 수 있어요.":"You can change it anytime later on your resident card or the board.","남은 목숨":"Lives","남은 시간":"Time left","누구나 한 줄":"one line for anyone","다시 듣기":"Replay","동전 대신 손가락 한 번!":"No coins needed — just one tap!","마을 광장 남서쪽 모서리 응원 트리에 한 줄 응원을 걸어 불빛을 켜 주세요. 불빛이 하나 켜질 때마다 트리가 환해져요!":"Leave a one-line cheer on the cheer tree at the southwest corner of the plaza and light a bulb. Each light makes the tree brighter!","마을 주민 모두가 실시간으로 같이 봐요 · 팬 페이지 @sonyeon_taegoo":"Everyone in the village sees this live · Fan page @sonyeon_taegoo","마을 주민들과 겨루는 TOP 10":"Top 10 against fellow villagers","마을에서 모은 별(⭐)로 머리 장식·손 소품·반려/이펙트를 해금하고 입혀 보세요. 마을을 돌아다니는 다른 주민 화면에도 실시간으로 보여요!":"Use the stars (⭐) you collect in the village to unlock hats, hand items, and pets/effects and dress up. Others walking around the village see it live too!","마을에서 쓸 닉네임을 정해 주세요 (최대 16자)":"Pick a nickname for the village (up to 16 characters)","마을을 산책하다 만난 선물 상자예요.":"It's a gift box you found while strolling the village.","마음에 드는 선물을 골라 챙겨 가세요!":"Pick a gift you like and take it with you!","미리보기":"Preview","보기 ▶":"View ▶","선택":"select","소년태구":"Sonyeon Taegoo","시간":"Time","시간 종료!":"Time's up!","시도":"Tries","실시간 랭킹판":"Live Leaderboard","아바라 받기":"Iced Vanilla Latte Catch","아바라 받기·뿅뿅 이장님은 점수 높은 순, 짝 맞추기는 시간 짧은 순(동률이면 시도 적은 순) TOP 10이에요 · 마을 주민 모두가 실시간으로 같이 봐요":"Iced Vanilla Latte Catch and Whack the Village Chief rank by high score; Card Match by shortest time (fewer tries breaks ties) — Top 10 · Everyone in the village sees this live","아직 전광판 사진이 없어요":"No billboard photos yet","안녕하세요!":"Hello!","애정운":"Love","어, 오셨어요?":"Oh, you're here?","엄태구 마을 · @sonyeon_taegoo의 아이폰 카카오톡 테마예요. 친구목록·채팅방·잠금화면 배경과 하단 탭바 얼굴 5종, 🧋 아바라 비밀번호 버튼까지 들어 있어요.":"An iPhone KakaoTalk theme by Um Tae Goo Village · @sonyeon_taegoo. Includes friend list, chat room, and lock screen backgrounds, five bottom tab faces, and a 🧋 iced vanilla latte password button.","엄태구 아이폰 카카오톡 테마":"Um Tae Goo iPhone KakaoTalk Theme","오늘 하루 유효":"Valid today only","오늘은 기사일(己巳日) · 노란 뱀의 기운":"Today is Gi-sa day (己巳) · Yellow Snake energy","오늘의 총운":"Today's overall fortune","이 이름으로 입장하기":"Enter with this name","이장님 응원 한마디":"Village Chief's cheer","저장을 누르거나, 위의 입주민증 이미지를 꾹 눌러 사진첩에 저장할 수 있어요.":"Tap Save, or press and hold the resident card image above to save it to your photos.","전광판":"Billboard","점":" pts","점수":"Score","좌우로 밀어도 넘어가요":"You can also swipe left and right","짝 맞추기 4×4":"Card Match 4×4","짝 맞추기 5×6":"Card Match 5×6","짝을 다 맞췄어요!":"All matched!","최고 점수":"Best score","카드를 눌러 뒤집어요 · 같은 사진 두 장을 찾으면 짝!":"Tap a card to flip it · find two of the same photo to match!","태구극장 · ADMIT ONE":"TAEGOO CINEMA · ADMIT ONE","태구마을 오락실에서 오늘의 미니게임을 골라 보세요.":"Pick today's mini-game at Taegoo Village Arcade.","태어난 날짜로 내 별자리를 고르면, 매일 한국 시간 자정에 새 운세가 열려요.":"Pick your sign by your birth date — a new fortune opens every day at midnight KST.","편지":"Letter","🃏 엄태구 카드 짝 맞추기":"🃏 Um Tae Goo Card Match","🍀 행운의 아이템":"🍀 Lucky item","🎀 내 엄공 꾸미기":"🎀 Dress up My Umgong","🎁 태구마을 선물 상자":"🎁 Taegoo Village Gift Box","🎄 불빛 켜기":"🎄 Light a bulb","🎄 응원 트리":"🎄 Cheer Tree","🎨 행운의 색":"🎨 Lucky color","🎬 태구극장 · 필모 포스터":"🎬 Taegoo Cinema · Filmography Posters","🎯 시도 횟수":"🎯 Tries","🏆 신기록!":"🏆 New record!","🏆 실시간 랭킹판":"🏆 Live Leaderboard","🏆 최고 기록":"🏆 Best record","🏡 엄태구 마을":"🏡 Taegoo Village","🏡 태구마을에 오신 걸 환영해요!":"🏡 Welcome to Taegoo Village!","💬 카톡·인스타 안에서 열었을 땐 Safari/Chrome으로 먼저 열어 주세요!":"💬 Opened inside KakaoTalk or Instagram? Open it in Safari/Chrome first!","💾 이미지 저장":"💾 Save image","📌 글 남기기":"📌 Post","📌 휴대폰 홈 화면에 앱처럼 추가하기":"📌 Add to your phone's home screen like an app","📝 마을 게시판":"📝 Village Board","📮 이장님께 편지쓰기":"📮 Write to the Village Chief","📮 편지 넣기":"📮 Send letter","📱 위 입주민증 이미지를 꾹 눌러 '사진에 저장'을 눌러 주세요!":"📱 Press and hold the resident card image above, then tap 'Save to Photos'!","📷 교체":"📷 Replace","📷 사진 등록됨":"📷 Photo added","📺 마을 전광판 · 이장님 사진첩":"📺 Village Billboard · Village Chief Photo Album","🔄 다시 하기":"🔄 Play again","🔄 별자리 바꾸기":"🔄 Change sign","🔢 행운의 숫자":"🔢 Lucky number","🔥 불꽃처럼 먼저 뛰어드는 용기":"🔥 The courage to leap in first, like a flame","🔨 뿅뿅 이장님 찾기":"🔨 Whack the Village Chief","🕹️ 오락실 메뉴":"🕹️ Arcade Menu","🧋 민철이의 아바라 받기":"🧋 Iced Vanilla Latte Catch","🧩 남은 짝":"🧩 Pairs left","🪪 엄태구 마을 입주민증":"🪪 Um Tae Goo Village Resident Card","🪪 입주민증":"🪪 Resident Card","12별자리 고르기":"Choose one of the 12 signs","게임별 랭킹":"Leaderboard by game","고정 공지":"Pinned notice","꾸민 내 엄공 미리보기":"Preview of my dressed-up Umgong","난이도 선택":"Choose difficulty","남은 목숨 3":"3 lives left","내 엄공 꾸미기 옷장":"My Umgong dress-up closet","닉네임 (예: 엄공 3호)":"Nickname (e.g. Umgong 3)","다음 사진":"Next photo","다음 작품":"Next film","등록된 포스터":"Registered poster","랭킹 닉네임":"Leaderboard nickname","마을 소식을 공유 (200자까지)":"Share village news (up to 200 chars)","마을 전광판 사진첩":"Village billboard photo album","마을에서 쓸 닉네임":"Nickname to use in the village","민철이의 아바라 받기 게임 화면":"Mincheol's Iced Vanilla Latte Catch game screen","별 오너먼트":"Star ornament","뿅뿅 이장님 찾기 게임 화면":"Whack the Village Chief game screen","새 사진 캡션":"New photo caption","새 사진 캡션 (선택 · 40자까지)":"New photo caption (optional, up to 40 chars)","아바라 오너먼트":"Iced Vanilla Latte ornament","아바라 조공 잔 수":"Iced Vanilla Latte offerings sent","엄태구 마을 입주민증 미리보기":"Um Tae Goo Village resident card preview","엄태구 이장님이 돌아다니는 마을. 캐릭터를 움직여 이장님을 찾아가 보세요.":"A village where the Village Chief walks around. Move your character to find the Village Chief.","예: 엄공 1호":"e.g. Umgong 1","예: 엄공 3호":"e.g. Umgong 3","오너먼트 고르기":"Choose an ornament","오늘의 추천작 자판기":"Today's Pick vending machine","오른쪽으로 이동":"Move right","왼쪽으로 이동":"Move left","응원 트리":"Cheer tree","응원 한 줄 (80자까지) · 예: 이장님 메리 크리스마스!":"One-line cheer (up to 80 chars) · e.g. Merry Christmas, Village Chief!","이장님 엄태구":"Village Chief","이장님 인사":"Village Chief's greeting","이장님께 전하고 싶은 말 (100자까지)":"Message for the Village Chief (up to 100 chars)","이장님께 편지":"Letter to the Village Chief","이전 사진":"Previous photo","이전 작품":"Previous film","입주민증 미리보기":"Resident card preview","전광판 사진 고르기":"Choose billboard photo","지금 마을에 함께 있는 주민":"Villagers here right now","추천작 포스터":"Today's Pick poster","캐릭터 꾸미기 옷장":"Character dress-up closet","태구극장 필모 포스터":"Taegoo Cinema filmography posters","태구마을 선물 상자":"Taegoo Village gift box","트리 오너먼트":"Tree ornament","포스터 사진 고르기":"Choose poster photo","필모 포스터":"Filmography poster","하트 오너먼트":"Heart ornament","번":" tries","편":" films","어제":"Yesterday","오늘":"Today","그제":"Two days ago","오늘 {a}/{m}번 · 남은 {left}번 · 합계 {total}개":"Today {a}/{m} · {left} left · total {total}","오늘 {a}/{m}잔 · 남은 {left}잔 · 합계 {total}잔":"Today {a}/{m} cups · {left} left · total {total}","하트 보내기 ({left}번 남음)":"Send a heart ({left} left)","하트 보내기 (오늘 다 보냈어요)":"Send a heart (all sent today)","아바라 조공 ({left}잔 남음)":"Offer Iced Vanilla Latte ({left} left)","아바라 조공 (오늘 다 했어요)":"Offer Iced Vanilla Latte (all done)","💖 오늘 하트 {m}번을 모두 보냈어요! 내일 다시 보낼 수 있어요":"💖 You sent all {m} hearts today! You can send again tomorrow","💖 하트 {n}개째 보냈어요!{extra}":"💖 Sent heart #{n}!{extra}"," (오늘 {a}/{m})":" (today {a}/{m})"," · 오늘 몫 다 보냈어요!":" · all done for today!","🧋 오늘 조공은 {m}잔까지예요 · 내일 또 드릴 수 있어요!":"🧋 Today's iced vanilla latte limit is {m} cups · you can offer again tomorrow!","🧋 아바라 조공 완료! 오늘 {a}/{m}잔{extra}":"🧋 Iced Vanilla Latte offered! Today {a}/{m} cups{extra}"," · 남은 {left}잔":" · {left} left"," · 오늘 몫은 다 드렸어요!":" · all done for today!","지금 마을에 {n}명이 함께 있어요":"{n} here in the village now","🎄 응원 트리 ({n})":"🎄 Cheer Tree ({n})","지금 {n}개의 불빛이 켜졌어요":"{n} lights shining now","이장님 {d}m":"Village Chief {d}m","캐릭터 꾸미기 옷장 · 보유 별 {p}P":"Dress-up closet · {p} stars","⭐ 별이 {p}P 필요해요 · 게임·마을 활동으로 모아 보세요!":"⭐ Need {p}P stars · earn them from games and village activities!","🎀 {name} 해금! 바로 장착했어요":"🎀 {name} unlocked! Equipped right away","🎀 {name} 장착!":"🎀 {name} equipped!","장착: {name}":"Equipped: {name}","{slot} 해제":"Remove {slot}","🎀 {slot} 해제했어요":"🎀 {slot} removed","{n}분 전":"{n} min ago","{n}시간 전":"{n} hr ago","💬 댓글 {n} · 남기기":"💬 Comments {n} · Add","답글 (120자까지)":"Reply (up to 120 chars)","🗑️ {kind}을 삭제했어요":"🗑️ {kind} deleted","{nick}님의 {kind} 삭제":"Delete {nick}'s {kind}","{nick}님의 글 삭제":"Delete {nick}'s post","{nick}님의 기록 삭제":"Delete {nick}'s record","이전 최고 기록 {t} 를 깼어요!":"Beat the previous best {t}!","최고 기록 {t} · {n}번":"Best record {t} · {n} tries","⭐ 마을 포인트 +{p}P 적립! (보유 {t}P)":"⭐ Village points +{p}P earned! (have {t}P)","이전 최고 {b}점을 깼어요!":"Beat the previous best {b} pts!","첫 기록이 저장됐어요!":"First record saved!","최고 점수 {b}점":"Best score {b} pts","남은 목숨 {n}":"Lives left {n}","{n}번째 사진 {name}":"Photo {n}: {name}","📷 새 사진을 전광판에 올렸어요 ({w}×{h})":"📷 New photo added to the billboard ({w}×{h})","📷 사진을 바꿨어요 ({w}×{h})":"📷 Photo replaced ({w}×{h})","☁️ 기존 포스터 {n}개를 서버에 동기화했어요":"☁️ Synced {n} existing posters to the server","📷 {title} 포스터를 넣었어요 ({w}×{h})":"📷 Added a poster for {title} ({w}×{h})","🗑 {title} 포스터 사진을 지웠어요 · {back}":"🗑 Deleted the poster photo for {title} · {back}","🗑 {title} 기본 포스터를 지웠어요 · 레트로 포스터로 바뀌어요":"🗑 Deleted the default poster for {title} · switched to retro poster","매일 한국 시간 자정에 새 운세가 열려요. 오늘의 별자리는 {sign}이에요.":"A new fortune opens every day at midnight KST. Today's sign is {sign}.","오늘은 {iljin} · {desc}":"Today: {iljin} · {desc}","📲 인스타그램/앱 안에서는 파일 받기가 막힐 수 있어요.":"📲 In Instagram or in-app browsers, downloading files may be blocked.","오른쪽 위(또는 아래) ··· → 'Safari에서 열기'":"Top right (or bottom) ··· → 'Open in Safari'","로 열어 주세요!":" to open it!","📋 링크 복사":"📋 Copy link","✅ 복사됨 — Safari에 붙여넣기":"✅ Copied — paste into Safari","복사가 안 돼요":"Copy failed","그래도 열어 보기 →":"Try opening anyway →","외부 브라우저가 열리면 '다운로드'를 눌러 주세요! 파일 앱 → 다운로드에 저장돼요":"When the external browser opens, tap 'Download'! It's saved to Files → Downloads","다운로드":"Download","새로 볼 별자리를 골라 주세요. 지금 고른 별자리를 다시 누르면 돌아가요.":"Choose a new sign to view. Tap the currently selected sign again to go back.","(아이폰 전용)":"(iPhone only)","주간 랭킹판":"Weekly Leaderboard","🏆 주간 랭킹판":"🏆 Weekly Leaderboard","이번 주 TOP 10 · 매주 월요일 00:00 초기화":"This week's Top 10 · resets every Monday at 00:00 KST","이번 주 랭킹":"This Week","🏆 명예의 전당":"🏆 Hall of Fame","명예의 전당":"Hall of Fame","지난주 챔피언":"Last week's champions","🗓 이번 주 랭킹":"🗓 This Week's Ranking","🔄 매주 월요일 00:00 초기화":"🔄 Resets every Monday at 00:00 KST","⏳ 다음 초기화까지 {d}일 {h}시간 {m}분":"⏳ Resets in {d}d {h}h {m}m","🏆 명예의 전당 · 지난주 TOP 3":"🏆 Hall of Fame · Last Week's Top 3","👑 지난주 1~3위가 금빛 명패로 남아요":"👑 Last week's top 3 stay on the golden plaque","지난주 {range}":"Last week {range}","지난주 {range} · 게임별 챔피언":"Last week {range} · Champions by game","지난주 기록 없음":"No records last week","지난주 명예의 전당이 아직 비어 있어요. 이번 주 1위가 첫 주인공이 돼요!":"The Hall of Fame is still empty. This week's No. 1 will be its first star!","이번 주(월~일) 기록만 TOP 10에 들어요 · 점수 높은 순, 짝 맞추기는 시간 짧은 순(동률이면 시도 적은 순) · 매주 월요일 00:00(KST) 초기화 · 마을 주민 모두가 실시간으로 같이 봐요":"Only this week's (Mon–Sun) records make the Top 10 · High score for catch/whack, shortest time for Card Match (fewer tries breaks ties) · Resets every Monday at 00:00 KST · Everyone in the village sees this live","지난주(월~일) 각 게임 1~3위가 명예의 전당에 남아요 · 새 주차가 시작되면 지난주 왕들이 이곳에 올라와요":"Last week's (Mon–Sun) top 3 for each game stay in the Hall of Fame · When a new week starts, last week's winners move here","지난주 기록이 없어요. 이번 주 1위가 다음 명예의 전당 주인공이 돼요!":"No records last week. This week's No. 1 will be the next Hall of Fame star!","이번 주 기록이 아직 없어요. 민철이의 아바라 받기에 도전해 이번 주 첫 1위를 차지해 보세요!":"No records this week yet. Try Mincheol's Iced Vanilla Latte Catch and take this week's first place!","이번 주 기록이 아직 없어요. 뿅뿅 이장님 찾기에 도전해 이번 주 첫 1위를 차지해 보세요!":"No records this week yet. Try Whack the Village Chief and take this week's first place!","이번 주 기록이 아직 없어요. 엄태구 카드 짝 맞추기에 도전해 이번 주 첫 1위를 차지해 보세요!":"No records this week yet. Try Um Tae Goo Card Match and take this week's first place!","🗓 이번 주 랭킹 TOP 10 · 매주 월요일 00:00 초기화":"🗓 This week's Top 10 · resets every Monday at 00:00 KST","🏆 이번 주 랭킹판에 올렸어요! (오락실 메뉴 → 🏆 주간 랭킹판)":"🏆 Added to this week's leaderboard! (Arcade menu → 🏆 Weekly Leaderboard)","랭킹 보기":"Ranking view","1관 · 액션 아케이드":"Hall 1 · Action Arcade","2관 · 포토 게임":"Hall 2 · Photo Games","받고 뿅뿅! 몸으로 노는 액션 2종":"Catch & whack — 2 action games","사진으로 즐기는 포토 게임 2종":"2 photo games with Taegoo","엄태구 틀린 그림 찾기":"Um Tae Goo Spot the Difference","🔍 엄태구 틀린 그림 찾기":"🔍 Um Tae Goo Spot the Difference","사진 속 다른 곳 4~5곳을 찾아라! · 3라운드 · 판마다 다른 부위가 바뀌어요":"Find 4–5 differences in each photo! · 3 rounds · different spots every game","이번 주 기록이 아직 없어요. 엄태구 틀린 그림 찾기에 도전해 이번 주 첫 1위를 차지해 보세요!":"No records this week yet. Try Um Tae Goo Spot the Difference and take this week's first place!","이번 주(월~일) 기록만 TOP 10에 들어요 · 점수 높은 순(아바라 받기·뿅뿅 이장님·틀린 그림), 짝 맞추기는 시간 짧은 순(동률이면 시도 적은 순) · 매주 월요일 00:00(KST) 초기화 · 마을 주민 모두가 실시간으로 같이 봐요":"Only this week's (Mon–Sun) records make the Top 10 · High score for catch/whack/Spot Diff, shortest time for Card Match (fewer tries breaks ties) · Resets every Monday at 00:00 KST · Everyone in the village sees this live","라운드":"Round","찾은 곳":"Found","총점":"Total","원본":"Original","바뀐 그림":"Altered","위·아래 사진에서 다른 곳을 찾아 터치! · 오답 −3초":"Compare the two photos and tap a difference! · wrong −3s","💡 힌트":"💡 Hint","같은 사진에 매번 다른 부위 4~5곳이 바뀌어요 · 오답 터치 −3초 · 💡 힌트는 한 판에 2번!":"Different 4–5 spots change every game · wrong tap −3s · 💡 2 hints per game!","틀린 그림 찾기 완료!":"Spot the Difference Complete!","라운드 클리어!":"Round clear!","다음 사진으로 넘어가요!":"Moving on to the next photo!","힌트로 한 곳을 비춰 봐요!":"A hint lights up one spot!","힌트를 모두 썼어요":"No hints left","클리어 보너스 +{b}점":"Clear bonus +{b}","남은 시간 보너스 +{t}점":"Time bonus +{t}","라운드 {r} / 3":"Round {r} / 3","이 사진에서 다른 곳 {n}곳을 찾아요!":"Find {n} differences in this photo!","틀린 곳을 찾았어요!":"Found one!","아쉬워요! 다음에 또 도전!":"So close! Try again!","⭐ 틀린 곳을 찾으면 마을 포인트가 쌓여요!":"⭐ Finding differences earns village points!","틀린 그림 찾기 게임 화면":"Spot the Difference game screen","틀린 그림 찾기 원본 사진":"Spot the Difference original photo","틀린 그림 찾기 바뀐 그림 사진":"Spot the Difference altered photo","찾은 곳 {f}/{t}":"Found {f}/{t}","콤보":"Combo","INFP충전소 들어가기":"Enter INFP Recharge","아무도 말 걸지 않는 조용한 오두막 · 사회성 배터리를 몰래 채워요":"A quiet cabin where nobody talks to you · secretly recharge your social battery","사회성 배터리":"Social battery","사회성 배터리 충전량":"Social battery level","방전 직전… 누가 말 걸면 스르륵 꺼질 것 같아요":"Almost dead… one hello and I might power off","조금씩 충전 중… 아직 사람은 만나지 마세요":"Charging slowly… don't meet anyone just yet","꽤 충전됐어요… 이제 눈인사 정도는 괜찮아요":"Nicely charged… a little eye-contact hello is okay now","100% 완충! 오늘의 사회성 확보 완료":"100% charged! Today's social battery secured","완충!":"Charged!","🎧 백색소음":"🎧 Ambient sound","🌧️ 빗소리":"🌧️ Rain","🔥 모닥불":"🔥 Campfire","🔋 조용히 충전하기":"🔋 Charge quietly","🔄 다시 방전시키기":"🔄 Drain again","🎧 ASMR 자동 충전 중 · 2초마다 +1%":"🎧 ASMR auto-charging · +1% every 2 seconds","🔋 100% 완충! ASMR은 계속 들을 수 있어요":"🔋 100% charged! You can keep the ASMR on","조용히 충전하기 · 터치할 때마다 5% 충전":"Charge quietly · +5% per tap","체크 잠옷 뒷모습으로 벽을 보고 선 모습과 오른쪽 위 은색 하트 풍선 다발":"Standing with his back turned, looking at the wall in check pajamas, with a silver heart balloon bunch above on the right","💬 아무것도 안 해도 돼요 · 숨만 쉬다 가세요":"💬 It's okay to do nothing · just breathe and rest","말 걸지 마시오":"Do not disturb","말 걸지 마세요...":"Please don't talk to me...","아무것도 안 하고 벽 보는 중...":"Doing nothing, just staring at the wall...","오늘 사람 3명이나 마주쳤어...":"I ran into three whole people today...","아바라 한 모금만...":"Just one sip of Iced Vanilla Latte...","내향인 급속 충전 중...":"Introvert fast-charging in progress...","집이 최고다...":"Home is the best...","여기선 아무도 말 안 걸어서 좋아...":"I love it here — nobody talks to me...","에너지 1%... 겨우 숨 쉬는 중...":"Energy 1%... barely breathing...","눈 마주치면 인사해야 하잖아...":"If our eyes meet, I'll have to say hi...","오늘의 사회성은 여기서 다 씁니다...":"Spending all of today's social battery right here...","조용한 게 제일 좋아...":"Quiet is the best...","충전은 원래 혼자 하는 거야...":"Recharging is a solo activity...","휴... 이제 사람 1명쯤은 만날 수 있을 듯...":"Phew... I think I can meet about one person now...","100% 완충! 오늘의 사회성 확보 완료...":"100% charged! Today's social battery secured...","완충 끝... 이 정도면 웃으면서 인사할 수 있어...":"Charging done... I can even smile and say hi now...","과충전은 안 돼... 이미 100%야...":"No overcharging... I'm already at 100%...","🌳 응원 트리":"🌳 Cheer Tree","🌳 응원 트리 ({n})":"🌳 Cheer Tree ({n})","🌳 불빛 켜기":"🌳 Light a bulb","🌳 응원 불빛을 하나 켰어요!":"🌳 You lit a cheer light!","아직 걸린 응원이 없어요. 첫 불빛을 켜서 큰 나무를 밝혀 주세요! 🌳":"No cheers yet. Light the first bulb and brighten the big tree! 🌳","마을 광장 한가운데 큰 소원등 나무에 한 줄 응원을 걸어 불빛을 켜 주세요. 불빛이 하나 켜질 때마다 나무가 환해져요!":"Leave a one-line cheer on the big wish tree in the middle of the plaza and light a bulb. Each light makes the tree brighter!","응원 한 줄 (80자까지) · 예: 이장님 항상 응원해요!":"One-line cheer (up to 80 chars) · e.g. Always cheering for you, Village Chief!","전구 오너먼트":"Light bulb ornament","별빛 오너먼트":"Starlight ornament","꽃 오너먼트":"Flower ornament"});
+Object.assign(EN_TEXT, {
+  "새로 볼 별자리를 골라 주세요. 지금 고른 별자리를 다시 누르면 돌아가요.": "Choose a new sign to view. Tap the currently selected sign again to go back.",
+  "79편": "79 titles",
+  "스톱!": "STOP!"
+});
+
 const EN_PAT = [
   [/^오늘 💖 (\d+)\/(\d+) · 🧋 (\d+)\/(\d+)$/, "Today 💖 $1/$2 · 🧋 $3/$4"],
   [/^마을 누적 💖 (\d+) · 🧋 (\d+)$/, "All-time 💖 $1 · 🧋 $2"],
@@ -1141,7 +1298,7 @@ const EN_PAT = [
   [/^전체 (\d+)편 목록$/, "All $1 works"],
   [/^더 보기 \((\d+)개 더\)$/, "Show more ($1 more)"],
   [/^마을 사람들이 남긴 글 (\d+)개 · 최신순$/, "$1 posts from villagers · Newest first"],
-  [/^📢 관리인 소년태구가 전하는 마을 공지사항 (\d+)개$/, "$1 village notices from Boy Tae-goo, the manager"],
+  [/^📢 관리인 소년태구가 전하는 마을 공지사항 (\d+)개$/, "$1 village notices from Sonyeon Taegoo"],
   [/^지금 편지나무에 총 (\d+)개의 마음이 달려 있어요 ✨ · 쪽지를 누르면 편지지가 펼쳐져요$/, "There are $1 messages on the Letter Tree ✨ · Tap a note to unfold the letter"],
   [/^고정 공지 · (.+)$/, "Pinned notice · $1"],
   [/^공지 · (.+)$/, "Notice · $1"],
@@ -1153,13 +1310,20 @@ const EN_PAT = [
   [/^(.+) 재생$/, "$1 — Play"],
   [/^(.+) 포스터$/, "$1 poster"],
   [/^(\d+)점$/, "$1 pts"],
-  [/^(.+) · (\d+)번$/, "$1 · $2 tries"]
+  [/^(.+) · (\d+)번$/, "$1 · $2 tries"],
+  [/^(\d+)편$/, "$1 titles"]
 ];
 
 /* 한국어 문장 → 영문 (정확히 일치하는 것 우선, 없으면 패턴). 영문 모드가 아니면 원문 그대로 */
 function T(ko) {
   if (I18N.lang !== "en" || typeof ko !== "string") return ko;
   let out = ko;
+  /* 앞뒤 공백·줄바꿈이 붙은 텍스트 노드도 번역되게 (공백은 그대로 보존) */
+  const _tr = ko.trim();
+  if (_tr && _tr !== ko) {
+    const _in = T(_tr);
+    if (_in !== _tr) return ko.replace(_tr, _in);
+  }
   if (Object.prototype.hasOwnProperty.call(EN_TEXT, ko)) out = EN_TEXT[ko];
   else {
     for (let i = 0; i < EN_PAT.length; i++) {
@@ -1167,8 +1331,15 @@ function T(ko) {
     }
   }
   /* 문장 안에 섞여 있는 이름표 표현도 함께 */
-  if (out.indexOf("관리인 소년태구") >= 0) out = out.split("관리인 소년태구").join("Manager Boy Tae-goo");
-  if (out.indexOf("이장 엄태구") >= 0) out = out.split("이장 엄태구").join("Mayor Um Tae-goo");
+  if (out.indexOf("관리인 소년태구") >= 0) out = out.split("관리인 소년태구").join("Sonyeon Taegoo");
+  if (out.indexOf("이장 엄태구") >= 0) out = out.split("이장 엄태구").join("Ijang Taegoo");
+  return out;
+}
+
+/* 템플릿 문장용 — 2D의 trf()와 같은 역할: 번역문의 {key} 자리를 값으로 채운다 (ko 모드는 원문 그대로) */
+function TF(tpl, vars) {
+  let out = T(tpl);
+  if (vars) for (const k in vars) out = out.split("{" + k + "}").join(String(vars[k]));
   return out;
 }
 
@@ -4428,8 +4599,14 @@ async function loadBoard() {
         const p = v[k];
         if (!p || typeof p !== "object" || typeof p.text !== "string" || !p.text) continue;
         const cobj = (p.comments && typeof p.comments === "object") ? p.comments : {};
-        let cc = 0; for (const ck in cobj) { if (cobj[ck] && cobj[ck].text) cc++; }
-        rows.push({ id: p.id || k, nick: (typeof p.nick === "string" && p.nick.trim()) ? p.nick.trim() : "엄공", text: p.text, ts: Number(p.ts) || 0, comments: cc });
+        const commentList = [];
+        for (const ck in cobj) {
+          const c = cobj[ck];
+          if (!c || typeof c !== "object" || typeof c.text !== "string" || !c.text) continue;
+          commentList.push({ id: c.id || ck, nick: (typeof c.nick === "string" && c.nick.trim()) ? c.nick.trim().slice(0, 16) : "엄공", text: c.text, ts: Number(c.ts) || 0, parent: c.parent || null });
+        }
+        commentList.sort((a, b) => a.ts - b.ts);
+        rows.push({ id: p.id || k, nick: (typeof p.nick === "string" && p.nick.trim()) ? p.nick.trim() : "엄공", text: p.text, ts: Number(p.ts) || 0, comments: commentList.length, commentList });
       }
       rows.sort((a, b) => b.ts - a.ts);
     }
@@ -4563,11 +4740,16 @@ function liItem(icon, text, meta) {
 
 /* ── 2D 태구마을 패리티 모달 데이터 (추천작 자판기 · 별자리 운세 · INFP 충전소) ── */
 
-/* ── 2D 모달 패리티 헬퍼 (i18n 없음 · 한국어 고정) ── */
-const LANG = "ko";
+/* ── 2D 모달 패리티 헬퍼 (2026-12-31: EN 모드 번역 연결 — 2D처럼 tr/trf가 T()/TF()를 거친다) ── */
+function CUR_LANG() { return (typeof I18N !== "undefined" && I18N.lang === "en") ? "en" : "ko"; }
+const LANG = "ko";   /* 호환용 상수 — 실제 언어 판단은 CUR_LANG() */
 const TAU = Math.PI * 2;
-const tr = (v) => v;
-const trf = (t, o) => String(t).replace(/\{(\w+)\}/g, (m, k) => (o && o[k] != null ? o[k] : m));
+const tr = (v) => (typeof T === "function" ? T(v) : v);
+const trf = (t, o) => {
+  let out = (typeof T === "function" ? T(t) : String(t));
+  if (o) out = out.replace(/\{(\w+)\}/g, (m, k) => (o[k] != null ? o[k] : m));
+  return out;
+};
 const kstTodayStamp = () => todayStamp();
 /* ── 🖼 2026-12-31: Firebase `village/posters/` 읽기 전용 연동 (2D 태구마을과 같은 값)
    - { id: dataURL | https URL | "__NONE__" }. 2D 관리자 모드로 올린 포스터 42장이 3D에도 그대로 보인다.
@@ -5620,7 +5802,7 @@ const FORTUNE_KEY = "taegu-village.fortune.sign";
     const hIdx = frtMod(jdn * 3 + signIdx * 5 + 54, 85);
     const cIdx = frtMod(jdn + signIdx * 7, FORTUNE_CHEER.length);
     const wdDay = new Date(Date.UTC(y, mo - 1, da)).getUTCDay();
-    const wd = LANG === "en" ? ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"][wdDay] : ["일", "월", "화", "수", "목", "금", "토"][wdDay];
+    const wd = CUR_LANG() === "en" ? ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"][wdDay] : ["일", "월", "화", "수", "목", "금", "토"][wdDay];
     function line(base, tip, idx) {
       return tr(base[idx % base.length]) + " " + tr(tip[Math.floor(idx / base.length) % tip.length]);
     }
@@ -5629,10 +5811,10 @@ const FORTUNE_KEY = "taegu-village.fortune.sign";
       date: kst,
       dateLabel: y + "." + mo + "." + da + " (" + wd + ")",
       sign: sign, signIdx: signIdx,
-      iljin: LANG === "en"
+      iljin: CUR_LANG() === "en"
         ? (tr(stem.ko) + "-" + tr(branch.ko) + " Day (" + stem.ch + branch.ch + ")")
         : (stem.ko + branch.ko + "일(" + stem.ch + branch.ch + "日)"),
-      iljinDesc: LANG === "en"
+      iljinDesc: CUR_LANG() === "en"
         ? (tr(stem.color) + " " + tr(branch.animal) + " energy · " + tr(stem.img))
         : (stem.color + " " + branch.animal + "의 기운 · " + stem.img),
       gz: gz,
@@ -5785,13 +5967,15 @@ const INFP_HTML = `<p class="infp-sub">아무도 말 걸지 않는 조용한 오
    2026-12-31: 📋 마을 게시판 (💬 자유 / 📢 공지 · 관리자 전용) · 💌 편지나무 (쪽지 목록 → 크림색 편지지 · 마음 달기)
    ══════════════════════════════════════════════════════════ */
 const boardUI = { tab: "free", adminOpen: false, adminPw: "", adminMsg: "", listLimit: 30, busy: false,
-  freeNick: null, freeText: "", freeMsg: "", noticeNick: null, noticeText: "", noticeMsg: "", noticeTitle: "", noticeTitleEn: "", noticeTextEn: "", noticePinned: false, openNoticeIds: new Set() };
+  freeNick: null, freeText: "", freeMsg: "", noticeNick: null, noticeText: "", noticeMsg: "", noticeTitle: "", noticeTitleEn: "", noticeTextEn: "", noticePinned: false, openNoticeIds: new Set(),
+  /* 2026-12-31: 자유 게시판 댓글 펼침 상태 — 카드를 누르면 댓글 목록+입력창이 열린다 (공지 탭은 해당 없음) */
+  openPostIds: new Set() };
 /* 2026-12-31: EN 모드에서 보여 줄 고정 공지 영문 번역 매핑 — Firebase 원본(읽기 전용)은 건드리지 않는다.
    키 = 공지 id. 새 공지에 titleEn/bodyEn을 적어 두면 그 값이 우선하고, 없으면 이 매핑을 쓰고, 그것도 없으면 한글 원문 그대로. */
 const NOTICE_EN_MAP = {
   n_intro_pinned: {
     title: "Village Guide",
-    body: "Welcome to Taegoo Village 🌳\n\n🕹️ Getting Around\nPress and hold the ground, or use the arrow keys or drag to walk around freely.\nPinch with two fingers to zoom in and out, and tap the MAP button at the top left to see your location and all the facilities at a glance.\n\n💌 Letter Tree\nTap a letter to leave a warm message.\n\n🎬 Taegoo Theater & Outdoor Stage\n- Tap “Enter” in front of the theater to go inside, browse all 79 titles, enlarge the posters on the walls, and sit in a seat to watch trailers.\n- Sit on a bench at the outdoor stage on the east side to enjoy official behind-the-scenes videos.\n\n🎮 Things to Do\n- Taegoo Arcade: 4 mini-games\n- Pick Vending Machine: draw today's random recommendation\n- Zodiac Fortune · INFP Charging Station · Gift Box\n\n💬 Plaza & Village Board\n- Send hearts and abara to Mayor Um Tae-goo strolling in the plaza, and say hello.\n- Leave a guestbook entry, a village suggestion, or a word of cheer on the Free Board 💛"
+    body: "Welcome to Taegoo Village 🌳\n\n🕹️ Getting Around\nPress and hold the ground, or use the arrow keys or drag to walk around freely.\nPinch with two fingers to zoom in and out, and tap the MAP button at the top left to see your location and all the facilities at a glance.\n\n💌 Letter Tree\nTap a letter to leave a warm message.\n\n🎬 Taegoo Theater & Outdoor Stage\n- Tap “Enter” in front of the theater to go inside, browse all 79 titles, enlarge the posters on the walls, and sit in a seat to watch trailers.\n- Sit on a bench at the outdoor stage on the east side to enjoy official behind-the-scenes videos.\n\n🎮 Things to Do\n- Taegoo Arcade: 4 mini-games\n- Pick Vending Machine: draw today's random recommendation\n- Zodiac Fortune · INFP Charging Station · Gift Box\n\n💬 Plaza & Village Board\n- Send hearts and abara to Ijang Taegoo strolling in the plaza, and say hello.\n- Leave a guestbook entry, a village suggestion, or a word of cheer on the Free Board 💛"
   }
 };
 function noticeDisplay(p) {
@@ -5849,7 +6033,8 @@ function boardPostNode(p, isNotice) {
   box.appendChild(h("p", "tx", isNotice ? dispN.text : p.text));
   const meta = h("div", "meta");
   if (isNotice && p.pinned) meta.appendChild(h("span", "pin", "📌"));
-  meta.appendChild(h("span", null, (isNotice ? (p.pinned ? "고정 공지 · " : "공지 · ") : "") + p.nick + (p.ts ? " · " + fmtDate(p.ts) : "") + (!isNotice && p.comments ? " · 💬 " + p.comments : "")));
+  meta.appendChild(h("span", null, (isNotice ? (p.pinned ? "고정 공지 · " : "공지 · ") : "") + p.nick + (p.ts ? " · " + fmtDate(p.ts) : "") + (!isNotice ? " · 💬 " + (p.comments || 0) : "")));
+  if (!isNotice) meta.appendChild(h("span", "bd-cmt-chev", boardUI.openPostIds.has(p.id) ? "▴" : "▾"));
   if (admin3dOn()) {
     const del = h("button", "bd-btn del bd-del", "🗑 삭제"); del.type = "button";
     del.addEventListener("click", async () => {
@@ -5865,7 +6050,92 @@ function boardPostNode(p, isNotice) {
     meta.appendChild(del);
   }
   box.appendChild(meta);
+  /* 2026-12-31: 💬 자유 게시판 카드 클릭 → 댓글 펼침(기존 Firebase village/board/{postId}/comments 읽기 · 새 댓글 등록) */
+  if (!isNotice) {
+    const isOpen = boardUI.openPostIds.has(p.id);
+    box.dataset.postId = p.id;
+    box.classList.add("has-cmt");
+    box.classList.toggle("cmt-open", isOpen);
+    box.setAttribute("aria-expanded", isOpen ? "true" : "false");
+    const toggleCmt = () => {
+      if (box.classList.contains("cmt-open")) {
+        box.classList.remove("cmt-open"); boardUI.openPostIds.delete(p.id); box.setAttribute("aria-expanded", "false");
+        const w = box.querySelector(".bd-cmt-wrap"); if (w) w.remove();
+        const chev = box.querySelector(".bd-cmt-chev"); if (chev) chev.textContent = "▾";
+      } else {
+        box.classList.add("cmt-open"); boardUI.openPostIds.add(p.id); box.setAttribute("aria-expanded", "true");
+        box.appendChild(buildCommentPanel(p));
+        const chev = box.querySelector(".bd-cmt-chev"); if (chev) chev.textContent = "▴";
+        const inp = box.querySelector(".bd-cmt-form input"); if (inp) { try { inp.focus({ preventScroll: true }); } catch (e) {} }
+      }
+    };
+    box.addEventListener("click", (e) => {
+      if (e.target.closest && e.target.closest("input, textarea, button, a, .bd-cmt-wrap")) return;
+      toggleCmt();
+    });
+    box.addEventListener("keydown", (e) => {
+      if (e.target !== box) return;
+      if (e.key === "Enter" || e.key === " ") { e.preventDefault(); toggleCmt(); }
+    });
+    if (isOpen) box.appendChild(buildCommentPanel(p));
+  }
   return box;
+}
+
+/* 💬 자유 게시판 댓글 패널 — 목록(기존 2D comments 구조: {id, nick, text, ts, parent}) + 입력창(닉네임 · 댓글 · 등록) */
+function buildCommentPanel(p) {
+  const wrap = h("div", "bd-cmt-wrap");
+  wrap.addEventListener("click", (e) => e.stopPropagation());
+  const list = (p.commentList || []).slice().sort((a, b) => (a.ts || 0) - (b.ts || 0));
+  if (list.length) {
+    const ul = h("ul", "bd-cmt-list");
+    list.forEach((c) => {
+      const li = h("li", "bd-cmt" + (c.parent ? " reply" : ""));
+      li.appendChild(h("span", "bd-cmt-nick", (c.parent ? "↳ " : "") + (c.nick || "엄공")));
+      if (c.ts) li.appendChild(h("span", "bd-cmt-ts", fmtDate(c.ts)));
+      li.appendChild(h("span", "bd-cmt-text", c.text || ""));
+      ul.appendChild(li);
+    });
+    wrap.appendChild(ul);
+  } else {
+    wrap.appendChild(h("p", "bd-cmt-empty", "아직 댓글이 없어요. 첫 댓글을 남겨 보세요!"));
+  }
+  const form = h("div", "bd-cmt-form");
+  const nk = document.createElement("input");
+  nk.type = "text"; nk.maxLength = 16; nk.placeholder = "닉네임"; nk.setAttribute("aria-label", "닉네임");
+  nk.value = loadNickDefault() || p.nick || "";
+  const tx = document.createElement("input");
+  tx.type = "text"; tx.maxLength = 120; tx.placeholder = "댓글 (120자까지)"; tx.setAttribute("aria-label", "댓글 내용");
+  const go = h("button", "bd-btn bd-cmt-go", "등록"); go.type = "button";
+  const msg = h("p", "bd-msg bd-cmt-msg", "");
+  const row = h("div", "bd-cmt-row"); row.appendChild(nk); row.appendChild(tx); row.appendChild(go);
+  form.appendChild(row); form.appendChild(msg);
+  wrap.appendChild(form);
+  const submitCmt = async () => {
+    if (go.disabled) return;
+    const n = nk.value.trim(), t = tx.value.trim();
+    if (!n || !t) { msg.textContent = "닉네임과 댓글을 둘 다 적어 주세요."; try { (!n ? nk : tx).focus(); } catch (e) {} return; }
+    go.disabled = true; go.textContent = "등록 중..."; msg.textContent = "";
+    try {
+      const c = { id: newDbId("c"), nick: n.slice(0, 16), text: t.slice(0, 120), ts: Date.now(), pw: null, parent: null };
+      await dbPut("village/board/" + p.id + "/comments/" + c.id, c);
+      try { window.localStorage.setItem("taegu-village.nickname", c.nick); } catch (e) {}
+      boardUI.openPostIds.add(p.id);
+      toast("💬 댓글을 남겼어요");
+      await loadBoard();
+      if (modalAct === "board") {
+        renderBody("board");
+        const el = modalBody.querySelector('.bd-post[data-post-id="' + p.id + '"]');
+        if (el && el.scrollIntoView) { try { el.scrollIntoView({ block: "nearest" }); } catch (e) {} }
+      }
+    } catch (e) {
+      go.disabled = false; go.textContent = "등록";
+      msg.textContent = "댓글을 저장하지 못했어요. 잠시 뒤 다시 시도해 주세요.";
+    }
+  };
+  go.addEventListener("click", submitCmt);
+  tx.addEventListener("keydown", (e) => { if (e.key === "Enter") { e.preventDefault(); submitCmt(); } });
+  return wrap;
 }
 
 function renderFreeTab() {
@@ -6264,6 +6534,141 @@ function renderLetterWrite() {
   });
 }
 
+/* ── 🎁 선물상자 모달 (2026-12-31) — 2D 태구마을 선물상자와 같은 실제 카드 3종
+   · 아이폰 카톡 테마 2종(.ktheme 다운로드 + 설치 4단계 + 직접 링크 + 공유 시트)
+   · 김민철 데스크탑 위젯(/widget/) · 김민철 PC 시메지(/shimeji/)
+   경로 규칙: 3D 원본(3d/index.html)에서는 ../ktheme/ · ../widget/ · ../shimeji/ — 루트 복사본에서 ./… 로 치환된다 */
+const GIFT_HTML = `<p class="gift-sub">마을을 산책하다 만난 선물 상자예요. 마음에 드는 선물을 골라 챙겨 가세요!</p>
+<section class="gift-card ktheme">
+  <div class="gift-head">
+    <div class="gift-ico ktheme" aria-hidden="true">📱</div>
+    <div>
+      <h3>📱 엄태구 아이폰 카카오톡 테마 2종</h3>
+      <p class="gift-tag">다크 · 일반(라이트) · iPhone 카카오톡 .ktheme · v6</p>
+    </div>
+  </div>
+  <div class="kt-previews">
+    <figure>
+      <a href="../ktheme/%EC%97%84%ED%83%9C%EA%B5%AC_%EB%8B%A4%ED%81%AC%EB%AA%A8%EB%93%9C.ktheme"><img src="../ktheme/ktheme_preview_dark.png" alt="엄태구 다크모드 카카오톡 테마 미리보기 — 친구목록, 채팅방, 잠금화면" loading="lazy"></a>
+      <figcaption>🌙 다크모드</figcaption>
+    </figure>
+    <figure>
+      <a href="../ktheme/%EC%97%84%ED%83%9C%EA%B5%AC_%EC%9D%BC%EB%B0%98%EB%AA%A8%EB%93%9C.ktheme"><img src="../ktheme/ktheme_preview_light.png" alt="엄태구 일반모드 카카오톡 테마 미리보기 — 친구목록, 채팅방, 잠금화면" loading="lazy"></a>
+      <figcaption>☀️ 일반모드</figcaption>
+    </figure>
+  </div>
+  <p class="gift-desc">엄태구 마을 · @sonyeon_taegoo의 아이폰 카카오톡 테마예요. 친구목록·채팅방·잠금화면 배경과 하단 탭바 얼굴 5종, 🧋 아바라 비밀번호 버튼까지 들어 있어요. (아이폰 전용)</p>
+  <div class="gift-actions">
+    <a class="btn primary" id="giftKthemeDark" href="../ktheme/%EC%97%84%ED%83%9C%EA%B5%AC_%EB%8B%A4%ED%81%AC%EB%AA%A8%EB%93%9C.ktheme">🌙 다크모드 받기 (.ktheme)</a>
+    <a class="btn ghost" id="giftKthemeLight" href="../ktheme/%EC%97%84%ED%83%9C%EA%B5%AC_%EC%9D%BC%EB%B0%98%EB%AA%A8%EB%93%9C.ktheme">☀️ 일반모드 받기 (.ktheme)</a>
+  </div>
+  <p class="kt-tip">💡 버튼을 누르면 사파리의 "다운로드하시겠습니까?" 창이 떠요. "다운로드"를 누르면 아이폰 '파일' 앱 → 다운로드에 저장돼요. 인스타그램·카카오톡 앱 안에서 열었다면 ··· → 'Safari에서 열기'로 열어 주세요!</p>
+  <p class="kt-share" id="ktShareRow" hidden>⬆️ 공유 시트로 카톡에 바로 보내기 <button type="button" class="kt-share-btn" data-kt-share="dark">🌙 다크</button> <button type="button" class="kt-share-btn" data-kt-share="light">☀️ 일반</button></p>
+  <div class="gift-steps">
+    <p class="gift-steps-title">📲 아이폰 설치 방법</p>
+    <ol>
+      <li><span class="n">1</span><span>원하는 테마(.ktheme) 받기</span></li>
+      <li><span class="n">2</span><span>아이폰 '파일' 앱(또는 사파리 다운로드)에서 받은 파일 열기</span></li>
+      <li><span class="n">3</span><span>공유(⬆️) 버튼을 눌러 '카카오톡' 선택</span></li>
+      <li><span class="n">4</span><span>카카오톡에서 '테마 적용하기' 누르기</span></li>
+    </ol>
+    <p class="gift-steps-foot">아이폰 전용 · 카카오톡 '나와의 채팅'으로 보내 눌러도 적용돼요. 잠금화면 테마는 카카오톡 화면 잠금(비밀번호 4자리)을 켜면 보여요.</p>
+  </div>
+  <details class="gift-direct">
+    <summary>다운로드가 안 될 때 — 직접 링크</summary>
+    <p>🌙 <a href="../ktheme/%EC%97%84%ED%83%9C%EA%B5%AC_%EB%8B%A4%ED%81%AC%EB%AA%A8%EB%93%9C.ktheme">ktheme/엄태구_다크모드.ktheme</a></p>
+    <p>☀️ <a href="../ktheme/%EC%97%84%ED%83%9C%EA%B5%AC_%EC%9D%BC%EB%B0%98%EB%AA%A8%EB%93%9C.ktheme">ktheme/엄태구_일반모드.ktheme</a></p>
+    <p>🔤 이름이 안 나오면 영문 파일명으로: <a href="../ktheme/umtaegoo_dark.ktheme">umtaegoo_dark.ktheme</a> · <a href="../ktheme/umtaegoo_light.ktheme">umtaegoo_light.ktheme</a></p>
+  </details>
+  <p class="gift-more"><a href="../ktheme/">테마 자세히 보기 · 공유용 페이지 →</a></p>
+</section>
+<section class="gift-card widget">
+  <div class="gift-head">
+    <div class="gift-ico widget" aria-hidden="true">🖥️</div>
+    <div>
+      <h3>🖥️ 김민철 데스크탑 위젯</h3>
+      <p class="gift-tag">행복하시9, 건강하시9 · 디데이 · 메모 · 할 일</p>
+    </div>
+  </div>
+  <img class="gift-thumb" src="../widget/og_widget.png" alt="김민철 데스크탑 위젯 미리보기" loading="lazy">
+  <p class="gift-desc">아장아장 걸어다니는 김민철 펫과 디데이·빠른 메모·오늘 할 일이 있는 작은 창이에요. 브라우저에서 바로 열거나 HTML 파일 하나로 내려받아 소장할 수 있어요.</p>
+  <div class="gift-actions">
+    <a class="btn primary" id="giftWidgetOpen" href="../widget/" target="_blank" rel="noopener">바로 열기</a>
+    <a class="btn ghost" id="giftWidgetDownload" href="../widget/%EC%97%84%ED%83%9C%EA%B5%AC_%EB%8D%B0%EC%8A%A4%ED%81%AC%ED%83%91_%EC%9C%84%EC%A0%AF.html" download="엄태구_데스크탑_위젯.html">⬇️ HTML 파일 저장</a>
+  </div>
+</section>
+<section class="gift-card shimeji">
+  <div class="gift-head">
+    <div class="gift-ico shimeji" aria-hidden="true">🕺</div>
+    <div>
+      <h3>🧢 김민철 PC 시메지 46종</h3>
+      <p class="gift-tag">바탕화면 펫 · 윈도우 Shimeji-ee</p>
+    </div>
+  </div>
+  <img class="gift-thumb" src="../shimeji/og_shimeji.png" alt="김민철 PC 시메지 46종 미리보기" loading="lazy">
+  <p class="gift-desc">바탕화면을 돌아다니고 벽도 타고 아바라도 마시는 파란 츄리닝 김민철 시메지 46종 세트예요.</p>
+  <div class="gift-actions">
+    <a class="btn primary" id="giftShimejiOpen" href="../shimeji/" target="_blank" rel="noopener">미리보기 · 사용법</a>
+    <a class="btn ghost" id="giftShimejiDownload" href="../shimeji/%EC%97%84%ED%83%9C%EA%B5%AC_PC_%EC%8B%9C%EB%A9%94%EC%A7%80_Shimeji.zip" download="엄태구_PC_시메지_Shimeji.zip">⬇️ ZIP 파일 내려받기</a>
+  </div>
+</section>
+<p class="gift-note">세 선물 모두 무료예요 · 카톡 테마는 아이폰에서, 위젯·시메지는 컴퓨터 브라우저에서 열려요</p>`;
+
+/* 선물상자 모달 동작 — .ktheme 다운로드 안내(인앱 브라우저 차단 안내 포함) · 아이폰 공유 시트 보조 버튼 */
+function initGiftModal(root) {
+  if (!root) return;
+  const ua = navigator.userAgent || "";
+  const isIOS = /iPhone|iPad|iPod/.test(ua) || (/Macintosh/.test(ua) && navigator.maxTouchPoints > 1);
+  const isInApp = /Instagram|KAKAOTALK|Twitter|Line\/|FBAN|FBAV|NAVER|DaumApps|KAKAOSTORY|SnapChat|TikTok|BAND/i.test(ua);
+  const links = root.querySelectorAll('a[href$=".ktheme"]');
+  for (let i = 0; i < links.length; i++) {
+    links[i].addEventListener("click", function (e) {
+      if (isInApp) {
+        e.preventDefault();
+        toast(T("인스타그램·카카오톡 앱 안에서는 파일 받기가 막힐 수 있어요 — ··· → 'Safari에서 열기'로 열어 주세요!"), 5200);
+        return;
+      }
+      toast(T(isIOS ? "다운로드 창이 뜨면 '다운로드'를 눌러 주세요! (주소창 ↓ 아이콘에서 확인)" : "다운로드를 시작해요! 받은 파일을 확인해 주세요"), 5000);
+    });
+  }
+  /* ⬆️ 공유 시트(navigator.share files) — 지원하는 아이폰 사파리에서만 버튼 노출 */
+  let canShare = false;
+  try {
+    if (typeof navigator.share === "function" && typeof navigator.canShare === "function") {
+      const f = new File(["ktheme"], "test.ktheme", { type: "application/octet-stream" });
+      canShare = navigator.canShare({ files: [f] });
+    }
+  } catch (e) { canShare = false; }
+  const row = root.querySelector("#ktShareRow");
+  if (row && canShare && !isInApp) row.hidden = false;
+  const shareBtns = root.querySelectorAll("[data-kt-share]");
+  for (let j = 0; j < shareBtns.length; j++) {
+    shareBtns[j].addEventListener("click", function () {
+      const btn = this;
+      if (btn.disabled) return;
+      const kind = btn.getAttribute("data-kt-share");
+      let info = null;
+      for (let k = 0; k < links.length; k++) {
+        let dec = links[k].href; try { dec = decodeURIComponent(dec); } catch (err) {}
+        if (kind === "dark" && dec.indexOf("다크") >= 0) { info = { url: links[k].href, name: "엄태구_다크모드.ktheme" }; break; }
+        if (kind === "light" && dec.indexOf("일반") >= 0) { info = { url: links[k].href, name: "엄태구_일반모드.ktheme" }; break; }
+      }
+      if (!info) return;
+      const old = btn.textContent;
+      btn.disabled = true; btn.textContent = T("⬆️ 파일 준비 중…");
+      fetch(info.url).then(function (res) { if (!res.ok) throw new Error("HTTP " + res.status); return res.blob(); }).then(function (blob) {
+        let file; try { file = new File([blob], info.name, { type: "application/octet-stream" }); } catch (err) { file = new File([blob], info.name); }
+        btn.disabled = false; btn.textContent = old;
+        return navigator.share({ files: [file], title: info.name });
+      }).catch(function (err) {
+        btn.disabled = false; btn.textContent = old;
+        if (err && err.name === "AbortError") return;
+        toast(T("공유 시트를 열지 못했어요. '받기' 버튼으로 받아 주세요!"), 4200);
+      });
+    });
+  }
+}
+
 function renderBody(act) {
   modalBody.innerHTML = "";
   if (act === "tree") {
@@ -6287,23 +6692,10 @@ function renderBody(act) {
     modalBody.appendChild(ul);
     modalBody.appendChild(h("p", "note", "정식 전환 시 기존 오락실 게임·랭킹과 이어질 예정이에요. 지금은 마을 홈에서 즐길 수 있어요!"));
   } else if (act === "gift") {
-    modalBody.appendChild(h("p", "lead", "선물상자에 담긴 마을 선물들이에요 🎁"));
-    const ul = h("ul", "gift-list");
-    function addGift(href, title, sub) {
-      const a = h("a", "gift-link");
-      a.href = href; a.target = "_blank"; a.rel = "noopener";
-      const d = h("div");
-      d.appendChild(h("span", null, title));
-      if (sub) d.appendChild(h("small", null, sub));
-      a.appendChild(d);
-      const li = h("li"); li.appendChild(a); ul.appendChild(li);
-    }
-    addGift("../ktheme/", "📱 엄태구 아이폰 카카오톡 테마 2종", "다크 · 일반 모드");
-    addGift("../widget/", "🖥️ 김민철 데스크탑 위젯", "회사 PC용 웹 위젯");
-    addGift("../shimeji/", "🧢 김민철 PC 시메지", "화면 위를 돌아다니는 시메지");
-    modalBody.appendChild(ul);
-    modalBody.appendChild(h("p", "note", "지금은 마을 선물상자에 담긴 것들을 미리 보여 드려요."));
-    } else if (act === "infp") {
+    modalBody.innerHTML = GIFT_HTML;
+    initGiftModal(modalBody);
+    modalCleanup = null;
+  } else if (act === "infp") {
     /* 2D 태구마을 INFP 충전소 모달과 같은 구성 (DB 저장 없이 이 기기에만 · 들어올 때마다 15%에서 새로) */
     modalBody.innerHTML = INFP_HTML;
     const INFP_START = 15, INFP_TAP = 5, INFP_AUTO_MS = 2000, INFP_AUTO_STEP = 1;
@@ -6400,6 +6792,7 @@ function renderBody(act) {
         try { a.pause(); } catch (e) {}
         try { a.currentTime = 0; } catch (e) {}
       }
+      try { bgmInfpAsmr = infpAsmrOn(); bgmSync(); } catch (e) {}   /* 🎵 ASMR 켜지면 BGM 정지 · 꺼지면 이어 재생 */
     }
     function infpToggleAsmr(which) {
       const st = INFPAudio[which];
@@ -6431,6 +6824,7 @@ function renderBody(act) {
         try { a.pause(); } catch (e) {}
         try { a.currentTime = 0; } catch (e) {}
       });
+      try { bgmInfpAsmr = false; bgmSync(); } catch (e) {}
     };
   } else if (act === "fortune") {
     /* 2D 태구마을 '오늘의 별자리 운세' 모달과 같은 구성 (DB 저장 없이 이 기기에만) */
@@ -6470,19 +6864,21 @@ function renderBody(act) {
       try { sheetEl.scrollTop = 0; } catch (e) {}
       if (idx < 0 || frtPicking) {
         frtPicker.hidden = false; frtResult.hidden = true; frtChangeBtn.hidden = true;
-        frtSubEl.textContent = idx < 0
+        frtSubEl.textContent = T(idx < 0
           ? "태어난 날짜로 내 별자리를 고르면, 매일 한국 시간 자정에 새 운세가 열려요."
-          : "새로 볼 별자리를 골라 주세요. 지금 고른 별자리를 다시 누르면 돌아가요.";
+          : "새로 볼 별자리를 골라 주세요. 지금 고른 별자리를 다시 누르면 돌아가요.");
         frtPaintPicker();
         return;
       }
       const f = frtCompute(idx, today);
       $("frtSym").textContent = f.sign.sym;
-      $("frtName").textContent = f.sign.name;
-      $("frtMeta").innerHTML = f.sign.from + " ~ " + f.sign.to + " · " + f.sign.el + "의 별자리<br>수호성 " + f.sign.ruler;
-      $("frtTrait").textContent = f.sign.elIco + " " + f.sign.trait;
+      $("frtName").textContent = T(f.sign.name);
+      $("frtMeta").innerHTML = I18N.lang === "en"
+        ? (f.sign.from + " ~ " + f.sign.to + " · " + T(f.sign.el) + " sign<br>Ruler: " + T(f.sign.ruler))
+        : (f.sign.from + " ~ " + f.sign.to + " · " + f.sign.el + "의 별자리<br>수호성 " + f.sign.ruler);
+      $("frtTrait").textContent = f.sign.elIco + " " + T(f.sign.trait);
       $("frtDate").textContent = f.dateLabel;
-      $("frtIljin").textContent = "오늘은 " + f.iljin + " · " + f.iljinDesc;
+      $("frtIljin").textContent = TF("오늘은 {iljin} · {desc}", { iljin: f.iljin, desc: f.iljinDesc });
       $("frtScoreNum").textContent = String(f.total);
       $("frtHeadline").textContent = f.headline;
       $("frtLove").textContent = f.love.text;
@@ -6491,19 +6887,19 @@ function renderBody(act) {
       $("frtLoveStars").textContent = frtStarsHtml(f.love.star);
       $("frtMoneyStars").textContent = frtStarsHtml(f.money.star);
       $("frtHealthStars").textContent = frtStarsHtml(f.health.star);
-      $("frtLoveScore").textContent = f.love.score + "점";
-      $("frtMoneyScore").textContent = f.money.score + "점";
-      $("frtHealthScore").textContent = f.health.score + "점";
+      $("frtLoveScore").textContent = f.love.score + T("점");
+      $("frtMoneyScore").textContent = f.money.score + T("점");
+      $("frtHealthScore").textContent = f.health.score + T("점");
       const colorEl = $("frtColor");
       while (colorEl.firstChild) colorEl.removeChild(colorEl.firstChild);
       const dot = document.createElement("i"); dot.className = "dot"; dot.style.background = f.color.hex;
-      colorEl.appendChild(dot); colorEl.appendChild(document.createTextNode(f.color.name));
+      colorEl.appendChild(dot); colorEl.appendChild(document.createTextNode(T(f.color.name)));
       $("frtNum").textContent = String(f.number);
-      $("frtTime").textContent = f.time;
-      $("frtItem").textContent = f.item;
-      $("frtCheer").textContent = "“" + f.cheer + "”";
+      $("frtTime").textContent = T(f.time);
+      $("frtItem").textContent = T(f.item);
+      $("frtCheer").textContent = "“" + T(f.cheer) + "”";
       frtPicker.hidden = true; frtResult.hidden = false; frtChangeBtn.hidden = false;
-      frtSubEl.textContent = "매일 한국 시간 자정에 새 운세가 열려요. 오늘의 별자리는 " + f.sign.name + "이에요.";
+      frtSubEl.textContent = TF("매일 한국 시간 자정에 새 운세가 열려요. 오늘의 별자리는 {sign}이에요.", { sign: T(f.sign.name) });
     }
     frtChangeBtn.addEventListener("click", function () { frtPicking = true; frtRender(); });
     frtSignIdx = frtReadSaved();
@@ -6699,7 +7095,7 @@ function openModal(act) {
 function closeModal() {
   if (modalCleanup) { try { modalCleanup(); } catch (e) {} modalCleanup = null; }
   /* 2026-12-31: 모달을 닫으면 게시판 탭·관리자 입력줄·편지나무 보기 상태를 초기로 */
-  try { boardUI.adminOpen = false; boardUI.adminPw = ""; boardUI.adminMsg = ""; boardUI.freeMsg = ""; boardUI.noticeMsg = ""; } catch (e) {}
+  try { boardUI.adminOpen = false; boardUI.adminPw = ""; boardUI.adminMsg = ""; boardUI.freeMsg = ""; boardUI.noticeMsg = ""; boardUI.openPostIds.clear(); } catch (e) {}
   try { treeUI.view = "list"; treeUI.sel = null; treeUI.wMsg = ""; } catch (e) {}
   modalEl.classList.add("off");
   modalAct = null;
@@ -7410,6 +7806,7 @@ function destroyCinemaPlayer() {
   if (slot) slot.innerHTML = "";     // iframe 을 DOM에서 제거 → 로딩·재생 즉시 중단
   cinemaVideoIdx = -1; cinemaMode = null;
   const cp = $("cinemaPlayer"); if (cp) cp.classList.remove("on");
+  try { bgmSync(); } catch (e) {}   /* 🎵 오버레이가 닫히면 BGM 이어 재생 */
 }
 function closeCinemaPlayer() {
   destroyCinemaPlayer();
@@ -7431,6 +7828,7 @@ function openCinema(v, idx, mode) {
   $("cpTitle").textContent = v.title + " · " + v.sub;
   $("cpOpen").href = "https://www.youtube.com/watch?v=" + v.id;
   $("cinemaPlayer").classList.add("on");
+  try { bgmSync(); } catch (e) {}   /* 🎵 유튜브 재생 오버레이가 열리면 BGM 잠시 정지 */
 }
 function playCinemaVideo(i) {
   const v = seatTabList()[i];
@@ -7497,7 +7895,11 @@ const STAGE_TABS = {
     { id: "colPQI-022Q", title: "제1회 엄태구 팬미팅 비하인드 · 엄지공주님들 모이세요", sub: "TEAMHOPE 공식 · 19:27" },
     { id: "BOU7M8-qflU", title: "2024 서울국제영화대상 비하인드 · 변요한X엄태구", sub: "TEAMHOPE 공식 · 4:24" },
     { id: "8uVX0-QHErQ", title: "2024 ASIA MODEL AWARDS 아시아 스타상 수상 비하인드", sub: "TEAMHOPE 공식 · 4:50" },
-    { id: "Q93GrEOm4ac", title: "프로필 촬영장에서 · 영화 찍는 남자", sub: "TEAMHOPE 공식 · 1:32" }
+    { id: "Q93GrEOm4ac", title: "프로필 촬영장에서 · 영화 찍는 남자", sub: "TEAMHOPE 공식 · 1:32" },
+    /* 2026-12-31: @TEAMHOPE_ent 공식 채널 영상은 카테고리와 상관없이 전부 🏢 팀홉 탭으로 (📺 뮤비/광고에서 복귀) */
+    { id: "6yA65N-h0J4", title: "나랑 죽을래 나랑 살래 · ‘쓱데이 2025’ 광고 비하인드", sub: "TEAMHOPE 공식 · 4:10 · 광고 비하인드" },
+    { id: "Kd24VSGAaB4", title: "태구야 노올자 · 구글플레이 광고 비하인드", sub: "TEAMHOPE 공식 · 3:04 · 광고 비하인드" },
+    { id: "eELAEwLPmZs", title: "엄태구가 알려주는 혼밥하는 방법 (feat. 써브웨이)", sub: "TEAMHOPE 공식 · 4:32 · 브랜드 광고" }
   ],
   /* ── 📸 화보·인터뷰 (매거진 공식 채널) ── */
   magazine: [
@@ -7531,8 +7933,8 @@ const STAGE_TABS = {
     { id: "WeLskfGlbiM", title: "넷플릭스 · 낙원의 밤 엄태구와 전여빈이 가는 길", sub: "Netflix Korea · 0:36" },
     { id: "QaI2ou1HU0c", title: "OCN · 구해줘 2 NG 모음", sub: "OCN · 3:20" }
   ],
-  /* ── 🎉 예능 (단순노동 21편 + TEO 테오 예능 2편 — 전부 oEmbed HTTP 200 + author_name 공식 채널 확인) ── */
-  variety: [
+  /* ── 🛠️ 단순노동 — 워크맨-Workman 공식 · 티저 + EP.1~EP.20 최종회 = 21편 (author_name '워크맨-Workman' 확인 · 🎉 예능에서 분리) ── */
+  simplelabor: [
     /* 워크맨-Workman 공식 · 티저 + EP.1~EP.20 최종회 = 21편 (author_name '워크맨-Workman' 확인) */
     { id: "Rq1c5crjfSw", title: "티저 · 제가.. 그.. 예능 MC를.. 하게 됐습니다..", sub: "워크맨-Workman · 4:53 · 2025.05.21" },
     { id: "gFUsskKhFPc", title: "EP.1 은채님이.. 예능 선배니까.. 먼저..", sub: "워크맨-Workman · 23:16 · 홍은채" },
@@ -7554,7 +7956,10 @@ const STAGE_TABS = {
     { id: "Ny62ov-vDl0", title: "EP.17 어서와요 동물의 숲", sub: "워크맨-Workman · 23:01 · 조아람" },
     { id: "NvVBrNAjmRg", title: "EP.18 둘! 셋! 하츠투하츠 난 다 궁금해", sub: "워크맨-Workman · 26:01 · 하츠투하츠" },
     { id: "isiKzW6LxG8", title: "EP.19 JOB것들! 오해원 왔다!!", sub: "워크맨-Workman · 23:41 · 해원" },
-    { id: "CWJSWzM4aQk", title: "EP.20 최종회 · 은채야 놀자", sub: "워크맨-Workman · 32:50 · 홍은채·SPAGHETTI" },
+    { id: "CWJSWzM4aQk", title: "EP.20 최종회 · 은채야 놀자", sub: "워크맨-Workman · 32:50 · 홍은채·SPAGHETTI" }
+  ],
+  /* ── 🎉 예능 (살롱드립2·장도바리바리·유퀴즈·바퀴달린집·타로뷰·까눌레 = 18편 — 전부 oEmbed HTTP 200 + author_name 공식 채널 확인) ── */
+  variety: [
     /* TEO 테오 공식 예능 — 살롱드립2 EP.67 (oEmbed HTTP 200 · author_name 'TEO 테오') */
     { id: "o6KT6xuUaI0", title: "살롱드립2 EP.67 · 김희원·엄태구·김설현", sub: "TEO 테오 · 공식 예능 인터뷰" },
     /* TEO 테오 공식 예능 — 장도바리바리 시즌2 엄태구 편: EP.1~EP.3 예고·선공개·미방분 9편 (전부 oEmbed HTTP 200 · 'TEO 테오') */
@@ -7577,16 +7982,21 @@ const STAGE_TABS = {
     { id: "2WrU5CZwA2U", title: "구해줘2 [장도연의 타로뷰] 엄태구X이솜X김영민", sub: "OCN · 공식 · SAVE ME 2 EP.0" },
     { id: "nu_F1xVxJwE", title: "엄태구와 오지 않는 까눌레를 기다리며", sub: "빠더너스 BDNS · 공식" }
   ],
-  /* ── 📺 뮤비/광고 (공식 MV 2편 + 광고·광고 비하인드 5편 = 7편 · 전부 oEmbed HTTP 200 확인) ── */
+  /* ── 📺 뮤비/광고 (공식 MV 2편 + 공식 광고 9편 = 11편 · 전부 oEmbed HTTP 200 + author_name 확인 · @TEAMHOPE_ent 영상은 🏢 팀홉 탭으로) ── */
   ads: [
     /* 2026-12-31: 공식 MV 2편 — 제목 앞 [MV] (홍보·비하인드에서 이동) */
     { id: "W5D3I5FL1vA", title: "[MV] 적재(JUKJAE) '그리워' MV", sub: "적재 JUKJAE Official · 4:33 · 공식 MV" },
     { id: "zqorlX_5oHQ", title: "[MV] TWICE “ME+YOU” M/V", sub: "JYP Entertainment · 4:08 · 공식 MV" },
-    { id: "6yA65N-h0J4", title: "나랑 죽을래 나랑 살래 · ‘쓱데이 2025’ 광고 비하인드", sub: "TEAMHOPE 공식 · 4:10 · 광고 비하인드" },
-    { id: "Kd24VSGAaB4", title: "태구야 노올자 · 구글플레이 광고 비하인드", sub: "TEAMHOPE 공식 · 3:04 · 광고 비하인드" },
-    { id: "eELAEwLPmZs", title: "엄태구가 알려주는 혼밥하는 방법 (feat. 써브웨이)", sub: "TEAMHOPE 공식 · 4:32 · 브랜드 광고" },
+    /* 2026-12-31: 공식 광고 — Google Play Korea · 에오스 블랙 · BLIZZARDKOREA · 지쿠_GCOO (전부 oEmbed HTTP 200 + author_name 확인) */
     { id: "Hhq9p8u7LZo", title: "Google Play Korea · 플레이를 더 특별하게 Full ver.", sub: "Google Play Korea · 6:52 · 광고" },
-    { id: "Gccs5SkweWY", title: "KT · 엄태구의 역대급 JUMP!", sub: "KT · 0:46 · 광고" }
+    { id: "578bOfrJ-OQ", title: "언제 어디서든 플레이는 계속 이어진다 · 템빨:오버기어드🗡 (구교환×엄태구)", sub: "Google Play Korea · 광고" },
+    { id: "czgtH3I63tQ", title: "자유롭게 쟁취하는 플레이 · 템빨:오버기어드🗡 (구교환×엄태구)", sub: "Google Play Korea · 광고" },
+    { id: "OYhArNm79D0", title: "태구야~ 노올자~ · Google Play", sub: "Google Play Korea · 0:16 · 광고" },
+    { id: "Gccs5SkweWY", title: "KT · 엄태구의 역대급 JUMP!", sub: "KT · 0:46 · 광고" },
+    { id: "YL4-eBU8now", title: "[에오스 블랙] 사전예약 TVC - 엄태구 치욕편 (Full.Ver)", sub: "에오스 블랙 · 광고" },
+    { id: "t_APAlZogG8", title: "아버지가 수상하다 [Taegu Drama X World of Warcraft] Ep 1-3 이어보기", sub: "BLIZZARDKOREA · 광고" },
+    { id: "nAjco--07SU", title: "[지쿠×태구] 저는 I가 99%예요｜통행에 방해되지 않는 구석을 좋아해요", sub: "지쿠_GCOO · 풀버전 광고" },
+    { id: "SURg3Uv6G0Y", title: "INFP 지쿠와 INFP 태구의 만남｜지쿠 광고 촬영 메이킹필름", sub: "지쿠_GCOO · 메이킹필름" }
   ]
 };
 let stageTab = "teamhope";
@@ -8258,7 +8668,7 @@ function openArcadeGame(cabId) {
     }
   }
   fr.addEventListener("load", () => { try { prepare(); } catch (e) {} });
-  fr.src = "../index.html";
+  fr.src = "../2d/index.html";   /* 2026-12-31: 2D 마을 백업이 2d/ 로 이동 — 오락실 게임 iframe 도 그곳 */
 }
 function closeArcadeGame() {
   if (arcadePlay.cleanup) { try { arcadePlay.cleanup(); } catch (e) {} arcadePlay.cleanup = null; }
@@ -8286,15 +8696,17 @@ const EXIT_POSES = {
   theater: { x: 0, z: -9.5, faceYaw: 0, yaw: Math.PI },
   arcade: { x: 5.47, z: -2.92, faceYaw: -1.081, yaw: 2.06 }
 };
-function nearSpotAct(act) {
+function spotDistanceOf(s) {
+  if (s.kind === "c") return Math.hypot(player.x - s.x, player.z - s.z) - s.r;
+  return Math.hypot(Math.max(Math.abs(player.x - s.x) - s.hw, 0), Math.max(Math.abs(player.z - s.z) - s.hd, 0));
+}
+function nearSpotAct(act, row) {
   const spots = interior.on ? interior.nearSpots : (arcadeInt.on ? arcadeInt.nearSpots : NEAR_SPOTS);
   for (let i = 0; i < spots.length; i++) {
     const s = spots[i];
     if (s.act !== act) continue;
-    let d;
-    if (s.kind === "c") d = Math.hypot(player.x - s.x, player.z - s.z) - s.r;
-    else d = Math.hypot(Math.max(Math.abs(player.x - s.x) - s.hw, 0), Math.max(Math.abs(player.z - s.z) - s.hd, 0));
-    if (d <= s.reach) return true;
+    if (row != null && s.row !== row) continue;
+    if (spotDistanceOf(s) <= s.reach) return true;
   }
   return false;
 }
@@ -8499,16 +8911,49 @@ function emojiTex(ch) {
   emojiTexCache[ch] = t;
   return t;
 }
+/* ── 2026-12-31: 💖 하트 ‘뿅뿅’ 효과음 — Web Audio API로 그 자리에서 만드는 2단 블립(별도 파일 0개) ── */
+let heartAC = null, heartSfxPlays = 0;
+function playHeartSfx() {
+  try {
+    const AC = window.AudioContext || window.webkitAudioContext;
+    if (!AC) return;
+    if (!heartAC) heartAC = new AC();
+    if (heartAC.state === "suspended") { try { const r = heartAC.resume(); if (r && r.catch) r.catch(() => {}); } catch (e) {} }
+    const t0 = heartAC.currentTime + 0.01;
+    /* 뿅(올라가는 1음) → 뿅(한 음 더 높게) */
+    const notes = [
+      { f0: 659.25, f1: 987.77, at: 0.00, dur: 0.20, vol: 0.16, type: "triangle" },
+      { f0: 783.99, f1: 1174.66, at: 0.11, dur: 0.24, vol: 0.14, type: "sine" }
+    ];
+    for (let i = 0; i < notes.length; i++) {
+      const n = notes[i];
+      const osc = heartAC.createOscillator(), gain = heartAC.createGain();
+      osc.type = n.type;
+      osc.frequency.setValueAtTime(n.f0, t0 + n.at);
+      osc.frequency.exponentialRampToValueAtTime(n.f1, t0 + n.at + 0.085);
+      gain.gain.setValueAtTime(0.0001, t0 + n.at);
+      gain.gain.exponentialRampToValueAtTime(n.vol, t0 + n.at + 0.018);
+      gain.gain.exponentialRampToValueAtTime(0.0001, t0 + n.at + n.dur);
+      osc.connect(gain); gain.connect(heartAC.destination);
+      osc.start(t0 + n.at); osc.stop(t0 + n.at + n.dur + 0.02);
+    }
+    heartSfxPlays += 1;
+  } catch (e) {}
+}
 const floaters = [];
-function spawnFloaters(ch, n) {
+function spawnFloaters(ch, n, opt) {
+  const o = opt || {};
+  const boost = o.boost || 1, spread = o.spread || 0.5;
+  const lifeMin = o.lifeMin || 1.1, lifeMax = o.lifeMax || 1.6;
   for (let i = 0; i < n; i++) {
     const mat = new THREE.SpriteMaterial({ map: emojiTex(ch), transparent: true, depthWrite: false, toneMapped: false });
+    if (o.bright) mat.color.setRGB(o.bright, o.bright * 0.96, o.bright);
     const s = new THREE.Sprite(mat);
-    const sc = rand(0.45, 0.68);
+    const sc = rand(0.45, 0.68) * boost;
     s.scale.set(sc, sc, 1);
-    s.position.set(mayor.x + rand(-0.5, 0.5), 2.45 + rand(0, 0.2), mayor.z + rand(-0.5, 0.5));
+    s.position.set(mayor.x + rand(-spread, spread), 2.45 + rand(0, 0.2) + (i % 2) * 0.14, mayor.z + rand(-spread, spread));
     scene.add(s);
-    floaters.push({ s, mat, vy: rand(0.9, 1.5), vx: rand(-0.35, 0.35), life: rand(1.1, 1.6), age: 0, sc });
+    floaters.push({ s, mat, vy: rand(0.9, 1.5) * (o.vyBoost || 1), vx: rand(-0.35, 0.35) * (o.vxBoost || 1), life: rand(lifeMin, lifeMax), age: 0, sc, pop: !!o.pop, grow: o.grow || 0.25 });
   }
 }
 function updateFloaters(dt) {
@@ -8519,7 +8964,8 @@ function updateFloaters(dt) {
     f.s.position.x += f.vx * dt + Math.sin(f.age * 6) * 0.004;
     const k = f.age / f.life;
     f.mat.opacity = clamp(1 - k * k, 0, 1);
-    const sc = f.sc * (1 + k * 0.25);
+    let sc = f.sc * (1 + k * f.grow);
+    if (f.pop && k < 0.16) sc *= 0.55 + 0.45 * (k / 0.16) + 0.14 * Math.sin((k / 0.16) * Math.PI);   /* 뿅 하고 커지는 팝 */
     f.s.scale.set(sc, sc, 1);
     if (f.age >= f.life) {
       scene.remove(f.s); f.mat.dispose();
@@ -8540,7 +8986,8 @@ function sendHeart() {
   if (n >= MAX_HEART) { say("오늘 하트는 " + MAX_HEART + "번을 다 보냈어요! 내일 또 보내 주세요 💖", 3200); return; }
   setDayCount("heart", n + 1);
   say(pickOne(HEART_LINES), 3400);
-  spawnFloaters("💖", 4);
+  playHeartSfx();
+  spawnFloaters("💖", 7, { boost: 1.35, bright: 1.18, spread: 0.78, lifeMin: 1.3, lifeMax: 1.9, pop: true, grow: 0.42, vyBoost: 1.12, vxBoost: 1.5 });
   mayor.hop = 0.3;
   updateCounts();
   dbBump("hearts").then((tot) => { if (state.stats) state.stats.hearts = tot; updateCounts(); }).catch(() => {});
@@ -8727,9 +9174,13 @@ function interact(act, spot) {
   if (act === "theaterList") { openModal("theaterList"); return; }
   if (act === "galleryPoster") { openPosterGallery(lastPick && typeof lastPick.posterIdx === "number" ? lastPick.posterIdx : 0); return; }
   if (act === "sitBench") {
+    /* 2026-12-31: 벤치도 가까이 있을 때만 앉는다 — 멀리서 누르면 벤치 앞으로 걸어간다 */
     if (stageSeat.on) return;
-    if (spot && typeof spot.row === "number") sitOnBench(spot.row, spot.side);
-    else if (lastPick && typeof lastPick.row === "number") sitOnBench(lastPick.row, lastPick.side);
+    if (spot && typeof spot.row === "number") { sitOnBench(spot.row, spot.side); return; }
+    const pickRow = lastPick && typeof lastPick.row === "number" ? lastPick.row : null;
+    const pickPoint = lastPick ? lastPick.point : null;
+    if (nearSpotAct("sitBench", pickRow)) sitOnBench(pickRow == null ? 0 : pickRow, lastPick ? lastPick.side : 0);
+    else walkToSpot("sitBench", pickRow == null ? 0 : pickRow, pickPoint);
     return;
   }
   if (act === "sitSeat") {
@@ -8737,7 +9188,47 @@ function interact(act, spot) {
     else if (lastPick && typeof lastPick.row === "number") sitOnSeat(lastPick.row, lastPick.side, nearestSeatCol(lastPick.side, lastPick.point.x));
     return;
   }
+  /* 2026-12-31: 거리 제한 전수 적용 — 선물상자·편지나무·게시판·INFP 충전소·별자리 운세·추천작 자판기 등
+     모든 regClick 상호작용 오브젝트는 가까이(NEAR_SPOTS 도달 거리 이내)에서만 열고, 멀리서 누르면 그 앞으로 걸어간다 */
+  if (PROX_ACTS[act]) {
+    if (spot || nearSpotAct(act)) openModal(act);
+    else walkToSpot(act);
+    return;
+  }
   openModal(act);
+}
+/* ── 26-a. 거리 제한 헬퍼 — 가까운 앞자리 계산과 '앞으로 걸어가기' 안내 ── */
+const PROX_ACTS = { gift: 1, tree: 1, board: 1, infp: 1, fortune: 1, vending: 1, sitBench: 1 };
+const APPROACH_OFFSET = { gift: GIFT_COLLIDER_R + 1.1, tree: TREE_PLANTER_R + 1.1, board: 3.5, infp: 3.4, fortune: 2.6, vending: 1.9 };
+const WALK_TO_MSG = {
+  gift: "🎁 선물상자 앞으로 걸어갑니다 — 다가가서 ‘선물상자 열기’를 누르세요",
+  tree: "💌 편지나무 앞으로 걸어갑니다 — 다가가서 ‘편지나무 보기’를 누르세요",
+  board: "📋 게시판 앞으로 걸어갑니다 — 다가가서 ‘게시판 보기’를 누르세요",
+  infp: "🔋 충전소 앞으로 걸어갑니다 — 다가가서 ‘충전소 들어가기’를 누르세요",
+  fortune: "🔮 별자리 운세 앞으로 걸어갑니다 — 다가가서 ‘운세 보기’를 누르세요",
+  vending: "🎰 추천작 자판기 앞으로 걸어갑니다 — 다가가서 ‘추천작 뽑기’를 누르세요",
+  sitBench: "🪑 벤치 앞으로 걸어갑니다 — 다가가서 ‘벤치에 앉기’를 누르세요"
+};
+function approachPoint(act, row, point) {
+  if (act === "sitBench") {
+    const r = clamp((typeof row === "number" ? row : 0) | 0, 0, STAGE_BENCH_ROWS.length - 1);
+    const bx = STAGE_BENCH_ROWS[r];
+    let side;
+    if (point && typeof point.z === "number" && Math.abs(point.z) > 0.3) side = point.z < 0 ? -1 : 1;
+    else side = player.z < 0 ? -1 : 1;
+    return { x: bx - 1.2, z: side * STAGE_BENCH_Z };
+  }
+  const centers = { tree: [TREE_X, TREE_Z], board: [BOARD_MAP_POS.x, BOARD_MAP_POS.z], gift: [GIFT_POS.x, GIFT_POS.z], infp: [INFP_POS.x, INFP_POS.z], fortune: [FORTUNE_POS.x, FORTUNE_POS.z], vending: [VENDING_POS.x, VENDING_POS.z] };
+  const c = centers[act]; if (!c) return null;
+  const off = APPROACH_OFFSET[act] || 3;
+  const len = Math.hypot(c[0], c[1]) || 1;
+  return { x: c[0] - c[0] / len * off, z: c[1] - c[1] / len * off };   /* 광장(0,0) 쪽으로 off 만큼 떨어진 앞자리 */
+}
+function walkToSpot(act, row, point) {
+  const p = approachPoint(act, row, point);
+  if (!p) return;
+  walkTarget = { x: p.x, z: p.z };
+  toast(T(WALK_TO_MSG[act] || "🚶 그 앞으로 걸어갑니다 — 다가가서 한 번 더 눌러 주세요"), 2800);
 }
 /* ── 26-b. 근접 안내 버튼 — 상호작용 지점 반경 안으로 가면 화면 하단 중앙에 알약형 버튼 ── */
 const mgrSpot = { act: "manager", kind: "c", x: manager.x, z: manager.z, r: 0.75, reach: 3.2, label: "💬 소년태구께 말 걸기" };
@@ -8770,11 +9261,8 @@ function updateNearBtn() {
   let best = null, bestD = 1e9;
   const spots = interior.on ? interior.nearSpots : (arcadeInt.on ? arcadeInt.nearSpots : NEAR_SPOTS);
   for (let i = 0; i < spots.length; i++) {
-    const s = spots[i];
-    let d;
-    if (s.kind === "c") d = Math.hypot(player.x - s.x, player.z - s.z) - s.r;
-    else d = Math.hypot(Math.max(Math.abs(player.x - s.x) - s.hw, 0), Math.max(Math.abs(player.z - s.z) - s.hd, 0));
-    if (d < bestD) { bestD = d; best = s; }
+    const d = spotDistanceOf(spots[i]);
+    if (d < bestD) { bestD = d; best = spots[i]; }
   }
   const spot = (best && bestD <= best.reach && modalEl.classList.contains("off")) ? best : null;
   if (spot === nearSpotCur) return;
@@ -9352,6 +9840,88 @@ loadStats();
 billboardInit();     // 🎞 2층 간판 10편 롤링 시작 (loadPosters 보다 먼저 — 원격 포스터 도착 훅을 미리 건다)
 loadPosters();      // 🖼 2026-12-31: village/posters 1회 읽기 (읽기 전용 · 기본 포스터 31장 + 관리자 업로드분)
 
+/* ══════════════════════════════════════════════════════════════
+   28. 🎵 마을 BGM 3곡 (① → ② → ③ 순차 반복 · 96kbps MP3 · preload="none")
+   - 기본 볼륨 0.22 · 첫 사용자 터치/클릭에서 재생 시도 (음소거면 자동 시작 금지)
+   - 🔊 / 🔇 토글(localStorage "taegu-village.3d.bgm": "on" | "off")
+   - 이장·관리인 음성 재생 중 자동 덕킹(0.06 → 종료 시 0.22 복원)
+   - 유튜브 영상 오버레이(극장·야외공연장) · INFP 충전소 ASMR 켜짐 중에는 일시정지, 닫히면/꺼지면 이어 재생
+   ══════════════════════════════════════════════════════════════ */
+const BGM_KEY = "taegu-village.3d.bgm";
+const BGM_TRACKS = ["../assets/bgm_3d_1_acoustic.mp3", "../assets/bgm_3d_2_musicbox.mp3", "../assets/bgm_3d_3_lofi.mp3"];
+const BGM_VOL = 0.22, BGM_DUCK_VOL = 0.06;
+const bgm = { el: null, idx: 0, muted: false, started: false };
+let bgmInfpAsmr = false;
+try { if (window.localStorage.getItem(BGM_KEY) === "off") bgm.muted = true; } catch (e) {}
+function bgmVoicePlaying() {
+  try { if (!voiceEl.paused && !voiceEl.ended && !voiceEl.muted) return true; } catch (e) {}
+  try { if (!mgrVoiceEl.paused && !mgrVoiceEl.ended && !mgrVoiceEl.muted) return true; } catch (e) {}
+  return false;
+}
+function bgmInCinema() { try { return $("cinemaPlayer").classList.contains("on"); } catch (e) { return false; } }
+function bgmAutoPauseWanted() { return bgmInCinema() || bgmInfpAsmr; }
+function bgmEnsure() {
+  if (bgm.el) return bgm.el;
+  const a = new Audio();
+  a.preload = "none";
+  a.volume = BGM_VOL;
+  a.src = BGM_TRACKS[bgm.idx];
+  a.addEventListener("ended", function () {
+    bgm.idx = (bgm.idx + 1) % BGM_TRACKS.length;
+    try { a.src = BGM_TRACKS[bgm.idx]; a.currentTime = 0; bgmApplyVolume(); } catch (e) {}
+    if (bgm.muted || bgmAutoPauseWanted()) return;
+    try { const p = a.play(); if (p && p.catch) p.catch(() => {}); } catch (e) {}
+  });
+  bgm.el = a;
+  return a;
+}
+function bgmApplyVolume() { if (bgm.el) { try { bgm.el.volume = bgmVoicePlaying() ? BGM_DUCK_VOL : BGM_VOL; } catch (e) {} } }
+function bgmSync() {
+  const a = bgm.el; if (!a) return;
+  bgmApplyVolume();
+  if (bgm.muted) { if (!a.paused) { try { a.pause(); } catch (e) {} } return; }
+  if (bgmAutoPauseWanted()) { if (!a.paused) { try { a.pause(); } catch (e) {} } return; }
+  if (a.paused && bgm.started) { try { const p = a.play(); if (p && p.catch) p.catch(() => {}); } catch (e) {} }
+}
+function bgmStart() {
+  if (bgm.muted) return;
+  const a = bgmEnsure();
+  bgm.started = true;
+  bgmApplyVolume();
+  if (bgmAutoPauseWanted()) return;
+  if (a.paused) { try { const p = a.play(); if (p && p.catch) p.catch(() => {}); } catch (e) {} }
+}
+function updateBgmBtn() {
+  const b = $("bgmBtn"); if (!b) return;
+  b.textContent = bgm.muted ? "🔇" : "🔊";
+  b.setAttribute("aria-pressed", bgm.muted ? "false" : "true");
+  b.setAttribute("aria-label", T(bgm.muted ? "배경음악 켜기" : "배경음악 끄기"));
+  b.title = T("배경음악 켜기 / 끄기");
+}
+$("bgmBtn").addEventListener("click", function (e) {
+  e.stopPropagation();
+  bgm.muted = !bgm.muted;
+  try { window.localStorage.setItem(BGM_KEY, bgm.muted ? "off" : "on"); } catch (e) {}
+  if (bgm.muted) { if (bgm.el) { try { bgm.el.pause(); } catch (e) {} } }
+  else { bgm.started = true; bgmStart(); }
+  updateBgmBtn();
+});
+/* 첫 사용자 터치/클릭에서 재생 시도 — 사용자가 음소거(🔇)를 눌렀으면 자동 시작 금지 */
+function bgmFirstGesture(e) {
+  if (bgm.started || bgm.muted) return;
+  if (e && e.target && e.target.closest && e.target.closest("#bgmBtn")) return;   // 토글 버튼은 자체 처리
+  bgmStart();
+}
+["pointerdown", "touchstart", "click", "keydown"].forEach(function (ev) {
+  window.addEventListener(ev, bgmFirstGesture, { passive: true, capture: true });
+});
+/* 음성(이장·관리인) 재생 중 덕킹 · 종료 시 복원 */
+["play", "playing", "pause", "ended"].forEach(function (ev) {
+  try { voiceEl.addEventListener(ev, bgmSync); } catch (e) {}
+  try { mgrVoiceEl.addEventListener(ev, bgmSync); } catch (e) {}
+});
+updateBgmBtn();
+
 /* 숨은 점검용 (테스트 자동화에서 상태를 읽을 때) */
 window.__3d = {
   ready: true,
@@ -9365,7 +9935,7 @@ window.__3d = {
   get billboard() { return { ready: billboardCtl.ready, idx: billboardCtl.idx, timer: billboardCtl.timer, interval: BILLBOARD_INTERVAL, ids: BILLBOARD_IDS.slice(), fit: billboardCtl.lastFit || null, current: billboardCtl.current ? Object.assign({}, billboardCtl.current, { src: billboardCtl.current.src && billboardCtl.current.src.length > 80 ? billboardCtl.current.src.slice(0, 70) + "…(dataURL)" : billboardCtl.current.src }) : null }; },
   billboardShow(i) { billboardShow(i); },
   billboardNext() { billboardShow(billboardCtl.idx + 1); },
-  get boardUI() { return { tab: boardUI.tab, adminOn: admin3dOn(), noticeNick: boardUI.noticeNick, openNoticeIds: Array.from(boardUI.openNoticeIds), openNoticeCards: modalBody.querySelectorAll(".bd-post.notice.open").length, freeRows: state.board && state.board.rows ? state.board.rows.length : null, noticeRows: state.notices && state.notices.rows ? state.notices.rows.length : null, tabs: Array.from(modalBody.querySelectorAll(".bd-tab")).map((b) => b.textContent), hasForm: !!modalBody.querySelector(".bd-form"), noticeDeleteBtns: modalBody.querySelectorAll(".bd-post.notice .bd-del").length, freeDeleteBtns: modalBody.querySelectorAll(".bd-post:not(.notice) .bd-del").length, hasAdminAuthBtn: !!Array.from(modalBody.querySelectorAll(".bd-btn")).find((b) => b.textContent.indexOf("관리자 인증") >= 0), adminMsg: (modalBody.querySelector(".bd-msg") || {}).textContent || null }; },
+  get boardUI() { return { tab: boardUI.tab, adminOn: admin3dOn(), noticeNick: boardUI.noticeNick, openNoticeIds: Array.from(boardUI.openNoticeIds), openNoticeCards: modalBody.querySelectorAll(".bd-post.notice.open").length, openPosts: Array.from(boardUI.openPostIds), commentPanels: modalBody.querySelectorAll(".bd-cmt-wrap").length, commentRows: modalBody.querySelectorAll(".bd-cmt").length, commentForms: modalBody.querySelectorAll(".bd-cmt-form").length, commentInputs: modalBody.querySelectorAll(".bd-cmt-row input").length, freeRows: state.board && state.board.rows ? state.board.rows.length : null, noticeRows: state.notices && state.notices.rows ? state.notices.rows.length : null, tabs: Array.from(modalBody.querySelectorAll(".bd-tab")).map((b) => b.textContent), hasForm: !!modalBody.querySelector(".bd-form"), noticeDeleteBtns: modalBody.querySelectorAll(".bd-post.notice .bd-del").length, freeDeleteBtns: modalBody.querySelectorAll(".bd-post:not(.notice) .bd-del").length, hasAdminAuthBtn: !!Array.from(modalBody.querySelectorAll(".bd-btn")).find((b) => b.textContent.indexOf("관리자 인증") >= 0), adminMsg: (modalBody.querySelector(".bd-msg") || {}).textContent || null }; },
   setBoardTab(tab) { boardUI.tab = tab === "notice" ? "notice" : "free"; if (modalAct === "board") renderBody("board"); },
   adminAuth(pw) { if (String(pw) === ADMIN_PW_2D) { setAdmin3d(true); if (modalAct === "board") renderBody("board"); return true; } return false; },
   noticePreview(text) { return noticePreviewTitle(text); },
@@ -9383,6 +9953,23 @@ window.__3d = {
   setCam(yaw, dist, pitch) { if (typeof yaw === "number") cam.yaw = yaw; if (typeof dist === "number") cam.distT = cam.dist = clamp(dist, CAM_DIST_MIN, CAM_DIST_MAX); if (typeof pitch === "number") cam.pitch = clamp(pitch, CAM_PITCH_MIN, CAM_PITCH_MAX); },
   open(act) { openModal(act); },
   get near() { return nearSpotCur ? nearSpotCur.act : null; },
+  /* 2026-12-31: 🎵 BGM 3곡 · 💖 하트 효과음 · 거리 제한 · 선물상자 모달 점검용 */
+  get bgm() { return { muted: bgm.muted, started: bgm.started, idx: bgm.idx, paused: bgm.el ? bgm.el.paused : null, volume: bgm.el ? bgm.el.volume : null, src: bgm.el ? bgm.el.src : null, preload: bgm.el ? bgm.el.preload : null, currentSrc: bgm.el ? bgm.el.currentSrc : null, readyState: bgm.el ? bgm.el.readyState : null, btn: $("bgmBtn") ? $("bgmBtn").textContent : null, btnAria: $("bgmBtn") ? $("bgmBtn").getAttribute("aria-label") : null, stored: (function () { try { return window.localStorage.getItem(BGM_KEY); } catch (e) { return null; } })(), duck: bgmVoicePlaying(), autoPaused: bgmAutoPauseWanted(), infpAsmr: bgmInfpAsmr, cinema: bgmInCinema(), tracks: BGM_TRACKS.slice(), vol: { base: BGM_VOL, duck: BGM_DUCK_VOL } }; },
+  bgmAudio() { return bgm.el; },
+  bgmSync() { bgmSync(); },
+  bgmStart() { bgmStart(); },
+  bgmNext() { if (bgm.el) bgm.el.dispatchEvent(new Event("ended")); },
+  get heart() { return { floaters: floaters.length, heartFloaters: floaters.filter((f) => f.pop).length, sfxPlays: heartSfxPlays, audioState: heartAC ? heartAC.state : null, maxScale: floaters.reduce((m, f) => Math.max(m, f.sc), 0) }; },
+  sendHeart() { sendHeart(); },
+  playHeartSfx() { playHeartSfx(); },
+  get giftModal() {
+    const g = (s) => document.querySelector("#modalBody " + s);
+    const links = Array.from(document.querySelectorAll("#modalBody a")).map((a) => ({ id: a.id || null, text: a.textContent.trim().slice(0, 60), href: a.getAttribute("href"), abs: a.href, download: a.getAttribute("download") || null }));
+    const imgs = Array.from(document.querySelectorAll("#modalBody img"));
+    return { open: modalAct === "gift" && !modalEl.classList.contains("off"), cards: document.querySelectorAll("#modalBody .gift-card").length, links: links, imgCount: imgs.length, imgsLoaded: imgs.filter((i) => i.complete && i.naturalWidth > 0).length, steps: document.querySelectorAll("#modalBody .gift-steps li").length, hasShareRow: !!g("#ktShareRow") };
+  },
+  get dodge() { return { walkTarget: walkTarget ? { x: Math.round(walkTarget.x * 100) / 100, z: Math.round(walkTarget.z * 100) / 100 } : null, proxActs: Object.keys(PROX_ACTS), near: NEAR_SPOTS.filter((s) => PROX_ACTS[s.act]).map((s) => ({ act: s.act, row: s.row != null ? s.row : null, x: s.x, z: s.z, near: spotDistanceOf(s) <= s.reach, dist: Math.round(spotDistanceOf(s) * 100) / 100, reach: s.reach })) }; },
+  approach(act, row, point) { return approachPoint(act, row, point); },
   get info() { const gl = renderer.getContext(); return { lost: gl.isContextLost(), textures: renderer.info.memory.textures, geometries: renderer.info.memory.geometries }; },
   get cam() { return { yaw: cam.yaw, pitch: cam.pitch, dist: cam.dist, distT: cam.distT, base: cam.base, pitchMin: CAM_PITCH_MIN, pitchMax: CAM_PITCH_MAX, distMin: CAM_DIST_MIN, distMax: CAM_DIST_MAX, pos: { x: camera.position.x, y: camera.position.y, z: camera.position.z } }; },
   get manager() { return { x: manager.x, z: manager.z, yaw: manager.yaw, moving: manager.moving, line: mgrLineIdx, lineText: mgrLineIdx >= 0 ? MGR_LINES[mgrLineIdx] : "", bagLeft: mgrBag.cards.length, lines: MGR_LINES.length, voices: MGR_VOICES.length, pairs: MGR_LINES.map((t, i) => ({ text: t, voice: MGR_VOICES[i] || null })), labelH: manager.label ? manager.label.scale.y : null, labelW: manager.label ? manager.label.scale.x : null, labelY: manager.label ? manager.label.position.y : null, bodyScale: manager.bodyWrap ? manager.bodyWrap.scale.x : 1, bodyMaxY: (function () { try { return Math.round(new THREE.Box3().setFromObject(manager.bodyWrap).max.y * 1000) / 1000; } catch (e) { return null; } })(), bodyMinY: (function () { try { return Math.round(new THREE.Box3().setFromObject(manager.bodyWrap).min.y * 1000) / 1000; } catch (e) { return null; } })() }; },
@@ -9393,7 +9980,7 @@ window.__3d = {
     return { playerOn: $("cinemaPlayer").classList.contains("on"), panelOn: $("seatPanel").classList.contains("show"), hasIframe: !!fr, iframeSrc: fr ? fr.src : null, iframeCount: slot ? slot.querySelectorAll("iframe").length : 0, idx: cinemaVideoIdx, tab: seatTab, tabs: Object.keys(THEATER_TABS), tabCounts: { trailer: THEATER_TRAILERS.length, short: THEATER_SHORTS.length, clip: THEATER_CLIPS.length }, videos: seatTabList().map((v) => ({ id: v.id, title: v.title, sub: v.sub })) };
   },
   setSeatTab(tab) { setSeatTab(tab); },
-  get videoCatalog() { const f = (a) => a.map((v) => ({ id: v.id, title: v.title, sub: v.sub })); return { trailer: f(THEATER_TRAILERS), short: f(THEATER_SHORTS), clip: f(THEATER_CLIPS), teamhope: f(STAGE_TABS.teamhope), magazine: f(STAGE_TABS.magazine), promo: f(STAGE_TABS.promo), variety: f(STAGE_TABS.variety), ads: f(STAGE_TABS.ads) }; },
+  get videoCatalog() { const f = (a) => a.map((v) => ({ id: v.id, title: v.title, sub: v.sub })); return { trailer: f(THEATER_TRAILERS), short: f(THEATER_SHORTS), clip: f(THEATER_CLIPS), teamhope: f(STAGE_TABS.teamhope), magazine: f(STAGE_TABS.magazine), promo: f(STAGE_TABS.promo), simplelabor: f(STAGE_TABS.simplelabor), variety: f(STAGE_TABS.variety), ads: f(STAGE_TABS.ads) }; },
   sit(row, side, col) { sitOnSeat(row, side, col); },
   standUp() { standUpFromSeat(); },
   playVideo(i) { playCinemaVideo(i); },
@@ -9403,10 +9990,10 @@ window.__3d = {
   greetManager() { greetManager(); },
   openFilmList() { openModal("theaterList"); },
   /* 2026-12-31: 🎪 야외공연장 벤치 · 공식 비하인드 목록 · 포스터 갤러리 점검용 */
-  get stage() { return { on: stageSeat.on, row: stageSeat.row, side: stageSeat.side, seatX: stageSeat.seatX, seatZ: stageSeat.seatZ, camX: stageSeat.camX, lookX: stageSeat.lookX, lookY: stageSeat.lookY, lookZ: stageSeat.lookZ, benches: stageBenches.map((b) => ({ row: b.row, side: b.side, x: b.x, z: b.z })), rows: STAGE_BENCH_ROWS.slice(), screenX: STAGE_SCREEN_X, screenW: STAGE_SCREEN.w, videos: STAGE_TABS.teamhope.length + STAGE_TABS.magazine.length + STAGE_TABS.promo.length + STAGE_TABS.variety.length + STAGE_TABS.ads.length, tab: stageTab, tabCounts: { teamhope: STAGE_TABS.teamhope.length, magazine: STAGE_TABS.magazine.length, promo: STAGE_TABS.promo.length, variety: STAGE_TABS.variety.length, ads: STAGE_TABS.ads.length }, inStageSeatClass: document.body.classList.contains("in-stage-seat") }; },
+  get stage() { return { on: stageSeat.on, row: stageSeat.row, side: stageSeat.side, seatX: stageSeat.seatX, seatZ: stageSeat.seatZ, camX: stageSeat.camX, lookX: stageSeat.lookX, lookY: stageSeat.lookY, lookZ: stageSeat.lookZ, benches: stageBenches.map((b) => ({ row: b.row, side: b.side, x: b.x, z: b.z })), rows: STAGE_BENCH_ROWS.slice(), screenX: STAGE_SCREEN_X, screenW: STAGE_SCREEN.w, videos: STAGE_TABS.teamhope.length + STAGE_TABS.magazine.length + STAGE_TABS.promo.length + STAGE_TABS.simplelabor.length + STAGE_TABS.variety.length + STAGE_TABS.ads.length, tab: stageTab, tabCounts: { teamhope: STAGE_TABS.teamhope.length, magazine: STAGE_TABS.magazine.length, promo: STAGE_TABS.promo.length, simplelabor: STAGE_TABS.simplelabor.length, variety: STAGE_TABS.variety.length, ads: STAGE_TABS.ads.length }, inStageSeatClass: document.body.classList.contains("in-stage-seat") }; },
   get stageCinema() {
     const slot = $("cinemaSlot"), fr = slot ? slot.querySelector("iframe") : null;
-    return { playerOn: $("cinemaPlayer").classList.contains("on"), panelOn: $("stagePanel").classList.contains("show"), hasIframe: !!fr, iframeSrc: fr ? fr.src : null, iframeCount: slot ? slot.querySelectorAll("iframe").length : 0, anyIframeInDoc: document.querySelectorAll("iframe").length, idx: cinemaVideoIdx, mode: cinemaMode, tab: stageTab, tabs: Object.keys(STAGE_TABS), tabCounts: { teamhope: STAGE_TABS.teamhope.length, magazine: STAGE_TABS.magazine.length, promo: STAGE_TABS.promo.length, variety: STAGE_TABS.variety.length, ads: STAGE_TABS.ads.length }, openHref: $("cpOpen").href, openTarget: $("cpOpen").target, openRel: $("cpOpen").rel, title: $("cpTitle").textContent, videos: stageTabList().map((v) => ({ id: v.id, title: v.title, sub: v.sub })) };
+    return { playerOn: $("cinemaPlayer").classList.contains("on"), panelOn: $("stagePanel").classList.contains("show"), hasIframe: !!fr, iframeSrc: fr ? fr.src : null, iframeCount: slot ? slot.querySelectorAll("iframe").length : 0, anyIframeInDoc: document.querySelectorAll("iframe").length, idx: cinemaVideoIdx, mode: cinemaMode, tab: stageTab, tabs: Object.keys(STAGE_TABS), tabCounts: { teamhope: STAGE_TABS.teamhope.length, magazine: STAGE_TABS.magazine.length, promo: STAGE_TABS.promo.length, simplelabor: STAGE_TABS.simplelabor.length, variety: STAGE_TABS.variety.length, ads: STAGE_TABS.ads.length }, openHref: $("cpOpen").href, openTarget: $("cpOpen").target, openRel: $("cpOpen").rel, title: $("cpTitle").textContent, videos: stageTabList().map((v) => ({ id: v.id, title: v.title, sub: v.sub })) };
   },
   setStageTab(tab) { setStageTab(tab); },
   get posterGallery() {
@@ -9473,7 +10060,7 @@ function setLang(lang) {
   I18N.lang = next;
   try { window.localStorage.setItem(LANG_KEY, next); } catch (e) {}
   document.documentElement.lang = next === "en" ? "en" : "ko";
-  document.title = next === "en" ? "🌳 Taegoo Village 3D · Preview" : "🌳 3D 태구마을 · 1단계 시험판";
+  document.title = next === "en" ? "🌳 Taegoo Village 3D · Ijang Taegoo" : "🌳 태구마을 3D · 우리 마을 이장님은 엄태구";
   if (i18nObserver) i18nObserver.disconnect();
   try { walkI18n(document.body, next); } finally { if (next === "en") startI18nObserver(); }
   /* 이름표(캔버스 스프라이트) — 글자만 바꿔 다시 그린다 */
@@ -9493,7 +10080,9 @@ function setLang(lang) {
   } catch (e) {}
   /* 고정 공지 영문 매핑은 렌더 코드에서 처리하므로 게시판 모달이 열려 있으면 다시 그린다 */
   try { if (modalAct === "board" && !modalEl.classList.contains("off")) renderBody("board"); } catch (e) {}
+  try { if (modalAct === "fortune" && !modalEl.classList.contains("off")) renderBody("fortune"); } catch (e) {}
   updateLangBtn();
+  try { updateBgmBtn(); } catch (e) {}
 }
 $("langBtn").addEventListener("click", (e) => { e.stopPropagation(); setLang(I18N.lang === "en" ? "ko" : "en"); });
 
