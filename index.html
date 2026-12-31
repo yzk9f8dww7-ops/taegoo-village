@@ -2989,7 +2989,8 @@ giftGroup.scale.setScalar(GIFT_SCALE);
 const lampBulbMat = colorFxMat(0xcfc7aa, 0xfff2b0);
 /* 편지나무 앞·옆·마을 게시판 앞 검은 가로등은 걷어 내고 광장 동쪽·뒤쪽 가로등만 둔다 */
 /* 2026-12-31: 별자리 운세 부스 앞을 가리던 (13.2, 3.2) 가로등은 동서 돌길 건너편 왼쪽(북쪽) 가장자리로 옮김 */
-const LAMPS = [[12.9, -2.5], [5.6, -11.9]];
+/* 2026-12-31(저녁): 사용자 요청 — 오락실 옆 (12.9, -2.5) · 극장 앞 (5.6, -11.9) 가로등 2개 모두 제거 (남은 가로등 없음) */
+const LAMPS = [];
 LAMPS.forEach(([lx, lz]) => {
   const g = new THREE.Group();
   const pole = lam(0x2b3346);
@@ -3733,7 +3734,8 @@ const bigGomGroup = new THREE.Group();
     // 발 · 다리
     [-1, 1].forEach((s) => {
       const foot = solid(put(g2, sph(0.2, 14, 10), fur2, s * 0.26, 0.13, 0.10)); foot.scale.set(1.05, 0.62, 1.42);
-      solid(put(g2, cyl(0.16, 0.185, 0.30, 12), fur, s * 0.24, 0.34, 0.02), true);
+      /* 2026-12-31: 다리 기둥을 배 밑까지 길게 올림(높이 0.30→0.58 · 중심 0.34→0.48 · 아래끝 0.19는 발 안이라 발은 바닥 그대로) */
+      solid(put(g2, cyl(0.165, 0.185, 0.58, 12), fur, s * 0.24, 0.48, 0.02), true);
     });
     // 몸통
     const body = solid(put(g2, sph(0.53, 24, 18), fur, 0, 0.98, 0), true); body.scale.set(1.0, 1.06, 0.92);
@@ -3770,21 +3772,21 @@ const bigGomGroup = new THREE.Group();
     g2.add(mg);
     // 앞발 (잡지 양옆을 잡음)
     [1, -1].forEach((s) => { const p = solid(put(g2, sph(0.155, 16, 12), fur2, s * 0.185, 1.0, 0.60)); p.scale.set(1.0, 0.92, 0.95); });
-    // 머리
-    const head = solid(put(g2, sph(0.46, 26, 18), fur, 0, 1.98, 0.02), true); head.scale.set(1.0, 0.94, 0.95);
+    // 머리 (2026-12-31: 머리·귀·얼굴·모자를 통째로 0.13 내려(1.98→1.85) 턱이 몸통 위에 푹 파묻히게 — 떠 보이던 이음새 제거)
+    const head = solid(put(g2, sph(0.46, 26, 18), fur, 0, 1.85, 0.02), true); head.scale.set(1.0, 0.94, 0.95);
     // 둥근 귀 2개
     [-1, 1].forEach((s) => {
-      const ear = solid(put(g2, sph(0.17, 16, 12), fur, s * 0.40, 2.32, -0.01)); ear.scale.set(1.0, 1.0, 0.62);
-      const inn = put(g2, sph(0.095, 12, 8), fur2, s * 0.40, 2.32, 0.075); inn.scale.set(1.0, 1.0, 0.45);
+      const ear = solid(put(g2, sph(0.17, 16, 12), fur, s * 0.40, 2.19, -0.01)); ear.scale.set(1.0, 1.0, 0.62);
+      const inn = put(g2, sph(0.095, 12, 8), fur2, s * 0.40, 2.19, 0.075); inn.scale.set(1.0, 1.0, 0.45);
     });
     // 작은 검정 점 눈 · 코 · 미소
-    [-1, 1].forEach((s) => { solid(put(g2, sph(0.037, 10, 8), black, s * 0.17, 2.005, 0.404)); });
-    const nose = solid(put(g2, sph(0.058, 12, 10), black, 0, 1.945, 0.438)); nose.scale.set(1.15, 0.82, 0.62);
-    { const mo = put(g2, new THREE.TorusGeometry(0.05, 0.012, 6, 16, Math.PI), black, 0, 1.895, 0.455); mo.rotation.x = 0.30; mo.rotation.z = Math.PI; }
+    [-1, 1].forEach((s) => { solid(put(g2, sph(0.037, 10, 8), black, s * 0.17, 1.875, 0.404)); });
+    const nose = solid(put(g2, sph(0.058, 12, 10), black, 0, 1.815, 0.438)); nose.scale.set(1.15, 0.82, 0.62);
+    { const mo = put(g2, new THREE.TorusGeometry(0.05, 0.012, 6, 16, Math.PI), black, 0, 1.765, 0.455); mo.rotation.x = 0.30; mo.rotation.z = Math.PI; }
     // 빨간 BIG ISSUE 야구모자 — 돔(캔버스 텍스처로 정면 흰 글씨) + 챙
     {
       /* 빨간 야구모자 돔 (SphereGeometry 위쪽 43%) */
-      const dome = solid(put(g2, new THREE.SphereGeometry(0.49, 28, 14, 0, Math.PI * 2, 0, Math.PI * 0.43), capRed, 0, 2.115, 0.015), true); dome.scale.set(1.0, 0.95, 0.98);
+      const dome = solid(put(g2, new THREE.SphereGeometry(0.49, 28, 14, 0, Math.PI * 2, 0, Math.PI * 0.43), capRed, 0, 1.985, 0.015), true); dome.scale.set(1.0, 0.95, 0.98);
       /* 모자 정면 흰 "BIG / ISSUE" — 돔 곡면을 따라 휜 원뿔대 띠(윗반지름 0.355 · 아랫반지름 0.435 · 높이 0.19)에
          투명 캔버스 글씨를 입혀 MeshBasicMaterial로 올린다 (그늘진 정면에서도 또렷한 흰 글씨 · 돔에 묻히지 않게 0.004 앞에) */
       {
@@ -3800,12 +3802,12 @@ const bigGomGroup = new THREE.Group();
           new THREE.SphereGeometry(0.496, 24, 8, Math.PI / 2 - 0.62, 1.24, 0.79, 0.47),
           new THREE.MeshBasicMaterial({ map: ct, transparent: true, depthWrite: false, toneMapped: false })
         );
-        decal.position.set(0, 2.115, 0.015);
+        decal.position.set(0, 1.985, 0.015);
         decal.scale.set(1.0, 0.95, 0.98);
         decal.renderOrder = 2;
         g2.add(decal);
       }
-      const brim = solid(put(g2, sph(0.47, 24, 10), capRed, 0, 2.245, 0.34)); brim.scale.set(1.0, 0.085, 0.60); brim.rotation.x = 0.06;
+      const brim = solid(put(g2, sph(0.47, 24, 10), capRed, 0, 2.115, 0.34)); brim.scale.set(1.0, 0.085, 0.60); brim.rotation.x = 0.06;
     }
     // 매대 오른쪽 옆에 고정 배치 (바닥에 발을 붙이고 서 있기만 함 · 걷지 않음)
     g2.position.set(BIGISSUE_BEAR_LOCAL.x, 0, BIGISSUE_BEAR_LOCAL.z);
@@ -8221,6 +8223,7 @@ function enterTheater() {
     bubbleTimer = 0; bubbleEl.classList.add("off");
     try { voiceEl.pause(); } catch (e) {}
     try { mgrVoiceEl.pause(); } catch (e) {}
+    try { newyearEl.pause(); } catch (e) {}
     walkTarget = null;
     theaterInterior.add(player.g);
     placePlayerInTheater();
@@ -8481,7 +8484,7 @@ const STAGE_TABS = {
     { id: "2WrU5CZwA2U", title: "구해줘2 [장도연의 타로뷰] 엄태구X이솜X김영민", sub: "OCN · 공식 · SAVE ME 2 EP.0" },
     { id: "nu_F1xVxJwE", title: "엄태구와 오지 않는 까눌레를 기다리며", sub: "빠더너스 BDNS · 공식" }
   ],
-  /* ── 📺 뮤비/광고 (공식 MV 2편 + 공식 광고 9편 = 11편 · 전부 oEmbed HTTP 200 + author_name 확인 · @TEAMHOPE_ent 영상은 🏢 팀홉 탭으로) ── */
+  /* ── 📺 뮤비/광고 (공식 MV 2편 + 공식 광고 12편 = 14편 · 전부 oEmbed HTTP 200 + author_name 확인 · @TEAMHOPE_ent 영상은 🏢 팀홉 탭으로) ── */
   ads: [
     /* 2026-12-31: 공식 MV 2편 — 제목 앞 [MV] (홍보·비하인드에서 이동) */
     { id: "W5D3I5FL1vA", title: "[MV] 적재(JUKJAE) '그리워' MV", sub: "적재 JUKJAE Official · 4:33 · 공식 MV" },
@@ -8495,8 +8498,12 @@ const STAGE_TABS = {
     { id: "YL4-eBU8now", title: "[에오스 블랙] 사전예약 TVC - 엄태구 치욕편 (Full.Ver)", sub: "에오스 블랙 · 광고" },
     { id: "nAjco--07SU", title: "[지쿠×태구] 저는 I가 99%예요｜통행에 방해되지 않는 구석을 좋아해요", sub: "지쿠_GCOO · 풀버전 광고" },
     { id: "SURg3Uv6G0Y", title: "INFP 지쿠와 INFP 태구의 만남｜지쿠 광고 촬영 메이킹필름", sub: "지쿠_GCOO · 메이킹필름" },
-    /* 2026-12-31: 쿠팡이츠 공식 광고 — 차승원·엄태구·채수빈 편 (oEmbed HTTP 200 · author_name '쿠팡이츠' 확인) */
-    { id: "l7wnnLvq_U4", title: "쿠팡이츠 '당연한 이야기' 캠페인_치킨 편 30” (차승원, 엄태구, 채수빈)", sub: "쿠팡이츠 · 0:30 · 광고" }
+    /* 2026-12-31(저녁): 쿠팡이츠 공식 광고 3편 — 치킨 편 제거 → 티져 30' A · 짜장면 편 30” · 2021 EATS WEEK (oEmbed HTTP 200 · author_name '쿠팡이츠' 확인) */
+    { id: "Ec7GjPDJ_iY", title: "[Teaser] 쿠팡이츠 '당연한 이야기' 캠페인 티져 영상 30' A (차승원, 엄태구, 채수빈)", sub: "쿠팡이츠 · 0:30 · 티저 광고" },
+    { id: "0vGLWOzTUu8", title: "쿠팡이츠 '당연한 이야기' 캠페인_짜장면 편 30” (차승원, 엄태구, 채수빈)", sub: "쿠팡이츠 · 0:30 · 광고" },
+    { id: "v0emukM9omo", title: "[WEEK4] 2021 EATS WEEK! 연말은 할인과 함께 (30\")", sub: "쿠팡이츠 · 0:30 · 광고" },
+    /* 2026-12-31(저녁): 서든어택 공식 광고 — 엄태구 첫 CF (이선빈) (oEmbed HTTP 200 · author_name '서든어택' 확인) */
+    { id: "4UfkdQmL99k", title: "[서든어택] 파이널존 5/11(목) Coming Soon - 30\"", sub: "서든어택 · 0:30 · 광고" }
   ]
 };
 let stageTab = "teamhope";
@@ -9030,6 +9037,7 @@ function enterArcade() {
     bubbleTimer = 0; bubbleEl.classList.add("off");
     try { voiceEl.pause(); } catch (e) {}
     try { mgrVoiceEl.pause(); } catch (e) {}
+    try { newyearEl.pause(); } catch (e) {}
     walkTarget = null;
     arcadeScene.add(player.g);
     placePlayerInArcade();
@@ -9246,6 +9254,7 @@ voiceEl.preload = "auto";
 /* 2026-12-31: 🎉 새해 인사 음성 (2027 신정 · 설 연휴 한정) */
 const newyearEl = new Audio();
 newyearEl.preload = "auto";
+newyearEl.volume = 1.0;   // 2026-12-31: 🎉 새해 인사 음성은 항상 최대 볼륨(1.0) — 재생 중 BGM은 완전히 멈춘다
 let mBag = [];
 function nextMente() {
   if (!mBag.length) {
@@ -9275,7 +9284,7 @@ function say(text, ms, who) {
 /* ── 2026-12-31: 🎉 새해 인사 (2027 신정 1/1~1/3 · 설 2/6~2/9 · KST) ──────────────
    광장에 들어오고(로딩 끝 + 첫 방문 닉네임 창이 닫힌 뒤) 2초 뒤 한 번만:
    이장님이 폴짝(mayor.hop = 0.42) + "새해 복 많이 받으세요! 🌅" 말풍선 + 음성(voice_newyear_2027.m4a)
-   음성 재생 중 BGM은 0.03으로 덕킹 후 끝나면 0.09 복원(bgmSync). iOS 자동재생 차단이면 말풍선 아래
+   음성 재생 중 BGM은 완전히 멈춤(volume 0 + pause) 후 끝나면 0.09 복원·재개(bgmSync). iOS 자동재생 차단이면 말풍선 아래
    '🔊 새해 인사 듣기' 알약 버튼 → 한 번 누르면 즉시 재생, 재생 끝나거나 12초 뒤 사라진다. */
 const NEWYEAR_VOICE = "./assets/voice_newyear_2027.m4a";
 const NEWYEAR_WINDOWS = [
@@ -9304,8 +9313,8 @@ function newyearTryPlay(fallback) {
   newyear.plays++;
   if (fallback === true) { newyearPillLater(); return; }
   let pr = null;
-  try { newyearEl.pause(); newyearEl.src = NEWYEAR_VOICE; newyearEl.currentTime = 0; pr = newyearEl.play(); } catch (e) {}
-  if (pr && pr.then) pr.then(function () { newyearPill(false); }).catch(function () { newyearPillLater(); });
+  try { newyearEl.pause(); newyearEl.src = NEWYEAR_VOICE; newyearEl.currentTime = 0; newyearEl.volume = 1.0; pr = newyearEl.play(); } catch (e) {}
+  if (pr && pr.then) pr.then(function () { newyearPill(false); try { bgmSync(); } catch (e) {} }).catch(function () { newyearPillLater(); });
   else if (!pr) newyearPillLater();
 }
 function newyearGreet(opts) {
@@ -9322,11 +9331,12 @@ function newyearTap() {
   newyearPill(false);
   newyear.plays++;
   let pr = null;
-  try { if (!newyearEl.getAttribute("src")) newyearEl.src = NEWYEAR_VOICE; newyearEl.currentTime = 0; pr = newyearEl.play(); } catch (e) {}
+  try { newyearEl.volume = 1.0; if (!newyearEl.getAttribute("src")) newyearEl.src = NEWYEAR_VOICE; newyearEl.currentTime = 0; pr = newyearEl.play(); } catch (e) {}
   if (pr && pr.then) pr.catch(function () { newyearPillLater(); });
 }
 try { newyearEl.addEventListener("playing", function () { newyearPill(false); clearTimeout(newyear.pillTimer); }); } catch (e) {}
-try { newyearEl.addEventListener("ended", function () { newyearPill(false); clearTimeout(newyear.pillTimer); }); } catch (e) {}
+try { newyearEl.addEventListener("ended", function () { newyearPill(false); clearTimeout(newyear.pillTimer); try { bgmSync(); } catch (e) {} }); } catch (e) {}
+try { newyearEl.addEventListener("error", function () { newyearPill(false); clearTimeout(newyear.pillTimer); try { bgmSync(); } catch (e) {} }); } catch (e) {}
 try { $("nyListen").addEventListener("click", function (e) { e.stopPropagation(); newyearTap(); }); } catch (e) {}
 function newyearWatch() {
   if (newyear.done || newyear.armed) return;
@@ -10707,9 +10717,10 @@ try { if (window.localStorage.getItem(BGM_KEY) === "off") bgm.muted = true; } ca
 function bgmVoicePlaying() {
   try { if (!voiceEl.paused && !voiceEl.ended && !voiceEl.muted) return true; } catch (e) {}
   try { if (!mgrVoiceEl.paused && !mgrVoiceEl.ended && !mgrVoiceEl.muted) return true; } catch (e) {}
-  try { if (!newyearEl.paused && !newyearEl.ended && !newyearEl.muted) return true; } catch (e) {}
   return false;
 }
+/* 2026-12-31: 🎉 새해 인사 음성 재생 중에는 BGM을 덕킹(0.03)이 아니라 완전히 멈춘다 (volume 0 + pause) */
+function newyearVoiceActive() { try { return !newyearEl.paused && !newyearEl.ended && !newyearEl.muted; } catch (e) { return false; } }
 function bgmInCinema() { try { return $("cinemaPlayer").classList.contains("on"); } catch (e) { return false; } }
 function bgmAutoPauseWanted() { return bgmInCinema() || bgmInfpAsmr; }
 function bgmEnsure() {
@@ -10721,18 +10732,20 @@ function bgmEnsure() {
   a.addEventListener("ended", function () {
     bgm.idx = (bgm.idx + 1) % BGM_TRACKS.length;
     try { a.src = BGM_TRACKS[bgm.idx]; a.currentTime = 0; bgmApplyVolume(); } catch (e) {}
-    if (bgm.muted || bgmAutoPauseWanted()) return;
+    if (bgm.muted || bgmAutoPauseWanted() || newyearVoiceActive()) return;
     try { const p = a.play(); if (p && p.catch) p.catch(() => {}); } catch (e) {}
   });
   bgm.el = a;
   return a;
 }
-function bgmApplyVolume() { if (bgm.el) { try { bgm.el.volume = bgmVoicePlaying() ? BGM_DUCK_VOL : BGM_VOL; } catch (e) {} } }
+function bgmApplyVolume() { if (bgm.el) { try { bgm.el.volume = newyearVoiceActive() ? 0 : (bgmVoicePlaying() ? BGM_DUCK_VOL : BGM_VOL); } catch (e) {} } }
 function bgmSync() {
   const a = bgm.el; if (!a) return;
   bgmApplyVolume();
   if (bgm.muted) { if (!a.paused) { try { a.pause(); } catch (e) {} } return; }
   if (bgmAutoPauseWanted()) { if (!a.paused) { try { a.pause(); } catch (e) {} } return; }
+  /* 🎉 새해 인사 음성이 나오는 동안은 BGM 완전 정지(volume 0 + pause) — 끝나면 0.09로 복원하고 BGM이 켜져 있었을 때만 재개 */
+  if (newyearVoiceActive()) { if (!a.paused) { try { a.pause(); } catch (e) {} } return; }
   if (a.paused && bgm.started) { try { const p = a.play(); if (p && p.catch) p.catch(() => {}); } catch (e) {} }
 }
 function bgmStart() {
@@ -10741,6 +10754,7 @@ function bgmStart() {
   bgm.started = true;
   bgmApplyVolume();
   if (bgmAutoPauseWanted()) return;
+  if (newyearVoiceActive()) return;   // 🎉 새해 인사 음성이 나오는 중엔 BGM을 시작하지 않는다
   if (a.paused) { try { const p = a.play(); if (p && p.catch) p.catch(() => {}); } catch (e) {} }
 }
 function updateBgmBtn() {
@@ -10768,7 +10782,7 @@ function bgmFirstGesture(e) {
   window.addEventListener(ev, bgmFirstGesture, { passive: true, capture: true });
 });
 /* 음성(이장·관리인) 재생 중 덕킹 · 종료 시 복원 */
-["play", "playing", "pause", "ended"].forEach(function (ev) {
+["play", "playing", "pause", "ended", "error"].forEach(function (ev) {
   try { voiceEl.addEventListener(ev, bgmSync); } catch (e) {}
   try { mgrVoiceEl.addEventListener(ev, bgmSync); } catch (e) {}
   try { newyearEl.addEventListener(ev, bgmSync); } catch (e) {}
