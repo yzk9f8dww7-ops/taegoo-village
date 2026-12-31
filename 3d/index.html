@@ -633,6 +633,13 @@
   #modalBody .bd-post .meta{display:flex;align-items:center;gap:6px;margin-top:3px;font-size:11px;opacity:.7}
   #modalBody .bd-post .meta .pin{color:#FFD23F;opacity:.95}
   #modalBody .bd-post .bd-del{margin-left:auto}
+  /* 2026-12-31: 공지 📌 고정(pinned) 배지 + 굵은 제목 줄 */
+  #modalBody .bd-post.notice.pinned{border-color:rgba(255,214,122,.88);background:rgba(255,210,63,.17);box-shadow:inset 0 0 0 1px rgba(255,214,122,.22)}
+  #modalBody .bd-post .pin-badge{display:inline-flex;align-items:center;gap:3px;margin:0 0 6px;padding:3px 9px;border-radius:999px;font-size:11.5px;line-height:1.15;font-weight:700;color:#2A1B5E;background:linear-gradient(180deg,#FFE58A,#FFD23F);box-shadow:0 1px 0 rgba(0,0,0,.28)}
+  #modalBody .bd-post .bd-title{margin:0 0 5px;font-size:16px;line-height:1.35;font-weight:700;color:#FFE9A8;word-break:keep-all;overflow-wrap:anywhere}
+  #modalBody .bd-form .bd-check{display:flex;align-items:center;gap:6px;font-size:12.5px;color:#FFE9A8;cursor:pointer;white-space:nowrap}
+  #modalBody .bd-form .bd-check input{width:16px;height:16px;margin:0;accent-color:#FFD23F;cursor:pointer}
+  #modalBody .bd-form .bd-title-input{width:100%;font-family:inherit;font-size:14px;color:var(--navy);background:#FFF7E8;border:1.5px solid rgba(22,38,58,.22);border-radius:10px;padding:9px 10px;outline:none;user-select:text;-webkit-user-select:text}
 
   /* ── 💌 편지나무: 접힌 쪽지 목록 → 크림색 편지지 펼침 · 마음 달기 작성창 ── */
   #modalBody .lt-list{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:6px}
@@ -648,28 +655,37 @@
   #modalBody .lt-more{margin-top:8px;width:100%;text-align:center}
   #modalBody .lt-actions{display:flex;gap:6px;margin:0 0 8px}
   #modalBody .lt-actions .bd-btn{flex:1}
-  #modalBody .lt-paper-wrap{position:relative;margin:2px 0 12px}
-  .letter-paper{--lh:26px;position:relative;margin:0;padding:12px 16px 16px;border-radius:10px;color:#4a3418;
+  #modalBody .lt-paper-wrap{position:relative;margin:2px -2px 16px}
+  /* 2026-12-31: 편지지 확대(더 넉넉한 여백·글자) · 줄 간격(--lh 26px)과 line-height 1:1 유지 */
+  .letter-paper{--lh:26px;position:relative;margin:0;padding:16px 20px 20px;border-radius:12px;color:#4a3418;
     background-color:#fff6df;
     background-image:repeating-linear-gradient(to bottom, rgba(0,0,0,0) 0, rgba(0,0,0,0) calc(var(--lh) - 1px), rgba(186,150,100,.42) calc(var(--lh) - 1px), rgba(186,150,100,.42) var(--lh));
     background-origin:content-box;background-clip:content-box;background-position:0 0;
     border:1.5px solid #c9a96c;
-    box-shadow:0 6px 18px rgba(0,0,0,.32), inset 0 0 0 1px rgba(255,255,255,.5), inset 0 0 30px rgba(214,178,116,.28)}
-  .letter-paper .lp-head{display:flex;align-items:baseline;justify-content:space-between;gap:8px;padding-right:40px;margin-bottom:6px;
-    font-size:12px;line-height:18px;color:#8a6236}
-  .letter-paper .lp-head b{font-weight:400;font-size:13.5px;color:#5a3418}
-  .letter-paper .lp-body{margin:0;font-size:14.5px;line-height:var(--lh);color:#4a3418;white-space:pre-wrap;word-break:break-word;overflow-wrap:anywhere;min-height:var(--lh);user-select:text;-webkit-user-select:text}
+    box-shadow:0 8px 22px rgba(0,0,0,.34), inset 0 0 0 1px rgba(255,255,255,.5), inset 0 0 34px rgba(214,178,116,.28)}
+  .letter-paper .lp-head{display:flex;align-items:baseline;justify-content:space-between;gap:8px;padding-right:48px;margin-bottom:8px;
+    font-size:12.5px;line-height:18px;color:#8a6236}
+  .letter-paper .lp-head b{font-weight:400;font-size:15px;color:#5a3418}
+  .letter-paper .lp-body{margin:0;font-size:15.5px;line-height:var(--lh);color:#4a3418;white-space:pre-wrap;word-break:break-word;overflow-wrap:anywhere;min-height:calc(var(--lh) * 5);user-select:text;-webkit-user-select:text}
   .letter-paper .lp-fields{display:flex;flex-direction:column;gap:0}
-  .letter-paper .lp-name{width:100%;box-sizing:border-box;font-family:inherit;font-size:14px;line-height:var(--lh);height:var(--lh);color:#5a3418;background:transparent;border:none;border-bottom:1px solid rgba(186,150,100,.5);outline:none;padding:0;margin:0 0 6px;user-select:text;-webkit-user-select:text}
+  .letter-paper .lp-name{width:100%;box-sizing:border-box;font-family:inherit;font-size:15px;line-height:var(--lh);height:var(--lh);color:#5a3418;background:transparent;border:none;border-bottom:1px solid rgba(186,150,100,.5);outline:none;padding:0;margin:0 0 6px;user-select:text;-webkit-user-select:text}
   .letter-paper .lp-name::placeholder,.letter-paper .lp-area::placeholder{color:rgba(138,98,54,.5)}
-  .letter-paper .lp-area{display:block;width:100%;box-sizing:content-box;min-height:calc(var(--lh) * 4);font-family:inherit;font-size:14.5px;line-height:var(--lh);color:#4a3418;background:transparent;border:none;outline:none;resize:none;padding:0;margin:0;overflow:hidden;user-select:text;-webkit-user-select:text}
+  .letter-paper .lp-area{display:block;width:100%;box-sizing:content-box;min-height:calc(var(--lh) * 6);font-family:inherit;font-size:15.5px;line-height:var(--lh);color:#4a3418;background:transparent;border:none;outline:none;resize:none;padding:0;margin:0;overflow:hidden;user-select:text;-webkit-user-select:text}
+  .letter-paper .lp-count{margin:2px 0 4px;text-align:right;font-size:11.5px;line-height:1.3;color:#9a7440}
+  .letter-paper .lp-name.lp-pw{width:62%;margin-top:2px}
   .letter-paper .lp-icons{display:flex;gap:5px;margin:8px 0 0;padding-top:8px;border-top:1px solid rgba(186,150,100,.4)}
-  .letter-paper .lp-ico{flex:1;height:32px;border-radius:9px;border:1.5px solid rgba(186,150,100,.55);background:rgba(255,255,255,.5);font-size:15px;cursor:pointer;line-height:1}
+  .letter-paper .lp-ico{flex:1;height:34px;border-radius:9px;border:1.5px solid rgba(186,150,100,.55);background:rgba(255,255,255,.5);font-size:16px;cursor:pointer;line-height:1}
   .letter-paper .lp-ico.on{background:#FFD23F;border-color:#a67a2a;box-shadow:0 0 0 2px rgba(255,210,63,.45)}
-  .letter-paper .lp-stamp{position:absolute;top:7px;right:8px;width:32px;height:38px;border-radius:4px;background:#fffdf6;border:1.5px dashed #cf6a7a;display:flex;align-items:center;justify-content:center;font-size:17px;transform:rotate(6deg);box-shadow:0 1px 2px rgba(0,0,0,.18)}
-  .letter-paper .lp-seal{position:absolute;right:-7px;bottom:-7px;width:36px;height:36px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#e96060,#a81f2a 72%);color:#ffd9c9;display:flex;align-items:center;justify-content:center;font-size:15px;box-shadow:0 2px 5px rgba(0,0,0,.38), inset 0 0 0 2px rgba(255,255,255,.2)}
+  .letter-paper .lp-stamp{position:absolute;top:9px;right:10px;width:38px;height:44px;border-radius:5px;background:#fffdf6;border:1.5px dashed #cf6a7a;display:flex;align-items:center;justify-content:center;font-size:20px;transform:rotate(6deg);box-shadow:0 1px 2px rgba(0,0,0,.18)}
+  .letter-paper .lp-seal{position:absolute;right:-8px;bottom:-8px;width:42px;height:42px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#e96060,#a81f2a 72%);color:#ffd9c9;display:flex;align-items:center;justify-content:center;font-size:18px;box-shadow:0 2px 5px rgba(0,0,0,.38), inset 0 0 0 2px rgba(255,255,255,.2)}
   #modalBody .lt-warn{margin:6px 0 0;font-size:12px;color:#FFB4A8}
   #modalBody .lt-warn:empty{display:none}
+  /* 2026-12-31: 편지지 🗑️ 삭제 버튼 + 비밀번호 확인 줄 */
+  #modalBody .lt-delrow{display:flex;justify-content:flex-end;margin-top:6px}
+  #modalBody .lt-delbox{display:none;flex-wrap:wrap;align-items:center;gap:6px;margin-top:8px}
+  #modalBody .lt-delbox.on{display:flex}
+  #modalBody .lt-delbox .lt-delpw{width:116px;font-family:inherit;font-size:12.5px;color:var(--navy);background:#FFF7E8;border:1.5px solid rgba(22,38,58,.22);border-radius:9px;padding:7px 8px;outline:none;user-select:text;-webkit-user-select:text}
+  #modalBody .lt-delbox .lt-warn{flex:1 0 100%;margin:2px 0 0}
 
   /* ── 🕹 오락실 게임 로딩 (2D 마을이 1프레임도 비치지 않게 어두운 네온 배경으로 덮는다) ── */
   #arcadeSlot{position:relative}
@@ -1040,6 +1056,49 @@ const cloudGroup = new THREE.Group();
   scene.add(cloudGroup);
 }
 
+/* 이름표 테두리 미니 전구 — 2026-12-31: 둥근 테두리를 따라 아주 작고 따뜻한 금빛 발광 점들을 촘촘히 (CanvasTexture에 직접 그려 성능 부담 0) */
+function drawLabelBulbs(x, W, H, m) {
+  const x0 = 5.5, y0 = m + 1.5, w = W - 11, h = H - 2 * m - 3, r = Math.max(2, H * 0.4 - 2);
+  /* 둥근 사각형 둘레를 따라 샘플 점들을 모은다 */
+  const pts = [];
+  const line = (ax, ay, bx, by, n) => { for (let i = 0; i < n; i++) { const t = i / n; pts.push([ax + (bx - ax) * t, ay + (by - ay) * t]); } };
+  const arc = (cx, cy, a0, a1, n) => { for (let i = 0; i < n; i++) { const a = a0 + (a1 - a0) * (i / n); pts.push([cx + Math.cos(a) * r, cy + Math.sin(a) * r]); } };
+  const straightN = (len) => Math.max(1, Math.round(len));
+  line(x0 + r, y0, x0 + w - r, y0, straightN(w - 2 * r));           // 위
+  arc(x0 + w - r, y0 + r, -Math.PI / 2, 0, Math.max(4, Math.round(r)));
+  line(x0 + w, y0 + r, x0 + w, y0 + h - r, straightN(h - 2 * r));   // 오른쪽
+  arc(x0 + w - r, y0 + h - r, 0, Math.PI / 2, Math.max(4, Math.round(r)));
+  line(x0 + w - r, y0 + h, x0 + r, y0 + h, straightN(w - 2 * r));   // 아래
+  arc(x0 + r, y0 + h - r, Math.PI / 2, Math.PI, Math.max(4, Math.round(r)));
+  line(x0, y0 + h - r, x0, y0 + r, straightN(h - 2 * r));           // 왼쪽
+  arc(x0 + r, y0 + r, Math.PI, Math.PI * 1.5, Math.max(4, Math.round(r)));
+  /* 일정 간격(약 13px)으로 전구 배치 — 둘레를 따라 누적 길이 기준 (작고 아기자기하게, 겹쳐도 하얗게 타지 않게 보통 합성) */
+  const STEP = 13;
+  let carry = STEP * 0.5, idx = 0;
+  for (let i = 0; i < pts.length; i++) {
+    const a = pts[i], b = pts[(i + 1) % pts.length];
+    const seg = Math.hypot(b[0] - a[0], b[1] - a[1]);
+    if (!seg) continue;
+    let pos = STEP - carry;
+    while (pos <= seg) {
+      const t = pos / seg, bx = a[0] + (b[0] - a[0]) * t, by = a[1] + (b[1] - a[1]) * t;
+      const glow = 0.72 + 0.28 * Math.abs(Math.sin(idx * 1.93 + 0.7));   // 전구마다 밝기 살짝씩 다르게
+      const R = 4.4;
+      const g = x.createRadialGradient(bx, by, 0, bx, by, R);
+      g.addColorStop(0, "rgba(255,226,150," + (0.52 * glow).toFixed(3) + ")");
+      g.addColorStop(0.4, "rgba(255,192,86," + (0.22 * glow).toFixed(3) + ")");
+      g.addColorStop(1, "rgba(255,160,40,0)");
+      x.fillStyle = g; x.beginPath(); x.arc(bx, by, R, 0, Math.PI * 2); x.fill();
+      /* 작은 전구 알맹이 (따뜻한 금빛 점) */
+      const core = x.createRadialGradient(bx - 0.35, by - 0.35, 0.1, bx, by, 1.45);
+      core.addColorStop(0, "#fffbe6"); core.addColorStop(0.5, "#ffe596"); core.addColorStop(1, "#ffb347");
+      x.fillStyle = core; x.beginPath(); x.arc(bx, by, 1.45, 0, Math.PI * 2); x.fill();
+      idx++; pos += STEP;
+    }
+    carry = seg - pos + STEP;   /* 마지막 전구 이후 남은 길이 (전구 k개 배치 시 carry + seg − k·STEP) */
+  }
+}
+
 /* 이름표 스프라이트 */
 function makeLabel(text, opt) {
   opt = opt || {};
@@ -1051,13 +1110,16 @@ function makeLabel(text, opt) {
   const tw = Math.ceil(x.measureText(text).width);
   const W = tw + (opt.pad || 64), H = opt.hgt || 96;
   const m = H * 0.09;
-  c.width = W; c.height = H;
+  const SS = opt.bulbs ? 2 : 1;      /* 전구 장식이 있으면 2배 해상도로 그려 반짝임을 곱게 (스프라이트 비율·크기는 그대로) */
+  c.width = W * SS; c.height = H * SS;
   x = c.getContext("2d");
+  x.scale(SS, SS);
   x.font = font; x.textAlign = "center"; x.textBaseline = "middle";
   x.fillStyle = opt.bg || "rgba(22,38,58,0.80)";
   roundRect(x, 4, m, W - 8, H - 2 * m, H * 0.4); x.fill();
   x.lineWidth = 3; x.strokeStyle = opt.border || "rgba(255,255,255,0.30)";
   roundRect(x, 5.5, m + 1.5, W - 11, H - 2 * m - 3, H * 0.4 - 2); x.stroke();
+  if (opt.bulbs) drawLabelBulbs(x, W, H, m);
   x.fillStyle = opt.fg || "#FFF7E8";
   x.fillText(text, W / 2, H / 2 + 2);
   const tex = new THREE.CanvasTexture(c); tex.colorSpace = THREE.SRGBColorSpace; tex.anisotropy = 4;
@@ -2821,18 +2883,19 @@ function drawStageIdleScreen() {
     x.beginPath(); x.arc(cx + Math.cos(a) * 206, cy + Math.sin(a) * 206, 4.2, 0, Math.PI * 2); x.fill();
   }
   x.textAlign = "center"; x.textBaseline = "middle";
-  x.font = "28px " + FONT_GAL; x.fillStyle = "#ffd76a";
-  x.fillText("★ NOW SHOWING ★", cx, 78);
+  /* 2026-12-31: 상단 ★ NOW SHOWING ★ 제거. 안내줄은 Jua 웹폰트 서브셋에 없는 글자(앉)가 다른 폰트로 깨지던 문제 →
+     시스템 한글 폰트 스택(Noto Sans KR · Apple SD Gothic Neo · Malgun Gothic)으로 통일하고 문구도 ‘벤치에서 …’로 정리 */
+  const STAGE_UI_FONT = '"Noto Sans KR","Apple SD Gothic Neo","Malgun Gothic","Noto Sans CJK KR",sans-serif';
   x.shadowColor = "#ffb347"; x.shadowBlur = 26;
   let fs = 94; x.font = fs + "px " + FONT_JUA;
   while (x.measureText("TAEGOO LIVE STAGE").width > W - 110 && fs > 40) { fs -= 4; x.font = fs + "px " + FONT_JUA; }
   x.fillStyle = "#fff4da"; x.fillText("TAEGOO LIVE STAGE", cx, cy - 20);
   x.shadowBlur = 12;
-  let fs2 = 46; x.font = fs2 + "px " + FONT_JUA;
-  while (x.measureText("벤치에 앉아 공식 비하인드 감상").width > W - 120 && fs2 > 24) { fs2 -= 2; x.font = fs2 + "px " + FONT_JUA; }
-  x.fillStyle = "#ffe08a"; x.fillText("벤치에 앉아 공식 비하인드 감상", cx, cy + 74);
+  let fs2 = 46; x.font = "700 " + fs2 + "px " + STAGE_UI_FONT;
+  while (x.measureText("벤치에서 공식 비하인드 감상").width > W - 120 && fs2 > 24) { fs2 -= 2; x.font = "700 " + fs2 + "px " + STAGE_UI_FONT; }
+  x.fillStyle = "#ffe08a"; x.fillText("벤치에서 공식 비하인드 감상", cx, cy + 74);
   x.shadowBlur = 0;
-  x.font = "27px " + FONT_JUA; x.fillStyle = "rgba(255,247,232,0.86)";
+  x.font = "500 27px " + STAGE_UI_FONT; x.fillStyle = "rgba(255,247,232,0.86)";
   x.fillText("벤치를 콕 누르거나, 다가가서 ‘벤치에 앉기’를 눌러 보세요", cx, H - 104);
   x.font = "20px " + FONT_GAL; x.fillStyle = "rgba(190,220,255,0.72)";
   x.fillText("TEAMHOPE · ELLE KOREA · HARPER'S BAZAAR · ALLURE · JTBC · NETFLIX", cx, H - 52);
@@ -3061,13 +3124,13 @@ const player = { g: new THREE.Group(), x: 0, z: 15.0, faceYaw: Math.PI, speed: 0
   scene.add(g);
 }
 
-/* 17-b-0. 이장님 옷 사진 텍스트처 — 2D 태구마을과 같은 원본 ../assets/mayor-face.jpg 를
-   잘리지 않게 전체(정사각) 그대로 크림색 사진 테두리에 담는다.
-   2026-12-31: 캔버스도 사진 원본의 실제 naturalWidth / naturalHeight 비율 그대로 잡아 왜곡 0% */
+/* 17-b-0. 이장님 조끼 사진 텍스처 — 2026-12-31: 투명 누끼 PNG(../assets/mayor-face-cutout.png)를
+   프레임·배경 채움 없이 그대로 담는다(머리카락·턱선 여백 포함, 위아래 안 잘림).
+   캔버스 비율 = 실제 naturalWidth / naturalHeight 그대로 → 왜곡·크롭 0% */
 async function makeMayorPhotoTexture() {
   const img = new Image();
   img.decoding = "async";
-  img.src = "../assets/mayor-face.jpg";
+  img.src = "../assets/mayor-face-cutout.png";
   let ok = false;
   try {
     await Promise.race([
@@ -3076,31 +3139,21 @@ async function makeMayorPhotoTexture() {
     ]);
     ok = img.naturalWidth > 0;
   } catch (e) { ok = false; }
-  /* 비율 = naturalWidth / naturalHeight (mayor-face.jpg 는 220×220 → 1:1) */
-  const ratio = ok ? (img.naturalWidth / img.naturalHeight) : 1;
+  /* 비율 = naturalWidth / naturalHeight (mayor-face-cutout.png 는 330×512 → 0.6445) */
+  const ratio = ok ? (img.naturalWidth / img.naturalHeight) : (330 / 512);
   const BASE = 512;
   const cw = ratio >= 1 ? BASE : Math.max(1, Math.round(BASE * ratio));
   const ch = ratio >= 1 ? Math.max(1, Math.round(BASE / ratio)) : BASE;
   const c = document.createElement("canvas"); c.width = cw; c.height = ch;
   const x = c.getContext("2d");
-  const rr = Math.round(Math.min(cw, ch) * 0.094);   /* 모서리 둥글기 (512 → 48) */
-  /* 크림색 사진 프레임 (금빛 테두리) — 네 모서리까지 꽉 채워 투명 구멍이 없게 */
-  x.fillStyle = "#fff7e8"; roundRect(x, 0, 0, cw, ch, rr); x.fill();
-  x.fillStyle = "#fff7e8"; x.fillRect(rr, 0, cw - rr * 2, ch); x.fillRect(0, rr, cw, ch - rr * 2);
-  x.strokeStyle = "#d9a441"; x.lineWidth = 12; roundRect(x, 10, 10, cw - 20, ch - 20, rr); x.stroke();
-  x.strokeStyle = "rgba(255,255,255,.85)"; x.lineWidth = 4; roundRect(x, 24, 24, cw - 48, ch - 48, Math.round(rr * 0.64)); x.stroke();
-  const pad = 38, bw = cw - pad * 2, bh = ch - pad * 2;
-  x.save(); roundRect(x, pad, pad, bw, bh, 24); x.clip();
+  x.clearRect(0, 0, cw, ch);
   if (ok) {
-    /* 비율 유지 · contain (한쪽이 짧으면 나머지는 크림 여백으로 — 사진이 절대 잘리거나 늘어나지 않는다) */
-    let dw = bw, dh = bh;
-    if (ratio > bw / bh) dh = bw / ratio; else dw = bh * ratio;
-    x.fillStyle = "#fff7e8"; x.fillRect(pad, pad, bw, bh);
-    x.drawImage(img, pad + (bw - dw) / 2, pad + (bh - dh) / 2, dw, dh);
+    /* 투명 배경 그대로 — 원본 비율 그대로 꽉 채워 그린다(잘림·왜곡 없음) */
+    x.imageSmoothingEnabled = true; x.imageSmoothingQuality = "high";
+    x.drawImage(img, 0, 0, cw, ch);
   } else {
-    x.fillStyle = "#ffd3b0"; x.fillRect(pad, pad, bw, bh);
+    x.fillStyle = "#ffd3b0"; x.beginPath(); x.ellipse(cw / 2, ch / 2, cw * 0.4, ch * 0.42, 0, 0, Math.PI * 2); x.fill();
   }
-  x.restore();
   const t = new THREE.CanvasTexture(c);
   t.colorSpace = THREE.SRGBColorSpace;
   t.anisotropy = Math.min(16, renderer.capabilities.getMaxAnisotropy ? renderer.capabilities.getMaxAnisotropy() : 4);
@@ -3142,26 +3195,29 @@ const mayor = { g: new THREE.Group(), x: MAYOR_HOME.x, z: MAYOR_HOME.z, yaw: Mat
     const shoe = solid(put(g, sph(0.13, 12, 8), charLam(0x1a1c24), sx, 0.075, 0.06));
     shoe.scale.set(1.05, 0.58, 1.5);
   });
-  /* ── 옷에 큼직하게: 이장님 사진(2D 원본 mayor-face.jpg) — 2026-12-31: 조끼 곡면을 따라 휘던 원통 래핑을 걷어내고
-        조끼 앞·뒤 중앙에 평평한 사각 PlaneGeometry 배지(프레임 포함)를 살짝 띄워 붙인다.
-        크기 비율은 사진 원본의 naturalWidth / naturalHeight 그대로 — 왜곡·크롭 0% ── */
+  /* ── 옷에 큼직하게: 이장님 투명 누끼 사진(assets/mayor-face-cutout.png) — 2026-12-31
+        크림 프레임·흰 배경 없이 조끼 앞·뒤 중앙에 평평한 PlaneGeometry 로 살짝 띄워 붙인다.
+        크기 비율은 PNG 원본의 naturalWidth / naturalHeight 그대로 — 왜곡·크롭 0%.
+        높이: 앞면 0.44m · 뒷면 0.37m (위아래 빨간 조끼 여백이 예쁘게 남도록 중앙 y=0.90) ── */
   {
-    const photoMat = new THREE.MeshBasicMaterial({ map: mayorPhotoTex, toneMapped: false });
+    const photoMat = new THREE.MeshBasicMaterial({ map: mayorPhotoTex, transparent: true, alphaTest: 0.08, depthWrite: false, toneMapped: false });
     colorFx.push({ mat: photoMat, day: new THREE.Color(0xffffff), night: new THREE.Color(0xc9d2e6) });
-    const pr = (mayorPhotoTex.userData && mayorPhotoTex.userData.ratio) || 1;
+    const pr = (mayorPhotoTex.userData && mayorPhotoTex.userData.ratio) || (330 / 512);
     /* 조끼 몸통(원뿔대)은 위로 갈수록 z 가 줄어든다 → 평면을 같은 기울기로 살짝 눕혀 배지가 조끼를 평행하게 따라가게 */
     const lean = -Math.atan(0.80 * 0.12 / 0.66);
-    function photoBadge(front, w, yC, gap) {
-      const h = w / pr;                                   /* 사진 원본 비율 그대로 (정사각 → w = h) */
-      const r = 0.235 + (1.24 - yC) / 0.66 * 0.12;        /* 그 높이에서 조끼 몸통의 반지름 */
-      const z = r * 0.80 + gap + 0.012;                   /* 조끼 표면 앞으로 조금 띄워 z 충돌 없이 */
+    function photoBadge(front, h, yC) {
+      const w = h * pr;                                    /* PNG 원본 비율 그대로 */
+      const r = 0.235 + (1.24 - yC) / 0.66 * 0.12;         /* 그 높이에서 조끼 몸통의 반지름 */
+      const sag = r * 0.80 - 0.80 * Math.sqrt(Math.max(0.0001, r * r - (w / 2) * (w / 2))); /* 원통 곡면과 평면 모서리 사이 최대 틈 */
+      const z = r * 0.80 + sag + 0.010;                    /* 모서리까지 조끼 앞으로 1cm 띄워 z 충돌 없이 */
       const m = new THREE.Mesh(new THREE.PlaneGeometry(w, h), photoMat);
       if (front) { m.position.set(0, yC, z); m.rotation.x = lean; }
-      else { m.position.set(0, yC, -z); m.rotation.y = Math.PI; m.rotation.x = lean; }
+      else { m.position.set(0, yC, -z); m.rotation.y = Math.PI; m.rotation.x = -lean; } /* 뒷면은 기울기 반대 */
+      m.renderOrder = 2;
       g.add(m); return m;
     }
-    photoBadge(true, 0.40, 0.935, 0.022);   /* 앞면 가슴 — 큼직하게 (0.40 × 0.40m) */
-    photoBadge(false, 0.34, 0.94, 0.022);    /* 뒷면 — 조금 작게 (0.34 × 0.34m) */
+    photoBadge(true, 0.44, 0.90);   /* 앞면 가슴 — 높이 0.44m (약 0.284 × 0.44m) */
+    photoBadge(false, 0.37, 0.90);  /* 뒷면 — 높이 0.37m (약 0.238 × 0.37m) */
   }
   /* ── 머리: 2D 마을 이장님 얼굴 그대로 (피부 #FFD3B0 · 검정 머리 #23262E · 둥근 검정 안경 · 미소 · 볼터치) ── */
   const HEAD_Y = 1.67, HEAD_R = 0.34;
@@ -3199,7 +3255,7 @@ const mayor = { g: new THREE.Group(), x: MAYOR_HOME.x, z: MAYOR_HOME.z, yaw: Mat
   });
 
   let nick = "이장 엄태구";
-  const lb = makeLabel(nick, { h: 0.72, px: 40, bg: "rgba(47,111,94,0.94)", fg: "#FFFFFF" });
+  const lb = makeLabel(nick, { h: 0.72, px: 40, bg: "rgba(47,111,94,0.94)", fg: "#FFFFFF", border: "rgba(255,214,122,0.6)", bulbs: true });
   lb.position.y = 2.62; g.add(lb);
 
   mayor.legL = legL; mayor.legR = legR; mayor.armL = armL; mayor.armR = armR;
@@ -3781,9 +3837,10 @@ async function loadNotices() {
       for (const k in v) {
         const p = v[k];
         if (!p || typeof p !== "object" || typeof p.text !== "string" || !p.text) continue;
-        rows.push({ id: p.id || k, nick: (typeof p.nick === "string" && p.nick.trim()) ? p.nick.trim() : "이장 엄태구", text: p.text, ts: Number(p.ts) || 0 });
+        rows.push({ id: p.id || k, nick: (typeof p.nick === "string" && p.nick.trim()) ? p.nick.trim() : "이장 엄태구", text: p.text, ts: Number(p.ts) || 0, title: (typeof p.title === "string") ? p.title.trim() : "", pinned: p.pinned === true });
       }
-      rows.sort((a, b) => b.ts - a.ts);
+      /* 2026-12-31: pinned===true 공지가 무조건 최상단, 그다음 ts 최신순 */
+      rows.sort((a, b) => (Number(b.pinned) - Number(a.pinned)) || (b.ts - a.ts));
     }
     state.notices = { rows };
   } catch (e) { state.notices = null; }
@@ -3803,7 +3860,8 @@ async function loadWishes() {
           nick: (typeof w.nick === "string" && w.nick.trim()) ? w.nick.trim().slice(0, 16) : "엄공",
           text: w.text,
           icon: WISH_ICONS.indexOf(w.icon) >= 0 ? w.icon : "⭐",
-          ts: Number(w.ts) || 0
+          ts: Number(w.ts) || 0,
+          pw: (w.pw !== null && w.pw !== undefined && String(w.pw).trim()) ? String(w.pw).trim().slice(0, 4) : null
         });
       }
       rows.sort((a, b) => b.ts - a.ts);
@@ -3838,7 +3896,7 @@ async function loadLetters() {
       for (const k in v) {
         const l = v[k];
         if (!l || typeof l !== "object" || typeof l.text !== "string" || !l.text) continue;
-        rows.push({ id: l.id || k, nick: (typeof l.nick === "string" && l.nick.trim()) ? l.nick.trim() : "엄공", text: l.text, ts: Number(l.ts) || 0 });
+        rows.push({ id: l.id || k, nick: (typeof l.nick === "string" && l.nick.trim()) ? l.nick.trim() : "엄공", text: l.text, ts: Number(l.ts) || 0, pw: (l.pw !== null && l.pw !== undefined && String(l.pw).trim()) ? String(l.pw).trim().slice(0, 4) : null });
       }
       rows.sort((a, b) => b.ts - a.ts);
     }
@@ -5178,8 +5236,8 @@ const INFP_HTML = `<p class="infp-sub">아무도 말 걸지 않는 조용한 오
    2026-12-31: 📋 마을 게시판 (💬 자유 / 📢 공지 · 관리자 전용) · 💌 편지나무 (쪽지 목록 → 크림색 편지지 · 마음 달기)
    ══════════════════════════════════════════════════════════ */
 const boardUI = { tab: "free", adminOpen: false, adminPw: "", adminMsg: "", listLimit: 30, busy: false,
-  freeNick: null, freeText: "", freeMsg: "", noticeNick: null, noticeText: "", noticeMsg: "" };
-const treeUI = { view: "list", sel: null, limit: 12, wNick: null, wText: "", wIcon: "⭐", wMsg: "", busy: false };
+  freeNick: null, freeText: "", freeMsg: "", noticeNick: null, noticeText: "", noticeMsg: "", noticeTitle: "", noticePinned: false };
+const treeUI = { view: "list", sel: null, limit: 12, wNick: null, wText: "", wIcon: "⭐", wPw: "", wMsg: "", busy: false, delMsg: "" };
 
 function renderBoardBody() {
   const tabs = h("div", "bd-tabs"); tabs.setAttribute("role", "tablist"); tabs.setAttribute("aria-label", "게시판 종류");
@@ -5194,11 +5252,13 @@ function renderBoardBody() {
 }
 
 function boardPostNode(p, isNotice) {
-  const box = h("li", "bd-post" + (isNotice ? " notice" : ""));
+  const box = h("li", "bd-post" + (isNotice ? " notice" : "") + (isNotice && p.pinned ? " pinned" : ""));
+  if (isNotice && p.pinned) box.appendChild(h("span", "pin-badge", "📌 고정"));
+  if (isNotice && p.title) box.appendChild(h("h4", "bd-title", p.title));
   box.appendChild(h("p", "tx", p.text));
   const meta = h("div", "meta");
-  if (isNotice) meta.appendChild(h("span", "pin", "📌"));
-  meta.appendChild(h("span", null, (isNotice ? "공지 · " : "") + p.nick + (p.ts ? " · " + fmtDate(p.ts) : "") + (!isNotice && p.comments ? " · 💬 " + p.comments : "")));
+  if (isNotice && p.pinned) meta.appendChild(h("span", "pin", "📌"));
+  meta.appendChild(h("span", null, (isNotice ? (p.pinned ? "고정 공지 · " : "공지 · ") : "") + p.nick + (p.ts ? " · " + fmtDate(p.ts) : "") + (!isNotice && p.comments ? " · 💬 " + p.comments : "")));
   if (admin3dOn()) {
     const del = h("button", "bd-btn del bd-del", "🗑 삭제"); del.type = "button";
     del.addEventListener("click", async () => {
@@ -5338,11 +5398,20 @@ function renderNoticeTab() {
     const paintCount = () => { count.textContent = ta.value.length + " / 500"; }; paintCount();
     nick.addEventListener("input", () => { boardUI.noticeNick = nick.value; });
     ta.addEventListener("input", () => { boardUI.noticeText = ta.value; paintCount(); });
+    /* 2026-12-31: 제목(선택) 입력칸 + 📌 상단 고정 체크박스(기본값 해제) */
+    const ti = document.createElement("input");
+    ti.type = "text"; ti.className = "bd-title-input"; ti.maxLength = 40; ti.placeholder = "제목 (선택 · 예: 마을 소개)"; ti.setAttribute("aria-label", "공지 제목");
+    ti.value = boardUI.noticeTitle;
+    ti.addEventListener("input", () => { boardUI.noticeTitle = ti.value; });
     const row2 = h("div", "bd-row");
+    const chkLabel = h("label", "bd-check");
+    const chk = document.createElement("input"); chk.type = "checkbox"; chk.checked = !!boardUI.noticePinned; chk.setAttribute("aria-label", "상단 고정");
+    chk.addEventListener("change", () => { boardUI.noticePinned = chk.checked; });
+    chkLabel.appendChild(chk); chkLabel.appendChild(document.createTextNode("📌 상단 고정"));
     const msg = h("p", "bd-msg", boardUI.noticeMsg); msg.style.flex = "1";
     const submit = h("button", "bd-btn", "📢 공지 등록"); submit.type = "button";
-    row2.appendChild(msg); row2.appendChild(submit);
-    form.appendChild(row1); form.appendChild(ta); form.appendChild(row2);
+    row2.appendChild(chkLabel); row2.appendChild(msg); row2.appendChild(submit);
+    form.appendChild(row1); form.appendChild(ti); form.appendChild(ta); form.appendChild(row2);
     modalBody.appendChild(form);
     submit.addEventListener("click", async () => {
       if (boardUI.busy) return;
@@ -5351,9 +5420,12 @@ function renderNoticeTab() {
       if (!tx) { boardUI.noticeMsg = "공지 내용을 적어 주세요."; msg.textContent = boardUI.noticeMsg; ta.focus(); return; }
       boardUI.busy = true; submit.disabled = true; submit.textContent = "등록 중..."; boardUI.noticeMsg = ""; msg.textContent = "";
       try {
+        const ttl = ti.value.trim().slice(0, 40);
         const notice = { id: newDbId("n"), nick: nk.slice(0, 16), text: tx.slice(0, 500), ts: Date.now(), pw: null, admin: true };
+        if (ttl) notice.title = ttl;
+        if (chk.checked) notice.pinned = true;
         await dbPut("village/notices/" + notice.id, notice);
-        boardUI.noticeText = ""; boardUI.busy = false;
+        boardUI.noticeText = ""; boardUI.noticeTitle = ""; boardUI.noticePinned = false; boardUI.busy = false;
         toast("📢 공지사항을 등록했어요!");
         await loadNotices();
         if (modalAct === "board") renderBody("board");
@@ -5377,8 +5449,8 @@ function renderNoticeTab() {
 function treeMerged() {
   const wishRows = (state.wishes && state.wishes.rows) || [];
   const letterRows = (state.letters && state.letters.rows) || [];
-  return wishRows.map((w) => ({ id: w.id, icon: w.icon, text: w.text, nick: w.nick, ts: Number(w.ts) || 0, kind: "wish" }))
-    .concat(letterRows.map((l) => ({ id: l.id, icon: "✉️", text: l.text, nick: l.nick, ts: Number(l.ts) || 0, kind: "letter" })))
+  return wishRows.map((w) => ({ id: w.id, icon: w.icon, text: w.text, nick: w.nick, ts: Number(w.ts) || 0, kind: "wish", pw: w.pw || null }))
+    .concat(letterRows.map((l) => ({ id: l.id, icon: "✉️", text: l.text, nick: l.nick, ts: Number(l.ts) || 0, kind: "letter", pw: l.pw || null })))
     .sort((a, b) => b.ts - a.ts);
 }
 function scrollSheetTop() { try { const sh = modalEl.querySelector(".sheet"); if (sh) sh.scrollTop = 0; } catch (e) {} }
@@ -5428,11 +5500,12 @@ function renderTreeBody() {
   }
 }
 
-/* ② 크림색 편지지 펼침 — 가로 줄 간격(--lh)과 글 line-height 를 1:1로 맞춰 줄 위에 글씨가 정확히 앉는다 */
+/* ② 크림색 편지지 펼침 — 가로 줄 간격(--lh)과 글 line-height 를 1:1로 맞춰 줄 위에 글씨가 정확히 앉는다
+   2026-12-31: 🗑️ 삭제 버튼 — 관리인 세션이면 확인 후 바로 삭제, 아니면 4자리 비밀번호 확인(옛 글은 관리인만) */
 function renderLetterPaper(it) {
   const actRow = h("div", "lt-actions");
   const back = h("button", "bd-btn ghost", "← 목록으로"); back.type = "button";
-  back.addEventListener("click", () => { treeUI.view = "list"; treeUI.sel = null; renderBody("tree"); scrollSheetTop(); });
+  back.addEventListener("click", () => { treeUI.view = "list"; treeUI.sel = null; treeUI.delMsg = ""; renderBody("tree"); scrollSheetTop(); });
   const write = h("button", "bd-btn", "💌 마음 달기"); write.type = "button";
   write.addEventListener("click", treeOpenWrite);
   actRow.appendChild(back); actRow.appendChild(write);
@@ -5448,9 +5521,64 @@ function renderLetterPaper(it) {
   paper.appendChild(h("span", "lp-seal", "♥"));
   wrap.appendChild(paper);
   modalBody.appendChild(wrap);
+
+  const delCol = "village/" + (it.kind === "letter" ? "letters/" : "wishTree/") + it.id;
+  const delRow = h("div", "lt-delrow");
+  const delBtn = h("button", "bd-btn del", "🗑️ 삭제"); delBtn.type = "button";
+  delRow.appendChild(delBtn);
+  modalBody.appendChild(delRow);
+  const delBox = h("div", "lt-delbox");
+  const delPw = document.createElement("input");
+  delPw.type = "password"; delPw.inputMode = "numeric"; delPw.maxLength = 4; delPw.autocomplete = "off";
+  delPw.className = "lt-delpw"; delPw.placeholder = "비밀번호 4자리"; delPw.setAttribute("aria-label", "삭제 비밀번호");
+  const delGo = h("button", "bd-btn del", "확인하고 삭제"); delGo.type = "button";
+  const cancelDel = h("button", "bd-btn ghost", "취소"); cancelDel.type = "button";
+  const delMsg = h("p", "lt-warn", treeUI.delMsg);
+  delBox.appendChild(delPw); delBox.appendChild(delGo); delBox.appendChild(cancelDel); delBox.appendChild(delMsg);
+  modalBody.appendChild(delBox);
+  const setDelMsg = (m) => { treeUI.delMsg = m; delMsg.textContent = m; };
+  const doDelete = async () => {
+    if (treeUI.busy) return;
+    treeUI.busy = true; delBtn.disabled = true; delGo.disabled = true; cancelDel.disabled = true; setDelMsg("");
+    try {
+      await dbDelete(delCol);
+      treeUI.busy = false; treeUI.delMsg = ""; treeUI.view = "list"; treeUI.sel = null;
+      toast("🗑️ 마음을 지웠어요");
+      await Promise.all([loadWishes(), loadLetters()]);
+      if (modalAct === "tree") renderBody("tree");
+      scrollSheetTop();
+    } catch (e) {
+      treeUI.busy = false; delBtn.disabled = false; delGo.disabled = false; cancelDel.disabled = false;
+      setDelMsg("삭제하지 못했어요. 잠시 뒤 다시 시도해 주세요.");
+    }
+  };
+  delBtn.addEventListener("click", () => {
+    if (admin3dOn()) {
+      if (window.confirm("이 마음을 삭제할까요? 되돌릴 수 없어요.")) doDelete();
+      return;
+    }
+    if (!it.pw) {
+      delBox.classList.add("on"); delPw.style.display = "none"; delGo.style.display = "none";
+      setDelMsg("비밀번호가 설정되지 않은 글은 관리인만 삭제할 수 있어요.");
+      return;
+    }
+    delPw.style.display = ""; delGo.style.display = "";
+    delBox.classList.add("on"); setDelMsg("");
+    setTimeout(() => { try { delPw.focus({ preventScroll: true }); } catch (e) {} }, 0);
+  });
+  cancelDel.addEventListener("click", () => { delBox.classList.remove("on"); delPw.value = ""; setDelMsg(""); });
+  const tryDel = () => {
+    const v = delPw.value.trim();
+    if (!/^\d{4}$/.test(v)) { setDelMsg("비밀번호 4자리를 입력해 주세요."); return; }
+    if (String(it.pw) !== v) { setDelMsg("비밀번호가 맞지 않아요."); try { delPw.select(); } catch (e) {} return; }
+    doDelete();
+  };
+  delGo.addEventListener("click", tryDel);
+  delPw.addEventListener("keydown", (e) => { if (e.key === "Enter") { e.preventDefault(); tryDel(); } });
 }
 
-/* ③ 빈 크림색 편지지 작성창 — 등록하면 2D 응원 트리와 같은 village/wishTree/{id} 에 저장 */
+/* ③ 빈 크림색 편지지 작성창 — 등록하면 2D 응원 트리와 같은 village/wishTree/{id} 에 저장
+   2026-12-31: 최대 200자 + 실시간 카운터 · 삭제 비밀번호 4자리(선택, 미입력 시 pw: null) */
 function renderLetterWrite() {
   const actRow = h("div", "lt-actions");
   const back = h("button", "bd-btn ghost", "← 목록으로"); back.type = "button";
@@ -5471,18 +5599,26 @@ function renderLetterWrite() {
   nick.value = treeUI.wNick;
   nick.addEventListener("input", () => { treeUI.wNick = nick.value; });
   const ta = document.createElement("textarea");
-  ta.className = "lp-area"; ta.maxLength = 80; ta.rows = 4;
-  ta.placeholder = "마음에 드는 한 줄을 적어 주세요 (최대 80자)"; ta.setAttribute("aria-label", "마음 내용");
+  ta.className = "lp-area"; ta.maxLength = 200; ta.rows = 6;
+  ta.placeholder = "마음에 드는 한 줄을 적어 주세요 (최대 200자)"; ta.setAttribute("aria-label", "마음 내용");
   ta.value = treeUI.wText;
-  ta.style.height = (4 * 26) + "px";
+  const LI = 26;   /* 한 줄 높이(--lh) — 줄 간격·line-height 1:1 유지 */
+  ta.style.height = (6 * LI) + "px";
+  const counter = h("div", "lp-count", ta.value.length + " / 200");
   ta.addEventListener("input", () => {
     treeUI.wText = ta.value;
+    counter.textContent = ta.value.length + " / 200";
     ta.style.height = "auto";
-    const hh = Math.max(4 * 26, Math.min(12 * 26, ta.scrollHeight));
+    const hh = Math.max(6 * LI, Math.min(16 * LI, ta.scrollHeight));
     ta.style.height = hh + "px";
-    ta.style.overflowY = ta.scrollHeight > 12 * 26 ? "auto" : "hidden";
+    ta.style.overflowY = ta.scrollHeight > 16 * LI ? "auto" : "hidden";
   });
-  fields.appendChild(nick); fields.appendChild(ta);
+  const pw = document.createElement("input");
+  pw.className = "lp-name lp-pw"; pw.type = "password"; pw.inputMode = "numeric"; pw.maxLength = 4; pw.autocomplete = "off";
+  pw.placeholder = "삭제 비밀번호 4자리 (선택)"; pw.setAttribute("aria-label", "삭제 비밀번호");
+  pw.value = treeUI.wPw;
+  pw.addEventListener("input", () => { treeUI.wPw = pw.value; });
+  fields.appendChild(nick); fields.appendChild(ta); fields.appendChild(counter); fields.appendChild(pw);
   const icons = h("div", "lp-icons"); icons.setAttribute("role", "radiogroup"); icons.setAttribute("aria-label", "마음 아이콘");
   ["⭐", "💖", "🧋", "🌸", "💡"].forEach((ic) => {
     const b = h("button", "lp-ico" + (treeUI.wIcon === ic ? " on" : ""), ic); b.type = "button"; b.setAttribute("aria-pressed", treeUI.wIcon === ic ? "true" : "false");
@@ -5503,14 +5639,15 @@ function renderLetterWrite() {
   modalBody.appendChild(submit);
   submit.addEventListener("click", async () => {
     if (treeUI.busy) return;
-    const nk = nick.value.trim(), tx = ta.value.trim();
+    const nk = nick.value.trim(), tx = ta.value.trim(), pv = pw.value.trim();
     if (!nk || !tx) { treeUI.wMsg = "닉네임과 마음 내용을 둘 다 적어 주세요."; msg.textContent = treeUI.wMsg; (!nk ? nick : ta).focus(); return; }
+    if (pv && !/^\d{4}$/.test(pv)) { treeUI.wMsg = "삭제 비밀번호는 숫자 4자리로 적어 주세요 (비워 두어도 돼요)."; msg.textContent = treeUI.wMsg; pw.focus(); return; }
     treeUI.busy = true; submit.disabled = true; submit.textContent = "다는 중..."; treeUI.wMsg = ""; msg.textContent = "";
     try {
-      const w = { id: newDbId("w"), nick: nk.slice(0, 16), text: tx.slice(0, 80), icon: treeUI.wIcon, ts: Date.now(), pw: null };
+      const w = { id: newDbId("w"), nick: nk.slice(0, 16), text: tx.slice(0, 200), icon: treeUI.wIcon, ts: Date.now(), pw: pv || null };
       await dbPut("village/wishTree/" + w.id, w);
       try { window.localStorage.setItem("taegu-village.nickname", w.nick); } catch (e) {}
-      treeUI.busy = false; treeUI.wText = ""; treeUI.wNick = w.nick; treeUI.view = "list"; treeUI.sel = null;
+      treeUI.busy = false; treeUI.wText = ""; treeUI.wNick = w.nick; treeUI.wPw = ""; treeUI.view = "list"; treeUI.sel = null;
       toast("💌 편지나무에 마음이 달렸어요!");
       await loadWishes();
       if (modalAct === "tree") renderBody("tree");
@@ -6385,20 +6522,23 @@ let screenCanvas, screenCtx, screenTex;
       x.fillStyle = p.ink || "#FFF7E8"; x.font = "40px " + FONT_JUA; x.textAlign = "center"; x.textBaseline = "middle";
       x.fillText(p.title, px + pw / 2, py + ph * 0.78);
     }
-    const TX = px + pw + 58, maxW = SW - TX - 46;
-    x.textAlign = "left"; x.textBaseline = "alphabetic";
+    /* 2026-12-31: 바깥 2층 간판과 같은 방식 — 포스터 오른쪽 끝 ~ 스크린 오른쪽 여백의 정중앙에 가운데 정렬 */
+    const INNER_R = SW - 46;                        /* 스크린 오른쪽 여백 안쪽 끝 */
+    const CX = (px + pw + INNER_R) / 2;             /* 포스터 오른쪽 끝과 오른쪽 여백의 정중앙 */
+    const maxW = (INNER_R - (px + pw)) - 56;        /* 양쪽 여백 28px씩 뺀 글자 최대 폭 (넘치면 자동 축소) */
+    x.textAlign = "center"; x.textBaseline = "alphabetic";
     x.fillStyle = "#ffd76a"; x.font = "28px " + FONT_GAL;
-    x.fillText("NOW SHOWING · 태구극장", TX, 114);
+    x.fillText("NOW SHOWING · 태구극장", CX, 114);
     let fs = 112; x.font = fs + "px " + FONT_JUA;
     while (x.measureText(p.title).width > maxW && fs > 44) { fs -= 4; x.font = fs + "px " + FONT_JUA; }
-    x.fillStyle = "rgba(60,6,10,0.7)"; x.fillText(p.title, TX + 5, 258);
-    x.fillStyle = "#fff4e0"; x.fillText(p.title, TX, 250);
+    x.fillStyle = "rgba(60,6,10,0.7)"; x.fillText(p.title, CX + 5, 258);
+    x.fillStyle = "#fff4e0"; x.fillText(p.title, CX, 250);
     const meta = p.year + " · " + p.kind + " · " + p.role;
     let fs2 = 42; x.font = fs2 + "px " + FONT_JUA;
     while (x.measureText(meta).width > maxW && fs2 > 22) { fs2 -= 2; x.font = fs2 + "px " + FONT_JUA; }
-    x.fillStyle = "#ffd76a"; x.fillText(meta, TX, 344);
+    x.fillStyle = "#ffd76a"; x.fillText(meta, CX, 344);
     x.fillStyle = "rgba(255,231,168,0.78)"; x.font = "28px " + FONT_JUA;
-    x.fillText("🎬 태구극장 · 필모그래피 " + THEATER_POSTERS.length + "편", TX, 452);
+    x.fillText("🎬 태구극장 · 필모그래피 " + THEATER_POSTERS.length + "편", CX, 452);
     x.fillStyle = "rgba(255,255,255,0.05)";
     for (let k = 0; k < 18; k++) x.fillRect(0, k * 29, SW, 2);
     // 스크린 오른쪽 아래 은은한 모서리 빛
@@ -6751,9 +6891,9 @@ function playStageVideo(i) {
    ══════════════════════════════════════════════════════════════ */
 const arcadeInt = {
   on: false, busy: false,
-  HW: 4.8, ZN: -11, ZS: 11, H: 5.2,        // 2026-12-31: 좌우 벽 폭 13m → 9.6m (아늑한 비율 · 명예의 전당 보드 크기는 그대로)
-  xMin: -4.25, xMax: 4.25, zMin: -10.25, zMax: 10.25,
-  spawn: { x: 0, z: 5.2 }, exitZ: 10.1,
+  HW: 4.8, ZN: -8.5, ZS: 8.5, H: 5.2,        // 2026-12-31: 좌우 폭 9.6m 그대로 · 앞뒤 깊이만 22m → 17m (-22.7%, 쫀쫀한 짱오락실 비율) · 명예의 전당 보드 크기 그대로
+  xMin: -4.25, xMax: 4.25, zMin: -7.75, zMax: 7.75,
+  spawn: { x: 0, z: 3.8 }, exitZ: 7.6,
   cols: [], nearSpots: [], clickables: [], cabs: []
 };
 const arcadeScene = new THREE.Scene();
@@ -6886,10 +7026,10 @@ function cabDrawHoop(g, W, H) {
   /* 조명 — 앰비언트 + 방향광 1 + 포인트 2 (실시간 PointLight 남발 금지) */
   arcadeScene.add(new THREE.AmbientLight(0xffe6ff, 0.92));
   const aDir = new THREE.DirectionalLight(0xffd6f0, 0.9);
-  aDir.position.set(2.5, 6.2, 7); aDir.target.position.set(0, 0.9, -4);
+  aDir.position.set(2.5, 6.2, 5.4); aDir.target.position.set(0, 0.9, -3.1);
   arcadeScene.add(aDir); arcadeScene.add(aDir.target);
-  const aPt1 = new THREE.PointLight(0xff8a5a, 26, 26, 1.6); aPt1.position.set(0, 4.3, 2.5); arcadeScene.add(aPt1);
-  const aPt2 = new THREE.PointLight(0x5fe8c8, 18, 24, 1.6); aPt2.position.set(0, 4.2, -7.5); arcadeScene.add(aPt2);
+  const aPt1 = new THREE.PointLight(0xff8a5a, 26, 26, 1.6); aPt1.position.set(0, 4.3, 1.9); arcadeScene.add(aPt1);
+  const aPt2 = new THREE.PointLight(0x5fe8c8, 18, 24, 1.6); aPt2.position.set(0, 4.2, -5.8); arcadeScene.add(aPt2);
 
   const neonMint = new THREE.MeshBasicMaterial({ color: 0x5fe8c8, toneMapped: false });
   const neonCoral = new THREE.MeshBasicMaterial({ color: 0xff7a6a, toneMapped: false });
@@ -6907,7 +7047,7 @@ function cabDrawHoop(g, W, H) {
   fc2.fillStyle = "rgba(255,255,255,0.05)"; fc2.fillRect(0, 0, 128, 3);
   fc2.fillStyle = "rgba(95,232,200,0.12)"; fc2.fillRect(0, 62, 128, 2); fc2.fillRect(62, 0, 2, 128);
   const floorTex = new THREE.CanvasTexture(fcv); floorTex.colorSpace = THREE.SRGBColorSpace;
-  floorTex.wrapS = floorTex.wrapT = THREE.RepeatWrapping; floorTex.repeat.set(13, 22);
+  floorTex.wrapS = floorTex.wrapT = THREE.RepeatWrapping; floorTex.repeat.set(13, 17);
   const floor = new THREE.Mesh(new THREE.PlaneGeometry(HW * 2 + 0.6, LEN + 0.6), lam(0xffffff, { map: floorTex }));
   floor.rotation.x = -Math.PI / 2; floor.position.set(0, 0, CZ); arcadeScene.add(floor);
 
@@ -6929,7 +7069,7 @@ function cabDrawHoop(g, W, H) {
   put(arcadeScene, box(HW * 2 - 0.6, 0.06, 0.05), neonMint, 0, 0.1, ZN + 0.02);
   put(arcadeScene, box(HW * 2 - 0.6, 0.06, 0.05), neonCoral, 0, 0.1, ZS - 0.02);
   /* 천장 네온 튜브 4개 */
-  [[-6.0, neonCoral], [-1.5, neonGold], [3.0, neonMint], [7.5, neonCoral]].forEach(([z, m]) => {
+  [[-4.6, neonCoral], [-1.2, neonGold], [2.3, neonMint], [5.8, neonCoral]].forEach(([z, m]) => {
     put(arcadeScene, box(4.6, 0.07, 0.12), m, 0, H - 0.42, z);
   });
 
@@ -6938,11 +7078,11 @@ function cabDrawHoop(g, W, H) {
     const sg1 = neonPlane("TAEGOO ARCADE", 7.0, 0.95, { color: "#FF8A6A", glow: "#ff4d6a", gal: true });
     sg1.position.set(0, 4.42, ZN + 0.22); arcadeScene.add(sg1);
     const sg2 = neonPlane("태구 오락실", 3.6, 0.95, { color: "#7CF5DC", glow: "#1fd0b0" });
-    sg2.position.set(HW - 0.22, 3.6, -8.0); sg2.rotation.y = -Math.PI / 2; arcadeScene.add(sg2);
+    sg2.position.set(HW - 0.22, 3.6, -6.1); sg2.rotation.y = -Math.PI / 2; arcadeScene.add(sg2);
     const sg3 = neonPlane("INSERT COIN", 2.2, 0.5, { color: "#FFD76A", glow: "#ffb347", gal: true });
-    sg3.position.set(HW - 0.22, 3.0, -8.0); sg3.rotation.y = -Math.PI / 2; arcadeScene.add(sg3);
+    sg3.position.set(HW - 0.22, 3.0, -6.1); sg3.rotation.y = -Math.PI / 2; arcadeScene.add(sg3);
     staticGlow(0xff6a8a, 9, 0.32, 0, 4.4, ZN + 0.5);
-    staticGlow(0x5fe8c8, 6, 0.28, HW - 0.5, 3.4, -8.0);
+    staticGlow(0x5fe8c8, 6, 0.28, HW - 0.5, 3.4, -6.1);
   }
 
   /* ── 옛날 오락기 캐비닛 빌더 ── */
@@ -6987,12 +7127,12 @@ function cabDrawHoop(g, W, H) {
   }
   const CAB_X = 4.42;                        // 벽 안쪽면(4.8)에서 0.38m 앞 · 좌우 벽을 좁힌 폭에 맞춰짐
   const CAB_DEFS = [
-    { id: "cardmatch", label: "🃏 카드 짝 맞추기", body: 0xe86a9a, accent: 0xffb7d2, marquee: "#4a1a3a", screen: cabDrawCard, x: -CAB_X, z: -3.7, rot: Math.PI / 2 },
+    { id: "cardmatch", label: "🃏 카드 짝 맞추기", body: 0xe86a9a, accent: 0xffb7d2, marquee: "#4a1a3a", screen: cabDrawCard, x: -CAB_X, z: -2.9, rot: Math.PI / 2 },
     { id: "abara", label: "🧋 아바라 받기", body: 0xc9884a, accent: 0xf2c58c, marquee: "#3a2414", screen: cabDrawAbara, x: -CAB_X, z: 0.0, rot: Math.PI / 2 },
-    { id: "space", label: "🚀 SPACE TAEGOO", body: 0x3b4bc8, accent: 0x7f8ef0, marquee: "#141a4a", mqInk: "#9fe9ff", screen: cabDrawSpace, x: -CAB_X, z: 3.7, rot: Math.PI / 2 },
-    { id: "whack", label: "🔨 뿅뿅 이장님", body: 0x3fa35a, accent: 0x86d69a, marquee: "#143a22", screen: cabDrawWhack, x: CAB_X, z: -3.7, rot: -Math.PI / 2 },
+    { id: "space", label: "🚀 SPACE TAEGOO", body: 0x3b4bc8, accent: 0x7f8ef0, marquee: "#141a4a", mqInk: "#9fe9ff", screen: cabDrawSpace, x: -CAB_X, z: 2.9, rot: Math.PI / 2 },
+    { id: "whack", label: "🔨 뿅뿅 이장님", body: 0x3fa35a, accent: 0x86d69a, marquee: "#143a22", screen: cabDrawWhack, x: CAB_X, z: -2.9, rot: -Math.PI / 2 },
     { id: "spot", label: "🔍 틀린 그림 찾기", body: 0x2f8f9a, accent: 0x86d3da, marquee: "#12333a", screen: cabDrawSpot, x: CAB_X, z: 0.0, rot: -Math.PI / 2 },
-    { id: "racer", label: "🏎 TAEGU GP", body: 0xc0392b, accent: 0xf08a7a, marquee: "#4a1414", mqInk: "#ffe07a", screen: cabDrawRacer, x: CAB_X, z: 3.7, rot: -Math.PI / 2 }
+    { id: "racer", label: "🏎 TAEGU GP", body: 0xc0392b, accent: 0xf08a7a, marquee: "#4a1414", mqInk: "#ffe07a", screen: cabDrawRacer, x: CAB_X, z: 2.9, rot: -Math.PI / 2 }
   ];
   CAB_DEFS.forEach((d) => {
     const cab = makeCabinet(d);
@@ -7008,29 +7148,29 @@ function cabDrawHoop(g, W, H) {
 
   /* ── 오락기 옆 농구게임 패널 (HOOP CHALLENGE) — 왼쪽 벽 북쪽 + 3D 골대·공 조형물 ── */
   {
-    put(arcadeScene, box(0.12, 2.92, 4.42), lam(0x2a1448), -HW + 0.1, 2.35, -8.0);
+    put(arcadeScene, box(0.12, 2.92, 4.42), lam(0x2a1448), -HW + 0.1, 2.35, -6.1);
     const hc = document.createElement("canvas"); hc.width = 1024; hc.height = 660;
     cabDrawHoop(hc.getContext("2d"), 1024, 660);
     const ht = new THREE.CanvasTexture(hc); ht.colorSpace = THREE.SRGBColorSpace; ht.anisotropy = 8;
     const hp = new THREE.Mesh(new THREE.PlaneGeometry(4.2, 2.71), new THREE.MeshBasicMaterial({ map: ht, toneMapped: false }));
-    hp.position.set(-HW + 0.17, 2.35, -8.0); hp.rotation.y = Math.PI / 2;
+    hp.position.set(-HW + 0.17, 2.35, -6.1); hp.rotation.y = Math.PI / 2;
     hp.userData.act = "arcadeHoop";
     arcadeScene.add(hp);
     arcadeInt.clickables.push({ root: hp, act: "arcadeHoop" });
     /* 3D 골대(백보드·림·그물) + 공 장식 — 패널에 그린 골대 자리(z≈-7.1, y≈1.9)에 맞춰 살짝 튀어나오게 */
-    put(arcadeScene, box(0.06, 1.05, 1.5), lam(0xf4f2ea), -HW + 0.28, 2.24, -7.13);
-    put(arcadeScene, box(0.065, 0.07, 1.52), lam(0xe2454d), -HW + 0.26, 2.76, -7.13);
-    put(arcadeScene, box(0.065, 0.07, 1.52), lam(0xe2454d), -HW + 0.26, 1.72, -7.13);
-    put(arcadeScene, box(0.065, 0.5, 0.06), lam(0xe2454d), -HW + 0.26, 2.24, -7.13 - 0.44);
-    put(arcadeScene, box(0.065, 0.5, 0.06), lam(0xe2454d), -HW + 0.26, 2.24, -7.13 + 0.44);
-    const rim = put(arcadeScene, new THREE.TorusGeometry(0.3, 0.035, 8, 24), bas(0xff8a2a), -HW + 0.56, 1.86, -7.13);
+    put(arcadeScene, box(0.06, 1.05, 1.5), lam(0xf4f2ea), -HW + 0.28, 2.24, -5.23);
+    put(arcadeScene, box(0.065, 0.07, 1.52), lam(0xe2454d), -HW + 0.26, 2.76, -5.23);
+    put(arcadeScene, box(0.065, 0.07, 1.52), lam(0xe2454d), -HW + 0.26, 1.72, -5.23);
+    put(arcadeScene, box(0.065, 0.5, 0.06), lam(0xe2454d), -HW + 0.26, 2.24, -5.23 - 0.44);
+    put(arcadeScene, box(0.065, 0.5, 0.06), lam(0xe2454d), -HW + 0.26, 2.24, -5.23 + 0.44);
+    const rim = put(arcadeScene, new THREE.TorusGeometry(0.3, 0.035, 8, 24), bas(0xff8a2a), -HW + 0.56, 1.86, -5.23);
     rim.rotation.x = Math.PI / 2;
     const net = new THREE.Mesh(new THREE.ConeGeometry(0.29, 0.44, 14, 4, true), new THREE.MeshBasicMaterial({ color: 0xffffff, wireframe: true, transparent: true, opacity: 0.75, toneMapped: false }));
-    net.position.set(-HW + 0.56, 1.62, -7.13); arcadeScene.add(net);
-    const ball = solid(put(arcadeScene, sph(0.17, 16, 12), lam(0xf2792a), -HW + 0.72, 2.62, -7.72));
-    const seam = put(arcadeScene, new THREE.TorusGeometry(0.171, 0.012, 6, 20), lam(0x5a2410), -HW + 0.72, 2.62, -7.72);
+    net.position.set(-HW + 0.56, 1.62, -5.23); arcadeScene.add(net);
+    const ball = solid(put(arcadeScene, sph(0.17, 16, 12), lam(0xf2792a), -HW + 0.72, 2.62, -5.82));
+    const seam = put(arcadeScene, new THREE.TorusGeometry(0.171, 0.012, 6, 20), lam(0x5a2410), -HW + 0.72, 2.62, -5.82);
     seam.rotation.y = Math.PI / 4;
-    arcadeInt.nearSpots.push({ act: "arcadeHoop", kind: "b", x: -HW + 0.45, z: -8.0, hw: 0.6, hd: 2.0, reach: 0.95, label: "🏀 HOOP CHALLENGE 구경" });
+    arcadeInt.nearSpots.push({ act: "arcadeHoop", kind: "b", x: -HW + 0.45, z: -6.1, hw: 0.6, hd: 2.0, reach: 0.95, label: "🏀 HOOP CHALLENGE 구경" });
   }
 
   /* ── 🏆 명예의 전당 게시판 (뒷벽 중앙) — village/arcadeRankings 읽기 전용 ── */
@@ -8311,7 +8451,7 @@ function tick(now) {
     } else if (arcadeInt.on) {
       /* 오락실 벽 밖으로 카메라가 빠지지 않도록 방 안으로 가둔다 (좁아진 폭 9.6m에 동기화) */
       desired.x = clamp(desired.x, -(arcadeInt.HW - 0.55), arcadeInt.HW - 0.55);
-      desired.z = clamp(desired.z, -10.4, 10.85);
+      desired.z = clamp(desired.z, arcadeInt.ZN + 0.6, arcadeInt.ZS - 0.15);
       desired.y = clamp(desired.y, 1.0, 4.9);
     }
   }
