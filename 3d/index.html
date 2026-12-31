@@ -925,6 +925,18 @@
   .nick-actions .btn.primary{background:var(--yellow)}
   .nick-actions .btn.ghost{background:#FFFDF6}
   .nick-note{margin:10px 0 0;font-size:11px;line-height:1.45;color:#6B7C92}
+  /* ── 2026-12-31: 💬 광장 이모지 인사 바 (👋 ❤️ 🎉) — 광장에서만, 좌측 하단(터치 기기에서는 조이스틱 위) ── */
+  #emoBar{position:fixed;left:calc(var(--sl) + 12px);bottom:calc(var(--sb) + 22px);z-index:24;display:none;gap:5px;padding:5px;
+    border-radius:999px;background:rgba(22,38,58,.40);border:1px solid rgba(255,255,255,.24);box-shadow:0 4px 14px rgba(10,20,40,.22);
+    -webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);opacity:0;pointer-events:none;transition:opacity .22s ease, bottom .2s ease}
+  body.touch #emoBar{bottom:calc(var(--sb) + 146px)}
+  body.touch #emoBar.lift{bottom:calc(var(--sb) + 204px)}  /* 근접 안내(#nearBtn · 터치 152px)가 뜨면 그 위로 살짝 올라가 겹침 0 */
+  #emoBar.show{display:flex;opacity:1;pointer-events:auto}
+  #emoBar button{width:42px;height:42px;min-width:42px;padding:0;border-radius:50%;border:1px solid rgba(255,255,255,.28);
+    background:rgba(255,247,232,.16);font-size:21px;line-height:1;display:inline-flex;align-items:center;justify-content:center;cursor:pointer;font-family:inherit}
+  #emoBar button:active{transform:scale(.92);background:rgba(255,247,232,.32)}
+  body.in-theater #emoBar, body.in-arcade #emoBar, body.in-stage-seat #emoBar, body.in-seat #emoBar, body.shot-mode #emoBar{display:none !important}
+
   /* OG 공유 썸네일 캡처용 — 화면 UI 숨김 */
   body.shot-mode #top, body.shot-mode #hint, body.shot-mode #joy, body.shot-mode #actions, body.shot-mode #nearBtn,
   body.shot-mode #bubble, body.shot-mode #toast, body.shot-mode #loading, body.shot-mode #nickGate { display:none !important; }
@@ -940,8 +952,7 @@
 <canvas id="c" aria-label="3D 태구마을 광장"></canvas>
 
 <div id="loading">
-  <div>🌳 3D 태구마을을 준비하고 있어요...</div>
-  <div class="sub">잠시만 기다려 주세요</div>
+  <div>🏡 엄태구 마을로 들어가는 중...</div>
 </div>
 
 <div id="top">
@@ -966,6 +977,13 @@
     <button type="button" class="abtn ab" id="btnAbara">🧋 아바라</button>
   </div>
   <div id="cnt"></div>
+</div>
+
+<!-- 2026-12-31: 💬 광장 이모지 인사 바 (👋 ❤️ 🎉) — 광장에서만 보이고, 누르면 내 캐릭터 머리 위로 3.5초 둥실 -->
+<div id="emoBar" role="group" aria-label="이모지로 인사하기">
+  <button type="button" class="emo-btn" data-emo="👋" aria-label="손 흔들며 인사">👋</button>
+  <button type="button" class="emo-btn" data-emo="❤️" aria-label="하트 보내기">❤️</button>
+  <button type="button" class="emo-btn" data-emo="🎉" aria-label="축하하기">🎉</button>
 </div>
 
 <button type="button" id="nearBtn" aria-live="polite"></button>
@@ -1090,6 +1108,7 @@ try { const _svLang = window.localStorage.getItem(LANG_KEY); if (_svLang === "en
 const EN_TEXT = {
   /* 화면 · 상단/하단 버튼 */
   "🌳 3D 태구마을을 준비하고 있어요...": "🌳 Getting Taegoo Village 3D ready...",
+  "🏡 엄태구 마을로 들어가는 중...": "🏡 Entering Um Tae-goo Village...",
   "잠시만 기다려 주세요": "Just a moment, please",
   "🌳 3D 태구마을 · 1단계 시험판": "🌳 Taegoo Village 3D · Preview",
   "배경음악 켜기 / 끄기": "Toggle background music",
@@ -9485,6 +9504,96 @@ function newyearWatch() {
   }, 250);
 }
 
+/* ── 2026-12-31: 🎆 새해 밤하늘 미니 불꽃놀이 — 광장 밤(저녁 분위기)에만 6~10초 간격으로 1발씩 ──────────
+   · 발동 기간은 새해 인사(NEWYEAR_WINDOWS)와 같다(지금~2027-01-03 23:59:59 · 설 2027-02-06~02-09 · KST). ?testny=1 이면 낮에도 미리보기.
+   · 광장(!interior.on && !arcadeInt.on)의 밤/저녁 분위기(nightCur > 0.45)일 때만 하늘 위(x -16~16 · y 12~19 · z -22~-10)에 1발.
+   · 파티클 18~24개 · 파스텔 5색(샴페인 골드·연분홍·민트·하늘·라벤더) · 1.6~2.2초 동안 퍼졌다가 서서히 사라진다.
+   · 지오메트리·재질·텍스처는 풀 4발분만 처음 한 번 만들고 재사용한다(반복 생성·메모리 누수 0). */
+const FW_COLORS = [0xffe2a0, 0xffc2d4, 0xb9efd8, 0xbfe3ff, 0xd5c4ff];
+const FW_POOL_N = 4, FW_PER = 24;
+const fireworks = { pool: [], order: 0, nextAt: 0, spawned: 0, tex: null, mat: null, test: null };
+function fireworksInit() {
+  if (fireworks.pool.length) return;
+  const c = document.createElement("canvas"); c.width = c.height = 64;
+  const x = c.getContext("2d");
+  const g = x.createRadialGradient(32, 32, 0, 32, 32, 32);
+  g.addColorStop(0, "rgba(255,255,255,1)"); g.addColorStop(0.3, "rgba(255,255,255,.8)"); g.addColorStop(1, "rgba(255,255,255,0)");
+  x.fillStyle = g; x.fillRect(0, 0, 64, 64);
+  const tex = new THREE.CanvasTexture(c); tex.colorSpace = THREE.SRGBColorSpace;
+  fireworks.tex = tex;
+  fireworks.mat = new THREE.PointsMaterial({ size: 0.9, map: tex, vertexColors: true, transparent: true, opacity: 0.9, depthWrite: false, blending: THREE.AdditiveBlending, sizeAttenuation: true, toneMapped: false });
+  for (let i = 0; i < FW_POOL_N; i++) {
+    const geo = new THREE.BufferGeometry();
+    geo.setAttribute("position", new THREE.BufferAttribute(new Float32Array(FW_PER * 3), 3));
+    geo.setAttribute("color", new THREE.BufferAttribute(new Float32Array(FW_PER * 3), 3));
+    const pts = new THREE.Points(geo, fireworks.mat);
+    pts.visible = false; pts.frustumCulled = false; pts.renderOrder = 4;
+    scene.add(pts);
+    fireworks.pool.push({ pts: pts, geo: geo, pos: geo.attributes.position, col: geo.attributes.color, vel: new Float32Array(FW_PER * 3), base: new THREE.Color(), t: 0, life: 0, active: false, n: FW_PER });
+  }
+}
+function fireworksSpawn() {
+  fireworksInit();
+  let b = null;
+  for (let i = 0; i < fireworks.pool.length; i++) { const q = fireworks.pool[(fireworks.order + i) % fireworks.pool.length]; if (!q.active) { b = q; fireworks.order = (fireworks.order + i + 1) % fireworks.pool.length; break; } }
+  if (!b) return false;
+  const n = 18 + Math.floor(Math.random() * 7);   // 파티클 18~24개
+  const ox = (Math.random() * 2 - 1) * 16, oy = 12 + Math.random() * 7, oz = -22 + Math.random() * 12;
+  const col = new THREE.Color(FW_COLORS[Math.floor(Math.random() * FW_COLORS.length)]);
+  if (Math.random() < 0.1) col.setHex(FW_COLORS[0]);   // 가끔 따뜻한 샴페인 골드 한 발
+  const R = 1.9 + Math.random() * 1.4;
+  b.t = 0; b.life = 1.6 + Math.random() * 0.6; b.n = n; b.active = true; b.base.copy(col);
+  for (let i = 0; i < FW_PER; i++) {
+    const j = i * 3;
+    if (i < n) {
+      /* 구 표면 위 고른 분포(파이보 공식) — 동그랗게 퍼진다 */
+      const u = Math.random() * 2 - 1, th = Math.random() * Math.PI * 2, rr = Math.sqrt(1 - u * u);
+      const spd = R * (0.72 + Math.random() * 0.42);
+      b.vel[j] = rr * Math.cos(th) * spd; b.vel[j + 1] = u * spd * 0.92; b.vel[j + 2] = rr * Math.sin(th) * spd * 0.75;
+      b.pos.setXYZ(i, ox, oy, oz);
+      b.col.setXYZ(i, col.r * 0.9, col.g * 0.9, col.b * 0.9);
+    } else {
+      b.vel[j] = b.vel[j + 1] = b.vel[j + 2] = 0;
+      b.pos.setXYZ(i, ox, oy, oz);
+      b.col.setXYZ(i, 0, 0, 0);
+    }
+  }
+  b.pos.needsUpdate = true; b.col.needsUpdate = true;
+  b.pts.visible = true;
+  fireworks.spawned++;
+  return true;
+}
+function fireworksTick(dt, ns) {
+  const inPlaza = !interior.on && !arcadeInt.on;
+  if (!inPlaza) {
+    /* 극장·오락실 안에서는 잠시 멈추고 숨긴다(밖으로 나오면 다시 3.5~5.5초 뒤 첫 발) */
+    for (let i = 0; i < fireworks.pool.length; i++) { const b = fireworks.pool[i]; if (b.active) { b.active = false; b.pts.visible = false; } }
+    fireworks.nextAt = 0;
+    return;
+  }
+  if (fireworks.test === null) { try { fireworks.test = new URLSearchParams(location.search).get("testny") === "1"; } catch (e) { fireworks.test = false; } }
+  const allowed = !!newyearWindow() && (fireworks.test || nightCur > 0.45);
+  if (!allowed) { fireworks.nextAt = 0; }
+  else {
+    if (!fireworks.nextAt) fireworks.nextAt = ns + 3.5 + Math.random() * 2.0;
+    if (ns >= fireworks.nextAt) { fireworksSpawn(); fireworks.nextAt = ns + 6 + Math.random() * 4; }   // 6~10초 간격
+  }
+  for (let i = 0; i < fireworks.pool.length; i++) {
+    const b = fireworks.pool[i]; if (!b.active) continue;
+    b.t += dt;
+    const k = b.t / b.life;
+    if (k >= 1) { b.active = false; b.pts.visible = false; continue; }
+    const drag = Math.pow(1 - k, 0.9);
+    const fade = k < 0.12 ? 0.55 + 0.45 * (k / 0.12) : Math.pow(1 - (k - 0.12) / 0.88, 1.35);
+    for (let p = 0; p < b.n; p++) {
+      const j = p * 3;
+      b.pos.setXYZ(p, b.pos.getX(p) + b.vel[j] * dt * drag, b.pos.getY(p) + (b.vel[j + 1] * drag - 0.4 * k) * dt, b.pos.getZ(p) + b.vel[j + 2] * dt * drag);
+      b.col.setXYZ(p, b.base.r * fade * 0.72, b.base.g * fade * 0.72, b.base.b * fade * 0.72);
+    }
+    b.pos.needsUpdate = true; b.col.needsUpdate = true;
+  }
+}
+
 /* ── 관리인 소년태구 인사 — 2D 태구마을과 같은 음성 · 5종(2026-12-31 '게시판' 멘트 삭제) · 셔플 백 ─────────
    MGR_LINES[i] ↔ MGR_VOICES[i] 는 반드시 1:1 짝! (3번째 멘트 삭제와 함께 mgr_voice_03 도 빠졌다) */
 const MGR_LINES = [
@@ -9692,6 +9801,92 @@ function updateFloaters(dt) {
     }
   }
 }
+
+/* ── 2026-12-31: 💬 광장 이모지 인사 (👋 ❤️ 🎉) ────────────────────────────────────────────────
+   광장에서만 보이는 작고 반투명한 3버튼 바. 누르면 내 캐릭터 머리 위에 캔버스 스프라이트(renderOrder 6)가
+   3.5초 동안 둥실 떠올랐다 사라지고, village/presence3d/{id} 기존 payload에 emo + emoTs(.sv timestamp)만
+   살짝 실어 보낸다(별도 DB 경로·추가 polling 0). 다른 엄공의 emoTs가 5초 이내로 최근이면 그 상대 머리 위에도
+   똑같이 둥실 떠올라 서로 말 없이 인사할 수 있다. */
+const EMO_GREET = ["👋", "❤️", "🎉"];
+const EMO_LIFE = 3.5;
+const emoGreet = { lastTap: 0, pendingEmo: "", barOn: false, lifted: false, me: { sp: null, t0: -1, life: EMO_LIFE } };
+function emoMakeSprite() {
+  const mat = new THREE.SpriteMaterial({ map: emojiTex(EMO_GREET[0]), transparent: true, depthTest: true, depthWrite: false, toneMapped: false, opacity: 0 });
+  const sp = new THREE.Sprite(mat);
+  sp.renderOrder = 6;
+  sp.visible = false;
+  sp.scale.set(0.5, 0.5, 1);
+  sp.userData.emo = { t0: -1, life: EMO_LIFE, emo: "" };
+  return sp;
+}
+function emoSpriteStart(sp, emo, tNow) {
+  if (!sp || EMO_GREET.indexOf(emo) < 0) return;
+  if (sp.material.map !== emojiTex(emo)) { sp.material.map = emojiTex(emo); sp.material.needsUpdate = true; }
+  sp.userData.emo.t0 = tNow; sp.userData.emo.life = EMO_LIFE; sp.userData.emo.emo = emo;
+  sp.material.opacity = 0;
+  sp.visible = true;
+}
+function emoSpriteTick(sp, tNow) {
+  const st = sp && sp.userData && sp.userData.emo;
+  if (!st || st.t0 < 0) return;
+  const k = (tNow - st.t0) / st.life;
+  if (k >= 1) { st.t0 = -1; sp.visible = false; sp.material.opacity = 0; return; }
+  /* 둥실: 살짝 톡 커지며 나타나 easeOut 으로 위로 ~0.7m 떠오르고, 마지막 30%에서 스르륵 사라진다 */
+  const rise = 1 - Math.pow(1 - Math.min(1, k * 1.18), 3);
+  const pop = k < 0.12 ? 0.74 + 0.30 * Math.sin((k / 0.12) * Math.PI * 0.5) : 1;
+  const bob = Math.sin(k * Math.PI * 5) * 0.03 * (1 - k);
+  sp.position.y = 2.6 + rise * 0.7 + bob;
+  const sc = (0.46 + 0.14 * Math.min(1, k / 0.18)) * pop;
+  sp.scale.set(sc, sc, 1);
+  const fadeIn = Math.min(1, k / 0.07);
+  const fadeOut = k < 0.7 ? 1 : Math.max(0, 1 - (k - 0.7) / 0.3);
+  sp.material.opacity = 0.96 * fadeIn * fadeOut;
+}
+function emoBarAllowed() {
+  try {
+    if (interior.on || interior.busy || arcadeInt.on || arcadeInt.busy || stageSeat.on) return false;
+    if (typeof arcadePlay !== "undefined" && arcadePlay && arcadePlay.open) return false;
+    if (typeof modalEl !== "undefined" && modalEl && !modalEl.classList.contains("off")) return false;
+    if (typeof mapOpen !== "undefined" && mapOpen) return false;
+    if (typeof nickGateEl !== "undefined" && nickGateEl && !nickGateEl.hidden) return false;
+    if (document.body.classList.contains("shot-mode")) return false;
+    return true;
+  } catch (e) { return false; }
+}
+function emoBarSync() {
+  const el = $("emoBar"); if (!el) return;
+  const on = emoBarAllowed();
+  if (on !== emoGreet.barOn) { emoGreet.barOn = on; el.classList.toggle("show", on); }
+  if (on) {
+    /* 터치 기기: 근접 안내(#nearBtn)가 뜨면 이모지 바가 그 위로 살짝 lift (390px 가로 겹침 방지) */
+    const lift = !!(typeof nearBtnEl !== "undefined" && nearBtnEl && nearBtnEl.classList.contains("show"));
+    if (lift !== emoGreet.lifted) { emoGreet.lifted = lift; el.classList.toggle("lift", lift); }
+  }
+}
+function emoTap(emo) {
+  if (EMO_GREET.indexOf(emo) < 0 || !emoBarAllowed()) return false;
+  const nowMs = Date.now();
+  if (nowMs - emoGreet.lastTap < 600) return false;   // 연타로 인한 PATCH 도배 방지
+  emoGreet.lastTap = nowMs;
+  if (!emoGreet.me.sp) { emoGreet.me.sp = emoMakeSprite(); player.g.add(emoGreet.me.sp); }
+  emoSpriteStart(emoGreet.me.sp, emo, performance.now() / 1000);
+  emoGreet.pendingEmo = emo;
+  try { presenceWrite(true); } catch (e) {}   // emo + emoTs(.sv) 를 기존 presence payload 에 얹어 바로 보냄
+  return true;
+}
+function emoGreetTick() {
+  emoBarSync();
+  const nsec = performance.now() / 1000;
+  emoSpriteTick(emoGreet.me.sp, nsec);
+  try { for (const rm of presence.remotes.values()) { if (rm.emoSp && rm.emoSp.visible) emoSpriteTick(rm.emoSp, nsec); } } catch (e) {}
+}
+try {
+  const eb = $("emoBar");
+  if (eb) eb.querySelectorAll("button[data-emo]").forEach(function (b) {
+    b.addEventListener("pointerdown", function (e) { e.stopPropagation(); });
+    b.addEventListener("click", function (e) { e.stopPropagation(); emoTap(b.getAttribute("data-emo")); });
+  });
+} catch (e) {}
 
 function greet() {
   const m = nextMente();
@@ -10372,7 +10567,10 @@ function presencePillUpdate() {
 function presencePayload() {
   /* 2026-12-31: 벤치에 앉아 있는 동안에는 앉은 자리(벤치 좌석 안) 대신 그 줄 가운데 통로 좌표를 알린다 — 다른 엄공 화면에 내 아바타가 벤치를 뚫고 서 있는 것처럼 보이지 않게 */
   const px = stageSeat.on ? STAGE_BENCH_ROWS[stageSeat.row] : player.x, pz = stageSeat.on ? 0 : player.z;
-  return { nick: presenceNick(), x: Math.round(px * 100) / 100, z: Math.round(pz * 100) / 100, yaw: Math.round(player.g.rotation.y * 100) / 100, moving: player.speed > 0.3, room: presence.room, ts: Date.now() };
+  const body = { nick: presenceNick(), x: Math.round(px * 100) / 100, z: Math.round(pz * 100) / 100, yaw: Math.round(player.g.rotation.y * 100) / 100, moving: player.speed > 0.3, room: presence.room, ts: Date.now() };
+  /* 2026-12-31: 💬 광장 이모지 인사 — 방금 누른 이모지 1회만 emo + emoTs(.sv timestamp) 로 같이 보낸다 */
+  if (emoGreet.pendingEmo) { body.emo = emoGreet.pendingEmo; body.emoTs = 0; }
+  return body;
 }
 function presenceWrite(force) {
   const now = performance.now();
@@ -10387,7 +10585,9 @@ function presenceWrite(force) {
   presence.lastWrite = now; presence.lastBeat = now; presence.lastSig = sig; presence.writes++;
   try {
     /* 2026-12-31: ts는 Firebase 서버 시각(.sv timestamp)으로 저장 — 기기 시계가 앞서 있어도 유령 엄공이 되지 않는다 */
-    fetch(DB + "/" + PRESENCE_PATH + "/" + presence.id + ".json", { method: "PATCH", headers: { "content-type": "application/json" }, body: JSON.stringify(Object.assign({}, body, { ts: { ".sv": "timestamp" } })), cache: "no-store" })
+    const patch = Object.assign({}, body, { ts: { ".sv": "timestamp" } });
+    if (body.emo) { patch.emoTs = { ".sv": "timestamp" }; emoGreet.pendingEmo = ""; }   /* 💬 이모지 인사는 누른 순간 1회만 emo·emoTs(.sv) 를 얹는다 */
+    fetch(DB + "/" + PRESENCE_PATH + "/" + presence.id + ".json", { method: "PATCH", headers: { "content-type": "application/json" }, body: JSON.stringify(patch), cache: "no-store" })
       .then((r) => { if (!r.ok) throw new Error("HTTP " + r.status); presence.online = true; })
       .catch(() => { presence.fails++; });
   } catch (e) { presence.fails++; }
@@ -10437,11 +10637,12 @@ function presenceMakeRemote(o) {
   g.visible = false;
   g.position.set(o.x, 0, o.z); g.rotation.y = o.yaw;
   scene.add(g);
-  return { id: o.id, g: g, legL: legL, legR: legR, armL: armL, armR: armR, label: label, nick: o.nick, x: o.x, z: o.z, yaw: o.yaw, px: o.x, pz: o.z, tx: o.x, tz: o.z, tyaw: o.yaw, moving: false, room: o.room, phase: Math.random() * 6, first: true, lastSeen: Date.now() };
+  return { id: o.id, g: g, legL: legL, legR: legR, armL: armL, armR: armR, label: label, nick: o.nick, x: o.x, z: o.z, yaw: o.yaw, px: o.x, pz: o.z, tx: o.x, tz: o.z, tyaw: o.yaw, moving: false, room: o.room, phase: Math.random() * 6, first: true, lastSeen: Date.now(), lastEmoTs: 0, emoSp: null };
 }
 function presenceRemoveRemote(id, rm) {
   try { scene.remove(rm.g); } catch (e) {}
   try { if (rm.label && rm.label.material) { if (rm.label.material.map) rm.label.material.map.dispose(); rm.label.material.dispose(); } } catch (e) {}
+  try { if (rm.emoSp && rm.emoSp.material) rm.emoSp.material.dispose(); } catch (e) {}   /* 이모지 텍스처는 공유 캐시(emojiTex)라 재질만 정리 */
   try { rm.g.traverse((o) => { if (o.geometry && o.geometry.dispose) o.geometry.dispose(); }); } catch (e) {}
   presence.remotes.delete(id);
 }
@@ -10457,7 +10658,7 @@ function presenceApply(v) {
     /* 2026-12-31: age >= -60000 && age < 45000 — 지난 항목은 물론, 기기 시계가 앞선 미래 ts 항목(유령 엄공)도 차단 */
     const age = now - ts;
     if (!(age >= -60000 && age < PRESENCE_STALE_MS)) continue;
-    others.push({ id: k, nick: (typeof e.nick === "string" && e.nick.trim()) ? e.nick.trim().slice(0, 16) : T("엄공"), x: Number(e.x) || 0, z: Number(e.z) || 0, yaw: Number(e.yaw) || 0, moving: !!e.moving, room: (e.room === "theater" || e.room === "arcade") ? e.room : "plaza", ts: ts });
+    others.push({ id: k, nick: (typeof e.nick === "string" && e.nick.trim()) ? e.nick.trim().slice(0, 16) : T("엄공"), x: Number(e.x) || 0, z: Number(e.z) || 0, yaw: Number(e.yaw) || 0, moving: !!e.moving, room: (e.room === "theater" || e.room === "arcade") ? e.room : "plaza", ts: ts, emo: (typeof e.emo === "string" && EMO_GREET.indexOf(e.emo) >= 0) ? e.emo : "", emoTs: Number(e.emoTs) || 0 });
   }
   others.sort((a, b) => b.ts - a.ts);
   presence.others = others.length;
@@ -10473,6 +10674,15 @@ function presenceApply(v) {
     if (rm.nick !== o.nick) { rm.nick = o.nick; try { relabelSprite(rm.label, o.nick); } catch (e) {} }
     rm.room = o.room; rm.tx = o.x; rm.tz = o.z; rm.tyaw = o.yaw; rm.moving = o.moving; rm.lastSeen = o.ts;
     if (rm.first) { rm.x = o.x; rm.z = o.z; rm.yaw = o.yaw; rm.px = o.x; rm.pz = o.z; rm.first = false; }
+    /* 2026-12-31: 💬 다른 엄공이 보낸 이모지 인사 — emoTs가 최근 5초 이내(시계 오차 -60초 허용)이고 새 인사일 때만 그 캐릭터 머리 위에 둥실 */
+    if (o.emo && o.emoTs > 0 && o.emoTs !== rm.lastEmoTs) {
+      const ea = now - o.emoTs;
+      if (ea >= -60000 && ea <= 5000) {
+        rm.lastEmoTs = o.emoTs;
+        if (!rm.emoSp) { rm.emoSp = emoMakeSprite(); rm.g.add(rm.emoSp); }
+        emoSpriteStart(rm.emoSp, o.emo, performance.now() / 1000);
+      }
+    }
   });
   for (const pair of Array.from(presence.remotes)) { if (!keep[pair[0]]) presenceRemoveRemote(pair[0], pair[1]); }
   presencePillUpdate();
@@ -10722,6 +10932,9 @@ function tick(now) {
   presenceTick(dt);
   updateFloaters(dt);
   updateSnow(dt, time);
+  /* 💬 광장 이모지 인사 바·머리 위 이모지 · 🎆 새해 밤하늘 미니 불꽃놀이 */
+  emoGreetTick();
+  fireworksTick(dt, performance.now() / 1000);
 
   /* 나무 전구 반짝임 · 별 회전 · 선물상자 살짝 들썩 */
   const bm = treeGroup.userData.bulbMat;
@@ -11105,6 +11318,10 @@ window.__3d = {
   /* 2026-12-31: 🎉 새해 인사(2027 신정 · 설) 점검용 */
   get newyearInfo() { const b = $("nyListen"); return { window: newyearWindow(), done: newyear.done, armed: newyear.armed, plays: newyear.plays, pillHidden: !!(b && b.hidden), pillText: b ? b.textContent : null, bubbleOff: bubbleEl.classList.contains("off"), bubbleText: bubbleText.textContent, audio: { src: (newyearEl.getAttribute("src") || ""), paused: newyearEl.paused, ended: newyearEl.ended, cur: Math.round((newyearEl.currentTime || 0) * 100) / 100, dur: newyearEl.duration || null, vol: newyearEl.volume }, bgmVol: bgm.el ? bgm.el.volume : null, hop: mayor.hop }; },
   testNewYear(opts) { const o = opts || {}; newyear.done = false; const ok = newyearGreet({ force: true, fallback: o.fallback === true }); return { ok: ok, info: this.newyearInfo }; },
+  /* 2026-12-31: 🎆 새해 미니 불꽃놀이 · 💬 광장 이모지 인사 점검용 */
+  get fireworksInfo() { return { pool: fireworks.pool.length, active: fireworks.pool.filter((b) => b.active).length, spawned: fireworks.spawned, nextAt: Math.round(fireworks.nextAt * 100) / 100, nightCur: Math.round(nightCur * 100) / 100, window: newyearWindow() }; },
+  emoTap(emo) { return emoTap(emo); },
+  get emoInfo() { return { barOn: emoGreet.barOn, pendingEmo: emoGreet.pendingEmo, meVisible: !!(emoGreet.me.sp && emoGreet.me.sp.visible), remotes: Array.from(presence.remotes.values()).map((rm) => ({ id: rm.id, nick: rm.nick, lastEmoTs: rm.lastEmoTs || 0, emoVisible: !!(rm.emoSp && rm.emoSp.visible) })) }; },
 };
 
 /* ── 🌐 KR / EN 전환 실행 (2026-12-31) ─────────────────────── */
