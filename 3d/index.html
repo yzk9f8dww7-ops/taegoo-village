@@ -8359,7 +8359,6 @@ function sitOnSeat(row, side, col) {
   $("exitTheater").hidden = true;
   $("seatPanel").classList.add("show");
   if (nearSpotCur) { nearSpotCur = null; nearBtnEl.classList.remove("show"); }
-  toast("🪑 의자에 앉았어요");
 }
 function standUpFromSeat() {
   const s = interior.seat;
@@ -8597,7 +8596,6 @@ function sitOnBench(row, side) {
   document.body.classList.add("in-stage-seat");
   if (nearSpotCur) { nearSpotCur = null; nearBtnEl.classList.remove("show"); }
   $("stagePanel").classList.add("show");
-  toast("🪑 벤치에 앉았어요");
 }
 function standUpFromBench() {
   if (!stageSeat.on) return;
@@ -9197,7 +9195,7 @@ function openArcadeGame(cabId) {
     }
   }
   fr.addEventListener("load", () => { try { prepare(); } catch (e) {} });
-  fr.src = "../2d/index.html";   /* 2026-12-31: 2D 마을 백업이 2d/ 로 이동 — 오락실 게임 iframe 도 그곳 */
+  fr.src = "../games/engine.html";   /* 2026-12-31: /2d/ 는 3D 리다이렉트로 바뀌어 2D 게임 엔진을 games/engine.html 로 복원 (2d/ 와 같은 depth → ../assets 등 상대경로 유지) */
 }
 function closeArcadeGame() {
   if (arcadePlay.cleanup) { try { arcadePlay.cleanup(); } catch (e) {} arcadePlay.cleanup = null; }
