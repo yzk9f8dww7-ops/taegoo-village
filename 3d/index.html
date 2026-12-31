@@ -113,6 +113,15 @@
   #standBtn{flex:0 0 auto;font-family:inherit;font-size:12.5px;line-height:1.1;padding:7px 12px;border-radius:999px;border:1px solid rgba(255,214,122,.72);
     background:rgba(255,214,122,.15);color:#FFE9B0;cursor:pointer;white-space:nowrap}
   #standBtn:active{transform:scale(.96)}
+  /* ── 2026-12-31: 극장·야외공연장 목록 탭 (3탭) — 390px에서도 한 줄 · 가로 넘침 0 ── */
+  .sp-tabs{display:flex;gap:5px;margin-bottom:8px;min-width:0;width:100%}
+  .sp-tab{flex:1 1 0;min-width:0;font-family:inherit;font-size:12.5px;line-height:1.15;font-weight:600;padding:8px 4px;border-radius:12px;
+    border:1px solid rgba(255,255,255,.14);background:rgba(255,255,255,.06);color:rgba(255,247,232,.78);cursor:pointer;
+    white-space:nowrap;overflow:hidden;text-overflow:ellipsis;text-align:center;letter-spacing:-.2px}
+  .sp-tab:active{transform:scale(.97)}
+  .sp-tab.on{background:linear-gradient(180deg,#ffd76a,#e0a63a);color:#2a1218;border-color:rgba(255,214,122,.95);font-weight:700;box-shadow:0 3px 10px rgba(224,166,58,.3)}
+  #stagePanel .sp-tab.on{background:linear-gradient(180deg,#ffe08a,#e0a63a);border-color:rgba(255,214,122,.95)}
+  @media(max-width:430px){ .sp-tabs{gap:4px} .sp-tab{font-size:11.5px;padding:8px 2px;border-radius:11px;letter-spacing:-.4px} }
   #seatList{display:flex;flex-direction:column;gap:6px;max-height:32vh;overflow-y:auto;-webkit-overflow-scrolling:touch}
   .seat-video{display:flex;align-items:center;gap:10px;width:100%;text-align:left;font-family:inherit;color:#FFF7E8;cursor:pointer;
     padding:8px 10px;border-radius:14px;border:1px solid rgba(255,255,255,.12);
@@ -740,14 +749,24 @@
     <div class="sp-tag">🎬 태구극장 <small>보고 싶은 영상을 골라 보세요</small></div>
     <button type="button" id="standBtn">일어나기</button>
   </div>
-  <div id="seatList"></div>
+  <div class="sp-tabs" id="seatTabs" role="tablist" aria-label="태구극장 영상 분류">
+    <button type="button" class="sp-tab on" role="tab" aria-selected="true" data-tab="trailer" id="seatTabTrailer">🎬 예고편</button>
+    <button type="button" class="sp-tab" role="tab" aria-selected="false" data-tab="short" id="seatTabShort">🎞️ 단편 본편</button>
+    <button type="button" class="sp-tab" role="tab" aria-selected="false" data-tab="clip" id="seatTabClip">🍿 명장면·클립</button>
+  </div>
+  <div id="seatList" role="tabpanel"></div>
 </div>
 <div id="stagePanel" role="region" aria-label="야외공연장 공식 비하인드 영상 목록">
   <div class="sp-head">
     <div class="sp-tag">🎪 야외공연장 <small>엄태구 공식 비하인드 · 보고 싶은 영상을 골라 보세요</small></div>
     <button type="button" id="stageStandBtn">일어나기</button>
   </div>
-  <div id="stageList"></div>
+  <div class="sp-tabs" id="stageTabs" role="tablist" aria-label="야외공연장 영상 분류">
+    <button type="button" class="sp-tab on" role="tab" aria-selected="true" data-tab="teamhope" id="stageTabTeamhope">🏢 TEAMHOPE</button>
+    <button type="button" class="sp-tab" role="tab" aria-selected="false" data-tab="magazine" id="stageTabMagazine">📸 화보·인터뷰</button>
+    <button type="button" class="sp-tab" role="tab" aria-selected="false" data-tab="promo" id="stageTabPromo">🎤 홍보·비하인드</button>
+  </div>
+  <div id="stageList" role="tabpanel"></div>
 </div>
 <div id="cinemaPlayer" role="dialog" aria-modal="true" aria-label="영상 재생">
   <div class="cp-bar">
@@ -6218,12 +6237,86 @@ mapPanel.addEventListener("pointerdown", (e) => { if (e.target === mapPanel) set
    - 양옆 빨간 극장 좌석 줄(충돌체) · 벽 포스터 갤러리(../assets/posters/...)
    - 🎬 전체 작품 목록(79편) 팝업 · ← 마을로 나가기
    ══════════════════════════════════════════════════════════════ */
-/* ── 21-b-0. 3D 태구극장 상영 영상 목록 (2026-12-31) ───────────
-   검증된 공식 영상만 이 배열에 추가한다 — { id: YouTube ID, title, sub }.
-   영상은 사용자가 목록에서 고를 때만 iframe을 만들고, 닫거나 일어나면 제거한다. */
-const THEATER_VIDEOS = [
-  { id: "y9XGC6iwgwM", title: "낙원의 밤 공식 예고편", sub: "Netflix 공식 · 2:40 · 태구 역" }
+/* ── 21-b-0. 3D 태구극장 상영 영상 목록 (2026-12-31 · 3탭: 예고편 / 단편 본편 / 명장면·클립) ───────────
+   검증된 공식 채널 영상만 이 배열에 추가한다 — { id: YouTube ID, title, sub }.
+   전부 YouTube oEmbed HTTP 200 + author_name 공식 채널(방송사·배급사·OTT·영화제·감독·제작사) 확인 완료.
+   팬 재업로드·팬 편집 영상 없음. 평소엔 ID·제목·채널·길이 글자만 저장하고
+   사용자가 목록에서 고를 때만 iframe을 만들고, 닫거나 일어나면 제거한다. */
+const THEATER_TRAILERS = [
+  /* ── JTBC Drama · 〈놀아주는 여자〉 (2024) ── */
+  { id: "RkYljPnv9Aw", title: "〈놀아주는 여자〉 2차 티저", sub: "JTBC Drama · 0:48 · 티저" },
+  { id: "TFzcTmJwSzs", title: "〈놀아주는 여자〉 1차 티저", sub: "JTBC Drama · 0:42 · 엄태구X한선화" },
+  { id: "bwiHK9wlbtY", title: "〈놀아주는 여자〉 3차 티저", sub: "JTBC Drama · 0:43 · 엄태구X한선화X권율" },
+  { id: "yw7f42jrqHc", title: "〈놀아주는 여자〉 엄태구 캐릭터 티저", sub: "JTBC Drama · 0:16 · 캐릭터 티저" },
+  { id: "6u3dRShy-b4", title: "〈놀아주는 여자〉 카리스마 엄태구 티저", sub: "JTBC Drama · 0:16 · 캐릭터 티저" },
+  /* ── Disney Plus Korea · 〈조명가게〉 (2024) ── */
+  { id: "3lRMb4awUvo", title: "〈조명가게〉 메인 예고편", sub: "Disney Plus Korea · 1:55 · 메인 예고편" },
+  { id: "2gOOyYoHAJ4", title: "〈조명가게〉 티저 예고편", sub: "Disney Plus Korea · 1:11 · 티저" },
+  /* ── Netflix · 〈낙원의 밤〉 (2020) ── */
+  { id: "1itQo-0xGVY", title: "〈낙원의 밤〉 공식 예고편", sub: "Netflix Korea · 2:38 · 태구 역" },
+  { id: "t2dMYVKajJE", title: "〈낙원의 밤〉 티저 예고편", sub: "Netflix Korea · 1:02 · 티저" },
+  { id: "y9XGC6iwgwM", title: "〈낙원의 밤〉 영문 공식 예고편", sub: "Netflix 공식 · 2:41 · Night in Paradise" },
+  /* ── 롯데엔터테인먼트 · 〈와일드 씽〉 (2026) ── */
+  { id: "zAI1f8FuMc0", title: "〈와일드 씽〉 메인 예고편", sub: "롯데엔터테인먼트 · 1:25 · 메인 예고편" },
+  { id: "HOtqSlyr4Ek", title: "〈와일드 씽〉 멤버 소개 영상", sub: "롯데엔터테인먼트 · 2:27 · 멤버 소개" },
+  /* ── 롯데엔터테인먼트 · 〈콘크리트 유토피아〉 (2023) ── */
+  { id: "hAO9a1xSo3M", title: "〈콘크리트 유토피아〉 메인 예고편", sub: "롯데엔터테인먼트 · 1:59 · 메인 예고편" },
+  { id: "5VxP4FDekko", title: "〈콘크리트 유토피아〉 티저 예고편", sub: "롯데엔터테인먼트 · 1:10 · 티저" },
+  /* ── Warner Bros. Korea · 〈밀정〉 (2016) ── */
+  { id: "bVXhxAdytfI", title: "〈밀정〉 1차 예고편", sub: "Warner Bros. Korea · 1:25 · 1차 예고편" },
+  { id: "-dLJ_Wxxals", title: "〈밀정〉 2차 예고편", sub: "Warner Bros. Korea · 1:45 · 2차 예고편" },
+  { id: "zgRMN8brmdc", title: "〈밀정〉 스페셜 예고편", sub: "Warner Bros. Korea · 1:03 · 스페셜" },
+  /* ── 쇼박스 · 〈택시운전사〉 (2017) ── */
+  { id: "ZjVK09RDRY0", title: "〈택시운전사〉 2차 메인 예고편", sub: "쇼박스 SHOWBOX · 1:51 · 메인 예고편" },
+  /* ── NEW(잇츠뉴) · 〈안시성〉 (2018) ── */
+  { id: "X8Mk6h3MK-Y", title: "〈안시성〉 런칭 예고편", sub: "NEW 잇츠뉴 · 0:46 · 런칭 예고편" },
+  { id: "7qXD8jC2Cic", title: "〈안시성〉 메인 30초 예고편", sub: "NEW 잇츠뉴 · 0:31 · 메인 예고" },
+  /* ── OCN · 〈구해줘 2〉 (2019) ── */
+  { id: "VxfdrfHlqiw", title: "〈구해줘 2〉 메인 예고", sub: "OCN · 0:16 · 메인 예고" },
+  { id: "0bDlLBritWk", title: "〈구해줘 2〉 본격 사이비 예고", sub: "OCN · 0:31 · 예고" },
+  { id: "844Oey9k49Q", title: "〈구해줘 2〉 엄태구 캐릭터 예고", sub: "OCN · 0:31 · 캐릭터 예고" },
+  /* ── tvN DRAMA · 〈홈타운〉 (2021) ── */
+  { id: "0nnshmUork8", title: "〈홈타운〉 메인 예고", sub: "tvN DRAMA · 0:31 · 메인 예고" },
+  { id: "O8PlKIC3B9A", title: "〈홈타운〉 최면 티저", sub: "tvN DRAMA · 0:16 · 엄태구 티저" },
+  /* ── CGV · 〈차이나타운〉 (2015) ── */
+  { id: "ptktTXl_JmQ", title: "〈차이나타운〉 메인 예고편", sub: "CGV 공식 · 1:19 · 메인 예고편" },
+  /* ── 한국영화아카데미(KAFA) · 〈어른도감〉 (2018) · 〈잉투기〉 (2013) ── */
+  { id: "dBEciEInLHs", title: "〈어른도감〉 메인 예고편", sub: "한국영화아카데미 · 1:08 · 메인 예고편" },
+  { id: "0iHCdHUv0PY", title: "〈잉투기〉 예고편", sub: "한국영화아카데미 · 1:59 · 엄태화 감독" },
+  /* ── 부산국제영화제 · 〈업보 KARMA〉 (2023) 단편 경쟁 예고 ── */
+  { id: "GIADRgn994U", title: "〈업보 KARMA〉 BIFF2023 예고편", sub: "부산국제영화제 · 0:39 · 단편 경쟁" }
 ];
+const THEATER_SHORTS = [
+  /* 사용자 검증 완료 단편 본편 3편 (전부 oEmbed HTTP 200 · 공식 채널) */
+  { id: "up_HUmZMdEo", title: "〈빛이 좋은 시간〉 (2009) 본편", sub: "이정민 감독 · 15:39 · 단편 본편" },
+  { id: "I95aX8MwJj4", title: "〈이 말 뿐이 할수없는〉 본편", sub: "29sfilm official · 0:30 · 조용익 감독" },
+  { id: "pbchiRetTXk", title: "〈또 다른 나〉 본편", sub: "29sfilm official · 0:30 · 조용익 감독" }
+];
+const THEATER_CLIPS = [
+  /* ── JTBC Drama · 〈놀아주는 여자〉 명장면·엔딩 ── */
+  { id: "_uiQcLqJLIk", title: "[키스 엔딩] 10회 · 다른 남자랑 있는 거 싫습니다", sub: "JTBC Drama · 3:04 · 10회 키스 엔딩" },
+  { id: "xFoyy-Wzkbw", title: "[키스 엔딩] 5회 · 취한 한선화의 기습 키스", sub: "JTBC Drama · 2:14 · 5회 키스 엔딩" },
+  { id: "hF4Y5m_5RlI", title: "10회 · 한선화의 서툰 고백 후 직진 입맞춤", sub: "JTBC Drama · 3:01 · 10회 명장면" },
+  { id: "ZzbigTSILAU", title: "16회 · 은하야 사랑해, 뜨거운 으른 키스", sub: "JTBC Drama · 2:16 · 16회 키스" },
+  { id: "Ud9oTkrQyIU", title: "[희생 엔딩] 15회 · 아버지 대신 칼을 맞고 쓰러진 엄태구", sub: "JTBC Drama · 4:06 · 15회 엔딩" },
+  { id: "eyfgOg34d_E", title: "5회 · 훅 들어온 엄태구 스킨십에 설레는 한선화", sub: "JTBC Drama · 1:40 · 5회 명장면" },
+  /* ── Disney Plus Korea · 〈조명가게〉 선공개 클립 ── */
+  { id: "RI50wf8XmkU", title: "[조명가게] 1-4회 선공개 · 묘한 첫(?) 만남", sub: "Disney Plus Korea · 2:41 · 선공개" },
+  { id: "NarDCzAj4XU", title: "[조명가게] 5-6회 선공개 · 설레는 현민, 슬픈 지영", sub: "Disney Plus Korea · 1:58 · 선공개" },
+  { id: "GhUKoPh19Dw", title: "[조명가게] 7-8회 선공개 · 어서 가, 나도 따라갈게", sub: "Disney Plus Korea · 2:23 · 선공개" },
+  /* ── Netflix Korea · 〈낙원의 밤〉 클립 ── */
+  { id: "-P3OeXUexe8", title: "전여빈이 조폭 태구를 압도하는 방법", sub: "Netflix Korea · 7:37 · 낙원의 밤" },
+  { id: "50AOI3SeLyk", title: "이 말투 낯설지 않아, 마이사", sub: "Netflix Korea · 2:31 · 낙원의 밤" },
+  /* ── OCN · 〈구해줘 2〉 명장면 ── */
+  { id: "XI6bBzkl410", title: "엄태구 VS 천호진, 술병 깨부수며 2차전 돌입", sub: "OCN · 1:56 · 구해줘 2 EP.4" },
+  { id: "8jFlStYdwpw", title: "깽판요정 엄태구 등장 '이 사기꾼 새끼들!'", sub: "OCN · 2:03 · 구해줘 2 EP.7" },
+  /* ── tvN DRAMA · 〈홈타운〉 명장면 ── */
+  { id: "yy2hwqEQzpk", title: "유재명을 죽이지 않은 엄태구", sub: "tvN DRAMA · 2:20 · 홈타운 EP.8" },
+  { id: "vFsy2u-w894", title: "최광일이 엄태구에게 꼼짝 못하게 된 이유", sub: "tvN DRAMA · 3:03 · 홈타운 EP.11" }
+];
+const THEATER_TABS = { trailer: THEATER_TRAILERS, short: THEATER_SHORTS, clip: THEATER_CLIPS };
+let seatTab = "trailer";
+function seatTabList() { return THEATER_TABS[seatTab] || THEATER_TRAILERS; }
 const interior = {
   on: false, busy: false,
   HW: 10, ZN: -14.5, ZS: 16.5, H: 8.4,
@@ -6688,11 +6781,18 @@ const SEAT_PITCH = 6.7 / 6, SEAT_COLS = 6, SEAT_EYE_Y = 1.62;
 function seatColumnX(side, col) { return side * 5.05 + (col - 2.5) * SEAT_PITCH; }
 function nearestSeatCol(side, x) { return clamp(Math.round((x - side * 5.05) / SEAT_PITCH + 2.5), 0, SEAT_COLS - 1); }
 let cinemaVideoIdx = -1, cinemaMode = null;   // cinemaMode: "theater" (태구극장 좌석) | "stage" (야외공연장 벤치)
+function setSeatTab(tab) {
+  if (!THEATER_TABS[tab]) return;
+  seatTab = tab;
+  const tabs = document.querySelectorAll("#seatTabs .sp-tab");
+  tabs.forEach((b) => { const on = b.dataset.tab === tab; b.classList.toggle("on", on); b.setAttribute("aria-selected", on ? "true" : "false"); });
+  renderSeatList();     // 목록만 즉시 교체 — 지금 스크린에서 재생 중인 영상·iframe 은 건드리지 않는다
+}
 function renderSeatList() {
   const list = $("seatList");
   if (!list) return;
   list.innerHTML = "";
-  THEATER_VIDEOS.forEach((v, i) => {
+  seatTabList().forEach((v, i) => {
     const b = document.createElement("button");
     b.type = "button"; b.className = "seat-video"; b.dataset.videoId = v.id; b.dataset.videoIdx = String(i);
     b.setAttribute("aria-label", v.title + " 재생");
@@ -6736,7 +6836,7 @@ function openCinema(v, idx, mode) {
   $("cinemaPlayer").classList.add("on");
 }
 function playCinemaVideo(i) {
-  const v = THEATER_VIDEOS[i];
+  const v = seatTabList()[i];
   if (!v || !interior.seat.on) return;
   openCinema(v, i, "theater");
   $("seatPanel").classList.remove("show");
@@ -6776,27 +6876,77 @@ function standUpFromSeat() {
   updateNearBtn();
 }
 
-/* ── 21-d. 🎪 야외공연장 벤치 앉기 · 공식 비하인드 영상 목록 · 무대 LED 재생 (2026-12-31) ───────
+/* ── 21-d. 🎪 야외공연장 벤치 앉기 · 공식 비하인드 영상 목록 · 무대 LED 재생 (2026-12-31 · 3탭) ───────
    - 벤치를 탭하거나 다가가 근접 버튼(🪑 벤치에 앉기) → 벤치 눈높이 1인칭으로 무대 LED 스크린을 바라본다
-   - 앉으면 하단 다크 패널(일어나기 + 공식 비하인드 목록), 영상을 고를 때만 iframe 생성(공용 금테 베젤)
+   - 앉으면 하단 다크 패널(일어나기 + 3탭: 🏢 TEAMHOPE / 📸 화보·인터뷰 / 🎤 홍보·비하인드), 영상을 고를 때만 iframe 생성(공용 금테 베젤)
    - ← 목록으로 / Esc / 일어나기 어느 경로든 iframe 을 about:blank + DOM 제거
-   - STAGE_VIDEOS: 전부 YouTube oEmbed HTTP 200 으로 확인한 공식 영상만. TEAMHOPE 공식이 먼저! */
-const STAGE_VIDEOS = [
-  /* ── TEAMHOPE 공식 (엄태구 매니지먼트사 · 2026-12-31 @TEAMHOPE_ent/videos 에서 ID 확인) ── */
-  { id: "7YUvE-Mm6FU", title: "[엄태구] 구상구 화보집 언박싱 · 와일드씽 N차 관람 이벤트", sub: "TEAMHOPE 공식 · 3:36" },
-  { id: "5IOiK3SrFYU", title: "엄태구장발단 소리질러 · 마리끌레르 화보 비하인드", sub: "TEAMHOPE 공식 · 4:17" },
-  { id: "Yv-HANkFqqU", title: "엄태구 X 엄지 매거진 커버 비하인드", sub: "TEAMHOPE 공식 · 3:19" },
-  { id: "6yA65N-h0J4", title: "나랑 죽을래 나랑 살래 · ‘쓱데이 2025’ 광고 비하인드", sub: "TEAMHOPE 공식 · 4:10" },
-  { id: "JSXUmJU3_s0", title: "TWICE “ME+YOU” M/V 비하인드", sub: "TEAMHOPE 공식 · 3:43" },
-  { id: "Kd24VSGAaB4", title: "태구야 노올자 · 구글플레이 광고 비하인드", sub: "TEAMHOPE 공식 · 3:04" },
-  /* ── 방송사·매거진·플랫폼 공식 ── */
-  { id: "ooOdUj7Dy6g", title: "엘르 코리아 · 엄태구💚엄지 #헬로리틀러브", sub: "ELLE KOREA · 2:04" },
-  { id: "ulYXe2nKB5o", title: "하퍼스 바자 · #잡학사전 조명가게 비하인드", sub: "Harper's BAZAAR · 10:21" },
-  { id: "QPr6nJLoWGI", title: "얼루어 코리아 · 귀한 엄태구 목소리 압축본", sub: "Allure Korea · 5:27" },
-  { id: "QJ7UMMw6wlg", title: "JTBC Drama · 〈놀아주는 여자〉 포스터 촬영 비하인드", sub: "JTBC 공식 · 3:59" },
-  { id: "XETP0fQEeGQ", title: "넷플릭스 코리아 · 아바라 조공 비하인드", sub: "Netflix 공식 · 3:34" },
-  { id: "IlwvH1SnE4g", title: "넷플릭스 코리아 · 아바라 브랜드 맞히기", sub: "Netflix 공식 · 7:33" }
-];
+   - STAGE_TABS: 전부 YouTube oEmbed HTTP 200 + author_name 공식 채널 확인 영상만. TEAMHOPE 공식이 먼저! */
+const STAGE_TABS = {
+  /* ── 🏢 TEAMHOPE 공식 (엄태구 매니지먼트사 · @TEAMHOPE_ent/videos 전수 확인 · 기존 6편 + 추가 14편) ── */
+  teamhope: [
+    { id: "7YUvE-Mm6FU", title: "[엄태구] 구상구 화보집 언박싱 · 와일드씽 N차 관람 이벤트", sub: "TEAMHOPE 공식 · 3:36" },
+    { id: "5IOiK3SrFYU", title: "엄태구장발단 소리질러 · 마리끌레르 화보 비하인드", sub: "TEAMHOPE 공식 · 4:17" },
+    { id: "Yv-HANkFqqU", title: "엄태구 X 엄지 매거진 커버 비하인드", sub: "TEAMHOPE 공식 · 3:19" },
+    { id: "6yA65N-h0J4", title: "나랑 죽을래 나랑 살래 · ‘쓱데이 2025’ 광고 비하인드", sub: "TEAMHOPE 공식 · 4:10" },
+    { id: "JSXUmJU3_s0", title: "TWICE “ME+YOU” M/V 비하인드", sub: "TEAMHOPE 공식 · 3:43" },
+    { id: "Kd24VSGAaB4", title: "태구야 노올자 · 구글플레이 광고 비하인드", sub: "TEAMHOPE 공식 · 3:04" },
+    { id: "3LAam6WC7Os", title: "놀아주는 여자 블루레이 비하인드 · 펭귄 커플", sub: "TEAMHOPE 공식 · 4:01" },
+    { id: "n81APMA5yPc", title: "'조명가게' 홍보 비하인드 · 게임에 진심인 INFP의 하루", sub: "TEAMHOPE 공식 · 4:30" },
+    { id: "dC4LtmS49nE", title: "디즈니+ 조명가게 포스터 촬영 비하인드", sub: "TEAMHOPE 공식 · 1:54" },
+    { id: "EAGslIb2kgE", title: "ELLE 화보 비하인드 · 조명가게보다 밝게 빛나는 비주얼", sub: "TEAMHOPE 공식 · 2:45" },
+    { id: "3V1xV8MuRbg", title: "엄태구 X 엄태화 형제 · 하퍼스 바자 X 까르띠에 화보 비하인드", sub: "TEAMHOPE 공식 · 2:58" },
+    { id: "z-Wk9oKHKn0", title: "하퍼스 바자 · 빅이슈 화보 비하인드", sub: "TEAMHOPE 공식 · 4:02" },
+    { id: "Yl1ao21xf3Q", title: "얼루어 화보 비하인드 · 밤의 거리에서, 혼자.", sub: "TEAMHOPE 공식 · 2:03" },
+    { id: "3gLnv6K3upc", title: "DECET X UM TAE GOO 25SS 비하인드", sub: "TEAMHOPE 공식 · 3:37" },
+    { id: "eELAEwLPmZs", title: "엄태구가 알려주는 혼밥하는 방법 (feat. 써브웨이)", sub: "TEAMHOPE 공식 · 4:32" },
+    { id: "LTfS8fGKfmc", title: "적재(JUKJAE) '그리워' MV 비하인드", sub: "TEAMHOPE 공식 · 3:09" },
+    { id: "colPQI-022Q", title: "제1회 엄태구 팬미팅 비하인드 · 엄지공주님들 모이세요", sub: "TEAMHOPE 공식 · 19:27" },
+    { id: "BOU7M8-qflU", title: "2024 서울국제영화대상 비하인드 · 변요한X엄태구", sub: "TEAMHOPE 공식 · 4:24" },
+    { id: "8uVX0-QHErQ", title: "2024 ASIA MODEL AWARDS 아시아 스타상 수상 비하인드", sub: "TEAMHOPE 공식 · 4:50" },
+    { id: "Q93GrEOm4ac", title: "프로필 촬영장에서 · 영화 찍는 남자", sub: "TEAMHOPE 공식 · 1:32" }
+  ],
+  /* ── 📸 화보·인터뷰 (매거진 공식 채널) ── */
+  magazine: [
+    { id: "ooOdUj7Dy6g", title: "엘르 코리아 · 엄태구💚엄지 #헬로리틀러브", sub: "ELLE KOREA · 2:05" },
+    { id: "ulYXe2nKB5o", title: "하퍼스 바자 · #잡학사전 조명가게 비하인드", sub: "Harper's BAZAAR · 10:21" },
+    { id: "QPr6nJLoWGI", title: "얼루어 코리아 · 귀한 엄태구 목소리 압축본", sub: "Allure Korea · 5:27" },
+    { id: "DtplU5r81pE", title: "엘르 코리아 · 김설현X엄태구 화법 #조명가게", sub: "ELLE KOREA · 9:04" },
+    { id: "Hbt0YCzbNvQ", title: "지큐 코리아 · 씬스틸러 배우 엄태구", sub: "GQ KOREA · 7:29" },
+    { id: "d1wvHTb4e14", title: "에스콰이어 · 엄태구 댓글 인터뷰", sub: "ESQUIRE Korea · 7:47" },
+    { id: "Vx8IsDT6eI4", title: "마리끌레르 · 홈타운 밸런스게임", sub: "Marie Claire Korea · 3:22" },
+    { id: "HpocPxvYA1s", title: "마리끌레르 · 낙원의 밤 전여빈X엄태구 화보 스케치", sub: "Marie Claire Korea · 0:31" },
+    { id: "NZh6AcyA05Y", title: "마리끌레르 · #엄태구로 사는 일", sub: "Marie Claire Korea · 1:01" },
+    { id: "U7kPZMyb5bI", title: "빅이슈 코리아 · 엄태구 커버 인터뷰 메이킹", sub: "THE BIGISSUE KOREA · 5:12" },
+    { id: "fMKuRZMyeN4", title: "빅이슈 코리아 · 엄태구 빅돔 후기", sub: "THE BIGISSUE KOREA · 3:14" },
+    { id: "ULivwqp5-20", title: "코스모폴리탄 · 엄태구X한선화 커플 코인 케미맛ZIP", sub: "COSMOPOLITAN Korea · 5:26" },
+    { id: "iut3nWpsqCk", title: "코스모폴리탄 · 엄태구 줌터뷰", sub: "COSMOPOLITAN Korea · 6:06" }
+  ],
+  /* ── 🎤 홍보·비하인드 (방송사·OTT·플랫폼 공식 채널) ── */
+  promo: [
+    { id: "QJ7UMMw6wlg", title: "JTBC Drama · 〈놀아주는 여자〉 포스터 촬영 비하인드", sub: "JTBC 공식 · 3:59" },
+    { id: "XETP0fQEeGQ", title: "넷플릭스 코리아 · 아바라 조공 비하인드", sub: "Netflix 공식 · 3:34" },
+    { id: "IlwvH1SnE4g", title: "넷플릭스 코리아 · 아바라 브랜드 맞히기", sub: "Netflix 공식 · 7:33" },
+    { id: "dhNIqDDCFXU", title: "디즈니+ · 조명가게 촬영 현장 비하인드", sub: "Disney Plus Korea · 5:40" },
+    { id: "DllPf1zJ2Zc", title: "디즈니+ · 조명가게 선물동산", sub: "Disney Plus Korea · 12:22" },
+    { id: "Y01CHrcVrW4", title: "디즈니+ · 조명가게 신년회 2회", sub: "Disney Plus Korea · 11:51" },
+    { id: "UnNmFvmw-fQ", title: "디즈니+ · 조명가게 '엄태구에게 32살이란..?'", sub: "Disney Plus Korea · 0:36" },
+    { id: "elpCSVyoZZI", title: "디즈니+ · 조명가게 공개 D-DAY", sub: "Disney Plus Korea · 0:45" },
+    { id: "bk684dfkM9M", title: "넷플릭스 · 낙원의 밤 엄태구 '나한테 왜 이래?'", sub: "Netflix Korea · 5:33" },
+    { id: "KiyvC6CVx7I", title: "넷플릭스 · 낙원의 밤 ASMR 아스므르 상담소", sub: "Netflix Korea · 7:00" },
+    { id: "mEGdn8ahRBc", title: "넷플릭스 · 낙원의 밤 전여빈 MC 진행", sub: "Netflix Korea · 12:19" },
+    { id: "WeLskfGlbiM", title: "넷플릭스 · 낙원의 밤 엄태구와 전여빈이 가는 길", sub: "Netflix Korea · 0:36" },
+    { id: "h7N2jA2bf4E", title: "JTBC Drama · 놀아주는 여자 젭드_명장면 (870만 너튜버)", sub: "JTBC Drama · 11:39" },
+    { id: "Q_uhRBPj8Zc", title: "JTBC Drama · 놀아주는 여자 젭드_명장면 (여친 단속)", sub: "JTBC Drama · 12:08" },
+    { id: "MSIY4NZjTKY", title: "JTBC Drama · 놀아주는 여자 젭드_명장면 (들킨 엄태구)", sub: "JTBC Drama · 12:54" },
+    { id: "CBLz9c7cr2E", title: "tvN D ENT · 유퀴즈 엄태구", sub: "tvN D ENT · 18:41" },
+    { id: "IUxUmCXFmHY", title: "tvN D ENT · 바퀴 달린 집 엄태구", sub: "tvN D ENT · 11:40" },
+    { id: "QaI2ou1HU0c", title: "OCN · 구해줘 2 NG 모음", sub: "OCN · 3:20" },
+    { id: "Hhq9p8u7LZo", title: "Google Play Korea · 플레이를 더 특별하게 Full ver.", sub: "Google Play Korea · 6:52" },
+    { id: "Gccs5SkweWY", title: "KT · 엄태구의 역대급 JUMP!", sub: "KT · 0:46" }
+  ]
+};
+let stageTab = "teamhope";
+function stageTabList() { return STAGE_TABS[stageTab] || STAGE_TABS.teamhope; }
 const stageSeat = { on: false, row: 0, side: 1, seatX: 0, seatZ: 0, camX: 0, lookX: STAGE_SCREEN_X, lookY: STAGE_SCREEN.y, lookZ: 0 };
 const stageSeatLook = new THREE.Vector3(STAGE_SCREEN_X, STAGE_SCREEN.y, 0);
 let stageVideoIdx = -1;
@@ -6826,11 +6976,18 @@ function stageSeatView(row, side) {
   }
   return { seatX, seatZ, camX, lookX: sx, lookY, lookZ };
 }
+function setStageTab(tab) {
+  if (!STAGE_TABS[tab]) return;
+  stageTab = tab;
+  const tabs = document.querySelectorAll("#stageTabs .sp-tab");
+  tabs.forEach((b) => { const on = b.dataset.tab === tab; b.classList.toggle("on", on); b.setAttribute("aria-selected", on ? "true" : "false"); });
+  renderStageList();    // 목록만 즉시 교체 — 지금 재생 중인 영상·iframe 은 건드리지 않는다
+}
 function renderStageList() {
   const list = $("stageList");
   if (!list) return;
   list.innerHTML = "";
-  STAGE_VIDEOS.forEach((v, i) => {
+  stageTabList().forEach((v, i) => {
     const b = document.createElement("button");
     b.type = "button"; b.className = "stage-video"; b.dataset.videoId = v.id; b.dataset.videoIdx = String(i);
     b.setAttribute("aria-label", v.title + " 재생");
@@ -6874,7 +7031,7 @@ function standUpFromBench() {
   updateNearBtn();
 }
 function playStageVideo(i) {
-  const v = STAGE_VIDEOS[i];
+  const v = stageTabList()[i];
   if (!v || !stageSeat.on) return;
   openCinema(v, i, "stage");
   $("stagePanel").classList.remove("show");
@@ -8533,8 +8690,10 @@ window.__3d = {
   get seat() { return interior.seat.on ? { on: true, row: interior.seat.row, side: interior.seat.side, col: interior.seat.col, x: interior.seat.x, z: interior.seat.z } : { on: false }; },
   get cinema() {
     const slot = $("cinemaSlot"), fr = slot ? slot.querySelector("iframe") : null;
-    return { playerOn: $("cinemaPlayer").classList.contains("on"), panelOn: $("seatPanel").classList.contains("show"), hasIframe: !!fr, iframeSrc: fr ? fr.src : null, iframeCount: slot ? slot.querySelectorAll("iframe").length : 0, idx: cinemaVideoIdx, videos: THEATER_VIDEOS.map((v) => ({ id: v.id, title: v.title, sub: v.sub })) };
+    return { playerOn: $("cinemaPlayer").classList.contains("on"), panelOn: $("seatPanel").classList.contains("show"), hasIframe: !!fr, iframeSrc: fr ? fr.src : null, iframeCount: slot ? slot.querySelectorAll("iframe").length : 0, idx: cinemaVideoIdx, tab: seatTab, tabs: Object.keys(THEATER_TABS), tabCounts: { trailer: THEATER_TRAILERS.length, short: THEATER_SHORTS.length, clip: THEATER_CLIPS.length }, videos: seatTabList().map((v) => ({ id: v.id, title: v.title, sub: v.sub })) };
   },
+  setSeatTab(tab) { setSeatTab(tab); },
+  get videoCatalog() { const f = (a) => a.map((v) => ({ id: v.id, title: v.title, sub: v.sub })); return { trailer: f(THEATER_TRAILERS), short: f(THEATER_SHORTS), clip: f(THEATER_CLIPS), teamhope: f(STAGE_TABS.teamhope), magazine: f(STAGE_TABS.magazine), promo: f(STAGE_TABS.promo) }; },
   sit(row, side, col) { sitOnSeat(row, side, col); },
   standUp() { standUpFromSeat(); },
   playVideo(i) { playCinemaVideo(i); },
@@ -8544,11 +8703,12 @@ window.__3d = {
   greetManager() { greetManager(); },
   openFilmList() { openModal("theaterList"); },
   /* 2026-12-31: 🎪 야외공연장 벤치 · 공식 비하인드 목록 · 포스터 갤러리 점검용 */
-  get stage() { return { on: stageSeat.on, row: stageSeat.row, side: stageSeat.side, seatX: stageSeat.seatX, seatZ: stageSeat.seatZ, camX: stageSeat.camX, lookX: stageSeat.lookX, lookY: stageSeat.lookY, lookZ: stageSeat.lookZ, benches: stageBenches.map((b) => ({ row: b.row, side: b.side, x: b.x, z: b.z })), rows: STAGE_BENCH_ROWS.slice(), screenX: STAGE_SCREEN_X, screenW: STAGE_SCREEN.w, videos: STAGE_VIDEOS.length, inStageSeatClass: document.body.classList.contains("in-stage-seat") }; },
+  get stage() { return { on: stageSeat.on, row: stageSeat.row, side: stageSeat.side, seatX: stageSeat.seatX, seatZ: stageSeat.seatZ, camX: stageSeat.camX, lookX: stageSeat.lookX, lookY: stageSeat.lookY, lookZ: stageSeat.lookZ, benches: stageBenches.map((b) => ({ row: b.row, side: b.side, x: b.x, z: b.z })), rows: STAGE_BENCH_ROWS.slice(), screenX: STAGE_SCREEN_X, screenW: STAGE_SCREEN.w, videos: STAGE_TABS.teamhope.length + STAGE_TABS.magazine.length + STAGE_TABS.promo.length, tab: stageTab, tabCounts: { teamhope: STAGE_TABS.teamhope.length, magazine: STAGE_TABS.magazine.length, promo: STAGE_TABS.promo.length }, inStageSeatClass: document.body.classList.contains("in-stage-seat") }; },
   get stageCinema() {
     const slot = $("cinemaSlot"), fr = slot ? slot.querySelector("iframe") : null;
-    return { playerOn: $("cinemaPlayer").classList.contains("on"), panelOn: $("stagePanel").classList.contains("show"), hasIframe: !!fr, iframeSrc: fr ? fr.src : null, iframeCount: slot ? slot.querySelectorAll("iframe").length : 0, anyIframeInDoc: document.querySelectorAll("iframe").length, idx: cinemaVideoIdx, mode: cinemaMode, openHref: $("cpOpen").href, openTarget: $("cpOpen").target, openRel: $("cpOpen").rel, title: $("cpTitle").textContent, videos: STAGE_VIDEOS.map((v) => ({ id: v.id, title: v.title, sub: v.sub })) };
+    return { playerOn: $("cinemaPlayer").classList.contains("on"), panelOn: $("stagePanel").classList.contains("show"), hasIframe: !!fr, iframeSrc: fr ? fr.src : null, iframeCount: slot ? slot.querySelectorAll("iframe").length : 0, anyIframeInDoc: document.querySelectorAll("iframe").length, idx: cinemaVideoIdx, mode: cinemaMode, tab: stageTab, tabs: Object.keys(STAGE_TABS), tabCounts: { teamhope: STAGE_TABS.teamhope.length, magazine: STAGE_TABS.magazine.length, promo: STAGE_TABS.promo.length }, openHref: $("cpOpen").href, openTarget: $("cpOpen").target, openRel: $("cpOpen").rel, title: $("cpTitle").textContent, videos: stageTabList().map((v) => ({ id: v.id, title: v.title, sub: v.sub })) };
   },
+  setStageTab(tab) { setStageTab(tab); },
   get posterGallery() {
     const im = document.querySelector("#modalBody .gp-img");
     const q = (s) => { const el = document.querySelector(s); return el ? el.textContent : null; };
@@ -8608,6 +8768,9 @@ $("standBtn").addEventListener("click", (e) => { e.stopPropagation(); standUpFro
 $("cpBack").addEventListener("click", (e) => { e.stopPropagation(); closeCinemaPlayer(); });
 $("cpStand").addEventListener("click", (e) => { e.stopPropagation(); if (stageSeat.on) standUpFromBench(); else standUpFromSeat(); });
 $("stageStandBtn").addEventListener("click", (e) => { e.stopPropagation(); standUpFromBench(); });
+/* 2026-12-31: 극장·야외공연장 목록 3탭 버튼 */
+document.querySelectorAll("#seatTabs .sp-tab").forEach((b) => b.addEventListener("click", (e) => { e.stopPropagation(); setSeatTab(b.dataset.tab); }));
+document.querySelectorAll("#stageTabs .sp-tab").forEach((b) => b.addEventListener("click", (e) => { e.stopPropagation(); setStageTab(b.dataset.tab); }));
 renderSeatList();
 renderStageList();
 </script>
