@@ -154,6 +154,14 @@
     #stageTabs{row-gap:4px}
     #stageTabs .sp-tab{flex:1 1 calc((100% - 8px) / 3);max-width:calc((100% - 8px) / 3);font-size:11px;padding:8px 1px;letter-spacing:-.5px}
   }
+  /* ── 2027-01-01: 태구극장 4탭 (예고편 / 단편 본편 / 명장면·클립 / GV·시사회) — 2+2 두 줄 대칭 (360px에서도 글씨 잘림 0 · 가로 넘침 0) ── */
+  #seatTabs{flex-wrap:wrap;row-gap:5px}
+  #seatTabs .sp-tab{flex:1 1 calc((100% - 5px) / 2);max-width:calc((100% - 5px) / 2);min-width:0}
+  html[lang="en"] #seatTabs .sp-tab{letter-spacing:-.1px}
+  @media(max-width:430px){
+    #seatTabs{row-gap:4px}
+    #seatTabs .sp-tab{flex:1 1 calc((100% - 4px) / 2);max-width:calc((100% - 4px) / 2);padding:8px 2px}
+  }
   /* ── 2026-12-31: KR / EN 토글 (우상단 · 낮/밤 버튼 옆) + 🔊/🔇 BGM 토글 ── */
   #topRight{display:flex;align-items:center;gap:6px;pointer-events:none}
   #bgmBtn{padding:8px 10px;font-size:14px;line-height:1.1;letter-spacing:0}
@@ -1006,6 +1014,7 @@
     <button type="button" class="sp-tab on" role="tab" aria-selected="true" data-tab="trailer" id="seatTabTrailer">🎬 예고편</button>
     <button type="button" class="sp-tab" role="tab" aria-selected="false" data-tab="short" id="seatTabShort">🎞️ 단편 본편</button>
     <button type="button" class="sp-tab" role="tab" aria-selected="false" data-tab="clip" id="seatTabClip">🍿 명장면·클립</button>
+    <button type="button" class="sp-tab" role="tab" aria-selected="false" data-tab="gv" id="seatTabGv">🎤 GV·시사회</button>
   </div>
   <div id="seatList" role="tabpanel"></div>
 </div>
@@ -1145,6 +1154,7 @@ const EN_TEXT = {
   "🎬 예고편": "🎬 Trailers",
   "🎞️ 단편 본편": "🎞️ Short Films",
   "🍿 명장면·클립": "🍿 Scenes & Clips",
+  "🎤 GV·시사회": "🎤 GV & Premieres",
   "야외공연장 공식 비하인드 영상 목록": "Outdoor stage official behind-the-scenes video list",
   "🎪 야외공연장": "🎪 Outdoor Stage",
   "엄태구 공식 비하인드 · 보고 싶은 영상을 골라 보세요": "Um Taegoo official behind-the-scenes · Pick a video to watch",
@@ -7849,7 +7859,7 @@ mapPanel.addEventListener("pointerdown", (e) => { if (e.target === mapPanel) set
    - 양옆 빨간 극장 좌석 줄(충돌체) · 벽 포스터 갤러리(../assets/posters/...)
    - 🎬 전체 작품 목록(79편) 팝업 · ← 마을로 나가기
    ══════════════════════════════════════════════════════════════ */
-/* ── 21-b-0. 3D 태구극장 상영 영상 목록 (2026-12-31 · 3탭: 예고편 / 단편 본편 / 명장면·클립) ───────────
+/* ── 21-b-0. 3D 태구극장 상영 영상 목록 (2026-12-31 · 4탭: 예고편 / 단편 본편 / 명장면·클립 / GV·시사회 · 2027-01-01 gv 탭 신설) ───────────
    검증된 공식 채널 영상만 이 배열에 추가한다 — { id: YouTube ID, title, sub }.
    전부 YouTube oEmbed HTTP 200 + author_name 공식 채널(방송사·배급사·OTT·영화제·감독·제작사) 확인 완료.
    팬 재업로드·팬 편집 영상 없음. 평소엔 ID·제목·채널·길이 글자만 저장하고
@@ -7946,9 +7956,24 @@ const THEATER_CLIPS = [
   /* 2027-01-01: 출발! 비디오여행 판소리 복서 · 북극성 3회 · 찬란한 유산 18-1 */
   { id: "qV-hPV1CFxQ", title: "중국에 취권이 있다면 한국에는 판소리 복싱이 있다! · 판소리 복서", sub: "출발! 비디오여행 · MBC 240818" },
   { id: "890KpsoY3Og", title: "북한 국방위원장 김한상의 정체? · [북극성] 3회", sub: "Disney+ Korea · 특별출연" },
-  { id: "d-8R2qkJUEw", title: "찬란한 유산 EP.18-1 (진상 손님 엄태구)", sub: "SBS 옛날 드라마 - 빽드 · 14:54" }
+  { id: "d-8R2qkJUEw", title: "찬란한 유산 EP.18-1 (진상 손님 엄태구)", sub: "SBS 옛날 드라마 - 빽드 · 14:54" },
+  /* 2027-01-01: 쇼박스 SHOWBOX 공식 클립 — 〈가려진 시간〉(2016) (oEmbed HTTP 200 · author_name '쇼박스 SHOWBOX' 확인) */
+  { id: "sDsMtdit9eg", title: "가려진 시간 – 멈춰버린 시간 (6/10) | 강동원 엄태구", sub: "쇼박스 SHOWBOX · 클립" }
 ];
-const THEATER_TABS = { trailer: THEATER_TRAILERS, short: THEATER_SHORTS, clip: THEATER_CLIPS };
+/* ── 2027-01-01 신설: 🎤 GV·시사회 탭 (전부 oEmbed HTTP 200 · 공식/주최 채널 확인 — 안시성 GV 2편은 야외공연장 홍보·비하인드에서 이동) ── */
+const THEATER_GV = [
+  { id: "6JVNk3fDwgQ", title: "[Full] 영화 '안시성' 제보회 GV · 압구정CGV", sub: "supershinstudio · GV Full" },
+  { id: "dwYb-sDDTI8", title: "[Full2/2] 영화 '안시성' 츄잉챗 GV · 롯데시네마 월드타워", sub: "supershinstudio · GV Full" },
+  { id: "7S40apq57-s", title: "[Full] 영화 '어른도감' 시네마톡 GV · CGV압구정", sub: "supershinstudio · GV Full" },
+  { id: "mDvEqiG-6kY", title: "[풀영상] 엄태구·이재인 '어른도감' 언론시사회", sub: "K-Culture NOW by 연합뉴스 · 언론시사회" },
+  { id: "7D71tfLFYEI", title: "[뉴스인스타] 180813 '어른도감' 언론시사회 질의응답", sub: "NewsInStar · 언론시사회" },
+  { id: "QhYVeztRWiI", title: "[차이나타운] 긴장한 엄태구 \"목표요? 그냥 잘 넘어갔으면...\"", sub: "Vstar · 제작보고회" },
+  { id: "IXYfkd2_Z8A", title: "엄태구, 알고 보니 수줍은 남자? \"부끄러워 설현 에스코트 못해\" ('안시성' 제작보고회)", sub: "스포츠서울 · 제작보고회" },
+  { id: "vRT27U5TCHw", title: "김동완·엄태구, 훈훈한 외모로 완성한 ‘숨멎’ 수트핏 (춘사영화제)", sub: "뉴스인사이드 · 춘사영화제" },
+  { id: "KGU6SoYmugg", title: "[MHN] 엄태구, 백상예술대상 레드카펫", sub: "MHN · 백상예술대상" },
+  { id: "pzEenA2PF-4", title: "엄태구, 촬영 생각만 하는 완벽한 영화 바보 · 낙원의 밤 제작발표회", sub: "톱데일리 · 210402" }
+];
+const THEATER_TABS = { trailer: THEATER_TRAILERS, short: THEATER_SHORTS, clip: THEATER_CLIPS, gv: THEATER_GV };
 let seatTab = "trailer";
 function seatTabList() { return THEATER_TABS[seatTab] || THEATER_TRAILERS; }
 const interior = {
@@ -8587,7 +8612,7 @@ const STAGE_TABS = {
     /* 2027-01-01: 어른도감 박선영의 씨네타운 공식 클립 */
     { id: "DyshsaEE8Qo", title: "엄태구 명대사 + 이재인 겨울왕국 더빙 [SBS 박선영의 씨네타운]", sub: "SBS Radio 에라오 · 2:27 · 어른도감" }
   ],
-  /* ── 🎤 홍보·비하인드 (방송사·OTT·플랫폼 공식 채널 · 뮤비·광고 4편은 📺 뮤비/광고, 놀여 명장면 3편은 태구극장 🍿 명장면·클립으로 이동 · 조명가게 신년회 삭제 · 2027-01-01 GV Full 2편 = 16편) ── */
+  /* ── 🎤 홍보·비하인드 (방송사·OTT·플랫폼 공식 채널 · 뮤비·광고 4편은 📺 뮤비/광고, 놀여 명장면 3편은 태구극장 🍿 명장면·클립으로 이동 · 조명가게 신년회 삭제 · 2027-01-01 안시성 GV 2편은 태구극장 🎤 GV·시사회로 이동 · 어른도감 포스터 비하인드·낙원의밤 20주년 응원 추가 = 16편) ── */
   promo: [
     { id: "QJ7UMMw6wlg", title: "JTBC Drama · 〈놀아주는 여자〉 포스터 촬영 비하인드", sub: "JTBC 공식 · 3:59" },
     { id: "XETP0fQEeGQ", title: "넷플릭스 코리아 · 아바라 조공 비하인드", sub: "Netflix 공식 · 3:34" },
@@ -8604,9 +8629,9 @@ const STAGE_TABS = {
     /* 2027-01-01: 놀아주는 여자 스페셜·마지막 비하인드 공식 2편 */
     { id: "dS8tVIbXveQ", title: "[스페셜] 30분 동안 엄태구가 질투합니다 · 남친 엄쪽이", sub: "JTBC Drama · 29:54 · 놀아주는 여자" },
     { id: "Tm165pWAjKQ", title: "[메이킹] 언제든 놀아주실 거죠? 〈놀아주는 여자〉 마지막 비하인드", sub: "JTBC Drama · 26:11 · 놀아주는 여자" },
-    /* 2027-01-01: 안시성 GV 풀버전 직캠 원본 (supershinstudio · oEmbed 200) */
-    { id: "6JVNk3fDwgQ", title: "[Full] 영화 '안시성' 제보회 GV · 압구정CGV", sub: "supershinstudio · GV Full" },
-    { id: "dwYb-sDDTI8", title: "[Full2/2] 영화 '안시성' 츄잉챗 GV · 롯데시네마 월드타워", sub: "supershinstudio · GV Full" }
+    /* 2027-01-01: 안시성 GV 2편은 태구극장 🎤 GV·시사회 탭으로 이동 · 어른도감 포스터 비하인드 + 낙원의 밤 20주년 번개응원 추가 (oEmbed 200 · author_name 확인) */
+    { id: "RnRg8j4Gy7k", title: "[어른도감] 포스터 촬영현장 비하인드 영상", sub: "한국영화아카데미KAFA · 비하인드" },
+    { id: "UZ9buLcLeZM", title: "[20주년번개응원] 낙원의밤 | 엄태구 배우편", sub: "부산영상위원회 · 20주년 번개응원" }
   ],
   /* ── 🛠️ 단순노동 — 워크맨-Workman 공식 · 티저 + EP.1~EP.20 최종회 = 21편 (author_name '워크맨-Workman' 확인 · 🎉 예능에서 분리) ── */
   simplelabor: [
@@ -11250,10 +11275,10 @@ window.__3d = {
   get seat() { return interior.seat.on ? { on: true, row: interior.seat.row, side: interior.seat.side, col: interior.seat.col, x: interior.seat.x, z: interior.seat.z } : { on: false }; },
   get cinema() {
     const slot = $("cinemaSlot"), fr = slot ? slot.querySelector("iframe") : null;
-    return { playerOn: $("cinemaPlayer").classList.contains("on"), panelOn: $("seatPanel").classList.contains("show"), hasIframe: !!fr, iframeSrc: fr ? fr.src : null, iframeCount: slot ? slot.querySelectorAll("iframe").length : 0, idx: cinemaVideoIdx, tab: seatTab, tabs: Object.keys(THEATER_TABS), tabCounts: { trailer: THEATER_TRAILERS.length, short: THEATER_SHORTS.length, clip: THEATER_CLIPS.length }, videos: seatTabList().map((v) => ({ id: v.id, title: v.title, sub: v.sub })) };
+    return { playerOn: $("cinemaPlayer").classList.contains("on"), panelOn: $("seatPanel").classList.contains("show"), hasIframe: !!fr, iframeSrc: fr ? fr.src : null, iframeCount: slot ? slot.querySelectorAll("iframe").length : 0, idx: cinemaVideoIdx, tab: seatTab, tabs: Object.keys(THEATER_TABS), tabCounts: { trailer: THEATER_TRAILERS.length, short: THEATER_SHORTS.length, clip: THEATER_CLIPS.length, gv: THEATER_GV.length }, videos: seatTabList().map((v) => ({ id: v.id, title: v.title, sub: v.sub })) };
   },
   setSeatTab(tab) { setSeatTab(tab); },
-  get videoCatalog() { const f = (a) => a.map((v) => ({ id: v.id, title: v.title, sub: v.sub })); return { trailer: f(THEATER_TRAILERS), short: f(THEATER_SHORTS), clip: f(THEATER_CLIPS), teamhope: f(STAGE_TABS.teamhope), magazine: f(STAGE_TABS.magazine), promo: f(STAGE_TABS.promo), simplelabor: f(STAGE_TABS.simplelabor), variety: f(STAGE_TABS.variety), ads: f(STAGE_TABS.ads) }; },
+  get videoCatalog() { const f = (a) => a.map((v) => ({ id: v.id, title: v.title, sub: v.sub })); return { trailer: f(THEATER_TRAILERS), short: f(THEATER_SHORTS), clip: f(THEATER_CLIPS), gv: f(THEATER_GV), teamhope: f(STAGE_TABS.teamhope), magazine: f(STAGE_TABS.magazine), promo: f(STAGE_TABS.promo), simplelabor: f(STAGE_TABS.simplelabor), variety: f(STAGE_TABS.variety), ads: f(STAGE_TABS.ads) }; },
   sit(row, side, col) { sitOnSeat(row, side, col); },
   standUp() { standUpFromSeat(); },
   playVideo(i) { playCinemaVideo(i); },
