@@ -124,6 +124,33 @@
   .seat-video .sv-title{font-size:14.5px;line-height:1.2;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
   .seat-video .sv-sub{font-size:11.5px;line-height:1.2;color:rgba(255,231,168,.78);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
   @media(max-width:430px){ #seatPanel .sp-tag small{display:none} }
+  /* ── 3D: 🎪 야외공연장 벤치 앉기 · 공식 비하인드 영상 목록 패널 (2026-12-31) ── */
+  body.in-stage-seat #top, body.in-stage-seat #joy, body.in-stage-seat #actions, body.in-stage-seat #nearBtn,
+  body.in-stage-seat #hint, body.in-stage-seat #bubble, body.in-stage-seat #exitTheater, body.in-stage-seat #filmListBtn{display:none !important}
+  #stagePanel{position:fixed;left:50%;bottom:calc(var(--sb) + 14px);z-index:29;width:min(480px, calc(100vw - 24px));
+    transform:translateX(-50%) translateY(14px);opacity:0;pointer-events:none;color:#FFF7E8;
+    background:linear-gradient(180deg,rgba(22,28,62,.94),rgba(9,11,28,.96));border:1px solid rgba(255,214,122,.45);border-radius:20px;
+    box-shadow:0 12px 36px rgba(0,0,0,.55),inset 0 1px 0 rgba(255,255,255,.07);
+    -webkit-backdrop-filter:blur(14px) saturate(1.2);backdrop-filter:blur(14px) saturate(1.2);
+    padding:10px 12px;transition:opacity .28s ease, transform .28s ease}
+  #stagePanel.show{opacity:1;transform:translateX(-50%) translateY(0);pointer-events:auto}
+  #stagePanel .sp-head{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:8px}
+  #stagePanel .sp-tag{min-width:0;font-size:13px;color:#FFD76A;display:flex;align-items:baseline;gap:6px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  #stagePanel .sp-tag small{font-size:11px;color:rgba(255,247,232,.62)}
+  #stageStandBtn{flex:0 0 auto;font-family:inherit;font-size:12.5px;line-height:1.1;padding:7px 12px;border-radius:999px;border:1px solid rgba(255,214,122,.72);
+    background:rgba(255,214,122,.15);color:#FFE9B0;cursor:pointer;white-space:nowrap}
+  #stageStandBtn:active{transform:scale(.96)}
+  #stageList{display:flex;flex-direction:column;gap:6px;max-height:34vh;overflow-y:auto;-webkit-overflow-scrolling:touch}
+  .stage-video{display:flex;align-items:center;gap:10px;width:100%;text-align:left;font-family:inherit;color:#FFF7E8;cursor:pointer;
+    padding:8px 10px;border-radius:14px;border:1px solid rgba(255,255,255,.12);
+    background:linear-gradient(180deg,rgba(52,62,124,.72),rgba(20,24,58,.8))}
+  .stage-video:active{transform:scale(.985)}
+  .stage-video .sv-play{flex:0 0 auto;width:34px;height:34px;border-radius:50%;display:flex;align-items:center;justify-content:center;
+    background:linear-gradient(180deg,#ffe08a,#e0a63a);color:#1c1630;font-size:13px;box-shadow:0 3px 10px rgba(0,0,0,.35)}
+  .stage-video .sv-txt{min-width:0;display:flex;flex-direction:column;gap:2px}
+  .stage-video .sv-title{font-size:14.5px;line-height:1.2;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .stage-video .sv-sub{font-size:11.5px;line-height:1.2;color:rgba(255,231,168,.8);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  @media(max-width:430px){ #stagePanel .sp-tag small{display:none} }
   #cinemaPlayer{position:fixed;inset:0;z-index:45;display:none;flex-direction:column;align-items:center;justify-content:center;gap:10px;
     background:rgba(6,3,8,.9);padding:calc(var(--st) + 10px) 12px calc(var(--sb) + 12px)}
   #cinemaPlayer.on{display:flex}
@@ -233,6 +260,23 @@
 #modalBody .fl-meta{font-size:10.5px;line-height:1.3;color:#BEE3D0;word-break:keep-all}
 #modalBody .fl-empty{margin:16px 0;text-align:center;font-size:13px;color:#BEE3D0}
 @media (max-width:360px){ #modalBody .fl-grid{grid-template-columns:repeat(2,minmax(0,1fr))} }
+/* ── 3D: 태구극장 벽 포스터 확대 갤러리 (액자 12장 → 원본 포스터 · 제목/연도·구분·배역만) ── 2026-12-31 */
+#modal .sheet[data-act="galleryPoster"]{max-height:94vh;max-height:94dvh;background:radial-gradient(circle at 50% 0, rgba(255,196,120,.18), transparent 60%),linear-gradient(180deg,#241423,#120b16 60%,#0B0710);border:3px solid #E9C77A;border-bottom:none;color:#FFE7A8}
+#modal .sheet[data-act="galleryPoster"] .sheet-head h2{color:#FFE7A8;font-family:Jua, Pretendard, sans-serif;text-shadow:0 0 10px rgba(255,196,120,.45)}
+#modal .sheet[data-act="galleryPoster"] #modalClose{background:#2A1A24;color:#FFE7A8;border-color:#7A6A44}
+#modalBody .gp-wrap{display:flex;flex-direction:column;gap:9px}
+#modalBody .gp-stage{position:relative;display:flex;align-items:center;justify-content:center;width:100%;height:min(50vh, 400px);height:min(50dvh, 400px);min-height:200px;background:#08060c;border:2px solid rgba(233,199,122,.55);border-radius:14px;overflow:hidden;box-shadow:inset 0 0 30px rgba(0,0,0,.75)}
+#modalBody .gp-img{display:block;width:100%;height:100%;object-fit:contain;border-radius:6px;user-select:none;-webkit-user-drag:none}
+#modalBody .gp-fb{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;padding:20px;font-family:Jua, Pretendard, sans-serif;font-size:24px;text-align:center}
+#modalBody .gp-count{position:absolute;right:9px;top:9px;font-family:Galmuri11,"Courier New",monospace;font-size:11px;line-height:1;padding:6px 9px;border-radius:999px;background:rgba(10,7,16,.8);border:1px solid rgba(233,199,122,.55);color:#FFE7A8}
+#modalBody .gp-title{margin:2px 0 0;font-family:Jua, Pretendard, sans-serif;font-size:23px;font-weight:400;line-height:1.2;color:#FFF2D8;text-align:center;word-break:keep-all}
+#modalBody .gp-meta{margin:0;font-family:Galmuri11,"Courier New",monospace;font-size:12.5px;line-height:1.4;color:#FFD76A;text-align:center;word-break:keep-all}
+#modalBody .gp-nav{display:flex;align-items:center;justify-content:space-between;gap:7px;margin-top:2px}
+#modalBody .gp-btn{font-family:Jua, Pretendard, sans-serif;font-size:14.5px;line-height:1.1;padding:11px 14px;border-radius:999px;border:1.5px solid rgba(255,214,122,.7);background:linear-gradient(180deg,#55283a,#341826);color:#FFE9B0;cursor:pointer;white-space:nowrap;box-shadow:0 3px 0 rgba(0,0,0,.35)}
+#modalBody .gp-btn:active{transform:translateY(2px);box-shadow:none}
+#modalBody .gp-btn.gp-mid{flex:1 1 auto;min-width:0;font-size:13px;overflow:hidden;text-overflow:ellipsis;background:linear-gradient(180deg,#28405e,#1a2c46);border-color:rgba(190,227,208,.5);color:#DDF1E4;box-shadow:0 3px 0 rgba(0,0,0,.3)}
+#modalBody .gp-foot{display:flex;justify-content:center}
+#modalBody .gp-btn.gp-close{padding:10px 26px;font-size:13.5px;background:rgba(40,30,34,.9);color:#FFE7A8;border-color:rgba(255,214,122,.5);box-shadow:none}
 #modalBody .vn-stop{width:100%}
 #modalBody .vn-caption{margin-top:2px}
 #modalBody [hidden]{display:none !important}
@@ -563,6 +607,13 @@
     <button type="button" id="standBtn">일어나기</button>
   </div>
   <div id="seatList"></div>
+</div>
+<div id="stagePanel" role="region" aria-label="야외공연장 공식 비하인드 영상 목록">
+  <div class="sp-head">
+    <div class="sp-tag">🎪 야외공연장 <small>엄태구 공식 비하인드 · 보고 싶은 영상을 골라 보세요</small></div>
+    <button type="button" id="stageStandBtn">일어나기</button>
+  </div>
+  <div id="stageList"></div>
 </div>
 <div id="cinemaPlayer" role="dialog" aria-modal="true" aria-label="영상 재생">
   <div class="cp-bar">
@@ -960,7 +1011,16 @@ const INFP_POS = { x: -22.3, z: -25.0, ry: 0.73 };     // 2026-12-30: 숲속 빈
 const INFP_TRAIL = { x: INFP_POS.x * 0.62, z: INFP_POS.z * 0.62, r: 4.0 };   // 광장에서 INFP 빈터로 이어지는 숲속 오솔길(캡슐 모양 통행 구역)
 const FORTUNE_POS = { x: 17.4, z: 4.4, ry: -2.35 };   // 2026-12-30: 태구 오락실 오른쪽 — 동서 돌길 남쪽 가장자리·가로등 곁
 const VENDING_POS = { x: -7.55, z: -14.55, ry: 0.3 };  // 태구극장 왼쪽 벽 바로 옆(매표소 반대편)
-const MARQUEE_POS = { x: -17.3, z: -3.7, ry: 1.15 };   // 2026-12-31: 서쪽 돌길 옆 · 마을 게시판 앞 왼편 빈 자리(게시판·편지나무를 가리지 않게)
+/* 2026-12-31: 서쪽 전광판 삭제 — 사용자 "서쪽 전광판은 지우자" → 동쪽 돌길 끝 야외공연장 무대 전광판으로 통일 */
+/* 2026-12-31: 🎪 야외공연장 — 동쪽 돌길 끝(별자리 운세 부스 너머) · 서쪽(돌길·광장)을 바라보는 무대 */
+const STAGE_POS = { x: 25.9, z: 0 };              // 무대 중심 (무대 로컬 +z(앞)이 세계 -x(서쪽)을 향한다 · rotation.y = -π/2)
+const STAGE_DECK_Y = 0.72;                         // 무대 상판 높이
+const STAGE_SCREEN = { y: 2.62, w: 5.76, h: 3.24 }; // 중앙 LED 스크린 (16:9) 중심 높이 · 크기
+const STAGE_SCREEN_X = STAGE_POS.x + 0.88;         // LED 스크린 평면의 세계 x (로컬 z=-0.88)
+const STAGE_BENCH_ROWS = [21.0, 18.9];             // 무대 앞 원목 벤치 두 줄 (x · 앞줄 → 뒷줄)
+const STAGE_BENCH_Z = 1.62;                         // 가운데 통로(폭 1.24m) 양옆 벤치 중심 z
+const STAGE_BENCH_HALF = 1.0;                       // 벤치 길이 2.0m의 절반
+const STAGE_SEAT_EYE_Y = 1.2;                       // 벤치에 앉았을 때 1인칭 눈높이
 const swayers = [];      // 바람에 살랑거리는 매다는 것들 (촛불 랜턴 · 편지 쪽지)
 const treeGroup = new THREE.Group();
 {
@@ -1213,96 +1273,6 @@ boardGroup.position.set(-14, 0, -8);
 boardGroup.rotation.y = Math.atan2(14, 8);
 scene.add(boardGroup);
 regClick(boardGroup, "board");
-
-/* ── 10-b. 📣 아담한 전광판 (서쪽 돌길 옆 · 2D 태구마을 전광판과 연결) ── */
-const MARQUEE_LINES = [
-  "📣 엄태구 이장님과 함께하는 태구마을",
-  "엄공들 오늘도 사랑해요 💛",
-  "태구마을에 오신 걸 환영합니다 🌳",
-  "힘들 땐 INFP 충전소에서 잠깐 쉬어 가요 🔋",
-  "오늘의 추천작은 자판기에서 뽑아 보세요 🎰",
-  "별자리 운세로 오늘의 기운을 확인해요 🔮",
-  "엄태구 배우의 다음 작품도 기대해요 🎬",
-  "다녀가신 모든 분께 좋은 하루가 가득하길 ✨"
-];
-const marqueeGroup = new THREE.Group();
-let marqueeCtx = null, marqueeTex = null, marqueeBg = null, marqueeTextW = 0, marqueeScroll = 0, marqueeLastDraw = -1;
-function drawMarquee(offset) {
-  if (!marqueeCtx || !marqueeBg) return;
-  const cw = 1024, ch = 256, x = marqueeCtx;
-  x.drawImage(marqueeBg, 0, 0);
-  x.font = "112px " + FONT_GAL; x.textAlign = "left"; x.textBaseline = "middle";
-  const tw = marqueeTextW || 1024;
-  const off = ((offset % tw) + tw) % tw;
-  x.shadowColor = "#ffb84a"; x.shadowBlur = 22;
-  x.fillStyle = "#ffd76a";
-  for (let tx = -off; tx < cw; tx += tw) x.fillText(MARQUEE_TEXT, tx, ch / 2 + 6);
-  x.shadowBlur = 0; x.globalAlpha = 0.32; x.fillStyle = "#fff6d8";
-  for (let tx = -off; tx < cw; tx += tw) x.fillText(MARQUEE_TEXT, tx, ch / 2 + 6);
-  x.globalAlpha = 1;
-  const fg = x.createLinearGradient(0, 0, cw, 0);
-  fg.addColorStop(0, "rgba(7,12,22,0.96)"); fg.addColorStop(0.07, "rgba(7,12,22,0)");
-  fg.addColorStop(0.93, "rgba(7,12,22,0)"); fg.addColorStop(1, "rgba(7,12,22,0.96)");
-  x.fillStyle = fg; x.fillRect(0, 0, cw, ch);
-  if (marqueeTex) marqueeTex.needsUpdate = true;
-}
-const MARQUEE_TEXT = MARQUEE_LINES.join("   ★   ") + "   ★   ";
-{
-  const g = marqueeGroup;
-  const navy = lam(0x1b2740), navyD = lam(0x111a2c);
-  const bronze = lam(0xb0834c), bronzeL = lam(0xdcb36a);
-  const postWood = lam(0x7d5636);
-  const boardW = 2.86, boardH = 0.88, boardY = 1.92;
-  // 두 개의 짧은 원목 기둥 + 브론즈 받침·고리
-  [-1.02, 1.02].forEach((px) => {
-    solid(put(g, cyl(0.07, 0.09, 1.42, 10), postWood, px, 0.71, -0.1), true);
-    solid(put(g, cyl(0.15, 0.17, 0.12, 12), bronze, px, 0.06, -0.1));
-    solid(put(g, cyl(0.095, 0.095, 0.06, 12), bronzeL, px, 1.36, -0.1));
-    solid(put(g, sph(0.07, 10, 8), bronzeL, px, 1.45, -0.1));
-  });
-  // 다크 네이비 몸통 + 브론즈 테두리
-  solid(put(g, box(boardW, boardH, 0.26), navy, 0, boardY, 0), true);
-  solid(put(g, box(boardW + 0.12, 0.075, 0.30), bronze, 0, boardY + boardH / 2 + 0.015, 0), true);
-  solid(put(g, box(boardW + 0.12, 0.075, 0.30), bronze, 0, boardY - boardH / 2 - 0.015, 0), true);
-  solid(put(g, box(0.075, boardH + 0.1, 0.30), bronze, -boardW / 2 - 0.01, boardY, 0));
-  solid(put(g, box(0.075, boardH + 0.1, 0.30), bronze, boardW / 2 + 0.01, boardY, 0));
-  // 위·아래 작은 금빛 전구 장식
-  const bulbMat = colorFxMat(0xd9a84e, 0xffe08a);
-  for (let i = 0; i < 7; i++) {
-    const bx = -1.2 + i * 0.4;
-    [boardY + boardH / 2 + 0.075, boardY - boardH / 2 - 0.075].forEach((by) => put(g, sph(0.042, 8, 6), bulbMat, bx, by, 0.12));
-  }
-  const mg1 = glowSprite(0xffc878, 2.8, 0.2); mg1.position.set(0, boardY, 0.2); g.add(mg1);
-  // 흐르는 LED 응원 문구 (캔버스 텍스처)
-  const cw = 1024, ch = 256;
-  const cvs = document.createElement("canvas"); cvs.width = cw; cvs.height = ch;
-  marqueeCtx = cvs.getContext("2d");
-  marqueeBg = document.createElement("canvas"); marqueeBg.width = cw; marqueeBg.height = ch;
-  const bx = marqueeBg.getContext("2d");
-  const gr = bx.createLinearGradient(0, 0, 0, ch); gr.addColorStop(0, "#0c1626"); gr.addColorStop(0.5, "#101d33"); gr.addColorStop(1, "#0a1322");
-  bx.fillStyle = gr; bx.fillRect(0, 0, cw, ch);
-  bx.fillStyle = "rgba(255,255,255,0.05)";
-  for (let yy = 8; yy < ch; yy += 14) for (let xx = (Math.round(yy / 14) % 2 ? 7 : 0); xx < cw; xx += 14) { bx.beginPath(); bx.arc(xx, yy, 1.8, 0, Math.PI * 2); bx.fill(); }
-  bx.strokeStyle = "rgba(220,179,106,0.55)"; bx.lineWidth = 6; roundRect(bx, 8, 8, cw - 16, ch - 16, 26); bx.stroke();
-  marqueeTex = new THREE.CanvasTexture(cvs); marqueeTex.colorSpace = THREE.SRGBColorSpace; marqueeTex.anisotropy = 8;
-  marqueeCtx.font = "112px " + FONT_GAL;
-  marqueeTextW = marqueeCtx.measureText(MARQUEE_TEXT).width;
-  drawMarquee(0);
-  const ledMat = new THREE.MeshBasicMaterial({ map: marqueeTex, toneMapped: false });
-  colorFx.push({ mat: ledMat, day: new THREE.Color(0xd9d2c2), night: new THREE.Color(0xffffff) });
-  const led = new THREE.Mesh(new THREE.PlaneGeometry(2.58, 0.66), ledMat);
-  led.position.set(0, boardY, 0.132); g.add(led);
-  // 뒤판도 살짝 마감
-  solid(put(g, box(boardW - 0.1, boardH - 0.1, 0.03), navyD, 0, boardY, -0.135));
-}
-marqueeGroup.position.set(MARQUEE_POS.x, 0, MARQUEE_POS.z);
-marqueeGroup.rotation.y = MARQUEE_POS.ry;
-scene.add(marqueeGroup);
-regClick(marqueeGroup, "marquee");
-{
-  const fwd = { x: Math.sin(MARQUEE_POS.ry), z: Math.cos(MARQUEE_POS.ry) };
-  addPointLight(MARQUEE_POS.x + fwd.x * 1.3, 1.9, MARQUEE_POS.z + fwd.z * 1.3, 0xffc27a, 7, 7);
-}
 
 /* ── 11. 조형물: 2층 옛날 태구극장 ─────────────────────────── */
 const theaterGroup = new THREE.Group();
@@ -2005,8 +1975,9 @@ let stringHaloMat = null;
   const blocked = (x, z) => {
     if (Math.abs(x) < 2.05 || Math.abs(z) < 2.05) return true;            // 돌길
     if (Math.hypot(x, z) < 9.4) return true;                             // 광장
-    const cs = [[15, -8, 5.4], [-14, -8, 3.2], [10.5, 9.5, 1.9], [4.3, 6, 1.2], [SIGN.x, SIGN.z, 1.5], [TREE_X, TREE_Z, 4.6], [INFP_POS.x, INFP_POS.z, 2.9], [FORTUNE_POS.x, FORTUNE_POS.z, 2.6], [VENDING_POS.x, VENDING_POS.z, 1.4], [MARQUEE_POS.x, MARQUEE_POS.z, 2.4]];
+    const cs = [[15, -8, 5.4], [-14, -8, 3.2], [10.5, 9.5, 1.9], [4.3, 6, 1.2], [SIGN.x, SIGN.z, 1.5], [TREE_X, TREE_Z, 4.6], [INFP_POS.x, INFP_POS.z, 2.9], [FORTUNE_POS.x, FORTUNE_POS.z, 2.6], [VENDING_POS.x, VENDING_POS.z, 1.4]];
     if (x > -7.8 && x < 7.8 && z > -25.9 && z < -13.8) return true;      // 2층 태구극장
+    if (x > 16.4 && Math.abs(z) < 7.4) return true;                       // 2026-12-31: 동쪽 끝 야외공연장 무대·벤치 자리 (꽃·수풀 두지 않음)
     for (const c of cs) if (Math.hypot(x - c[0], z - c[1]) < c[2]) return true;
     for (const s of ENTRANCE_STAKES) if (Math.hypot(x - s[0], z - s[1]) < 0.8) return true;
     for (const lp of LAMPS) if (Math.hypot(x - lp[0], z - lp[1]) < 0.6) return true;
@@ -2056,12 +2027,15 @@ let stringHaloMat = null;
   scene.add(bushIM);
 }
 
-/* ── 16. 겨울 소나무 (가장자리) ─────────────────────────────── */
-[0, 30, 60, 120, 150, 180, 210, 240, 300, 330].forEach((deg, i) => {
-  const a = deg * Math.PI / 180;
-  const R = 22.5 + (i % 2) * 1.5;
-  const px = Math.cos(a) * R, pz = Math.sin(a) * R;
-  const h = 5.2 + (i % 3) * 0.9;
+/* ── 16. 겨울 소나무 (가장자리) ───────────────────────────────
+   2026-12-31: 동쪽 돌길 끝(deg 0 · 22.5,0)을 막고 있던 소나무 제거 → 그 자리에 야외공연장 무대를 세우고,
+   무대 양옆 뒤편(29.7, ±7.6)에 소나무 두 그루를 새로 두어 무대를 프레임처럼 감싼다 */
+const WINTER_PINES = [0, 30, 60, 120, 150, 180, 210, 240, 300, 330]
+  .map((deg, i) => { const a = deg * Math.PI / 180, R = 22.5 + (i % 2) * 1.5; return { deg, x: Math.cos(a) * R, z: Math.sin(a) * R, h: 5.2 + (i % 3) * 0.9, ry: i * 0.9 }; })
+  .filter((p) => p.deg !== 0)
+  .concat([{ deg: -1, x: 29.7, z: 7.6, h: 6.6, ry: 0.4 }, { deg: -1, x: 29.7, z: -7.6, h: 6.2, ry: 1.7 }]);
+WINTER_PINES.forEach((p) => {
+  const px = p.x, pz = p.z, h = p.h;
   const g = new THREE.Group();
   solid(put(g, cyl(0.2, 0.32, h * 0.34, 6), lam(0x6b4a2e), 0, h * 0.17, 0));
   const greens = [0x2e6e4f, 0x357a58, 0x3d8a64];
@@ -2073,7 +2047,7 @@ let stringHaloMat = null;
     put(g, new THREE.ConeGeometry(r * 0.5, hh * 0.42, 8), lam(0xf4f9ff, { flatShading: true }), 0, base + hh * 0.79, 0);
   }
   g.position.set(px, 0, pz);
-  g.rotation.y = i * 0.9;
+  g.rotation.y = p.ry;
   scene.add(g);
 });
 
@@ -2111,6 +2085,7 @@ let stringHaloMat = null;
       const r = sr(ring.r0, ring.r1);
       const x = Math.cos(ang) * r, z = Math.sin(ang) * r;
       if (Math.abs(x) < 4.6 || Math.abs(z) < 4.6) continue;   // 돌길이 숲으로 이어지는 길은 비워 둔다
+      if (x > 21.5 && x < 34 && Math.abs(z) < 10.5) continue;  // 2026-12-31: 동쪽 끝 야외공연장 자리 (무대·트러스·윙을 가리지 않게)
       const h = sr(ring.h0, ring.h1);
       if (rnd() < 0.42) conifer(x, z, h); else roundTree(x, z, h);
     }
@@ -2537,6 +2512,205 @@ regClick(vendingGroup, "vending");
   addPointLight(VENDING_POS.x + fwd.x * 1.1, 1.9, VENDING_POS.z + fwd.z * 1.1, 0xffd28a, 10, 7);
 }
 
+/* ── 16-f. 🎪 야외공연장 (동쪽 돌길 끝 · 중앙 LED 스크린 + 좌우 윙 + 트러스 스포트라이트) ── 2026-12-31
+   - 무대는 서쪽(동쪽 돌길로 들어오는 사람·광장)을 바라본다 (rotation.y = -π/2 → 로컬 +z 가 세계 -x)
+   - 평소엔 가벼운 정적 캔버스(TAEGOO LIVE STAGE)만 표시 — 영상 iframe 은 벤치에 앉아 고를 때만 만든다 */
+const stageGroup = new THREE.Group();
+const stageBenches = [];     // { row, side, x, z }
+const stageBeams = [];       // { mat, base } — 밤에 밝아지는 스포트라이트 빛줄기
+const stageTwinkles = [];    // { mat, phase } — 무대 앞 단 전구 반짝임
+let stageScreenCanvas = null;
+let stageScreenTex = null;
+function drawStageIdleScreen() {
+  const c = stageScreenCanvas; if (!c) return;
+  const x = c.getContext("2d"), W = c.width, H = c.height;
+  const bg = x.createLinearGradient(0, 0, 0, H);
+  bg.addColorStop(0, "#1d2258"); bg.addColorStop(0.55, "#171a46"); bg.addColorStop(1, "#0c0f2e");
+  x.fillStyle = bg; x.fillRect(0, 0, W, H);
+  /* 은은한 별가루 */
+  for (let i = 0; i < 110; i++) {
+    const px = (i * 197 + 31) % W, py = (i * 89 + 17) % H;
+    x.fillStyle = "rgba(255,236,190," + (0.10 + (i % 5) * 0.05).toFixed(2) + ")";
+    x.beginPath(); x.arc(px, py, 1 + (i % 3) * 0.8, 0, Math.PI * 2); x.fill();
+  }
+  /* 가운데 보라·파랑 원형 후광 (레퍼런스 사진의 스포트 느낌) */
+  const cx = W / 2, cy = H * 0.46;
+  const ring = x.createRadialGradient(cx, cy, 30, cx, cy, 280);
+  ring.addColorStop(0, "rgba(160,128,255,0.46)"); ring.addColorStop(0.5, "rgba(100,112,255,0.26)"); ring.addColorStop(1, "rgba(60,70,200,0)");
+  x.fillStyle = ring; x.beginPath(); x.arc(cx, cy, 290, 0, Math.PI * 2); x.fill();
+  x.lineWidth = 7; x.strokeStyle = "rgba(196,168,255,0.55)"; x.beginPath(); x.arc(cx, cy, 206, 0, Math.PI * 2); x.stroke();
+  x.lineWidth = 3; x.strokeStyle = "rgba(255,214,122,0.55)"; x.beginPath(); x.arc(cx, cy, 224, -0.7, 0.95); x.stroke();
+  for (let i = 0; i < 14; i++) {
+    const a = i / 14 * Math.PI * 2 + 0.2;
+    x.fillStyle = "rgba(255,224,150,0.8)";
+    x.beginPath(); x.arc(cx + Math.cos(a) * 206, cy + Math.sin(a) * 206, 4.2, 0, Math.PI * 2); x.fill();
+  }
+  x.textAlign = "center"; x.textBaseline = "middle";
+  x.font = "28px " + FONT_GAL; x.fillStyle = "#ffd76a";
+  x.fillText("★ NOW SHOWING ★", cx, 78);
+  x.shadowColor = "#ffb347"; x.shadowBlur = 26;
+  let fs = 94; x.font = fs + "px " + FONT_JUA;
+  while (x.measureText("TAEGOO LIVE STAGE").width > W - 110 && fs > 40) { fs -= 4; x.font = fs + "px " + FONT_JUA; }
+  x.fillStyle = "#fff4da"; x.fillText("TAEGOO LIVE STAGE", cx, cy - 20);
+  x.shadowBlur = 12;
+  let fs2 = 46; x.font = fs2 + "px " + FONT_JUA;
+  while (x.measureText("벤치에 앉아 공식 비하인드 감상").width > W - 120 && fs2 > 24) { fs2 -= 2; x.font = fs2 + "px " + FONT_JUA; }
+  x.fillStyle = "#ffe08a"; x.fillText("벤치에 앉아 공식 비하인드 감상", cx, cy + 74);
+  x.shadowBlur = 0;
+  x.font = "27px " + FONT_JUA; x.fillStyle = "rgba(255,247,232,0.86)";
+  x.fillText("벤치를 콕 누르거나, 다가가서 ‘벤치에 앉기’를 눌러 보세요", cx, H - 104);
+  x.font = "20px " + FONT_GAL; x.fillStyle = "rgba(190,220,255,0.72)";
+  x.fillText("TEAMHOPE · ELLE KOREA · HARPER'S BAZAAR · ALLURE · JTBC · NETFLIX", cx, H - 52);
+}
+{
+  const g = stageGroup;
+  const TOP = STAGE_DECK_Y;
+  const navyD = lam(0x0e1430), steel = lam(0x4a5474), cream = lam(0xf4f0e2), gold = lam(0xe0b45c);
+  /* ① 낮은 남색 무대 데크 + 앞 중앙 3단 계단 */
+  solid(put(g, box(11.4, TOP - 0.05, 3.4), lam(0x1b2144), 0, (TOP - 0.05) / 2, 0), true);
+  solid(put(g, box(11.4, 0.05, 3.4), lam(0x323d6c), 0, TOP - 0.025, 0), true);
+  for (let k = 1; k <= 3; k++) {
+    const h = TOP * (4 - k) / 4, zc = 1.7 + 0.17 + (k - 1) * 0.34;
+    solid(put(g, box(2.7, h, 0.34), lam(0xd7dbea), 0, h / 2, zc), true);
+    put(g, box(2.74, 0.03, 0.36), cream, 0, h + 0.005, zc);
+  }
+  /* 앞면 흰색 스커트 배너 (계단 양옆) */
+  function frontBanner(text, x, w) {
+    const c = document.createElement("canvas"); c.width = 640; c.height = 112;
+    const bx = c.getContext("2d");
+    bx.fillStyle = "#f6f2e2"; bx.fillRect(0, 0, 640, 112);
+    bx.fillStyle = "#e0b45c"; bx.fillRect(0, 100, 640, 12);
+    bx.fillStyle = "#18224a"; bx.textAlign = "center"; bx.textBaseline = "middle";
+    let fs = 64; bx.font = fs + "px " + FONT_JUA;
+    while (bx.measureText(text).width > 590 && fs > 28) { fs -= 2; bx.font = fs + "px " + FONT_JUA; }
+    bx.fillText(text, 320, 54);
+    const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 8;
+    const m = new THREE.Mesh(new THREE.PlaneGeometry(w, w * 112 / 640), new THREE.MeshBasicMaterial({ map: t, toneMapped: false }));
+    m.position.set(x, 0.36, 1.706); g.add(m);
+  }
+  frontBanner("★ 야외공연장", -3.35, 4.1);
+  frontBanner("TAEGOO LIVE STAGE", 3.35, 4.1);
+  put(g, box(11.44, 0.05, 0.07), gold, 0, TOP + 0.03, 1.72);              // 앞 단 금빛 테두리
+
+  /* ② 중앙 LED 스크린 (정적 캔버스) + 받침·하우징·금빛 테두리 */
+  solid(put(g, box(6.3, 0.4, 0.9), lam(0x111736), 0, TOP + 0.2, -1.0), true);
+  solid(put(g, box(6.2, 3.66, 0.22), lam(0x0c1028), 0, STAGE_SCREEN.y, -1.02), true);
+  put(g, box(6.34, 0.09, 0.08), gold, 0, STAGE_SCREEN.y + STAGE_SCREEN.h / 2 + 0.1, -0.88);
+  put(g, box(6.34, 0.09, 0.08), gold, 0, STAGE_SCREEN.y - STAGE_SCREEN.h / 2 - 0.1, -0.88);
+  stageScreenCanvas = document.createElement("canvas"); stageScreenCanvas.width = 1024; stageScreenCanvas.height = 576;
+  drawStageIdleScreen();
+  stageScreenTex = new THREE.CanvasTexture(stageScreenCanvas); stageScreenTex.colorSpace = THREE.SRGBColorSpace; stageScreenTex.anisotropy = 8;
+  const screenMesh = new THREE.Mesh(new THREE.PlaneGeometry(STAGE_SCREEN.w, STAGE_SCREEN.h), new THREE.MeshBasicMaterial({ map: stageScreenTex, toneMapped: false }));
+  screenMesh.position.set(0, STAGE_SCREEN.y, -0.88);
+  g.add(screenMesh);
+  const sglow = glowSprite(0x9c88ff, 11.5, 0.5); sglow.position.set(0, STAGE_SCREEN.y, -0.55); g.add(sglow);
+
+  /* ③ 좌우 윙 패널 (스크린 옆에서 앞쪽으로 살짝 꺾인 3단 스크린) */
+  function wingTex(sd) {
+    const c = document.createElement("canvas"); c.width = 512; c.height = 600;
+    const wx = c.getContext("2d");
+    const gr = wx.createLinearGradient(0, 0, 0, 600);
+    gr.addColorStop(0, "#1c2856"); gr.addColorStop(0.55, "#131b42"); gr.addColorStop(1, "#0c1230");
+    wx.fillStyle = gr; wx.fillRect(0, 0, 512, 600);
+    for (let i = 0; i < 70; i++) {
+      const px = (i * 97) % 512, py = (i * 53) % 410;
+      wx.fillStyle = "rgba(255,240,200," + (0.14 + (i % 4) * 0.07).toFixed(2) + ")";
+      wx.beginPath(); wx.arc(px, py, 1.5 + (i % 3), 0, Math.PI * 2); wx.fill();
+    }
+    const bandY = 420;
+    wx.fillStyle = "#f6f2e2"; wx.fillRect(0, bandY, 512, 600 - bandY);
+    wx.fillStyle = "#e0b45c"; wx.fillRect(0, bandY, 512, 8);
+    wx.fillStyle = "#18224a"; wx.textAlign = "center"; wx.textBaseline = "middle";
+    wx.font = "66px " + FONT_JUA;
+    wx.fillText(sd < 0 ? "엄태구" : "TAEGOO", 256, bandY + 66);
+    wx.font = "30px " + FONT_JUA; wx.fillStyle = "#7a5a2a";
+    wx.fillText(sd < 0 ? "★ 팬마을 무대 ★" : "★ LIVE STAGE ★", 256, bandY + 130);
+    const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 8;
+    return t;
+  }
+  [-1, 1].forEach((sd) => {
+    const ang = 0.46 * sd, w = 3.0, h = 3.62, cx2 = sd * 4.28, cz2 = -1.32;
+    const wm = new THREE.Mesh(new THREE.PlaneGeometry(w, h), new THREE.MeshBasicMaterial({ map: wingTex(sd), toneMapped: false }));
+    wm.position.set(cx2, TOP + h / 2, cz2); wm.rotation.y = ang; g.add(wm);
+    const back = solid(put(g, box(w + 0.08, h + 0.08, 0.1), navyD, cx2 - Math.sin(ang) * 0.07, TOP + h / 2, cz2 - Math.cos(ang) * 0.07), true);
+    back.rotation.y = ang;
+    const topEdge = put(g, box(w + 0.1, 0.07, 0.14), gold, cx2 - Math.sin(ang) * 0.03, TOP + h + 0.05, cz2 - Math.cos(ang) * 0.03);
+    topEdge.rotation.y = ang;
+  });
+
+  /* ④ 트러스(양쪽 기둥 + 앞뒤 크로스바) + 따뜻한 스포트라이트 7기 + 빛줄기 */
+  [-5.5, 5.5].forEach((tx) => {
+    solid(put(g, box(0.18, 6.0, 0.18), steel, tx, 3.0, -0.55), true);
+    solid(put(g, box(0.55, 0.14, 0.55), lam(0x2a3148), tx, 0.07, -0.55), true);
+  });
+  solid(put(g, box(11.3, 0.16, 0.16), steel, 0, 5.7, 0.52));
+  solid(put(g, box(11.3, 0.1, 0.1), steel, 0, 5.96, -0.55));
+  [-4.0, -1.4, 1.4, 4.0].forEach((tx) => put(g, box(0.08, 0.08, 1.1), steel, tx, 5.84, -0.02));
+  for (let i = 0; i < 7; i++) {
+    const lx = -4.5 + i * 1.5;
+    const can = solid(put(g, cyl(0.125, 0.165, 0.34, 10), lam(0x232a40), lx, 5.5, 0.58)); can.rotation.x = -0.55;
+    const lens = put(g, cyl(0.11, 0.11, 0.04, 10), bas(0xffe9b0), lx, 5.385, 0.665); lens.rotation.x = -0.55;
+    const gl = glowSprite(0xffd27a, 1.55, 0.95); gl.position.set(lx, 5.36, 0.7); g.add(gl);
+    const bMat = new THREE.MeshBasicMaterial({ color: 0xffd08a, transparent: true, opacity: 0.05, blending: THREE.AdditiveBlending, depthWrite: false, side: THREE.DoubleSide, toneMapped: false });
+    const bh = 4.5;
+    const beam = new THREE.Mesh(new THREE.ConeGeometry(0.78, bh, 14, 1, true), bMat);
+    beam.position.set(lx, 5.5 - bh / 2, 0.2); beam.rotation.x = 0.06;
+    g.add(beam);
+    stageBeams.push({ mat: bMat, base: 0.16 });
+  }
+
+  /* ⑤ 무대 앞 단 전구 장식 (밤에 반짝) */
+  put(g, box(10.6, 0.05, 0.07), lam(0x1a2038), 0, TOP + 0.02, 1.78);
+  const bulbGeo = new THREE.SphereGeometry(0.055, 8, 6);
+  for (let i = 0; i < 13; i++) {
+    const bm = new THREE.MeshBasicMaterial({ color: 0xffe2a0, toneMapped: false });
+    put(g, bulbGeo, bm, -5.2 + i * (10.4 / 12), TOP + 0.07, 1.78);
+    stageTwinkles.push({ mat: bm, phase: i * 0.55 });
+  }
+}
+stageGroup.position.set(STAGE_POS.x, 0, STAGE_POS.z);
+stageGroup.rotation.y = -Math.PI / 2;
+scene.add(stageGroup);
+/* 무대 앞 따뜻한 조명 (밤에만 켜짐 — pointLights base × nightCur) */
+addPointLight(STAGE_POS.x - 3.4, 3.2, 0, 0xffc07a, 34, 17);
+addPointLight(STAGE_POS.x + 0.8, 4.8, 0, 0xffb46a, 24, 15);
+addPointLight(STAGE_POS.x - 1.6, 2.0, 4.4, 0xffc98a, 12, 9);
+addPointLight(STAGE_POS.x - 1.6, 2.0, -4.4, 0xffc98a, 12, 9);
+
+/* ── 16-g. 야외공연장 앞 원목 벤치 2줄 × 좌우 2개 (가운데 통로) — 탭·근접 버튼으로 앉아 무대 LED를 본다 ── */
+{
+  const woodM = lam(0xb47c46), woodD = lam(0x8d5d32), woodL = lam(0xc9915a), metal = lam(0x363d58);
+  STAGE_BENCH_ROWS.forEach((bx, row) => {
+    [-1, 1].forEach((side) => {
+      const bz = side * STAGE_BENCH_Z;
+      const g = new THREE.Group();
+      const L = STAGE_BENCH_HALF * 2;
+      /* 철제 다리·등받이 기둥·팔걸이 */
+      [-1, 1].forEach((e) => {
+        const z = e * (STAGE_BENCH_HALF - 0.14);
+        solid(put(g, box(0.06, 0.44, 0.07), metal, 0.2, 0.22, z), true);
+        solid(put(g, box(0.06, 0.44, 0.07), metal, -0.22, 0.22, z), true);
+        const post = solid(put(g, box(0.06, 0.62, 0.07), metal, -0.285, 0.7, z), true); post.rotation.z = 0.16;
+        solid(put(g, box(0.5, 0.05, 0.08), metal, -0.01, 0.41, z), true);
+        solid(put(g, box(0.5, 0.05, 0.06), metal, -0.02, 0.64, z + e * 0.02), true);
+        solid(put(g, box(0.05, 0.2, 0.06), metal, 0.19, 0.54, z + e * 0.02), true);
+      });
+      /* 좌판 널 4장 */
+      [-0.18, -0.06, 0.06, 0.18].forEach((ox, i) => { solid(put(g, box(0.105, 0.05, L), i % 2 ? woodL : woodM, ox + 0.01, 0.46, 0), true); });
+      /* 등받이 널 3장 (살짝 뒤로 기울임) */
+      [0.6, 0.74, 0.88].forEach((oy, i) => {
+        const sl = solid(put(g, box(0.05, 0.1, L), i % 2 ? woodD : woodM, -0.285 - (oy - 0.6) * 0.16, oy, 0), true);
+        sl.rotation.z = 0.16;
+      });
+      g.position.set(bx, 0.04, bz);
+      g.traverse((o) => { if (o.isMesh) { o.userData.act = "sitBench"; o.userData.seatRow = row; o.userData.seatSide = side; } });
+      scene.add(g);
+      clickables.push({ root: g, act: "sitBench" });
+      stageBenches.push({ row, side, x: bx, z: bz });
+    });
+  });
+}
+
 /* ── 17. 캐릭터 만들기 ─────────────────────────────────────── */
 function pivotBox(w, h, d, color) {
   const grp = new THREE.Group();
@@ -2879,7 +3053,6 @@ const colliders = [
   { t: "c", x: INFP_POS.x, z: INFP_POS.z, r: 2.25 },
   { t: "c", x: FORTUNE_POS.x, z: FORTUNE_POS.z, r: 1.6 },
   { t: "c", x: VENDING_POS.x, z: VENDING_POS.z, r: 0.85 },
-  { t: "c", x: MARQUEE_POS.x, z: MARQUEE_POS.z, r: 1.55 },
   /* 숲속 빈터로 물러난 INFP 충전소로 가는 오솔길 양옆 큰 나무 기둥(숲 바깥 링1의 둥근나무 2그루) */
   { t: "c", x: -24.34, z: -19.21, r: 0.85 },
   { t: "c", x: -16.36, z: -24.45, r: 0.85 }
@@ -2887,10 +3060,11 @@ const colliders = [
 /* 입구 길목 전구 기둥(작은 원목 말뚝) */
 ENTRANCE_STAKES.forEach(([sx, sz]) => colliders.push({ t: "c", x: sx, z: sz, r: 0.17 }));
 LAMPS.forEach(([lx, lz]) => colliders.push({ t: "c", x: lx, z: lz, r: 0.32 }));
-[0, 30, 60, 120, 150, 180, 210, 240, 300, 330].forEach((deg, i) => {
-  const a = deg * Math.PI / 180, R = 22.5 + (i % 2) * 1.5;
-  colliders.push({ t: "c", x: Math.cos(a) * R, z: Math.sin(a) * R, r: 0.85 });
-});
+/* 2026-12-31: 가장자리 겨울 소나무 (WINTER_PINES — 동쪽 deg 0 제거 · 무대 양옆 뒤편 2그루)
+   + 16-f·16-g 야외공연장 무대(계단 앞까지)와 앞 원목 벤치 2줄 × 좌우 2개 */
+WINTER_PINES.forEach((p) => colliders.push({ t: "c", x: p.x, z: p.z, r: 0.85 }));
+colliders.push({ t: "b", x: STAGE_POS.x - 0.51, z: 0, hw: 2.21, hd: 5.75 });      // 무대 데크·계단 앞 x 23.18..27.6 · z ±5.75
+stageBenches.forEach((b) => colliders.push({ t: "b", x: b.x, z: b.z, hw: 0.5, hd: STAGE_BENCH_HALF + 0.06 }));
 
 function resolveCollisions(p, rad) {
   for (const c of colliders) {
@@ -3116,7 +3290,7 @@ const TITLES = {
   tree: "💌 편지나무", board: "📋 마을 게시판", theater: "🎬 태구극장",
   arcade: "🎪 태구 오락실", gift: "🎁 선물상자",
   infp: "🔋 INFP충전소", fortune: "🔮 오늘의 별자리 운세", vending: "🎰 오늘의 추천작",
-  marquee: "📣 마을 전광판", theaterList: "🎬 태구극장 · 전체 작품 목록"
+  theaterList: "🎬 태구극장 · 전체 작품 목록", galleryPoster: "🖼 태구극장 포스터 갤러리"
 };
 function h(tag, cls, text) {
   const e = document.createElement(tag);
@@ -4319,21 +4493,6 @@ function renderBody(act) {
       modalBody.appendChild(h("p", "note", "아직 게시판이 조용해요."));
     }
     modalBody.appendChild(h("p", "note", "글쓰기는 정식 전환 후 3D 마을에서도 이어질 예정이에요."));
-  } else if (act === "marquee") {
-    /* 전광판 — DB 쓰기 없이 읽기 전용. 흐르는 응원 문구 + 2D 태구마을 전광판 사진첩(localStorage) 제목을 조용히 보여 준다 */
-    modalBody.appendChild(h("p", "lead", "📣 마을 전광판에 흐르는 응원 문구예요. 가까이서 언제든 다시 볼 수 있어요."));
-    const ul = h("ul", "list");
-    MARQUEE_LINES.forEach((line) => ul.appendChild(liItem("📣", line, null)));
-    modalBody.appendChild(ul);
-    let caps = [];
-    try {
-      const idx = JSON.parse(window.localStorage.getItem("taegu-village.billboard.index") || "null");
-      if (Array.isArray(idx)) idx.forEach((id) => {
-        try { const r = JSON.parse(window.localStorage.getItem("taegu-village.billboard." + id) || "null"); if (r && (r.caption || r.label)) caps.push(r.caption || r.label); } catch (e) {}
-      });
-    } catch (e) {}
-    if (caps.length) modalBody.appendChild(h("p", "note", "📺 2D 태구마을 전광판 사진첩에 걸린 사진 " + caps.length + "장 — " + cut(caps.slice(0, 6).join(" · "), 110)));
-    modalBody.appendChild(h("p", "note", "전광판은 보기 전용이에요. 새 문구와 사진은 2D 태구마을에서 관리자가 올릴 수 있어요."));
   } else if (act === "theater") {
     modalBody.appendChild(h("p", "lead", "엄태구 배우의 79편 필모그래피가 걸릴 극장이에요. 지금은 1단계 시범 버전이라 간판만 반짝이고 있어요 🎬"));
     const ul = h("ul", "list");
@@ -4685,6 +4844,44 @@ function renderBody(act) {
     inp.addEventListener("input", applyFilter);
     applyFilter();
     modalCleanup = null;
+  } else if (act === "galleryPoster") {
+    /* 🖼 태구극장 벽 포스터 액자 확대 갤러리 — 포스터 원본 + 제목 / 연도 · 구분 · 배역만 (설명 없음)
+       이미지는 이 모달을 열 때만 불러온다 (극장 밖에서는 추가 네트워크·텍스처 부하 없음) */
+    const total = POSTER_GALLERY.length;
+    if (!total) { modalBody.appendChild(h("p", "lead", "걸린 포스터가 없어요.")); return; }
+    galleryIdx = ((galleryIdx % total) + total) % total;
+    const p = POSTER_GALLERY[galleryIdx];
+    const wrap = h("div", "gp-wrap");
+    const stg = h("div", "gp-stage");
+    const fb = h("div", "gp-fb", p.title);
+    fb.hidden = true;
+    fb.style.background = "linear-gradient(160deg," + p.bg[0] + "," + p.bg[1] + ")";
+    fb.style.color = p.ink || "#FFF7E8";
+    const im = document.createElement("img");
+    im.className = "gp-img"; im.alt = p.title + " 포스터"; im.decoding = "async";
+    im.src = "../" + p.img;
+    im.onerror = () => { im.style.display = "none"; fb.hidden = false; };
+    stg.appendChild(fb); stg.appendChild(im);
+    stg.appendChild(h("span", "gp-count", (galleryIdx + 1) + " / " + total));
+    wrap.appendChild(stg);
+    wrap.appendChild(h("h3", "gp-title", p.title));
+    wrap.appendChild(h("p", "gp-meta", p.year + " · " + p.kind + " · " + p.role + (/출연$/.test(p.role) ? "" : " 역")));
+    const nav = h("div", "gp-nav");
+    const prev = h("button", "gp-btn", "‹ 이전"); prev.type = "button"; prev.setAttribute("aria-label", "이전 포스터");
+    const all = h("button", "gp-btn gp-mid", "전체 " + THEATER_POSTERS.length + "편 목록"); all.type = "button";
+    const next = h("button", "gp-btn", "다음 ›"); next.type = "button"; next.setAttribute("aria-label", "다음 포스터");
+    prev.addEventListener("click", (e) => { e.stopPropagation(); stepPosterGallery(-1); });
+    next.addEventListener("click", (e) => { e.stopPropagation(); stepPosterGallery(1); });
+    all.addEventListener("click", (e) => { e.stopPropagation(); openModal("theaterList"); });
+    nav.appendChild(prev); nav.appendChild(all); nav.appendChild(next);
+    wrap.appendChild(nav);
+    const foot = h("div", "gp-foot");
+    const cl = h("button", "gp-btn gp-close", "✕ 닫기"); cl.type = "button";
+    cl.addEventListener("click", (e) => { e.stopPropagation(); closeModal(); });
+    foot.appendChild(cl);
+    wrap.appendChild(foot);
+    modalBody.appendChild(wrap);
+    modalCleanup = null;
   }
 }
 let modalCleanup = null;
@@ -4702,6 +4899,22 @@ function closeModal() {
   if (modalCleanup) { try { modalCleanup(); } catch (e) {} modalCleanup = null; }
   modalEl.classList.add("off");
   modalAct = null;
+}
+/* 🖼 2026-12-31: 태구극장 양쪽 벽 포스터 액자 12장 → 액자별 포스터 확대 갤러리(모달)
+   - 포스터 원본 이미지(object-fit: contain · 잘림 없음) + 제목 / 연도 · 구분 · 배역만 (설명·줄거리 없음)
+   - ‹ 이전 / 다음 › 로 12장을 돌아보고, 1 / 12 카운터 · 전체 79편 목록 · ✕ 닫기 */
+const POSTER_PICK_IDS = ["p01", "p02", "p03", "p04", "p05", "p06", "p07", "p08", "p09", "p10", "p12", "p32"];
+const POSTER_GALLERY = POSTER_PICK_IDS.map((id) => THEATER_POSTERS.find((p) => p.id === id)).filter(Boolean);
+let galleryIdx = 0;
+function stepPosterGallery(d) {
+  const n = POSTER_GALLERY.length; if (!n) return;
+  galleryIdx = ((galleryIdx + (d | 0)) % n + n) % n;
+  if (modalAct === "galleryPoster" && !modalEl.classList.contains("off")) renderBody("galleryPoster");
+}
+function openPosterGallery(i) {
+  const n = POSTER_GALLERY.length; if (!n) return;
+  galleryIdx = ((i | 0) % n + n) % n;
+  openModal("galleryPoster");
 }
 function onData(act) {
   if (modalAct === act && !modalEl.classList.contains("off")) renderBody(act);
@@ -4875,8 +5088,8 @@ let screenCanvas, screenCtx, screenTex;
   interior.seatRows = ROWS;
 
   /* 양쪽 벽 포스터 갤러리 — 실제 포스터(../assets/posters/...) 액자 */
-  const POSTER_PICK_IDS = ["p01", "p02", "p03", "p04", "p05", "p06", "p07", "p08", "p09", "p10", "p12", "p32"];
-  const posterPick = POSTER_PICK_IDS.map((id) => THEATER_POSTERS.find((p) => p.id === id)).filter(Boolean);
+  /* 양쪽 벽 포스터 액자 12장 — 탭하면 액자별 확대 갤러리(galleryPoster)가 열린다 (목록은 모듈 상단 POSTER_GALLERY) */
+  const posterPick = POSTER_GALLERY;
   const POSTER_Z = [8.4, 5.0, 1.6, -1.8, -5.2, -8.6];
   function makeGalleryTex(p) {
     const w = 256, h = 360, c = document.createElement("canvas"); c.width = w; c.height = h;
@@ -4910,9 +5123,10 @@ let screenCanvas, screenCtx, screenTex;
     const plane = new THREE.Mesh(new THREE.PlaneGeometry(1.14, 1.6), new THREE.MeshBasicMaterial({ map: makeGalleryTex(p), toneMapped: false }));
     plane.position.set(side * (HW - 0.115), 2.7, z);
     plane.rotation.y = side < 0 ? Math.PI / 2 : -Math.PI / 2;
-    plane.userData.act = "theaterList";
+    plane.userData.act = "galleryPoster";
+    plane.userData.posterIdx = i;
     g.add(plane);
-    interior.clickables.push({ root: plane, act: "theaterList" });
+    interior.clickables.push({ root: plane, act: "galleryPoster" });
     /* 액자 위 작은 금빛 등갓 */
     put(g, box(0.16, 0.07, 0.34), lam(0xd9a441), side * (HW - 0.22), 3.7, z);
   });
@@ -5112,7 +5326,7 @@ function placePlayerInTheater() {
   camera.lookAt(look);
 }
 function enterTheater() {
-  if (interior.on) return;
+  if (interior.on || stageSeat.on) return;   // 2026-12-31: 야외공연장 벤치에 앉아 있을 땐 극장 진입 금지
   closeModal();
   withTheaterFade(() => {
     interior.on = true;
@@ -5167,7 +5381,7 @@ function exitTheater() {
 const SEAT_PITCH = 6.7 / 6, SEAT_COLS = 6, SEAT_EYE_Y = 1.62;
 function seatColumnX(side, col) { return side * 5.05 + (col - 2.5) * SEAT_PITCH; }
 function nearestSeatCol(side, x) { return clamp(Math.round((x - side * 5.05) / SEAT_PITCH + 2.5), 0, SEAT_COLS - 1); }
-let cinemaVideoIdx = -1;
+let cinemaVideoIdx = -1, cinemaMode = null;   // cinemaMode: "theater" (태구극장 좌석) | "stage" (야외공연장 벤치)
 function renderSeatList() {
   const list = $("seatList");
   if (!list) return;
@@ -5191,16 +5405,16 @@ function destroyCinemaPlayer() {
   const fr = slot ? slot.querySelector("iframe") : null;
   if (fr) { try { fr.src = "about:blank"; } catch (e) {} }
   if (slot) slot.innerHTML = "";     // iframe 을 DOM에서 제거 → 로딩·재생 즉시 중단
-  cinemaVideoIdx = -1;
+  cinemaVideoIdx = -1; cinemaMode = null;
   const cp = $("cinemaPlayer"); if (cp) cp.classList.remove("on");
 }
 function closeCinemaPlayer() {
   destroyCinemaPlayer();
   if (interior.seat.on) $("seatPanel").classList.add("show");
+  else if (stageSeat.on) $("stagePanel").classList.add("show");
 }
-function playCinemaVideo(i) {
-  const v = THEATER_VIDEOS[i];
-  if (!v || !interior.seat.on) return;
+/* 유튜브 영상 하나를 공용 금테 베젤(#cinemaPlayer)에 올린다 — 극장 좌석·야외공연장 벤치가 같이 쓴다 */
+function openCinema(v, idx, mode) {
   const slot = $("cinemaSlot");
   slot.innerHTML = "";
   const fr = document.createElement("iframe");
@@ -5210,10 +5424,15 @@ function playCinemaVideo(i) {
   fr.setAttribute("allowfullscreen", "");
   fr.setAttribute("referrerpolicy", "strict-origin-when-cross-origin");
   slot.appendChild(fr);
-  cinemaVideoIdx = i;
+  cinemaVideoIdx = idx; cinemaMode = mode;
   $("cpTitle").textContent = v.title + " · " + v.sub;
   $("cpOpen").href = "https://www.youtube.com/watch?v=" + v.id;
   $("cinemaPlayer").classList.add("on");
+}
+function playCinemaVideo(i) {
+  const v = THEATER_VIDEOS[i];
+  if (!v || !interior.seat.on) return;
+  openCinema(v, i, "theater");
   $("seatPanel").classList.remove("show");
 }
 function sitOnSeat(row, side, col) {
@@ -5249,6 +5468,111 @@ function standUpFromSeat() {
     cam.yaw = 0; cam.pitch = 0.085; cam.distT = cam.dist = cam.base;
   }
   updateNearBtn();
+}
+
+/* ── 21-d. 🎪 야외공연장 벤치 앉기 · 공식 비하인드 영상 목록 · 무대 LED 재생 (2026-12-31) ───────
+   - 벤치를 탭하거나 다가가 근접 버튼(🪑 벤치에 앉기) → 벤치 눈높이 1인칭으로 무대 LED 스크린을 바라본다
+   - 앉으면 하단 다크 패널(일어나기 + 공식 비하인드 목록), 영상을 고를 때만 iframe 생성(공용 금테 베젤)
+   - ← 목록으로 / Esc / 일어나기 어느 경로든 iframe 을 about:blank + DOM 제거
+   - STAGE_VIDEOS: 전부 YouTube oEmbed HTTP 200 으로 확인한 공식 영상만. TEAMHOPE 공식이 먼저! */
+const STAGE_VIDEOS = [
+  /* ── TEAMHOPE 공식 (엄태구 매니지먼트사 · 2026-12-31 @TEAMHOPE_ent/videos 에서 ID 확인) ── */
+  { id: "7YUvE-Mm6FU", title: "[엄태구] 구상구 화보집 언박싱 · 와일드씽 N차 관람 이벤트", sub: "TEAMHOPE 공식 · 3:36" },
+  { id: "5IOiK3SrFYU", title: "엄태구장발단 소리질러 · 마리끌레르 화보 비하인드", sub: "TEAMHOPE 공식 · 4:17" },
+  { id: "Yv-HANkFqqU", title: "엄태구 X 엄지 매거진 커버 비하인드", sub: "TEAMHOPE 공식 · 3:19" },
+  { id: "6yA65N-h0J4", title: "나랑 죽을래 나랑 살래 · ‘쓱데이 2025’ 광고 비하인드", sub: "TEAMHOPE 공식 · 4:10" },
+  { id: "JSXUmJU3_s0", title: "TWICE “ME+YOU” M/V 비하인드", sub: "TEAMHOPE 공식 · 3:43" },
+  { id: "Kd24VSGAaB4", title: "태구야 노올자 · 구글플레이 광고 비하인드", sub: "TEAMHOPE 공식 · 3:04" },
+  /* ── 방송사·매거진·플랫폼 공식 ── */
+  { id: "ooOdUj7Dy6g", title: "엘르 코리아 · 엄태구💚엄지 #헬로리틀러브", sub: "ELLE KOREA · 2:04" },
+  { id: "ulYXe2nKB5o", title: "하퍼스 바자 · #잡학사전 조명가게 비하인드", sub: "Harper's BAZAAR · 10:21" },
+  { id: "QPr6nJLoWGI", title: "얼루어 코리아 · 귀한 엄태구 목소리 압축본", sub: "Allure Korea · 5:27" },
+  { id: "QJ7UMMw6wlg", title: "JTBC Drama · 〈놀아주는 여자〉 포스터 촬영 비하인드", sub: "JTBC 공식 · 3:59" },
+  { id: "XETP0fQEeGQ", title: "넷플릭스 코리아 · 아바라 조공 비하인드", sub: "Netflix 공식 · 3:34" },
+  { id: "IlwvH1SnE4g", title: "넷플릭스 코리아 · 아바라 브랜드 맞히기", sub: "Netflix 공식 · 7:33" }
+];
+const stageSeat = { on: false, row: 0, side: 1, seatX: 0, seatZ: 0, camX: 0, lookX: STAGE_SCREEN_X, lookY: STAGE_SCREEN.y, lookZ: 0 };
+const stageSeatLook = new THREE.Vector3(STAGE_SCREEN_X, STAGE_SCREEN.y, 0);
+let stageVideoIdx = -1;
+/* 벤치에 앉았을 때의 시점 — 좌석 바로 앞에서 무대 스크린을 바라보되, 세로 화면처럼 좁은 화면에서는
+   스크린 좌우 끝이 다 들어오도록 카메라를 무대에서 뒤로(서쪽 · 통로 방향으로) 물린다 */
+function stageSeatView(row, side) {
+  const seatX = STAGE_BENCH_ROWS[row] + 0.02, seatZ = side * STAGE_BENCH_Z;
+  const sx = STAGE_SCREEN_X, lookY = STAGE_SCREEN.y, lookZ = 0;
+  const vf = (camera.fov || 50) * Math.PI / 180;
+  const aspect = camera.aspect || 1.6;
+  const hHalf = Math.atan(Math.tan(vf / 2) * aspect) * 0.93;   // 수평 화각의 93% 안에 스크린 양끝이 들어오게
+  const halfW = STAGE_SCREEN.w / 2 + 0.15;
+  let camX = seatX;
+  for (let t = sx - seatX; t <= 14.01; t += 0.2) {
+    const cx = sx - t;
+    let fx = sx - cx, fz = lookZ - seatZ;
+    const fl = Math.hypot(fx, fz) || 1; fx /= fl; fz /= fl;
+    const rx = -fz, rz = fx;                                   // 시선의 오른쪽 벡터 (수평)
+    let ok = true;
+    for (const ez of [-halfW, halfW]) {
+      const vx = sx - cx, vz = ez - seatZ;
+      const ang = Math.atan2(vx * rx + vz * rz, vx * fx + vz * fz);
+      if (Math.abs(ang) > hHalf) { ok = false; break; }
+    }
+    camX = cx;
+    if (ok) break;
+  }
+  return { seatX, seatZ, camX, lookX: sx, lookY, lookZ };
+}
+function renderStageList() {
+  const list = $("stageList");
+  if (!list) return;
+  list.innerHTML = "";
+  STAGE_VIDEOS.forEach((v, i) => {
+    const b = document.createElement("button");
+    b.type = "button"; b.className = "stage-video"; b.dataset.videoId = v.id; b.dataset.videoIdx = String(i);
+    b.setAttribute("aria-label", v.title + " 재생");
+    const pl = document.createElement("span"); pl.className = "sv-play"; pl.textContent = "▶";
+    const tx = document.createElement("span"); tx.className = "sv-txt";
+    const t1 = document.createElement("span"); t1.className = "sv-title"; t1.textContent = v.title;
+    const t2 = document.createElement("span"); t2.className = "sv-sub"; t2.textContent = v.sub;
+    tx.appendChild(t1); tx.appendChild(t2);
+    b.appendChild(pl); b.appendChild(tx);
+    b.addEventListener("click", (e) => { e.stopPropagation(); playStageVideo(i); });
+    list.appendChild(b);
+  });
+}
+function sitOnBench(row, side) {
+  if (stageSeat.on || interior.on || interior.busy) return;
+  if (!modalEl.classList.contains("off")) return;
+  row = clamp(row | 0, 0, STAGE_BENCH_ROWS.length - 1);
+  side = side ? (side < 0 ? -1 : 1) : (player.z >= 0 ? 1 : -1);   // 누르기만 했거나 통로 가운데면 서 있는 쪽 벤치로
+  const v = stageSeatView(row, side);
+  stageSeat.on = true; stageSeat.row = row; stageSeat.side = side;
+  stageSeat.seatX = v.seatX; stageSeat.seatZ = v.seatZ; stageSeat.camX = v.camX;
+  stageSeat.lookX = v.lookX; stageSeat.lookY = v.lookY; stageSeat.lookZ = v.lookZ;
+  player.speed = 0; walkTarget = null; player.x = v.seatX; player.z = v.seatZ; player.faceYaw = Math.PI / 2;
+  player.g.rotation.y = Math.PI / 2; player.g.visible = false;   // 앉은 시점은 1인칭 — 캐릭터가 화면을 가리지 않게
+  cam.yaw = -Math.PI / 2; cam.pitch = 0.1; cam.distT = cam.dist = cam.base;   // 일어서면 그대로 무대 쪽을 바라보게
+  document.body.classList.add("in-stage-seat");
+  if (nearSpotCur) { nearSpotCur = null; nearBtnEl.classList.remove("show"); }
+  $("stagePanel").classList.add("show");
+  toast("🪑 벤치에 앉았어요");
+}
+function standUpFromBench() {
+  if (!stageSeat.on) return;
+  destroyCinemaPlayer();
+  stageSeat.on = false;
+  document.body.classList.remove("in-stage-seat");
+  $("stagePanel").classList.remove("show");
+  player.g.visible = true;
+  player.x = STAGE_BENCH_ROWS[stageSeat.row]; player.z = 0;   // 앉았던 줄의 가운데 통로에 선다
+  player.faceYaw = Math.PI / 2; player.speed = 0; walkTarget = null;
+  cam.yaw = -Math.PI / 2; cam.pitch = 0.1; cam.distT = cam.dist = cam.base;
+  updateNearBtn();
+}
+function playStageVideo(i) {
+  const v = STAGE_VIDEOS[i];
+  if (!v || !stageSeat.on) return;
+  openCinema(v, i, "stage");
+  $("stagePanel").classList.remove("show");
+  stageVideoIdx = i;
 }
 
 /* ── 22. 이장님 인사 · 목소리 · 하트/아바라 ─────────────────── */
@@ -5297,6 +5621,8 @@ function playVoice(url) {
 const bubbleEl = $("bubble"), bubbleText = $("bubbleText");
 let bubbleTimer = 0, bubbleWho = "mayor";
 function say(text, ms, who) {
+  /* 2026-12-31 버그 수정: 극장 내부(또는 야외공연장 벤치에 앉음)에서 바깥 관리인·이장의 말풍선이 떠다니지 않게 */
+  if (interior.on || interior.busy || stageSeat.on) return;
   bubbleWho = who || "mayor";
   bubbleText.textContent = text;
   bubbleEl.classList.remove("off");
@@ -5591,11 +5917,17 @@ const tmpV = new THREE.Vector3();
 
 const keys = {};
 window.addEventListener("keydown", (e) => {
+  if (modalAct === "galleryPoster" && modalEl.classList.contains("off") === false) {
+    if (e.code === "ArrowLeft") { e.preventDefault(); stepPosterGallery(-1); return; }
+    if (e.code === "ArrowRight") { e.preventDefault(); stepPosterGallery(1); return; }
+  }
   if (e.code === "Escape") {
     if ($("cinemaPlayer").classList.contains("on")) { closeCinemaPlayer(); return; }
+    if (stageSeat.on) { standUpFromBench(); return; }
     if (interior.seat.on) { standUpFromSeat(); return; }
     closeModal(); return;
   }
+  if (stageSeat.on) return;       // 야외공연장 벤치에 앉아 있을 땐 이동 키 무시 (Esc·버튼으로만 일어남)
   if (interior.seat.on) return;   // 앉아 있을 땐 이동 키 무시
   keys[e.code] = true;
   if (["ArrowUp", "ArrowDown", "ArrowLeft", "ArrowRight", "Space"].indexOf(e.code) >= 0) e.preventDefault();
@@ -5619,7 +5951,7 @@ function pickAt(cx, cy) {
     let o = hits[0].object;
     const hitObj = o;
     while (o && !o.userData.act) o = o.parent;
-    if (o) { lastPick = { act: o.userData.act, row: hitObj.userData.seatRow, side: hitObj.userData.seatSide, point: hits[0].point }; return o.userData.act; }
+    if (o) { lastPick = { act: o.userData.act, row: hitObj.userData.seatRow, side: hitObj.userData.seatSide, posterIdx: hitObj.userData.posterIdx, point: hits[0].point }; return o.userData.act; }
   }
   lastPick = null;
   return null;
@@ -5644,6 +5976,13 @@ function interact(act, spot) {
   if (act === "theater") { enterTheater(); return; }
   if (act === "exitTheater") { exitTheater(); return; }
   if (act === "theaterList") { openModal("theaterList"); return; }
+  if (act === "galleryPoster") { openPosterGallery(lastPick && typeof lastPick.posterIdx === "number" ? lastPick.posterIdx : 0); return; }
+  if (act === "sitBench") {
+    if (stageSeat.on) return;
+    if (spot && typeof spot.row === "number") sitOnBench(spot.row, spot.side);
+    else if (lastPick && typeof lastPick.row === "number") sitOnBench(lastPick.row, lastPick.side);
+    return;
+  }
   if (act === "sitSeat") {
     if (spot && typeof spot.row === "number") sitOnSeat(spot.row, spot.side, nearestSeatCol(spot.side, player.x));
     else if (lastPick && typeof lastPick.row === "number") sitOnSeat(lastPick.row, lastPick.side, nearestSeatCol(lastPick.side, lastPick.point.x));
@@ -5662,15 +6001,17 @@ const NEAR_SPOTS = [
   { act: "tree", kind: "c", x: TREE_X, z: TREE_Z, r: 2.75, reach: 2.2, label: "💌 편지나무 보기" },
   { act: "board", kind: "c", x: -14, z: -8, r: 2.55, reach: 2.5, label: "📋 게시판 보기" },
   { act: "gift", kind: "c", x: 10.5, z: 9.5, r: 1.35, reach: 2.0, label: "🎁 선물상자 열기" },
-  { act: "marquee", kind: "c", x: MARQUEE_POS.x, z: MARQUEE_POS.z, r: 1.55, reach: 2.4, label: "📣 전광판 보기" },
   { act: "mayor", kind: "c", x: mayor.x, z: mayor.z, r: 0.75, reach: 3.4, label: "💬 이장님께 말 걸기" },
+  /* 2026-12-31: 🎪 야외공연장 앞 원목 벤치 두 줄 — 가까이 가면 ‘🪑 벤치에 앉기’ (플레이어가 서 있는 쪽 벤치로 앉는다) */
+  { act: "sitBench", kind: "b", x: STAGE_BENCH_ROWS[0], z: 0, hw: 0.55, hd: STAGE_BENCH_Z + STAGE_BENCH_HALF + 0.1, reach: 0.95, label: "🪑 벤치에 앉기", row: 0, side: 0 },
+  { act: "sitBench", kind: "b", x: STAGE_BENCH_ROWS[1], z: 0, hw: 0.55, hd: STAGE_BENCH_Z + STAGE_BENCH_HALF + 0.1, reach: 0.95, label: "🪑 벤치에 앉기", row: 1, side: 0 },
   mgrSpot
 ];
 const nearBtnEl = $("nearBtn");
 let nearSpotCur = null;
 nearBtnEl.addEventListener("click", (e) => { e.stopPropagation(); if (nearSpotCur && modalEl.classList.contains("off")) interact(nearSpotCur.act, nearSpotCur); });
 function updateNearBtn() {
-  if (interior.seat.on) {
+  if (interior.seat.on || stageSeat.on) {
     if (nearSpotCur) { nearSpotCur = null; nearBtnEl.classList.remove("show"); }
     return;
   }
@@ -5697,7 +6038,7 @@ function updateNearBtn() {
 
 function handleTap(cx, cy) {
   if (modalEl.classList.contains("off") === false) return;
-  if (interior.seat.on) return;   // 앉아 있을 땐 하단 패널·재생 오버레이의 버튼으로만 조작
+  if (interior.seat.on || stageSeat.on) return;   // 앉아 있을 땐 하단 패널·재생 오버레이의 버튼으로만 조작
   const act = pickAt(cx, cy);
   if (act) {
     if (act === "sitSeat" && lastPick && typeof lastPick.row === "number") { sitOnSeat(lastPick.row, lastPick.side, nearestSeatCol(lastPick.side, lastPick.point.x)); return; }
@@ -5736,7 +6077,7 @@ canvas.addEventListener("pointermove", (e) => {
   const dx = e.clientX - drag.lx, dy = e.clientY - drag.ly;
   drag.lx = e.clientX; drag.ly = e.clientY;
   if (!drag.moved && Math.hypot(e.clientX - drag.sx, e.clientY - drag.sy) > 7) drag.moved = true;
-  if (drag.moved && !interior.seat.on) {
+  if (drag.moved && !interior.seat.on && !stageSeat.on) {
     cam.yaw -= dx * 0.0034; // 부드러운 좌우 회전
     cam.pitch = clamp(cam.pitch + dy * 0.0009, CAM_PITCH_MIN, CAM_PITCH_MAX); // 상하 감도는 아주 낮게
     canvas.style.cursor = "grabbing";
@@ -5756,7 +6097,7 @@ canvas.addEventListener("pointerup", endPointer);
 canvas.addEventListener("pointercancel", endPointer);
 canvas.addEventListener("wheel", (e) => {
   e.preventDefault();
-  if (interior.seat.on) return;
+  if (interior.seat.on || stageSeat.on) return;
   cam.distT = clamp(cam.distT * Math.exp(e.deltaY * 0.0007), CAM_DIST_MIN, CAM_DIST_MAX);
 }, { passive: false });
 canvas.addEventListener("contextmenu", (e) => e.preventDefault());
@@ -5954,7 +6295,7 @@ function tick(now) {
   }
 
   /* 내 캐릭터 이동 */
-  const inp = interior.seat.on ? [0, 0] : getMoveInput();   // 앉아 있을 땐 이동 입력 무시
+  const inp = (interior.seat.on || stageSeat.on) ? [0, 0] : getMoveInput();   // 앉아 있을 땐 이동 입력 무시
   let moving = false, dirX = 0, dirZ = 0;
   const fwdX = -Math.sin(cam.yaw), fwdZ = -Math.cos(cam.yaw);
   const rightX = Math.cos(cam.yaw), rightZ = -Math.sin(cam.yaw);
@@ -5964,7 +6305,7 @@ function tick(now) {
     const l = Math.hypot(dirX, dirZ) || 1;
     dirX /= l; dirZ /= l;
     walkTarget = null; moving = true;
-  } else if (walkTarget && !interior.seat.on) {
+  } else if (walkTarget && !interior.seat.on && !stageSeat.on) {
     const tx = walkTarget.x - player.x, tz = walkTarget.z - player.z;
     const d = Math.hypot(tx, tz);
     if (d < 0.25) walkTarget = null;
@@ -5998,9 +6339,9 @@ function tick(now) {
   player.armL.rotation.x = -Math.sin(player.phase) * 0.52 * amt;
   player.armR.rotation.x = Math.sin(player.phase) * 0.52 * amt;
 
-  /* 이장님: 가까우면 내 쪽을 바라보고, 인사하면 살짝 폴짝 */
+  /* 이장님: 가까우면 내 쪽을 바라보고, 인사하면 살짝 폴짝 (2026-12-31: 극장 안·야외공연장 좌석에서는 바깥 이장 인사 금지) */
   const dm = Math.hypot(player.x - mayor.x, player.z - mayor.z);
-  nearMayor = dm < 3.6;
+  nearMayor = !interior.on && !interior.busy && !stageSeat.on && dm < 3.6;
   /* 가까이(9m 안) 있으면 이장님이 보는 사람(카메라) 쪽으로 천천히 얼굴을 돌리고, 멀면 입구 길 쪽 기본 자세 */
   const targetYaw = dm < 9 ? Math.atan2(camera.position.x - mayor.x, camera.position.z - mayor.z) : mayor.baseYaw;
   mayor.yaw = angleLerp(mayor.yaw, targetYaw, 1 - Math.exp(-dt * 4));
@@ -6026,10 +6367,6 @@ function tick(now) {
   mgrSpot.x = manager.x; mgrSpot.z = manager.z;
   /* 근접 안내 버튼 — 가장 가까운 상호작용 지점을 따라 표시 */
   updateNearBtn();
-  /* 전광판 LED 응원 문구가 천천히 흐른다 (약 24fps로만 텍스처 갱신) */
-  marqueeScroll += dt * 92;
-  if (time - marqueeLastDraw > 0.042) { drawMarquee(marqueeScroll); marqueeLastDraw = time; }
-
   /* 강아지 · 떠다니는 이모지 · 눈 */
   updateDog(dt, time, nearMayor);
   updateFloaters(dt);
@@ -6065,6 +6402,16 @@ function tick(now) {
     gs.mesh.scale.setScalar(gs.base * (0.65 + 0.55 * Math.sin(time * 2.6 + gs.phase)));
     gs.mesh.rotation.y += dt * 1.3;
   }
+  /* 🎪 야외공연장 — 스포트라이트 빛줄기(밤에 또렷) · 앞 단 전구 반짝임 */
+  for (let i = 0; i < stageBeams.length; i++) {
+    const sb = stageBeams[i];
+    sb.mat.opacity = 0.015 + sb.base * nightCur * (0.86 + 0.14 * Math.sin(time * 2.4 + i * 0.9));
+  }
+  for (let i = 0; i < stageTwinkles.length; i++) {
+    const stw = stageTwinkles[i];
+    const k = (0.7 + 0.3 * Math.sin(time * 3.4 + stw.phase)) * (0.55 + 0.45 * nightCur);
+    stw.mat.color.setRGB(1.0 * (0.45 + 0.55 * k), 0.82 * (0.4 + 0.6 * k), 0.55 * (0.35 + 0.65 * k));
+  }
 
   /* 카메라 — 거리·시선·위치 모두 천천히 따라가 멀미 나지 않게 (머리 살짝 위에서 앞을 수평으로 바라봄) */
   cam.dist += (cam.distT - cam.dist) * (1 - Math.exp(-dt * 5.5));
@@ -6073,6 +6420,10 @@ function tick(now) {
     const st = interior.seat;
     desired.set(st.x, SEAT_EYE_Y, st.z + 0.2);
     look.lerp(seatLook.set(0, 3.05, interior.ZN + 0.3), 1 - Math.exp(-dt * 6.5));
+  } else if (stageSeat.on) {
+    /* (2026-12-31) 🎪 야외공연장 벤치에 앉음 — 벤치 눈높이로 내려가 무대 LED 스크린을 정면으로 바라본다 */
+    desired.set(stageSeat.camX, STAGE_SEAT_EYE_Y, stageSeat.seatZ);
+    look.lerp(stageSeatLook.set(stageSeat.lookX, stageSeat.lookY, stageSeat.lookZ), 1 - Math.exp(-dt * 6.5));
   } else {
     tmpV.set(player.x, 1.35, player.z);
     look.lerp(tmpV, 1 - Math.exp(-dt * 6.5));
@@ -6091,21 +6442,26 @@ function tick(now) {
   /* 극장 내부 스크린 슬라이드 */
   updateScreen(dt);
 
-  /* 말풍선 따라가기 · 타이머 */
-  if (bubbleTimer > 0) {
-    bubbleTimer -= dt;
-    if (bubbleTimer <= 0) bubbleEl.classList.add("off");
-  }
-  if (!bubbleEl.classList.contains("off")) {
-    if (bubbleWho === "manager") tmpV.set(manager.x, manager.g.position.y + 3.02, manager.z).project(camera);
-    else tmpV.set(mayor.x, mayor.g.position.y + 3.08, mayor.z).project(camera);
-    if (tmpV.z > 1) { bubbleEl.style.opacity = "0"; }
-    else {
-      bubbleEl.style.opacity = "1";
-      const px = (tmpV.x * 0.5 + 0.5) * window.innerWidth;
-      const py = (-tmpV.y * 0.5 + 0.5) * window.innerHeight;
-      bubbleEl.style.left = clamp(px, 96, window.innerWidth - 96) + "px";
-      bubbleEl.style.top = Math.max(py, 88) + "px";
+  /* 말풍선 따라가기 · 타이머 — 2026-12-31: 극장 내부·야외공연장 좌석에서는 바깥 말풍선을 아예 숨긴다 */
+  if (interior.on || stageSeat.on || interior.busy) {
+    bubbleTimer = 0;
+    if (!bubbleEl.classList.contains("off")) { bubbleEl.classList.add("off"); bubbleEl.style.opacity = "0"; }
+  } else {
+    if (bubbleTimer > 0) {
+      bubbleTimer -= dt;
+      if (bubbleTimer <= 0) bubbleEl.classList.add("off");
+    }
+    if (!bubbleEl.classList.contains("off")) {
+      if (bubbleWho === "manager") tmpV.set(manager.x, manager.g.position.y + 3.02, manager.z).project(camera);
+      else tmpV.set(mayor.x, mayor.g.position.y + 3.08, mayor.z).project(camera);
+      if (tmpV.z > 1) { bubbleEl.style.opacity = "0"; }
+      else {
+        bubbleEl.style.opacity = "1";
+        const px = (tmpV.x * 0.5 + 0.5) * window.innerWidth;
+        const py = (-tmpV.y * 0.5 + 0.5) * window.innerHeight;
+        bubbleEl.style.left = clamp(px, 96, window.innerWidth - 96) + "px";
+        bubbleEl.style.top = Math.max(py, 88) + "px";
+      }
     }
   }
 
@@ -6149,6 +6505,25 @@ window.__3d = {
   exitTheater() { exitTheater(); },
   greetManager() { greetManager(); },
   openFilmList() { openModal("theaterList"); },
+  /* 2026-12-31: 🎪 야외공연장 벤치 · 공식 비하인드 목록 · 포스터 갤러리 점검용 */
+  get stage() { return { on: stageSeat.on, row: stageSeat.row, side: stageSeat.side, seatX: stageSeat.seatX, seatZ: stageSeat.seatZ, camX: stageSeat.camX, lookX: stageSeat.lookX, lookY: stageSeat.lookY, lookZ: stageSeat.lookZ, benches: stageBenches.map((b) => ({ row: b.row, side: b.side, x: b.x, z: b.z })), rows: STAGE_BENCH_ROWS.slice(), screenX: STAGE_SCREEN_X, screenW: STAGE_SCREEN.w, videos: STAGE_VIDEOS.length, inStageSeatClass: document.body.classList.contains("in-stage-seat") }; },
+  get stageCinema() {
+    const slot = $("cinemaSlot"), fr = slot ? slot.querySelector("iframe") : null;
+    return { playerOn: $("cinemaPlayer").classList.contains("on"), panelOn: $("stagePanel").classList.contains("show"), hasIframe: !!fr, iframeSrc: fr ? fr.src : null, iframeCount: slot ? slot.querySelectorAll("iframe").length : 0, anyIframeInDoc: document.querySelectorAll("iframe").length, idx: cinemaVideoIdx, mode: cinemaMode, openHref: $("cpOpen").href, openTarget: $("cpOpen").target, openRel: $("cpOpen").rel, title: $("cpTitle").textContent, videos: STAGE_VIDEOS.map((v) => ({ id: v.id, title: v.title, sub: v.sub })) };
+  },
+  get posterGallery() {
+    const im = document.querySelector("#modalBody .gp-img");
+    const q = (s) => { const el = document.querySelector(s); return el ? el.textContent : null; };
+    return { act: modalAct, open: !modalEl.classList.contains("off"), idx: galleryIdx, count: POSTER_GALLERY.length, title: q("#modalBody .gp-title"), meta: q("#modalBody .gp-meta"), counter: q("#modalBody .gp-count"), imgSrc: im ? im.getAttribute("src") : null, imgLoaded: im ? (im.complete && im.naturalWidth > 0) : false, imgNatural: im ? [im.naturalWidth, im.naturalHeight] : null, buttons: Array.from(document.querySelectorAll("#modalBody .gp-btn")).map((b) => b.textContent), hasSynopsis: document.querySelector("#modalBody .gp-desc") !== null };
+  },
+  get galleryKeys() { return POSTER_GALLERY.map((p) => p.id); },
+  get marqueeGone() { return typeof MARQUEE_POS === "undefined" && !("marquee" in TITLES) && !NEAR_SPOTS.some((s) => s.act === "marquee") && !clickables.some((c) => c.act === "marquee") && !pointLights.some((p) => Math.abs(p.light.position.x + 17.3) < 0.2 && Math.abs(p.light.position.z + 3.7) < 0.4); },
+  sitBench(row, side) { sitOnBench(row, side); },
+  standUpBench() { standUpFromBench(); },
+  playStageVideo(i) { playStageVideo(i); },
+  openPoster(i) { openPosterGallery(i); },
+  stepPoster(d) { stepPosterGallery(d); },
+  pick(cx, cy) { const a = pickAt(cx, cy); return { act: a, lastPick: lastPick ? { act: lastPick.act, posterIdx: lastPick.posterIdx, row: lastPick.row, side: lastPick.side } : null }; },
   placeNpc(who, x, z) {
     if (who === "manager" && typeof x === "number" && typeof z === "number") { manager.x = x; manager.z = z; manager.wait = 9999; manager.moving = false; manager.speed = 0; manager.g.position.set(x, 0, z); }
     else if (who === "dog" && typeof x === "number" && typeof z === "number") { dog.x = x; dog.z = z; dog.tx = x; dog.tz = z; dog.timer = 9999; dog.happy = 0; dog.greet = 0; dog.g.position.set(x, 0, z); }
@@ -6163,8 +6538,10 @@ $("filmListBtn").textContent = "🎬 전체 작품 목록 (" + THEATER_POSTERS.l
 /* 좌석 패널 · 영상 재생 오버레이 버튼 */
 $("standBtn").addEventListener("click", (e) => { e.stopPropagation(); standUpFromSeat(); });
 $("cpBack").addEventListener("click", (e) => { e.stopPropagation(); closeCinemaPlayer(); });
-$("cpStand").addEventListener("click", (e) => { e.stopPropagation(); standUpFromSeat(); });
+$("cpStand").addEventListener("click", (e) => { e.stopPropagation(); if (stageSeat.on) standUpFromBench(); else standUpFromSeat(); });
+$("stageStandBtn").addEventListener("click", (e) => { e.stopPropagation(); standUpFromBench(); });
 renderSeatList();
+renderStageList();
 </script>
 </body>
 </html>
