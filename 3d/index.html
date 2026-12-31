@@ -646,6 +646,15 @@
   #modalBody .bd-post.notice.pinned{border-color:rgba(255,214,122,.88);background:rgba(255,210,63,.17);box-shadow:inset 0 0 0 1px rgba(255,214,122,.22)}
   #modalBody .bd-post .pin-badge{display:inline-flex;align-items:center;gap:3px;margin:0 0 6px;padding:3px 9px;border-radius:999px;font-size:11.5px;line-height:1.15;font-weight:400;color:#2A1B5E;background:linear-gradient(180deg,#FFE58A,#FFD23F);box-shadow:0 1px 0 rgba(0,0,0,.28)}
   #modalBody .bd-post .bd-title{margin:0 0 5px;font-size:16px;line-height:1.35;font-weight:400;color:#FFE9A8;word-break:keep-all;overflow-wrap:anywhere}
+  /* 2026-12-31: 📢 공지사항 아코디언 — 기본은 제목 헤더만(접힘), 클릭하면 본문 펼침 */
+  #modalBody .bd-post.notice .bd-acc-head{display:flex;align-items:center;gap:6px;width:100%;min-width:0;margin:0;padding:0;border:none;background:transparent;color:inherit;font-family:inherit;text-align:left;cursor:pointer}
+  #modalBody .bd-post.notice .bd-acc-head .pin-badge{margin:0;flex:0 0 auto}
+  #modalBody .bd-post.notice .bd-acc-head .bd-title{flex:1 1 auto;min-width:0;margin:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  #modalBody .bd-post.notice .bd-acc-meta{flex:0 0 auto;font-size:11px;line-height:1.2;opacity:.68;white-space:nowrap;font-family:"Noto Sans KR","Apple SD Gothic Neo","Malgun Gothic",sans-serif;font-weight:400}
+  #modalBody .bd-post.notice .bd-acc-chev{flex:0 0 auto;font-size:12px;line-height:1;opacity:.85;margin-left:2px}
+  #modalBody .bd-post.notice .tx{display:none;margin-top:8px;padding-top:8px;border-top:1px solid rgba(255,214,122,.28)}
+  #modalBody .bd-post.notice.open .tx{display:block}
+  #modalBody .bd-post.notice:not(.open) .meta{display:none}
   #modalBody .bd-form .bd-check{display:flex;align-items:center;gap:6px;font-size:12.5px;color:#FFE9A8;cursor:pointer;white-space:nowrap}
   #modalBody .bd-form .bd-check input{width:16px;height:16px;margin:0;accent-color:#FFD23F;cursor:pointer}
   #modalBody .bd-form .bd-title-input{width:100%;font-family:inherit;font-size:14px;color:var(--navy);background:#FFF7E8;border:1.5px solid rgba(22,38,58,.22);border-radius:10px;padding:9px 10px;outline:none;user-select:text;-webkit-user-select:text}
@@ -5255,7 +5264,7 @@ const INFP_HTML = `<p class="infp-sub">아무도 말 걸지 않는 조용한 오
    2026-12-31: 📋 마을 게시판 (💬 자유 / 📢 공지 · 관리자 전용) · 💌 편지나무 (쪽지 목록 → 크림색 편지지 · 마음 달기)
    ══════════════════════════════════════════════════════════ */
 const boardUI = { tab: "free", adminOpen: false, adminPw: "", adminMsg: "", listLimit: 30, busy: false,
-  freeNick: null, freeText: "", freeMsg: "", noticeNick: null, noticeText: "", noticeMsg: "", noticeTitle: "", noticePinned: false };
+  freeNick: null, freeText: "", freeMsg: "", noticeNick: null, noticeText: "", noticeMsg: "", noticeTitle: "", noticePinned: false, openNoticeIds: new Set() };
 const treeUI = { view: "list", sel: null, limit: 12, wNick: null, wText: "", wIcon: "⭐", wPw: "", wMsg: "", busy: false, delMsg: "" };
 
 function renderBoardBody() {
@@ -5270,10 +5279,33 @@ function renderBoardBody() {
   if (boardUI.tab === "notice") renderNoticeTab(); else renderFreeTab();
 }
 
+/* 2026-12-31: 제목이 없는 공지는 본문 첫 줄 앞부분을 미리보기 제목으로 */
+function noticePreviewTitle(text) {
+  const first = (text || "").split(/\r?\n/).map((s) => s.trim()).find(Boolean) || "(내용 없음)";
+  return first.length > 24 ? first.slice(0, 24) + "…" : first;
+}
 function boardPostNode(p, isNotice) {
   const box = h("li", "bd-post" + (isNotice ? " notice" : "") + (isNotice && p.pinned ? " pinned" : ""));
-  if (isNotice && p.pinned) box.appendChild(h("span", "pin-badge", "📌 고정"));
-  if (isNotice && p.title) box.appendChild(h("h4", "bd-title", p.title));
+  if (isNotice) {
+    /* 📢 공지사항 아코디언 — 기본은 헤더 줄(📌 고정 배지 + 제목 + 작성자/날짜 + ▾)만 보이고,
+       헤더를 클릭하면 본문(.tx)이 펼쳐지며(▴) 다시 클릭하면 접힌다(▾).
+       열림 상태는 boardUI.openNoticeIds(Set)에 남아 탭/목록이 다시 그려져도 유지된다. */
+    const isOpen = boardUI.openNoticeIds.has(p.id);
+    box.classList.toggle("open", isOpen);
+    const head = h("button", "bd-acc-head"); head.type = "button"; head.setAttribute("aria-expanded", isOpen ? "true" : "false");
+    if (p.pinned) head.appendChild(h("span", "pin-badge", "📌 고정"));
+    head.appendChild(h("span", "bd-title", (p.title && p.title.trim()) ? p.title : noticePreviewTitle(p.text)));
+    head.appendChild(h("span", "bd-acc-meta", (p.pinned ? "고정 공지 · " : "공지 · ") + p.nick + (p.ts ? " · " + fmtDate(p.ts) : "")));
+    head.appendChild(h("span", "bd-acc-chev", isOpen ? "▴" : "▾"));
+    head.addEventListener("click", (e) => {
+      e.stopPropagation();
+      const on = box.classList.toggle("open");
+      if (on) boardUI.openNoticeIds.add(p.id); else boardUI.openNoticeIds.delete(p.id);
+      head.setAttribute("aria-expanded", on ? "true" : "false");
+      const chev = head.querySelector(".bd-acc-chev"); if (chev) chev.textContent = on ? "▴" : "▾";
+    });
+    box.appendChild(head);
+  }
   box.appendChild(h("p", "tx", p.text));
   const meta = h("div", "meta");
   if (isNotice && p.pinned) meta.appendChild(h("span", "pin", "📌"));
@@ -8666,9 +8698,10 @@ window.__3d = {
   get billboard() { return { ready: billboardCtl.ready, idx: billboardCtl.idx, timer: billboardCtl.timer, interval: BILLBOARD_INTERVAL, ids: BILLBOARD_IDS.slice(), current: billboardCtl.current ? Object.assign({}, billboardCtl.current, { src: billboardCtl.current.src && billboardCtl.current.src.length > 80 ? billboardCtl.current.src.slice(0, 70) + "…(dataURL)" : billboardCtl.current.src }) : null }; },
   billboardShow(i) { billboardShow(i); },
   billboardNext() { billboardShow(billboardCtl.idx + 1); },
-  get boardUI() { return { tab: boardUI.tab, adminOn: admin3dOn(), noticeNick: boardUI.noticeNick, freeRows: state.board && state.board.rows ? state.board.rows.length : null, noticeRows: state.notices && state.notices.rows ? state.notices.rows.length : null, tabs: Array.from(modalBody.querySelectorAll(".bd-tab")).map((b) => b.textContent), hasForm: !!modalBody.querySelector(".bd-form"), noticeDeleteBtns: modalBody.querySelectorAll(".bd-post.notice .bd-del").length, freeDeleteBtns: modalBody.querySelectorAll(".bd-post:not(.notice) .bd-del").length, hasAdminAuthBtn: !!Array.from(modalBody.querySelectorAll(".bd-btn")).find((b) => b.textContent.indexOf("관리자 인증") >= 0), adminMsg: (modalBody.querySelector(".bd-msg") || {}).textContent || null }; },
+  get boardUI() { return { tab: boardUI.tab, adminOn: admin3dOn(), noticeNick: boardUI.noticeNick, openNoticeIds: Array.from(boardUI.openNoticeIds), openNoticeCards: modalBody.querySelectorAll(".bd-post.notice.open").length, freeRows: state.board && state.board.rows ? state.board.rows.length : null, noticeRows: state.notices && state.notices.rows ? state.notices.rows.length : null, tabs: Array.from(modalBody.querySelectorAll(".bd-tab")).map((b) => b.textContent), hasForm: !!modalBody.querySelector(".bd-form"), noticeDeleteBtns: modalBody.querySelectorAll(".bd-post.notice .bd-del").length, freeDeleteBtns: modalBody.querySelectorAll(".bd-post:not(.notice) .bd-del").length, hasAdminAuthBtn: !!Array.from(modalBody.querySelectorAll(".bd-btn")).find((b) => b.textContent.indexOf("관리자 인증") >= 0), adminMsg: (modalBody.querySelector(".bd-msg") || {}).textContent || null }; },
   setBoardTab(tab) { boardUI.tab = tab === "notice" ? "notice" : "free"; if (modalAct === "board") renderBody("board"); },
   adminAuth(pw) { if (String(pw) === ADMIN_PW_2D) { setAdmin3d(true); if (modalAct === "board") renderBody("board"); return true; } return false; },
+  noticePreview(text) { return noticePreviewTitle(text); },
   adminSet(on) { setAdmin3d(!!on); if (modalAct === "board") renderBody("board"); },
   get treeUI() { return { view: treeUI.view, sel: treeUI.sel, limit: treeUI.limit, items: modalBody.querySelectorAll(".lt-item").length, hasPaper: !!modalBody.querySelector(".letter-paper"), hasBody: !!modalBody.querySelector(".lp-body"), hasWriteArea: !!modalBody.querySelector(".lp-area"), hasWriteName: !!modalBody.querySelector(".lp-name"), paperText: (modalBody.querySelector(".lp-body") || {}).textContent || null, writeBtnTexts: Array.from(modalBody.querySelectorAll(".bd-btn")).map((b) => b.textContent) }; },
   treeAction(a) { if (a === "write") treeOpenWrite(); else if (a === "list") { treeUI.view = "list"; treeUI.sel = null; if (modalAct === "tree") renderBody("tree"); } },
