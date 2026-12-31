@@ -9632,44 +9632,28 @@ function drawFromShuffleBag(bag, n, last) {
   }
   return bag.cards.pop();
 }
-let mgrWarmPending = false, mgrWarmSeq = 0, mgrUnlocked = false;
-function cancelMgrWarmup() {
-  if (!mgrWarmPending) return;
-  mgrWarmPending = false; mgrWarmSeq++;
-  try { mgrVoiceEl.muted = false; mgrVoiceEl.volume = 1; } catch (e) {}
-}
-function warmupMgrVoice() {
-  if (mgrUnlocked || mgrWarmPending) return;
-  mgrWarmPending = true;
-  const seq = ++mgrWarmSeq;
-  try {
-    if (!mgrVoiceEl.getAttribute("src")) mgrVoiceEl.src = MGR_VOICES[0];
-    mgrVoiceEl.muted = true; mgrVoiceEl.volume = 0;
-    const p = mgrVoiceEl.play();
-    const done = () => {
-      if (seq !== mgrWarmSeq) return;
-      mgrWarmPending = false; mgrUnlocked = true;
-      try { mgrVoiceEl.pause(); } catch (e) {}
-      try { if (mgrVoiceEl.readyState > 0) mgrVoiceEl.currentTime = 0; } catch (e) {}
-      try { mgrVoiceEl.muted = false; mgrVoiceEl.volume = 1; } catch (e) {}
-    };
-    if (p && p.then) p.then(done).catch(() => { if (seq === mgrWarmSeq) { mgrWarmPending = false; try { mgrVoiceEl.muted = false; mgrVoiceEl.volume = 1; } catch (e) {} } });
-    else setTimeout(done, 80);
-  } catch (e) { mgrWarmPending = false; try { mgrVoiceEl.muted = false; mgrVoiceEl.volume = 1; } catch (e2) {} }
-}
-["pointerdown", "touchstart", "keydown"].forEach((ev) => window.addEventListener(ev, warmupMgrVoice, { passive: true, capture: true }));
+let mgrUnlocked = false;
+/* 2027-01-01: 자동 워밍업 제거 — capture 리스너가 터치마다 mgrVoiceEl.play()를 몰래 불러
+   소년태구 클릭 시의 pause()/src 교체와 정면 충돌(iOS Safari 오디오 세션)하던 문제 방지.
+   소년태구 클릭(greetManager·bubbleReplay) 자체가 사용자 제스처이므로 playMgrVoice()에서 바로 재생한다. */
+function cancelMgrWarmup() { /* 자동 워밍업 없음 — 다른 곳에서 불려도 안전하게 빈 함수 유지 */ }
+function warmupMgrVoice() { /* 비활성화 — 자동 호출하지 않음(호환용) */ }
 function playMgrVoice(i) {
   const url = MGR_VOICES[i];
   if (!url) return;
   cancelMgrWarmup();
   try {
-    mgrVoiceEl.pause();
     mgrVoiceEl.muted = false; mgrVoiceEl.volume = 1;
-    if (mgrVoiceEl.getAttribute("src") !== url) mgrVoiceEl.src = url;
-    else if (mgrVoiceEl.readyState > 0) { try { mgrVoiceEl.currentTime = 0; } catch (e) {} }
+    const sameSrc = mgrVoiceEl.getAttribute("src") === url;
+    /* 같은 파일이 이미 재생 중이면 pause()/src 교체를 하지 않고 처음부터 다시 재생 */
+    if (!(sameSrc && !mgrVoiceEl.paused && !mgrVoiceEl.ended)) {
+      try { mgrVoiceEl.pause(); } catch (e) {}
+      if (!sameSrc) mgrVoiceEl.src = url;
+    }
+    if (sameSrc && mgrVoiceEl.readyState > 0) { try { mgrVoiceEl.currentTime = 0; } catch (e) {} }
     const p = mgrVoiceEl.play();
-    if (p && p.then) p.then(() => { mgrUnlocked = true; }).catch(() => {});
-  } catch (e) {}
+    if (p && p.then) p.then(() => { mgrUnlocked = true; }).catch(() => { try { bgmSync(); } catch (e) {} });
+  } catch (e) { try { bgmSync(); } catch (e2) {} }
 }
 function greetManager() {
   mgrLineIdx = drawFromShuffleBag(mgrBag, MGR_LINES.length, mgrLineIdx);
@@ -11159,11 +11143,12 @@ function bgmFirstGesture(e) {
 ["pointerdown", "touchstart", "click", "keydown"].forEach(function (ev) {
   window.addEventListener(ev, bgmFirstGesture, { passive: true, capture: true });
 });
-/* 음성(이장·관리인) 재생 중 덕킹 · 종료 시 복원 */
-["play", "playing", "pause", "ended", "error"].forEach(function (ev) {
-  try { voiceEl.addEventListener(ev, bgmSync); } catch (e) {}
-  try { mgrVoiceEl.addEventListener(ev, bgmSync); } catch (e) {}
-  try { newyearEl.addEventListener(ev, bgmSync); } catch (e) {}
+/* 음성(이장·관리인) 재생 중 덕킹 · 종료/중단/에러 시 복원·재개 — 어느 경우에도 BGM이 자동으로 되돌아오도록 try/catch로 감싼다 */
+["play", "playing", "ended", "pause", "error"].forEach(function (ev) {
+  const resync = function () { try { bgmSync(); } catch (e) {} };
+  try { voiceEl.addEventListener(ev, resync); } catch (e) {}
+  try { mgrVoiceEl.addEventListener(ev, resync); } catch (e) {}
+  try { newyearEl.addEventListener(ev, resync); } catch (e) {}
 });
 updateBgmBtn();
 
