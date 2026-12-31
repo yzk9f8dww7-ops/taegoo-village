@@ -10228,19 +10228,22 @@ function updateDog(dt, t, near) {
 /* ══════════════════════════════════════════════════════════════
    25-b. 🌐 동시 접속 (Firebase RTDB village/presence3d · 최대 10명 표시) — 2026-12-31
    - village/presence3d/{clientId} = { nick, x, z, yaw, moving, room, ts }
-   - 보일 때만 2.0초 polling · 상태가 바뀔 때만 0.6초 이상 간격으로 쓰기 · 15초 하트비트
-   - 45초 지난 항목은 무시 · 미래 시각 항목(기기 시계가 60초 넘게 앞선 참가자 = 유령 엄공)도 무시 · ts는 서버 시각(.sv timestamp)으로 저장
+   - 보일 때만 2.0초 polling · 상태가 바뀔 때만 0.6초 이상 간격으로 쓰기 · 가만히 있어도 4.5초 하트비트
+   - 15초 지난 항목은 무시 · 미래 시각 항목(기기 시계가 60초 넘게 앞선 참가자 = 유령 엄공)도 무시 · ts는 서버 시각(.sv timestamp)으로 저장
    - 같은 방(room: plaza|theater|arcade)의 다른 엄공만 최근 활동 순 최대 10명까지 표시
-   - 자리를 뜰 때(pagehide/beforeunload) keepalive DELETE · 오프라인·오류 시 조용히 1인 모드 유지
+   - clientId는 localStorage(tv3d_presence_id)에 고정 — 새로고침·재입장해도 같은 키를 덮어써 분신이 생기지 않는다
+   - 자리를 뜰 때(pagehide/beforeunload · visibilitychange hidden) keepalive DELETE, 다시 보이면 즉시 재등록 · 오프라인·오류 시 조용히 1인 모드 유지
    ══════════════════════════════════════════════════════════════ */
 Object.assign(EN_TEXT, {
   "지금 마을에 함께 있는 사람 수": "People in the village right now",
   "지금 마을에 함께 있는 엄공": "Umgong in the village now"
 });
 const PRESENCE_PATH = "village/presence3d";
-const PRESENCE_POLL_MS = 2000, PRESENCE_WRITE_MIN_MS = 600, PRESENCE_HB_MS = 15000, PRESENCE_STALE_MS = 45000, PRESENCE_MAX_REMOTES = 10;
+const PRESENCE_POLL_MS = 2000, PRESENCE_WRITE_MIN_MS = 600, PRESENCE_HB_MS = 4500, PRESENCE_STALE_MS = 15000, PRESENCE_MAX_REMOTES = 10;
+/* 2026-12-31: 🐛 분신 겹침 영구 수정 — presenceId를 localStorage에 고정(새 페이지마다 새 랜덤 ID를 만들지 않는다) */
+const PRESENCE_ID_KEY = "tv3d_presence_id";
 const presence = {
-  id: (function () { try { let id = window.sessionStorage.getItem("taegu-village.3d.clientId"); if (!id) { id = "c" + Date.now().toString(36) + Math.random().toString(36).slice(2, 6); window.sessionStorage.setItem("taegu-village.3d.clientId", id); } return id; } catch (e) { return "c" + Date.now().toString(36) + Math.random().toString(36).slice(2, 6); } })(),
+  id: (function () { function freshId() { return "c" + Date.now().toString(36) + Math.random().toString(36).slice(2, 6); } try { let id = window.localStorage.getItem(PRESENCE_ID_KEY); if (!id || !/^[a-z0-9_-]{4,48}$/i.test(id)) { id = freshId(); window.localStorage.setItem(PRESENCE_ID_KEY, id); } return id; } catch (e) { return freshId(); } })(),
   room: "plaza", pollT: 0, lastWrite: -1e9, lastBeat: -1e9, lastSig: "", inflight: null, online: true,
   writes: 0, polls: 0, fails: 0, count: 1, roomCount: 1, others: 0, ids: [], remotes: new Map(), intervalId: null, exclude: {}
 };
@@ -10391,20 +10394,28 @@ function presenceLeave() {
   if (presenceLeft) return; presenceLeft = true;
   try { fetch(DB + "/" + PRESENCE_PATH + "/" + presence.id + ".json", { method: "DELETE", keepalive: true, cache: "no-store" }).catch(() => {}); } catch (e) {}
 }
+function presenceResume() {
+  presenceLeft = false; presence.lastBeat = -1e9; presence.lastSig = "";
+  try { presenceWrite(true); } catch (e) {}
+  try { presencePoll(true); } catch (e) {}
+}
+function presenceVisibility() {
+  try { if (document.visibilityState === "hidden") presenceLeave(); else presenceResume(); } catch (e) {}
+}
 function presenceInit() {
   try {
     window.addEventListener("pagehide", presenceLeave);
     window.addEventListener("beforeunload", presenceLeave);
-    window.addEventListener("pageshow", function () { presenceLeft = false; presence.lastBeat = -1e9; presenceWrite(true); presencePoll(true); });
+    document.addEventListener("visibilitychange", presenceVisibility);
+    window.addEventListener("pageshow", function (e) { if (e && e.persisted) presenceResume(); });
     presence.intervalId = setInterval(function () { presencePoll(false); }, PRESENCE_POLL_MS);
-    presenceWrite(true);
-    presencePoll(true);
+    if (document.visibilityState !== "hidden") { presenceWrite(true); presencePoll(true); }
   } catch (e) {}
 }
 function presenceInfo() {
   const rms = [];
   for (const rm of presence.remotes.values()) rms.push({ id: rm.id, nick: rm.nick, x: Math.round(rm.x * 100) / 100, z: Math.round(rm.z * 100) / 100, room: rm.room, visible: rm.g.visible });
-  return { id: presence.id, room: presence.room, online: presence.online, count: presence.count, roomCount: presence.roomCount, others: presence.others, ids: presence.ids.slice(), remotes: rms, writes: presence.writes, polls: presence.polls, fails: presence.fails, pill: ($("onlineCount") || {}).textContent || null, max: PRESENCE_MAX_REMOTES, staleMs: PRESENCE_STALE_MS, pollMs: PRESENCE_POLL_MS, writeMinMs: PRESENCE_WRITE_MIN_MS, hbMs: PRESENCE_HB_MS };
+  return { id: presence.id, idKey: PRESENCE_ID_KEY, left: presenceLeft, vis: document.visibilityState, room: presence.room, online: presence.online, count: presence.count, roomCount: presence.roomCount, others: presence.others, ids: presence.ids.slice(), remotes: rms, writes: presence.writes, polls: presence.polls, fails: presence.fails, pill: ($("onlineCount") || {}).textContent || null, max: PRESENCE_MAX_REMOTES, staleMs: PRESENCE_STALE_MS, pollMs: PRESENCE_POLL_MS, writeMinMs: PRESENCE_WRITE_MIN_MS, hbMs: PRESENCE_HB_MS };
 }
 
 /* ══════════════════════════════════════════════════════════════
