@@ -1366,6 +1366,7 @@ const EN_TEXT = {
   "짝 5×6": "Match 5×6",
   "틀린 그림": "Spot the Difference",
   "뿅뿅 이장님": "Whack-a-Ijang",
+  "테트리스": "Tetris",
   "엄태구 배우의 79편 필모그래피가 걸릴 극장이에요. 지금은 1단계 시범 버전이라 간판만 반짝이고 있어요 🎬": "A theater for Um Taegoo's 79-title filmography. This is a stage-one preview, so only the marquee is shining for now 🎬",
   "간판에 미리 걸어 둔 대표작": "Signature work on the marquee",
   "정식 전환 시 79편 필모 연동 + 포스터 감상이 열릴 예정이에요.": "In the full version, all 79 titles and poster browsing will open.",
@@ -5259,19 +5260,21 @@ const ARCADE_RANK_MODES = [
   { mode: "whack", icon: "🔨", label: "뿅뿅 이장님" },
   { mode: "card_4x4", icon: "🃏", label: "짝 4×4" },
   { mode: "card_4x8", icon: "🃏", label: "짝 5×6" },
-  { mode: "spot", icon: "🔍", label: "틀린 그림" }
+  { mode: "spot", icon: "🔍", label: "틀린 그림" },
+  /* 2027-01-01: 🧱 테트리스 — games/tetris.html 이 village/arcadeRankings/tetris 에 기록을 올린다 */
+  { mode: "tetris", icon: "🧱", label: "테트리스" }
 ];
-const arcadeRanks = { loading: false, loaded: false, error: false, rows: { dodge: [], whack: [], card_4x4: [], card_4x8: [], spot: [] } };
+const arcadeRanks = { loading: false, loaded: false, error: false, rows: { dodge: [], whack: [], card_4x4: [], card_4x8: [], spot: [], tetris: [] } };
 function arcadeFmtMs(ms) { const s = Math.max(0, Math.floor(ms / 1000)); const m = Math.floor(s / 60); return m + ":" + (s % 60 < 10 ? "0" : "") + (s % 60); }
 function arcadeRankVal(mode, r) {
-  return (mode === "dodge" || mode === "whack" || mode === "spot") ? (Number(r.score).toLocaleString("ko-KR") + "점") : (arcadeFmtMs(r.time) + " · " + r.tries + "번");
+  return (mode === "dodge" || mode === "whack" || mode === "spot" || mode === "tetris") ? (Number(r.score).toLocaleString("ko-KR") + "점") : (arcadeFmtMs(r.time) + " · " + r.tries + "번");
 }
 async function loadArcadeRanks() {
   if (arcadeRanks.loading) return;
   arcadeRanks.loading = true;
   try {
     const v = await dbGetOnce("village/arcadeRankings", 9000);
-    const out = { dodge: [], whack: [], card_4x4: [], card_4x8: [], spot: [] };
+    const out = { dodge: [], whack: [], card_4x4: [], card_4x8: [], spot: [], tetris: [] };
     if (v && typeof v === "object") {
       for (const mode in out) {
         const rows = v[mode];
@@ -5281,7 +5284,7 @@ async function loadArcadeRanks() {
           if (!r || typeof r !== "object") continue;
           const nick = (typeof r.nick === "string" && r.nick.trim()) ? r.nick.trim().slice(0, 16) : "엄공";
           const ts = Number(r.ts) || 0;
-          if (mode === "dodge" || mode === "whack" || mode === "spot") {
+          if (mode === "dodge" || mode === "whack" || mode === "spot" || mode === "tetris") {
             const score = Math.floor(Number(r.score));
             if (!isFinite(score) || score <= 0) continue;
             out[mode].push({ id: r.id || k, nick, score, ts });
@@ -5294,7 +5297,7 @@ async function loadArcadeRanks() {
       }
     }
     for (const mode in out) {
-      if (mode === "dodge" || mode === "whack" || mode === "spot") out[mode].sort((a, b) => (b.score - a.score) || ((b.ts || 0) - (a.ts || 0)));
+      if (mode === "dodge" || mode === "whack" || mode === "spot" || mode === "tetris") out[mode].sort((a, b) => (b.score - a.score) || ((b.ts || 0) - (a.ts || 0)));
       else out[mode].sort((a, b) => (a.time - b.time) || (a.tries - b.tries) || ((a.ts || 0) - (b.ts || 0)));
     }
     arcadeRanks.rows = out;
@@ -9389,7 +9392,13 @@ function openArcadeGame(cabId) {
      현재 페이지가 /3d/ 아래면 ../games/…, 루트면 games/… · 영문 모드면 ?lang=en 부착 · load 이벤트에서 #arcadeSlot.ready */
   if (gm.directUrl) {
     const baseDir = (location.pathname.indexOf("/3d/") >= 0) ? "../" : "./";
-    const langQ = (typeof I18N !== "undefined" && I18N.lang === "en") ? "?lang=en" : "";
+    /* 2027-01-01: ?lang=en + ?nick=<마을 닉네임> — 테트리스 랭킹 기본 닉네임으로 전달 (닉네임 없으면 생략) */
+    const dQs = [];
+    if (typeof I18N !== "undefined" && I18N.lang === "en") dQs.push("lang=en");
+    let dNick = "";
+    try { dNick = (loadNickDefault() || "").trim().slice(0, 16); } catch (e) {}
+    if (dNick) dQs.push("nick=" + encodeURIComponent(dNick));
+    const langQ = dQs.length ? "?" + dQs.join("&") : "";
     let settled = false;
     const show = () => {
       if (settled) return;

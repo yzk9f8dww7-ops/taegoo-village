@@ -104,6 +104,17 @@
   .ostat{flex:1 1 0;min-width:0;padding:7px 3px;border-radius:11px;background:rgba(6,10,26,.45);border:1px solid rgba(255,215,106,.22)}
   .ostat small{display:block;font-size:9px;color:rgba(255,233,154,.8);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
   .ostat b{display:block;font-size:16px;color:#fff3c4;font-variant-numeric:tabular-nums}
+  /* ── 🏆 랭킹 등록 (게임오버 · score > 0 · 한 판 1회) ── */
+  .rankform{display:flex;gap:6px;width:100%;margin-top:2px}
+  .rankform input{flex:1 1 auto;min-width:0;height:38px;padding:0 10px;border-radius:10px;border:1px solid rgba(255,215,106,.42);
+    background:rgba(6,10,26,.62);color:#fff6d8;font-size:13px;font-weight:700;outline:none;font-family:inherit;-webkit-user-select:text;user-select:text}
+  .rankform input::placeholder{color:rgba(255,233,154,.55)}
+  .rankbtn{flex:0 0 auto;height:38px;padding:0 13px;border-radius:10px;border:0;font-size:13px;font-weight:900;color:#182448;
+    background:linear-gradient(180deg,#fff1b0,#ffd76a);box-shadow:0 3px 0 #b98a1e;white-space:nowrap}
+  .rankbtn:active{transform:translateY(2px);box-shadow:0 1px 0 #b98a1e}
+  .rankbtn:disabled{opacity:.6;box-shadow:none;transform:none}
+  .rankmsg{margin:0;min-height:15px;font-size:11.5px;font-weight:700;color:#ffe98f}
+  .rankmsg.err{color:#ff9aa8}
 
   /* ── 모바일 하단 엄지 버튼: ◀ ↻ ▶ ▼ ⏬ ── */
   .pad{width:min(100%,480px);flex:0 0 auto;display:flex;gap:6px;padding:2px 0 0}
@@ -123,6 +134,7 @@
       <div class="ttl"><span class="ico">🧱</span><b data-t="title">엄태구 테트리스</b></div>
       <button id="btnPause" class="ic" data-ta="pause" aria-label="일시정지" title="일시정지">⏸</button>
       <button id="btnRestart" class="ic" data-ta="restart" aria-label="다시하기" title="다시하기">🔄</button>
+      <button id="btnSfx" class="ic" aria-label="효과음 끄기" title="효과음 끄기" aria-pressed="true">🔊</button>
     </div>
     <div class="hudrow stats">
       <div class="stat"><small data-t="score">점수</small><b id="score">0</b></div>
@@ -184,6 +196,11 @@
           <div class="ostat"><small data-t="oBest">최고</small><b id="oBest">0</b></div>
           <div class="ostat"><small data-t="oPhotos">공개한 사진</small><b id="oPhotos">0/10</b></div>
         </div>
+        <div class="rankform" id="rankForm" style="display:none">
+          <input id="rankNick" type="text" maxlength="16" autocomplete="off" placeholder="닉네임" aria-label="닉네임">
+          <button id="btnRank" class="rankbtn">🏆 랭킹 등록</button>
+        </div>
+        <p class="rankmsg" id="rankMsg"></p>
         <button id="btnAgain" class="big" data-t="againBtn">다시하기</button>
       </div>
     </div>
@@ -444,6 +461,10 @@
       rvCount: function (n) { return n >= PHOTOS.length ? "🏆 10장 모두 공개!" : "(" + n + "/" + PHOTOS.length + ")"; },
       revealBtn: "다음 사진으로 계속 →",
       bLeft: "왼쪽으로 이동", bRot: "회전", bRight: "오른쪽으로 이동", bDown: "아래로 내리기", bDrop: "한 번에 내리기",
+      sfxOn: "효과음 끄기", sfxOff: "효과음 켜기",
+      rankBtn: "🏆 랭킹 등록", rankDoneBtn: "등록 완료 ✓", rankNick: "닉네임",
+      rankDone: "랭킹 등록 완료!", rankWait: "등록 중...", rankErr: "등록에 실패했어요. 잠시 후 다시 시도해 주세요.",
+      rankNoScore: "점수가 0이면 등록할 수 없어요.", rankNickNeed: "닉네임을 입력해 주세요.",
       toast: ["", "1줄!", "2줄 더블!", "3줄 트리플!", "4줄 테트리스! 🎉"]
     },
     en: {
@@ -466,6 +487,10 @@
       rvCount: function (n) { return n >= PHOTOS.length ? "🏆 All 10 revealed!" : "(" + n + "/" + PHOTOS.length + ")"; },
       revealBtn: "Next photo, keep going →",
       bLeft: "Move left", bRot: "Rotate", bRight: "Move right", bDown: "Soft drop", bDrop: "Hard drop",
+      sfxOn: "Mute sound effects", sfxOff: "Unmute sound effects",
+      rankBtn: "🏆 Post to Leaderboard", rankDoneBtn: "Posted ✓", rankNick: "Nickname",
+      rankDone: "Leaderboard entry saved!", rankWait: "Saving...", rankErr: "Couldn't save your score. Please try again.",
+      rankNoScore: "Scores of 0 can't be posted.", rankNickNeed: "Please enter a nickname.",
       toast: ["", "Single!", "Double!", "Triple!", "TETRIS! 🎉"]
     }
   }[LANG];
@@ -497,9 +522,167 @@
   }
   function revealedCount() { var n = 0; for (var i = 0; i < PHOTOS.length; i++) if (revealed[i]) n++; return n; }
 
+  /* ══════════════════════════════════════════════════════════════
+     🔊 8비트 효과음 — 순수 Web Audio API 신디사이저 (음원 파일 0개)
+     · AudioContext 는 사용자 첫 터치/클릭/키다운 때만 생성·resume (iOS Safari 언락)
+     · HTML audio 태그는 쓰지 않는다 — 부모 3D 태구마을 BGM 오디오 세션과 가볍게 공존
+     ══════════════════════════════════════════════════════════════ */
+  var SFX_KEY = "taegoo.tetris.sfx";
+  var sfxOn = true, ac = null, masterGain = null, noiseBuf = null;
+  function loadSfx() { try { return window.localStorage.getItem(SFX_KEY) !== "off"; } catch (e) { return true; } }
+  function saveSfx() { try { window.localStorage.setItem(SFX_KEY, sfxOn ? "on" : "off"); } catch (e) {} }
+  function ensureAudio() {
+    if (ac) { try { if (ac.state === "suspended") ac.resume(); } catch (e) {} return ac; }
+    try {
+      var AC = window.AudioContext || window.webkitAudioContext;
+      if (!AC) return null;
+      ac = new AC();
+      masterGain = ac.createGain();
+      masterGain.gain.value = 0.9;
+      masterGain.connect(ac.destination);
+      /* 하드드롭 '탁!' 용 짧은 화이트노이즈 버퍼 (파일 아님 · 메모리에서 생성) */
+      var sr = ac.sampleRate || 44100, len = Math.floor(sr * 0.08);
+      noiseBuf = ac.createBuffer(1, len, sr);
+      var data = noiseBuf.getChannelData(0);
+      for (var i = 0; i < len; i++) data[i] = (Math.random() * 2 - 1) * (1 - i / len);
+      try { if (ac.state === "suspended") ac.resume(); } catch (e2) {}
+    } catch (e) { ac = null; masterGain = null; noiseBuf = null; return null; }
+    return ac;
+  }
+  function unlockAudio() {
+    if (!sfxOn) return;
+    if (!ac) ensureAudio();
+    else { try { if (ac.state === "suspended" && ac.resume) ac.resume(); } catch (e) {} }
+  }
+  function tone(freq, start, dur, type, vol, slideTo) {
+    if (!ac || !masterGain) return;
+    var t0 = ac.currentTime + (start || 0);
+    var o = ac.createOscillator(), g = ac.createGain();
+    o.type = type || "square";
+    try { o.frequency.setValueAtTime(freq, t0); } catch (e) { o.frequency.value = freq; }
+    if (slideTo) { try { o.frequency.exponentialRampToValueAtTime(slideTo, t0 + dur); } catch (e2) {} }
+    g.gain.setValueAtTime(0.0001, t0);
+    g.gain.linearRampToValueAtTime(vol, t0 + 0.008);
+    g.gain.exponentialRampToValueAtTime(0.0001, t0 + dur);
+    o.connect(g); g.connect(masterGain);
+    o.start(t0); o.stop(t0 + dur + 0.03);
+  }
+  function noise(start, dur, vol, hpHz) {
+    if (!ac || !masterGain || !noiseBuf) return;
+    var t0 = ac.currentTime + (start || 0);
+    var src = ac.createBufferSource(); src.buffer = noiseBuf;
+    var f = ac.createBiquadFilter(); f.type = "highpass"; f.frequency.value = hpHz || 1400;
+    var g = ac.createGain();
+    g.gain.setValueAtTime(vol, t0);
+    g.gain.exponentialRampToValueAtTime(0.0001, t0 + dur);
+    src.connect(f); f.connect(g); g.connect(masterGain);
+    src.start(t0); src.stop(t0 + dur + 0.03);
+  }
+  /* 효과음 7종 — 음량 0.08~0.18 · 귀에 편안하고 경쾌한 8비트 */
+  var SFX = {
+    move: function () { tone(640, 0, 0.035, "triangle", 0.09, 520); },                          // 아주 짧은 소프트 틱
+    rotate: function () { tone(480, 0, 0.075, "square", 0.10, 900); },                         // 가볍게 올라가는 뽕
+    lock: function () { tone(190, 0, 0.10, "triangle", 0.16, 110); },                          // 낮은 톡
+    drop: function () { tone(280, 0, 0.09, "square", 0.13, 90); noise(0, 0.05, 0.12, 1600); },   // 시원한 탁!
+    clear: function (n) {
+      n = Math.max(1, Math.min(4, n || 1));
+      var seq;
+      if (n >= 4) seq = [523.25, 659.25, 783.99, 1046.5];           // 4줄 테트리스: 화려한 4음 아르페지오
+      else if (n === 3) seq = [783.99, 987.77, 1174.66];
+      else if (n === 2) seq = [659.25, 880];
+      else seq = [783.99, 1046.5];
+      for (var i = 0; i < seq.length; i++) tone(seq[i], i * 0.055, 0.16, "square", n >= 4 ? 0.11 : 0.10);
+      if (n >= 4) {                                                 // 반짝이는 마무리 화음
+        tone(1567.98, 0.23, 0.22, "triangle", 0.12);
+        tone(1046.5, 0.23, 0.28, "square", 0.08);
+        tone(1318.51, 0.23, 0.28, "square", 0.08);
+        tone(2093, 0.32, 0.18, "triangle", 0.08);
+      }
+    },
+    reveal: function () {                                           // 밝은 축하 팡파레 (4음 상행 + 화음)
+      var up = [523.25, 659.25, 783.99, 1046.5];
+      for (var i = 0; i < up.length; i++) tone(up[i], i * 0.09, 0.20, "triangle", 0.12);
+      tone(1046.5, 0.40, 0.55, "square", 0.09);
+      tone(1318.51, 0.40, 0.55, "square", 0.08);
+      tone(1567.98, 0.40, 0.55, "triangle", 0.10);
+      tone(2093, 0.58, 0.30, "triangle", 0.08);
+    },
+    gameover: function () {                                         // 짧은 하행 뚜-두-두
+      tone(440, 0, 0.16, "square", 0.12);
+      tone(349.23, 0.17, 0.16, "square", 0.12);
+      tone(261.63, 0.34, 0.30, "triangle", 0.14, 220);
+    }
+  };
+  function playSfx(name, arg) {
+    if (!sfxOn || !ac) return;
+    var fn = SFX[name];
+    if (!fn) return;
+    try { fn(arg); } catch (e) {}
+  }
+  function updateSfxBtn() {
+    if (!sfxBtn) return;
+    sfxBtn.textContent = sfxOn ? "🔊" : "🔇";
+    var label = sfxOn ? TXT.sfxOn : TXT.sfxOff;
+    sfxBtn.setAttribute("aria-label", label);
+    sfxBtn.setAttribute("title", label);
+    sfxBtn.setAttribute("aria-pressed", sfxOn ? "true" : "false");
+  }
+
+  /* ══════════════════════════════════════════════════════════════
+     🏆 2027-01-01: 명예의 전당 랭킹 등록 — Firebase RTDB REST PUT (SDK 없음)
+     · 저장 형식은 기존 dodge/whack/spot 과 동일: { id, nick, score, ts }
+     · village/arcadeRankings/tetris/{id}.json · 한 판당 1회 · nick 최대 16자
+     ══════════════════════════════════════════════════════════════ */
+  var DB_URL = "https://taegoo-village-default-rtdb.asia-southeast1.firebasedatabase.app";
+  var NICK_KEY = "taegoo.tetris.nick";
+  var rankSubmitted = false, rankBusy = false;
+  function loadNick() {
+    var n = "";
+    try { n = (new URLSearchParams(window.location.search).get("nick") || "").trim(); } catch (e) {}
+    if (!n) { try { n = (window.localStorage.getItem(NICK_KEY) || "").trim(); } catch (e2) {} }
+    if (!n) { try { n = (window.parent.localStorage.getItem("taegu-village.nickname") || "").trim(); } catch (e3) {} }
+    return n.slice(0, 16);
+  }
+  function showRankMsg(t, err) {
+    var m = $("rankMsg");
+    if (!m) return;
+    m.className = "rankmsg" + (err ? " err" : "");
+    m.textContent = t || "";
+  }
+  function refreshRankUI() {
+    var form = $("rankForm"), inp = $("rankNick"), btn = $("btnRank");
+    if (!form || !btn) return;
+    form.style.display = (st && st.score > 0) ? "" : "none";
+    if (inp) { inp.placeholder = TXT.rankNick; inp.setAttribute("aria-label", TXT.rankNick); }
+    btn.textContent = rankSubmitted ? TXT.rankDoneBtn : TXT.rankBtn;
+    btn.disabled = rankBusy || rankSubmitted;
+  }
+  function registerRank() {
+    if (!st || rankBusy || rankSubmitted) return;
+    if (!(st.score > 0)) { showRankMsg(TXT.rankNoScore, true); return; }
+    var inp = $("rankNick");
+    var raw = inp ? String(inp.value || "") : "";
+    var nick = raw.replace(/\s+/g, " ").trim().slice(0, 16);
+    if (!nick) { showRankMsg(TXT.rankNickNeed, true); try { inp.focus(); } catch (e) {} return; }
+    rankBusy = true; refreshRankUI();
+    showRankMsg(TXT.rankWait, false);
+    try { window.localStorage.setItem(NICK_KEY, nick); } catch (e2) {}
+    var rec = { id: "r" + Date.now().toString(36) + Math.random().toString(36).slice(2, 6), nick: nick, score: Math.floor(st.score), ts: Date.now() };
+    fetch(DB_URL + "/village/arcadeRankings/tetris/" + rec.id + ".json", {
+      method: "PUT", headers: { "content-type": "application/json" }, body: JSON.stringify(rec), cache: "no-store"
+    }).then(function (r) {
+      if (!r.ok) throw new Error("HTTP " + r.status);
+      rankBusy = false; rankSubmitted = true;
+      showRankMsg(TXT.rankDone, false); refreshRankUI();
+    }).catch(function () {
+      rankBusy = false; refreshRankUI();
+      showRankMsg(TXT.rankErr, true);
+    });
+  }
+
   /* ── DOM · 캔버스 ── */
   var boardWrap, boardEl, bgImg, veilEl, cv, ctx, toastEl, revealEl, rvTitle, rvCountEl, rvBtn,
-      startEl, pauseEl, overEl, scoreEl, bestEl, pctEl, linesEl, barFill, nextCv, nextCtx, padEl, titleEl;
+      startEl, pauseEl, overEl, scoreEl, bestEl, pctEl, linesEl, barFill, nextCv, nextCtx, padEl, titleEl, sfxBtn;
   var DPR = 1;
   var st = null, started = false, paused = false, revealOpen = false, lastT = 0, acc = 0;
   var flashRows = [], flashT = -1e9, toastTimer = 0;
@@ -693,11 +876,13 @@
     st = createState(Math.random);
     photoBag = []; photoIdx = -1; pickPhoto(); applyPhoto();
     flashRows = []; flashT = -1e9; acc = 0; lastT = 0;
-    applyVeil(); updateHud();
+    rankSubmitted = false; rankBusy = false; showRankMsg("", false);
+    applyVeil(); updateHud(); refreshRankUI();
   }
 
   function openReveal() {
     revealOpen = true;
+    playSfx("reveal");
     applyVeil();                                   // 100% 선명
     boardEl.classList.add("revealing");            // 블록 레이어 잠시 투명하게
     if (photoIdx >= 0 && !revealed[photoIdx]) { revealed[photoIdx] = true; saveRevealed(); }
@@ -730,6 +915,13 @@
     $("oBest").textContent = fmt(best);
     $("oPhotos").textContent = TXT.photos(revealedCount());
     overEl.classList.add("on");
+    playSfx("gameover");
+    /* 🏆 랭킹 등록 폼 — score > 0 일 때만 · 새 게임오버마다 초기화 */
+    rankSubmitted = false; rankBusy = false;
+    var nInp = $("rankNick");
+    if (nInp) nInp.value = loadNick();
+    showRankMsg("", false);
+    refreshRankUI();
   }
 
   function togglePause(force) {
@@ -742,11 +934,14 @@
   }
 
   /* 블록이 굳은 직후 — 토스트·플래시·공개 판정·게임오버 */
-  function onLock() {
+  function onLock(fromHard) {
     var res = st.lastLock;
     if (res && res.count > 0) {
       showToast(res.count);
       flashRows = res.rows.slice(0); flashT = performance.now();
+      playSfx("clear", res.count);
+    } else if (!fromHard) {
+      playSfx("lock");
     }
     checkBest();
     applyVeil(); updateHud();
@@ -755,8 +950,8 @@
   }
 
   function canPlay() { return started && !paused && !revealOpen && st && !st.over; }
-  function doMove(dx) { if (!canPlay()) return; tryMove(st, dx); }
-  function doRotate(dir) { if (!canPlay()) return; tryRotate(st, dir); }
+  function doMove(dx) { if (!canPlay()) return; if (tryMove(st, dx)) playSfx("move"); }
+  function doRotate(dir) { if (!canPlay()) return; if (tryRotate(st, dir)) playSfx("rotate"); }
   function doSoft() {
     if (!canPlay()) return;
     var r = softDrop(st);
@@ -765,8 +960,9 @@
   }
   function doHard() {
     if (!canPlay()) return;
+    playSfx("drop");
     hardDrop(st);
-    onLock();
+    onLock(true);
     updateHud();
   }
 
@@ -798,7 +994,7 @@
   function bindKeys() {
     window.addEventListener("keydown", function (e) {
       var k = e.key;
-      var low = (k && k.length === 1) ? k.toLowerCase() : k;
+      var low = (k && typeof k === "string") ? k.toLowerCase() : k;
       if (k === "ArrowLeft" || k === "ArrowRight" || k === "ArrowDown" || k === "ArrowUp" || k === " " || k === "Spacebar") e.preventDefault();
       if (!started) { if (k === "Enter" || k === " ") { if (!paused) newGame(); } return; }
       if (revealOpen) { if (k === "Enter" || k === " ") { e.preventDefault(); continueReveal(); } return; }
@@ -869,6 +1065,7 @@
       var val = TXT[tas[j].getAttribute("data-ta")];
       if (val) { tas[j].setAttribute("aria-label", val); tas[j].setAttribute("title", val); }
     }
+    updateSfxBtn(); refreshRankUI();
   }
 
   function init() {
@@ -879,6 +1076,7 @@
     scoreEl = $("score"); bestEl = $("best"); pctEl = $("pct"); linesEl = $("linesTxt"); barFill = $("barFill");
     nextCv = $("nextCv"); nextCtx = nextCv.getContext("2d"); padEl = $("pad");
 
+    sfxOn = loadSfx(); sfxBtn = $("btnSfx");
     applyTexts();
     best = loadBest(); revealed = loadRevealed();
     /* 첫 화면: 무작위 전광판 사진이 어두운 가림막 뒤로 살짝 비친다 */
@@ -892,6 +1090,17 @@
     $("btnResume").addEventListener("click", function () { togglePause(false); });
     $("btnAgain").addEventListener("click", function () { newGame(); });
     rvBtn.addEventListener("click", function (e) { e.stopPropagation(); continueReveal(); });
+    /* 🔊/🔇 음소거 토글 — taegoo.tetris.sfx 에 on/off 저장 (기본 켜짐) */
+    sfxBtn.addEventListener("click", function () {
+      sfxOn = !sfxOn; saveSfx(); updateSfxBtn();
+      if (sfxOn) { ensureAudio(); playSfx("rotate"); }
+    });
+    /* iOS Safari 언락: 사용자 첫 터치/클릭/키다운에서만 AudioContext 생성·resume */
+    window.addEventListener("pointerdown", unlockAudio, true);
+    window.addEventListener("touchstart", unlockAudio, true);
+    window.addEventListener("keydown", unlockAudio, true);
+    /* 🏆 랭킹 등록 버튼 */
+    $("btnRank").addEventListener("click", function () { registerRank(); });
 
     bindKeys(); bindPad();
 
@@ -904,7 +1113,7 @@
 
     requestAnimationFrame(loop);
     /* 부모(태구마을 iframe 로더)가 준비를 확인하는 플래그 · 상태 열람용 디버그 훅 */
-    try { window.__tetrisReady = true; window.__tetrisDebug = { state: function () { return st; } }; } catch (e) {}
+    try { window.__tetrisReady = true; window.__tetrisDebug = { state: function () { return st; }, sfx: function () { return { on: sfxOn, ctx: !!ac }; }, rank: function () { return { submitted: rankSubmitted, busy: rankBusy }; } }; } catch (e) {}
   }
 
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", init);
