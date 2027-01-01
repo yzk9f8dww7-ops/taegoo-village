@@ -2322,13 +2322,15 @@ const boardGroup = new THREE.Group();
     const BNR = { w: 4.608, h: 0.98, y: 4.21, z: 0.55, cw: 1440, ch: 306 };
     const bcv = document.createElement("canvas"); bcv.width = BNR.cw; bcv.height = BNR.ch;
     const bx = bcv.getContext("2d");
-    const CUT_SRC = "./assets/banner_20th_cutout.png";
+    const CUT_SRC = "./assets/banner_20th_cutout.png?v=3";
     const cutImg = new Image(); let cutReady = false;
     const FONT_BANNER = '"Nanum Pen Script",Jua,sans-serif';
     const BW = BNR.cw, BH = BNR.ch;
     const C_INK = "#22252A", C_BLUE = "#3758A6", C_DATE = "#363B42", C_HEART = "#5C7FBE", C_ACCENT = "#6F92CF";
-    /* 레이아웃(캔버스 px) — 미리보기 스크립트(tools/make_banner_preview_v2.py)와 같은 값 */
-    const TXT_CX = 846, B1_KR = 99, B1_EN = 80, B2 = 215, B3 = 288, PHOTO_H = 296, PHOTO_X = 8;
+    /* 레이아웃(캔버스 px) — 미리보기 스크립트(tools/make_banner_preview_v3.py)와 같은 값
+       2027-01-01 v3: 왼쪽 사진을 얼굴·어깨 클로즈업으로 교체(머리 위 8px 여백 · 높이 298 · x 6부터) →
+       남는 공간(사진 끝 ~393 이후)에 글자 블록이 놓이도록 TXT_CX 를 846 → 872 로 +26 시프트 */
+    const TXT_CX = 872, B1_KR = 99, B1_EN = 80, B2 = 215, B3 = 288, PHOTO_H = 298, PHOTO_TOP = 8, PHOTO_X = 6;
     const HEART_GAP = 54, HEART_L = [63, 36, 40, -0.20, 5.6], HEART_R = [56, 41, 47, 0.16, 5.6];
     const RAY_Y = 101, RAY_DX = -15, RAY_MIN_GAP = 26, RAY_SCALE = 1.22, RAY_LW = 5.6;
     /* 배경 천 주름: [xc 비율, sigma px, 밝기 delta(+ 밝게 / - 어둡게), 기울기 rad] */
@@ -2447,7 +2449,7 @@ const boardGroup = new THREE.Group();
       /* 작은 파란 3선 강조선 — 2줄 오른끝 위 (오른쪽 하트와 겹치지 않게) */
       drawRays(Math.max(l2R + RAY_DX, hrCx + HEART_R[1] / 2 + RAY_MIN_GAP), RAY_Y, RAY_SCALE, RAY_LW, C_ACCENT);
       /* 부드러운 하늘/파란 브러시 밑줄 */
-      drawBrush(584, 1108, "rgba(157,182,223,0.93)");
+      drawBrush(610, 1134, "rgba(157,182,223,0.93)");
       /* 1줄 · 2줄 · 3줄 */
       drawBannerText(t1, f1, l1L, en ? B1_EN : B1_KR, C_INK, 0);
       let x = l2L;
@@ -2457,11 +2459,12 @@ const boardGroup = new THREE.Group();
       }
       setBannerFont(46); const w3 = bx.measureText("(2007 ~ 2027)").width;
       drawBannerText("(2007 ~ 2027)", 46, TXT_CX - w3 / 2, B3, C_DATE, 0);
-      /* 누끼 사진 — 액자 없이 왼쪽에 크게, 하단을 캔버스 바닥에 딱 붙임 (로드 전엔 문구만 먼저 표시) */
+      /* 누끼 사진 — v3: 얼굴·어깨 클로즈업(머리 꼭대기 위 8px 여백 · 높이 298 · 하단은 캔버스 바닥에 딱)
+         파일(780×601, 비율 1.298)을 그대로 그리면 폭 386.8 → x 6~393 (왼쪽 영역 0~400 안) · 로드 전엔 문구만 먼저 표시 */
       if (cutReady) {
         const ph = PHOTO_H, pw = ph * (cutImg.naturalWidth / cutImg.naturalHeight);
         bx.imageSmoothingEnabled = true; bx.imageSmoothingQuality = "high";
-        bx.drawImage(cutImg, PHOTO_X, BH - ph, pw, ph);
+        bx.drawImage(cutImg, PHOTO_X, PHOTO_TOP, pw, ph);
       }
       btex.needsUpdate = true;
     }
