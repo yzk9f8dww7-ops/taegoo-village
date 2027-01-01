@@ -2327,12 +2327,15 @@ const boardGroup = new THREE.Group();
     const FONT_BANNER = '"Nanum Pen Script",Jua,sans-serif';
     const BW = BNR.cw, BH = BNR.ch;
     const C_INK = "#22252A", C_BLUE = "#3758A6", C_DATE = "#363B42", C_HEART = "#5C7FBE", C_ACCENT = "#6F92CF";
-    /* 레이아웃(캔버스 px) — 미리보기 스크립트(tools/make_banner_preview_v4.py)와 같은 값
-       2027-01-01 v4: 왼쪽 사진을 IMG_9367(안경 클로즈업)로 교체 — 하단 셔츠를 크롭해 더 큼직하게(머리 위 6px 여백 · 높이 300 · x 0부터,
-       오른쪽 어깨는 투명 페이드로 흰 천에 스며듦) → 사진 끝 ~458 이후에 글자 블록이 놓이도록 TXT_CX 를 872 → 900 로 +28 시프트 */
-    const TXT_CX = 900, B1_KR = 99, B1_EN = 80, B2 = 215, B3 = 288, PHOTO_H = 300, PHOTO_TOP = 6, PHOTO_X = 0;
-    const HEART_GAP = 54, HEART_L = [63, 36, 40, -0.20, 5.6], HEART_R = [56, 41, 47, 0.16, 5.6];
-    const RAY_Y = 101, RAY_DX = -15, RAY_MIN_GAP = 26, RAY_SCALE = 1.22, RAY_LW = 5.6;
+    /* 레이아웃(캔버스 px) — 미리보기 스크립트(tools/make_banner_preview_v5.py)와 같은 값
+       2027-01-01 v5: 가운데 흰 여백 축소 — 글씨·하트·3선·브러시를 TS(1.17)배 확대하고 사진을 PHOTO_X=34 로 살짝 옮겨
+       사진(실제 보이는 픽셀 끝 ~431)과 '데뷔'(EN은 좌측 하트) 사이 ~64~69px · 오른쪽 최외곽 여백 ~64~107px 로 균형을 맞춤.
+       세로 기준선도 확대에 맞춰 조정(B1_KR 104 · B1_EN 86 · B2 221 · B3 291). 겹침 0px. */
+    const TS = 1.17;
+    const TXT_CX = 900, B1_KR = 104, B1_EN = 86, B2 = 221, B3 = 291, PHOTO_H = 300, PHOTO_TOP = 6, PHOTO_X = 34;
+    const HEART_GAP = 54 * TS, HEART_L = [B1_KR - 37, 36 * TS, 40 * TS, -0.20, 5.6 * TS], HEART_R = [B1_KR - 44, 41 * TS, 47 * TS, 0.16, 5.6 * TS];
+    const RAY_Y = 104, RAY_DX = -15 * TS, RAY_MIN_GAP = 26 * TS, RAY_SCALE = 1.22 * TS, RAY_LW = 5.6 * TS;
+    const BRUSH_DY = 4;
     /* 배경 천 주름: [xc 비율, sigma px, 밝기 delta(+ 밝게 / - 어둡게), 기울기 rad] */
     const FOLDS = [[0.040, 18, -8, 0.05], [0.120, 24, 7, 0.03], [0.200, 15, -6.5, -0.04], [0.285, 26, 6, 0.02], [0.370, 19, -8, 0.05], [0.450, 22, 7, -0.03], [0.540, 16, -6, 0.04], [0.625, 28, 6.5, -0.02], [0.715, 18, -8.5, 0.03], [0.800, 21, 7, 0.06], [0.885, 24, -7, -0.03], [0.960, 16, 6, 0.04]];
     const GAUSS5 = [[0, 0], [0.25, 0.6065], [0.5, 1], [0.75, 0.6065], [1, 0]];
@@ -2387,7 +2390,7 @@ const boardGroup = new THREE.Group();
     }
     /* 하늘/파란 브러시 밑줄 — 곡선 물감 획 (왼쪽 가늘게 → 가운데 두껍게 → 오른쪽 처지며 마무리) */
     function drawBrush(x0, x1, col) {
-      const p0 = [x0, 244], p1 = [x0 + (x1 - x0) * 0.24, 235], p2 = [x0 + (x1 - x0) * 0.72, 232], p3 = [x1, 246];
+      const p0 = [x0, 244 + BRUSH_DY], p1 = [x0 + (x1 - x0) * 0.24, 235 + BRUSH_DY], p2 = [x0 + (x1 - x0) * 0.72, 232 + BRUSH_DY], p3 = [x1, 246 + BRUSH_DY];
       const N = 60, cen = [];
       for (let i = 0; i <= N; i++) {
         const t = i / N, mt = 1 - t;
@@ -2399,10 +2402,10 @@ const boardGroup = new THREE.Group();
         for (let i = 0; i < TK.length - 1; i++) {
           if (t >= TK[i][0] && t <= TK[i + 1][0]) {
             let u = (t - TK[i][0]) / (TK[i + 1][0] - TK[i][0]); u = u * u * (3 - 2 * u);
-            return TK[i][1] + (TK[i + 1][1] - TK[i][1]) * u;
+            return (TK[i][1] + (TK[i + 1][1] - TK[i][1]) * u) * TS;
           }
         }
-        return TK[TK.length - 1][1];
+        return TK[TK.length - 1][1] * TS;
       }
       const top = [], bot = [];
       for (let i = 0; i <= N; i++) {
@@ -2430,12 +2433,12 @@ const boardGroup = new THREE.Group();
       drawCloth();
       /* 문구 — 실제 폰트 폭을 재서 조립 (KR: 배우 엄태구 / 데뷔 20주년 축하합니다, EN: Actor Um Tae-goo / 20th Debut Anniversary) */
       const t1 = en ? "Actor Um Tae-goo" : "배우 엄태구";
-      const f1 = en ? 78 : 117;
+      const f1 = en ? 78 * TS : 117 * TS;
       setBannerFont(f1); const w1 = bx.measureText(t1).width;
       const l1L = TXT_CX - w1 / 2, l1R = TXT_CX + w1 / 2;
-      const segs = en ? [["20th", 110, 2.4, C_BLUE], ["Debut Anniversary", 78, 0, C_INK]]
-                      : [["데뷔", 94, 0, C_INK], ["20주년", 130, 2.4, C_BLUE], ["축하합니다", 90, 0, C_INK]];
-      const gaps = en ? [16] : [32, 25];
+      const segs = en ? [["20th", 110 * TS, 2.4 * TS, C_BLUE], ["Debut Anniversary", 78 * TS, 0, C_INK]]
+                      : [["데뷔", 94 * TS, 0, C_INK], ["20주년", 130 * TS, 2.4 * TS, C_BLUE], ["축하합니다", 90 * TS, 0, C_INK]];
+      const gaps = en ? [16 * TS] : [32 * TS, 25 * TS];
       let total = 0;
       for (let i = 0; i < segs.length; i++) {
         setBannerFont(segs[i][1]); segs[i].push(bx.measureText(segs[i][0]).width);
@@ -2449,7 +2452,7 @@ const boardGroup = new THREE.Group();
       /* 작은 파란 3선 강조선 — 2줄 오른끝 위 (오른쪽 하트와 겹치지 않게) */
       drawRays(Math.max(l2R + RAY_DX, hrCx + HEART_R[1] / 2 + RAY_MIN_GAP), RAY_Y, RAY_SCALE, RAY_LW, C_ACCENT);
       /* 부드러운 하늘/파란 브러시 밑줄 */
-      drawBrush(638, 1162, "rgba(157,182,223,0.93)");
+      drawBrush(TXT_CX - 262 * TS, TXT_CX + 262 * TS, "rgba(157,182,223,0.93)");
       /* 1줄 · 2줄 · 3줄 */
       drawBannerText(t1, f1, l1L, en ? B1_EN : B1_KR, C_INK, 0);
       let x = l2L;
@@ -2457,10 +2460,10 @@ const boardGroup = new THREE.Group();
         drawBannerText(segs[i][0], segs[i][1], x, B2, segs[i][3], segs[i][2]);
         x += segs[i][4] + (i < segs.length - 1 ? gaps[i] : 0);
       }
-      setBannerFont(46); const w3 = bx.measureText("(2007 ~ 2027)").width;
-      drawBannerText("(2007 ~ 2027)", 46, TXT_CX - w3 / 2, B3, C_DATE, 0);
-      /* 누끼 사진 — v4: IMG_9367 얼굴 클로즈업(머리 꼭대기 위 6px 여백 · 높이 300 · 하단은 캔버스 바닥에 딱 · 오른쪽 어깨 페이드)
-         파일(900×590, 비율 1.525)을 그대로 그리면 폭 457.6 → x 0~458 (글자·하트 시작 ~553 보다 왼쪽, 겹침 0) · 로드 전엔 문구만 먼저 표시 */
+      setBannerFont(46 * TS); const w3 = bx.measureText("(2007 ~ 2027)").width;
+      drawBannerText("(2007 ~ 2027)", 46 * TS, TXT_CX - w3 / 2, B3, C_DATE, 0);
+      /* 누끼 사진 — v5: v4와 같은 IMG_9367 얼굴 클로즈업(머리 위 6px · 높이 300 · 하단 바닥에 딱 · 오른쪽 어깨 페이드)을
+         PHOTO_X=34 오른쪽으로 이동 → 박스 x 34~491.6, 실제 보이는 픽셀은 x≈85~431 (글자 '데뷔' x≈495 / EN 좌측 하트 x≈501 보다 왼쪽, 겹침 0) · 로드 전엔 문구만 먼저 표시 */
       if (cutReady) {
         const ph = PHOTO_H, pw = ph * (cutImg.naturalWidth / cutImg.naturalHeight);
         bx.imageSmoothingEnabled = true; bx.imageSmoothingQuality = "high";
