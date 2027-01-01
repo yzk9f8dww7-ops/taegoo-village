@@ -2326,16 +2326,18 @@ const boardGroup = new THREE.Group();
     const cutImg = new Image(); let cutReady = false;
     const FONT_BANNER = '"Nanum Pen Script",Jua,sans-serif';
     const BW = BNR.cw, BH = BNR.ch;
-    const C_INK = "#22252A", C_BLUE = "#3758A6", C_DATE = "#363B42", C_HEART = "#5C7FBE", C_ACCENT = "#6F92CF";
-    /* 레이아웃(캔버스 px) — 미리보기 스크립트(tools/make_banner_preview_v5.py)와 같은 값
+    const C_INK = "#22252A", C_BLUE = "#3758A6", C_HEART = "#5C7FBE", C_ACCENT = "#6F92CF";
+    /* 레이아웃(캔버스 px) — 미리보기 스크립트(tools/make_banner_preview_v6.py)와 같은 값
        2027-01-01 v5: 가운데 흰 여백 축소 — 글씨·하트·3선·브러시를 TS(1.17)배 확대하고 사진을 PHOTO_X=34 로 살짝 옮겨
-       사진(실제 보이는 픽셀 끝 ~431)과 '데뷔'(EN은 좌측 하트) 사이 ~64~69px · 오른쪽 최외곽 여백 ~64~107px 로 균형을 맞춤.
-       세로 기준선도 확대에 맞춰 조정(B1_KR 104 · B1_EN 86 · B2 221 · B3 291). 겹침 0px. */
+       사진(실제 보이는 픽셀 끝 ~431)과 '데뷔'(EN은 좌측 하트) 사이 ~64~69px · 오른쪽 최외곽 여백 ~64~107px 로 균형을 맞춤. 겹침 0px.
+       2027-01-01 v6: 맨 아래 '(2007 ~ 2027)' 연도 줄 삭제 → 남은 2줄 + 하트2개 + 3선 + 브러시를 통째로 +19.5px 내려
+       캔버스 306px 안에서 세로 중앙에 맞춤(잉크 기준 위 여백 32px · 아래 여백 31px, KR). 하트 y는 B1_KR 기준 상대값이라 함께 내려간다
+       (HEART_L y 67→86.5 · HEART_R y 60→79.5). 겹침 0px. */
     const TS = 1.17;
-    const TXT_CX = 900, B1_KR = 104, B1_EN = 86, B2 = 221, B3 = 291, PHOTO_H = 300, PHOTO_TOP = 6, PHOTO_X = 34;
+    const TXT_CX = 900, B1_KR = 123.5, B1_EN = 105.5, B2 = 240.5, PHOTO_H = 300, PHOTO_TOP = 6, PHOTO_X = 34;
     const HEART_GAP = 54 * TS, HEART_L = [B1_KR - 37, 36 * TS, 40 * TS, -0.20, 5.6 * TS], HEART_R = [B1_KR - 44, 41 * TS, 47 * TS, 0.16, 5.6 * TS];
-    const RAY_Y = 104, RAY_DX = -15 * TS, RAY_MIN_GAP = 26 * TS, RAY_SCALE = 1.22 * TS, RAY_LW = 5.6 * TS;
-    const BRUSH_DY = 4;
+    const RAY_Y = 123.5, RAY_DX = -15 * TS, RAY_MIN_GAP = 26 * TS, RAY_SCALE = 1.22 * TS, RAY_LW = 5.6 * TS;
+    const BRUSH_DY = 23.5;
     /* 배경 천 주름: [xc 비율, sigma px, 밝기 delta(+ 밝게 / - 어둡게), 기울기 rad] */
     const FOLDS = [[0.040, 18, -8, 0.05], [0.120, 24, 7, 0.03], [0.200, 15, -6.5, -0.04], [0.285, 26, 6, 0.02], [0.370, 19, -8, 0.05], [0.450, 22, 7, -0.03], [0.540, 16, -6, 0.04], [0.625, 28, 6.5, -0.02], [0.715, 18, -8.5, 0.03], [0.800, 21, 7, 0.06], [0.885, 24, -7, -0.03], [0.960, 16, 6, 0.04]];
     const GAUSS5 = [[0, 0], [0.25, 0.6065], [0.5, 1], [0.75, 0.6065], [1, 0]];
@@ -2453,15 +2455,13 @@ const boardGroup = new THREE.Group();
       drawRays(Math.max(l2R + RAY_DX, hrCx + HEART_R[1] / 2 + RAY_MIN_GAP), RAY_Y, RAY_SCALE, RAY_LW, C_ACCENT);
       /* 부드러운 하늘/파란 브러시 밑줄 */
       drawBrush(TXT_CX - 262 * TS, TXT_CX + 262 * TS, "rgba(157,182,223,0.93)");
-      /* 1줄 · 2줄 · 3줄 */
+      /* 1줄 · 2줄 (v6: 3줄 연도 문구 '(2007 ~ 2027)' 삭제) */
       drawBannerText(t1, f1, l1L, en ? B1_EN : B1_KR, C_INK, 0);
       let x = l2L;
       for (let i = 0; i < segs.length; i++) {
         drawBannerText(segs[i][0], segs[i][1], x, B2, segs[i][3], segs[i][2]);
         x += segs[i][4] + (i < segs.length - 1 ? gaps[i] : 0);
       }
-      setBannerFont(46 * TS); const w3 = bx.measureText("(2007 ~ 2027)").width;
-      drawBannerText("(2007 ~ 2027)", 46 * TS, TXT_CX - w3 / 2, B3, C_DATE, 0);
       /* 누끼 사진 — v5: v4와 같은 IMG_9367 얼굴 클로즈업(머리 위 6px · 높이 300 · 하단 바닥에 딱 · 오른쪽 어깨 페이드)을
          PHOTO_X=34 오른쪽으로 이동 → 박스 x 34~491.6, 실제 보이는 픽셀은 x≈85~431 (글자 '데뷔' x≈495 / EN 좌측 하트 x≈501 보다 왼쪽, 겹침 0) · 로드 전엔 문구만 먼저 표시 */
       if (cutReady) {
@@ -2479,7 +2479,7 @@ const boardGroup = new THREE.Group();
     /* 손글씨 폰트 로드 후 자동 재드로잉 (로드 전엔 Jua 폴백으로 먼저 그려 둔다) */
     try {
       if (document.fonts && document.fonts.load) {
-        document.fonts.load('117px "Nanum Pen Script"', "배우 엄태구 데뷔 20주년 축하합니다 Actor Um Tae-goo 20th Debut Anniversary (2007 ~ 2027)").then(function () { drawBanner(); }).catch(function () {});
+        document.fonts.load('117px "Nanum Pen Script"', "배우 엄태구 데뷔 20주년 축하합니다 Actor Um Tae-goo 20th Debut Anniversary").then(function () { drawBanner(); }).catch(function () {});
         if (document.fonts.ready && document.fonts.ready.then) document.fonts.ready.then(function () { drawBanner(); }).catch(function () {});
       }
     } catch (e) {}
