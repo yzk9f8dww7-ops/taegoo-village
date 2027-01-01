@@ -27,7 +27,7 @@
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E🌳%3C/text%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Jua&family=Noto+Sans+KR:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Jua&family=Nanum+Pen+Script&family=Noto+Sans+KR:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
   @font-face{
     font-family:"Galmuri11";
@@ -2312,62 +2312,157 @@ const boardGroup = new THREE.Group();
   /* 2026-12-31: 게시판 위 중복으로 떠 있던 이름표 삭제 (게시판 자체 간판만 남긴다) */
 
   /* ── 2027-01-01: 🎉 배우 엄태구 데뷔 20주년 축하 현수막 ─────────────────────────
-     지붕(4.9×0.22×1.6 · rotation.x 0.16 → 최상단 y 3.656) 위에 가느다란 나무 기둥 2개로
-     슬림 가로 현수막(4.608×0.64 = 지붕 폭 × 0.94, 높이 0.64m)을 받치고, 상단 테두리를 따라
-     작은 노란 전구 9개 + 가느다란 전구선. 텍스처 = CanvasTexture 1440×200 (비율 7.2:1 = 현수막 비율)
-     MeshBasicMaterial toneMapped:false → 밤에도 또렷. KR/EN 전환 시 drawBanner() 재드로잉. */
+     2027-01-01 리디자인: 흰 현수막 천 + 손글씨(Nanum Pen Script) + 진한 블루 20주년 + 손그림 파란 하트.
+     지붕(4.9×0.22×1.6 · rotation.x 0.16 → 최상단 y 3.656) 위에 짙은 나무 기둥 2개로
+     큰 가로 현수막(4.608×0.98 = 지붕 폭 × 0.94, 비율 4.7:1)을 받치고, 상단 테두리를 따라
+     작은 노란 전구 9개 + 가느다란 전구선. 텍스처 = CanvasTexture 1440×306 (비율 4.7:1 = 현수막 비율)
+     MeshBasicMaterial toneMapped:false → 밤에도 또렷. KR/EN 전환 시 drawBanner() 재드로잉.
+     손글씨 폰트는 로드 완료 후 자동 재드로잉(로드 전엔 Jua 폴백으로 먼저 그려 둔다). */
   {
-    const BNR = { w: 4.608, h: 0.64, y: 4.04, z: 0.55, cw: 1440, ch: 200 };
+    const BNR = { w: 4.608, h: 0.98, y: 4.21, z: 0.55, cw: 1440, ch: 306 };
     const bcv = document.createElement("canvas"); bcv.width = BNR.cw; bcv.height = BNR.ch;
     const bx = bcv.getContext("2d");
     const CUT_SRC = "../assets/banner_20th_cutout.png";
     const cutImg = new Image(); let cutReady = false;
-    const FONT_STACK = '"Noto Sans KR","Apple SD Gothic Neo","Malgun Gothic","Noto Sans CJK KR",sans-serif';
-    const star4 = function (cx, cy, r, col) {
-      bx.fillStyle = col; bx.beginPath();
-      bx.moveTo(cx, cy - r);
-      bx.quadraticCurveTo(cx + r * 0.2, cy - r * 0.2, cx + r, cy);
-      bx.quadraticCurveTo(cx + r * 0.2, cy + r * 0.2, cx, cy + r);
-      bx.quadraticCurveTo(cx - r * 0.2, cy + r * 0.2, cx - r, cy);
-      bx.quadraticCurveTo(cx - r * 0.2, cy - r * 0.2, cx, cy - r);
-      bx.fill();
-    };
+    const FONT_BANNER = '"Nanum Pen Script",Jua,sans-serif';
+    const BW = BNR.cw, BH = BNR.ch;
+    const C_INK = "#22252A", C_BLUE = "#3758A6", C_DATE = "#363B42", C_HEART = "#5C7FBE", C_ACCENT = "#6F92CF";
+    /* 레이아웃(캔버스 px) — 미리보기 스크립트(tools/make_banner_preview_v2.py)와 같은 값 */
+    const TXT_CX = 846, B1_KR = 99, B1_EN = 80, B2 = 215, B3 = 288, PHOTO_H = 296, PHOTO_X = 8;
+    const HEART_GAP = 54, HEART_L = [63, 36, 40, -0.20, 5.6], HEART_R = [56, 41, 47, 0.16, 5.6];
+    const RAY_Y = 101, RAY_DX = -15, RAY_MIN_GAP = 26, RAY_SCALE = 1.22, RAY_LW = 5.6;
+    /* 배경 천 주름: [xc 비율, sigma px, 밝기 delta(+ 밝게 / - 어둡게), 기울기 rad] */
+    const FOLDS = [[0.040, 18, -8, 0.05], [0.120, 24, 7, 0.03], [0.200, 15, -6.5, -0.04], [0.285, 26, 6, 0.02], [0.370, 19, -8, 0.05], [0.450, 22, 7, -0.03], [0.540, 16, -6, 0.04], [0.625, 28, 6.5, -0.02], [0.715, 18, -8.5, 0.03], [0.800, 21, 7, 0.06], [0.885, 24, -7, -0.03], [0.960, 16, 6, 0.04]];
+    const GAUSS5 = [[0, 0], [0.25, 0.6065], [0.5, 1], [0.75, 0.6065], [1, 0]];
+
+    /* 화이트/아이보리 천 질감 — 위 #FBFBFD → 아래 #EDF0F6 + 미세한 세로 주름 + 가장자리 접힘 음영 */
+    function drawCloth() {
+      const bg = bx.createLinearGradient(0, 0, 0, BH);
+      bg.addColorStop(0, "#FBFBFD"); bg.addColorStop(1, "#EDF0F6");
+      bx.fillStyle = bg; bx.fillRect(0, 0, BW, BH);
+      for (let i = 0; i < FOLDS.length; i++) {
+        const xc = FOLDS[i][0] * BW, sg = FOLDS[i][1], amp = FOLDS[i][2], tilt = FOLDS[i][3];
+        const rgb = amp >= 0 ? "255,255,255" : "118,134,166";
+        const a = Math.abs(amp) / 255;
+        bx.save(); bx.translate(xc, BH / 2); bx.rotate(-tilt);
+        const g = bx.createLinearGradient(-2 * sg, 0, 2 * sg, 0);
+        for (let j = 0; j < GAUSS5.length; j++) g.addColorStop(GAUSS5[j][0], "rgba(" + rgb + "," + (a * GAUSS5[j][1]).toFixed(4) + ")");
+        bx.fillStyle = g; bx.fillRect(-2 * sg, -BH, 4 * sg, BH * 2);
+        bx.restore();
+      }
+      /* 위·아래 가장자리 천 접힘 음영 */
+      let eg = bx.createLinearGradient(0, 0, 0, 16);
+      eg.addColorStop(0, "rgba(118,134,166,0.09)"); eg.addColorStop(1, "rgba(118,134,166,0)");
+      bx.fillStyle = eg; bx.fillRect(0, 0, BW, 16);
+      eg = bx.createLinearGradient(0, BH - 14, 0, BH);
+      eg.addColorStop(0, "rgba(118,134,166,0)"); eg.addColorStop(1, "rgba(118,134,166,0.08)");
+      bx.fillStyle = eg; bx.fillRect(0, BH - 14, BW, 14);
+    }
+    /* 손그림 파란 윤곽 하트 — 베지어 4조각 · 둥근 선 */
+    function drawHeart(cx, cy, w, h, rot, lw, col) {
+      const hw = w / 2, hh = h / 2;
+      bx.save(); bx.translate(cx, cy); bx.rotate(rot);
+      bx.beginPath();
+      bx.moveTo(0, 0.98 * hh);
+      bx.bezierCurveTo(-0.16 * hw, 0.66 * hh, -1.00 * hw, 0.24 * hh, -0.98 * hw, -0.34 * hh);
+      bx.bezierCurveTo(-0.96 * hw, -0.82 * hh, -0.36 * hw, -1.04 * hh, 0, -0.52 * hh);
+      bx.bezierCurveTo(0.34 * hw, -1.08 * hh, 1.00 * hw, -0.84 * hh, 0.96 * hw, -0.30 * hh);
+      bx.bezierCurveTo(0.92 * hw, 0.26 * hh, 0.22 * hw, 0.66 * hh, 0, 0.98 * hh);
+      bx.strokeStyle = col; bx.lineWidth = lw; bx.lineCap = "round"; bx.lineJoin = "round"; bx.stroke();
+      bx.restore();
+    }
+    /* 손그림 3선 강조선 — 오른쪽 위로 부채꼴 (이모티콘 없음) */
+    function drawRays(ox, oy, sc, lw, col) {
+      const rays = [[1.0, -4.0, 6.0, -14.0, 10.0, -25.0], [11.0, -1.5, 15.0, -8.0, 20.0, -16.0], [18.5, -2.0, 25.0, -5.0, 30.0, -10.0]];
+      bx.strokeStyle = col; bx.lineWidth = lw; bx.lineCap = "round"; bx.lineJoin = "round";
+      for (let i = 0; i < rays.length; i++) {
+        const r = rays[i];
+        bx.beginPath();
+        bx.moveTo(ox + r[0] * sc, oy + r[1] * sc);
+        bx.quadraticCurveTo(ox + r[2] * sc, oy + r[3] * sc, ox + r[4] * sc, oy + r[5] * sc);
+        bx.stroke();
+      }
+    }
+    /* 하늘/파란 브러시 밑줄 — 곡선 물감 획 (왼쪽 가늘게 → 가운데 두껍게 → 오른쪽 처지며 마무리) */
+    function drawBrush(x0, x1, col) {
+      const p0 = [x0, 244], p1 = [x0 + (x1 - x0) * 0.24, 235], p2 = [x0 + (x1 - x0) * 0.72, 232], p3 = [x1, 246];
+      const N = 60, cen = [];
+      for (let i = 0; i <= N; i++) {
+        const t = i / N, mt = 1 - t;
+        cen.push([mt * mt * mt * p0[0] + 3 * mt * mt * t * p1[0] + 3 * mt * t * t * p2[0] + t * t * t * p3[0],
+                  mt * mt * mt * p0[1] + 3 * mt * mt * t * p1[1] + 3 * mt * t * t * p2[1] + t * t * t * p3[1]]);
+      }
+      const TK = [[0, 2.0], [0.10, 5.0], [0.30, 10.5], [0.70, 10.5], [0.90, 13.5], [0.97, 10.5], [1, 5.0]];
+      function thick(t) {
+        for (let i = 0; i < TK.length - 1; i++) {
+          if (t >= TK[i][0] && t <= TK[i + 1][0]) {
+            let u = (t - TK[i][0]) / (TK[i + 1][0] - TK[i][0]); u = u * u * (3 - 2 * u);
+            return TK[i][1] + (TK[i + 1][1] - TK[i][1]) * u;
+          }
+        }
+        return TK[TK.length - 1][1];
+      }
+      const top = [], bot = [];
+      for (let i = 0; i <= N; i++) {
+        const j0 = Math.max(0, i - 1), j1 = Math.min(N, i + 1);
+        const dx = cen[j1][0] - cen[j0][0], dy = cen[j1][1] - cen[j0][1], L = Math.sqrt(dx * dx + dy * dy) || 1;
+        const nx = -dy / L, ny = dx / L, hw = thick(i / N) / 2;
+        top.push([cen[i][0] + nx * hw, cen[i][1] + ny * hw]);
+        bot.push([cen[i][0] - nx * hw, cen[i][1] - ny * hw]);
+      }
+      bx.beginPath(); bx.moveTo(top[0][0], top[0][1]);
+      for (let i = 1; i <= N; i++) bx.lineTo(top[i][0], top[i][1]);
+      for (let i = N; i >= 0; i--) bx.lineTo(bot[i][0], bot[i][1]);
+      bx.closePath(); bx.fillStyle = col; bx.fill();
+    }
+    function setBannerFont(size) { bx.font = size + "px " + FONT_BANNER; }
+    function drawBannerText(txt, size, x, base, col, bold) {
+      setBannerFont(size);
+      bx.textAlign = "left"; bx.textBaseline = "alphabetic"; bx.fillStyle = col;
+      if (bold) { bx.strokeStyle = col; bx.lineWidth = bold; bx.lineJoin = "round"; bx.lineCap = "round"; bx.strokeText(txt, x, base); }
+      bx.fillText(txt, x, base);
+    }
     function drawBanner() {
       const en = I18N.lang === "en";
-      const mainTxt = en ? "Happy 20th Debut Anniversary, Um Tae-goo!" : "배우 엄태구 데뷔 20주년 축하합니다!";
-      const subTxt = "2007 – 2027";
-      bx.clearRect(0, 0, BNR.cw, BNR.ch);
-      /* 배경: 따뜻한 크림 아이보리 미세 그라데이션 */
-      const bg = bx.createLinearGradient(0, 0, 0, BNR.ch);
-      bg.addColorStop(0, "#FFF6E2"); bg.addColorStop(1, "#F4E4C4");
-      bx.fillStyle = bg; bx.fillRect(0, 0, BNR.cw, BNR.ch);
-      /* 누끼 사진 — 액자 없이 왼쪽 · 하단 컷을 안쪽 금테에 딱 맞춤 (로드 전엔 문구만 먼저 표시) */
-      if (cutReady) {
-        const ch = 165, cw = ch * (cutImg.naturalWidth / cutImg.naturalHeight);
-        bx.imageSmoothingEnabled = true; bx.imageSmoothingQuality = "high";
-        bx.drawImage(cutImg, 16.5, 183.5 - ch, cw, ch);
+      bx.clearRect(0, 0, BW, BH);
+      drawCloth();
+      /* 문구 — 실제 폰트 폭을 재서 조립 (KR: 배우 엄태구 / 데뷔 20주년 축하합니다, EN: Actor Um Tae-goo / 20th Debut Anniversary) */
+      const t1 = en ? "Actor Um Tae-goo" : "배우 엄태구";
+      const f1 = en ? 78 : 117;
+      setBannerFont(f1); const w1 = bx.measureText(t1).width;
+      const l1L = TXT_CX - w1 / 2, l1R = TXT_CX + w1 / 2;
+      const segs = en ? [["20th", 110, 2.4, C_BLUE], ["Debut Anniversary", 78, 0, C_INK]]
+                      : [["데뷔", 94, 0, C_INK], ["20주년", 130, 2.4, C_BLUE], ["축하합니다", 90, 0, C_INK]];
+      const gaps = en ? [16] : [32, 25];
+      let total = 0;
+      for (let i = 0; i < segs.length; i++) {
+        setBannerFont(segs[i][1]); segs[i].push(bx.measureText(segs[i][0]).width);
+        total += segs[i][4] + (i < segs.length - 1 ? gaps[i] : 0);
       }
-      /* 얇은 딥골드 이중 테두리 */
-      bx.lineWidth = 4; bx.strokeStyle = "#B5852B"; roundRect(bx, 9, 9, BNR.cw - 18, BNR.ch - 18, 10); bx.stroke();
-      bx.lineWidth = 1.6; bx.strokeStyle = "#D2AB5C"; roundRect(bx, 16.5, 16.5, BNR.cw - 33, BNR.ch - 33, 5); bx.stroke();
-      /* 메인 문구 — 실제 폰트 폭을 재서 글자 영역을 넘지 않게 자동 맞춤 */
-      const tx0 = 148.5, tx1 = BNR.cw - 16.5, tcx = (tx0 + tx1) / 2, maxW = (tx1 - tx0) - 48;
-      let fs = en ? 54 : 76;
-      bx.font = "700 " + fs + "px " + FONT_STACK;
-      while (bx.measureText(mainTxt).width > maxW && fs > 30) { fs -= 1; bx.font = "700 " + fs + "px " + FONT_STACK; }
-      bx.textAlign = "center"; bx.textBaseline = "middle";
-      bx.fillStyle = "rgba(122,78,40,0.24)"; bx.fillText(mainTxt, tcx + 2, 88);
-      bx.fillStyle = "#4A2412"; bx.fillText(mainTxt, tcx, 86);
-      /* 서브 문구 + 양옆 금선 · 작은 금빛 4각 별 (이모티콘 없음) */
-      bx.font = "700 30px " + FONT_STACK;
-      const sw = bx.measureText(subTxt).width;
-      bx.fillStyle = "#96621A"; bx.fillText(subTxt, tcx, 150);
-      bx.fillStyle = "rgba(176,130,50,0.8)";
-      const ly = 150, lw = 96, lh = 2.4;
-      roundRect(bx, tcx - sw / 2 - 22 - lw, ly - lh / 2, lw, lh, 1.2); bx.fill();
-      roundRect(bx, tcx + sw / 2 + 22, ly - lh / 2, lw, lh, 1.2); bx.fill();
-      star4(tcx - sw / 2 - 22 - lw - 16, ly, 7, "rgba(197,148,58,0.6)");
-      star4(tcx + sw / 2 + 22 + lw + 16, ly, 7, "rgba(197,148,58,0.6)");
+      const l2L = TXT_CX - total / 2, l2R = TXT_CX + total / 2;
+      /* 손그림 파란 하트 2개 — 1줄 양옆 */
+      drawHeart(l1L - HEART_GAP - HEART_L[1] / 2, HEART_L[0], HEART_L[1], HEART_L[2], HEART_L[3], HEART_L[4], C_HEART);
+      const hrCx = l1R + HEART_GAP + HEART_R[1] / 2;
+      drawHeart(hrCx, HEART_R[0], HEART_R[1], HEART_R[2], HEART_R[3], HEART_R[4], C_HEART);
+      /* 작은 파란 3선 강조선 — 2줄 오른끝 위 (오른쪽 하트와 겹치지 않게) */
+      drawRays(Math.max(l2R + RAY_DX, hrCx + HEART_R[1] / 2 + RAY_MIN_GAP), RAY_Y, RAY_SCALE, RAY_LW, C_ACCENT);
+      /* 부드러운 하늘/파란 브러시 밑줄 */
+      drawBrush(584, 1108, "rgba(157,182,223,0.93)");
+      /* 1줄 · 2줄 · 3줄 */
+      drawBannerText(t1, f1, l1L, en ? B1_EN : B1_KR, C_INK, 0);
+      let x = l2L;
+      for (let i = 0; i < segs.length; i++) {
+        drawBannerText(segs[i][0], segs[i][1], x, B2, segs[i][3], segs[i][2]);
+        x += segs[i][4] + (i < segs.length - 1 ? gaps[i] : 0);
+      }
+      setBannerFont(46); const w3 = bx.measureText("(2007 ~ 2027)").width;
+      drawBannerText("(2007 ~ 2027)", 46, TXT_CX - w3 / 2, B3, C_DATE, 0);
+      /* 누끼 사진 — 액자 없이 왼쪽에 크게, 하단을 캔버스 바닥에 딱 붙임 (로드 전엔 문구만 먼저 표시) */
+      if (cutReady) {
+        const ph = PHOTO_H, pw = ph * (cutImg.naturalWidth / cutImg.naturalHeight);
+        bx.imageSmoothingEnabled = true; bx.imageSmoothingQuality = "high";
+        bx.drawImage(cutImg, PHOTO_X, BH - ph, pw, ph);
+      }
       btex.needsUpdate = true;
     }
     const btex = new THREE.CanvasTexture(bcv); btex.colorSpace = THREE.SRGBColorSpace; btex.anisotropy = 8;
@@ -2375,12 +2470,18 @@ const boardGroup = new THREE.Group();
     boardGroup.userData.bannerDraw = drawBanner;
     cutImg.onload = function () { cutReady = cutImg.naturalWidth > 0; drawBanner(); };
     cutImg.src = CUT_SRC;
-    try { if (document.fonts && document.fonts.load) document.fonts.load('700 76px "Noto Sans KR"').then(function () { drawBanner(); }).catch(function () {}); } catch (e) {}
-    /* 현수막 판 + 뒤판 */
+    /* 손글씨 폰트 로드 후 자동 재드로잉 (로드 전엔 Jua 폴백으로 먼저 그려 둔다) */
+    try {
+      if (document.fonts && document.fonts.load) {
+        document.fonts.load('117px "Nanum Pen Script"', "배우 엄태구 데뷔 20주년 축하합니다 Actor Um Tae-goo 20th Debut Anniversary (2007 ~ 2027)").then(function () { drawBanner(); }).catch(function () {});
+        if (document.fonts.ready && document.fonts.ready.then) document.fonts.ready.then(function () { drawBanner(); }).catch(function () {});
+      }
+    } catch (e) {}
+    /* 현수막 판 + 뒤판 (흰 천) */
     const bannerGrp = new THREE.Group(); bannerGrp.position.set(0, BNR.y, BNR.z); g.add(bannerGrp);
-    solid(put(bannerGrp, box(BNR.w + 0.03, BNR.h + 0.03, 0.05), lam(0xE4D6B8), 0, 0, -0.03), true);
+    solid(put(bannerGrp, box(BNR.w + 0.03, BNR.h + 0.03, 0.05), lam(0xE6EAF1), 0, 0, -0.03), true);
     put(bannerGrp, new THREE.PlaneGeometry(BNR.w, BNR.h), new THREE.MeshBasicMaterial({ map: btex, toneMapped: false }), 0, 0, 0.002);
-    /* 지지대: 지붕 양끝 쪽 가느다란 짙은 나무 기둥 2개 — 기운 지붕 윗면에 발을 딛고 현수막 위까지 */
+    /* 지지대: 지붕 양끝 쪽 짙은 나무 기둥 2개 — 기운 지붕 윗면에 발을 딛고 현수막 위까지 (꼭대기 구슬 포함) */
     const roofYat = function (zl) { const t = (zl - 0.1 - 0.11 * Math.sin(0.16)) / Math.cos(0.16); return 3.42 + 0.11 * Math.cos(0.16) - t * Math.sin(0.16); };
     const postTop = BNR.y + BNR.h / 2 + 0.08, postZ = BNR.z - 0.05, postBot = roofYat(postZ) - 0.03;
     const postMat = lam(0x4a3320);
