@@ -11134,6 +11134,12 @@
     if (btn) { try { btn.focus({ preventScroll: true }); } catch (e) {} }
   }
   function closeModal(el) {
+    /* 2027-01-02: 3D 오락실 iframe 안에서 ✕ · Esc · 바깥 클릭으로 오락실 모달을 닫으면(2D 마을은 숨겨져 있어 검은 화면만 남음)
+       부모(3D 오락실)에 닫기 메시지를 보내 3D 오락실로 복귀한다. 부모가 응답하지 않으면 기존처럼 모달만 닫는다. */
+    if (el === arcadeModal && arcExitTo3D(function () { closeModal2D(el); })) return;
+    closeModal2D(el);
+  }
+  function closeModal2D(el) {
     el.hidden = true;
     if (el === nickModal) nickPromptedMark();
     if (el === greetModal) stopVoice();
@@ -13524,7 +13530,29 @@
     try { requestAnimationFrame(acLayout); } catch (e) {}
   }
 
+  /* 2027-01-02: 3D 오락실(iframe) 안에서 게임의 ← 오락실 · 🕹️ 오락실 메뉴 를 누르면 옛 2D 오락실 메뉴판(#arcadeMenu)을 띄우지 않고
+     부모 창(3D 오락실 · 3d/index.html·루트 index.html)에 닫기 메시지를 보내 곧바로 3D 오락실로 돌아간다.
+     부모가 0.45초 안에 닫아 주지 않으면(단독 페이지 등) 기존 2D 메뉴판 동작으로 폴백한다. */
+  var ARCADE_EXIT_MSG = "taegu-arcade:exit";
+  var arcExitFallback = 0;
+  function arcIsEmbedded() {
+    try { return !!(window.parent && window.parent !== window); } catch (e) { return true; }   // 다른 출처 부모는 접근 시 예외 → 임베드로 간주
+  }
+  function arcExitTo3D(fallback) {
+    if (!arcIsEmbedded()) return false;
+    try {
+      var org = (window.location.origin && window.location.origin !== "null") ? window.location.origin : "*";
+      window.parent.postMessage({ type: ARCADE_EXIT_MSG }, org);
+      clearTimeout(arcExitFallback);
+      arcExitFallback = setTimeout(function () { arcExitFallback = 0; if (typeof fallback === "function") fallback(); }, 450);
+      return true;
+    } catch (e) { return false; }
+  }
   function acBackToMenu() {
+    if (arcExitTo3D(acShowMenu2D)) return;
+    acShowMenu2D();
+  }
+  function acShowMenu2D() {
     acStopGame();
     adStop();
     whStop();

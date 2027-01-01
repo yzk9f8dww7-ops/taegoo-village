@@ -695,7 +695,28 @@
     photoIdx = idx;
     return idx;
   }
-  function applyPhoto() { if (photoIdx >= 0) bgImg.src = PHOTO_DIR + PHOTOS[photoIdx]; }
+  /* 새 사진으로 바꿀 때(instant=true): 이전 사진이 '100% 공개'(opacity 0 · blur 0) 상태였어도 새 사진이 0.45초 동안
+     선명하게 비치지 않도록, veilEl·bgImg 의 transition 을 잠시 끄고 가림막 0줄 상태(어두움 VEIL_DARK · 블러 VEIL_BLUR)로
+     즉시 스냅(리플로우 강제)한 다음에 사진을 바꾸고, 다음 프레임(requestAnimationFrame)에 transition 을 되살린다.
+     줄을 지울 때의 0.45s ease 공개 애니메이션(applyVeil 후속 호출)은 그대로 둔다. */
+  function applyPhoto(instant) {
+    if (photoIdx < 0) return;
+    if (instant) {
+      veilEl.style.transition = "none";
+      bgImg.style.transition = "none";
+      veilEl.style.opacity = String(VEIL_DARK);
+      bgImg.style.filter = "blur(" + VEIL_BLUR + "px)";
+      void veilEl.offsetWidth;   // 리플로우 강제 — transition 없이 즉시 반영
+      void bgImg.offsetWidth;
+    }
+    bgImg.src = PHOTO_DIR + PHOTOS[photoIdx];
+    if (instant) {
+      requestAnimationFrame(function () {
+        veilEl.style.transition = "";
+        bgImg.style.transition = "";
+      });
+    }
+  }
 
   /* 가림막(어두움·블러)과 공개도 바를 현재 줄 수에 맞춘다 — CSS transition 0.45s ease */
   function applyVeil() {
@@ -874,7 +895,7 @@
     pauseEl.classList.remove("on"); overEl.classList.remove("on"); startEl.classList.remove("on");
     toastEl.classList.remove("on");
     st = createState(Math.random);
-    photoBag = []; photoIdx = -1; pickPhoto(); applyPhoto();
+    photoBag = []; photoIdx = -1; pickPhoto(); applyPhoto(true);
     flashRows = []; flashT = -1e9; acc = 0; lastT = 0;
     rankSubmitted = false; rankBusy = false; showRankMsg("", false);
     applyVeil(); updateHud(); refreshRankUI();
@@ -902,7 +923,7 @@
       st.boost = (st.boost || 0) + 1;              // 다음 사진은 살짝 빠르게
       trimBottom(st.board, 4);                     // 아래 4줄쯤 비워 숨통
     }
-    pickPhoto(); applyPhoto();
+    pickPhoto(); applyPhoto(true);
     applyVeil(); updateHud();
     acc = 0; lastT = 0;
     if (st && st.over) endGame();
