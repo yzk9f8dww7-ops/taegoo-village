@@ -96,7 +96,7 @@
   /* ── 말풍선 ────────────────────────────── */
   #bubble{position:fixed;left:50%;top:50%;z-index:18;transform:translate(-50%,-100%);max-width:min(250px,66vw);
     padding:8px 12px;border-radius:14px;background:rgba(255,247,232,.97);color:var(--navy);font-size:13px;line-height:1.4;
-    box-shadow:0 6px 18px rgba(10,20,40,.3);pointer-events:none;text-align:center}
+    box-shadow:0 6px 18px rgba(10,20,40,.3);pointer-events:none;text-align:center;word-break:keep-all}
   #bubble::after{content:"";position:absolute;left:50%;bottom:-8px;margin-left:-8px;border:8px solid transparent;border-top-color:rgba(255,247,232,.97);border-bottom:0}
   #bubble.off{display:none}
   #bubble .bubble-replay{margin:6px auto 0;display:block;pointer-events:auto;font-family:inherit;font-size:11.5px;line-height:1.1;padding:5px 10px;border-radius:999px;border:1.5px solid rgba(22,38,58,.35);background:#FFD23F;color:#16263A;cursor:pointer;box-shadow:0 2px 0 rgba(0,0,0,.2)}
@@ -1229,7 +1229,7 @@ const EN_TEXT = {
   "내가 그렇게 좋아?": "You like me that much?",
   "내 영상 좀 그만 봐. 내일 출근해야지": "Stop watching my videos so much. You have work tomorrow.",
   "으하하하하하...": "Ahahahaha...",
-  "어... 하트 고마워요. 잘 받을게요.": "Oh... thank you for the heart. I'll keep it safe.",
+  "어... 하트... 감..감사합니다..😳": "Uh... a heart... th..thank you..😳",
   "보내 주신 마음 덕분에 오늘도 힘이 나네요.": "Your kind heart gives me strength again today.",
   "이만큼이나 보내 주시다니... 감사합니다.": "You sent me this much... thank you.",
   "이렇게 챙겨 주셔서 진짜 든든해요.": "I really feel supported with you looking out for me.",
@@ -1476,7 +1476,7 @@ const EN_PAT = [
   [/^오늘 💖 (\d+)\/(\d+) · 🧋 (\d+)\/(\d+)$/, "Today 💖 $1/$2 · 🧋 $3/$4"],
   [/^마을 누적 💖 (\d+) · 🧋 (\d+)$/, "All-time 💖 $1 · 🧋 $2"],
   [/^오늘 하트는 (\d+)번을 다 보냈어요! 내일 또 보내 주세요 💖$/, "You've sent all $1 hearts for today! Send more tomorrow 💖"],
-  [/^오늘 아바라는 (\d+)잔까지예요! 내일 또 챙겨 드릴게요 🧋$/, "That's all $1 abaras for today! I'll get more tomorrow 🧋"],
+  [/^오늘 (\d+)잔이나 마셨어요! 내일 또 주세요 🧋$/, "I already had $1 today! Give me more tomorrow 🧋"],
   [/^🎬 전체 작품 목록 \((\d+)편\)$/, "🎬 All Works ($1)"],
   [/^전체 (\d+)편$/, "All $1 works"],
   [/^검색 결과 (\d+)편 \/ 전체 (\d+)편$/, "$1 results / $2 total"],
@@ -9756,7 +9756,7 @@ const MENTES = [
   { text: "으하하하하하...", audio: "../assets/voice_haha_v1.m4a" }
 ];
 const HEART_LINES = [
-  "어... 하트 고마워요. 잘 받을게요.",
+  "어... 하트... 감..감사합니다..😳",
   "보내 주신 마음 덕분에 오늘도 힘이 나네요.",
   "이만큼이나 보내 주시다니... 감사합니다.",
   "이렇게 챙겨 주셔서 진짜 든든해요."
@@ -10282,7 +10282,7 @@ function sendHeart() {
 }
 function sendAbara() {
   const n = dayCount("abara");
-  if (n >= MAX_ABARA) { say("오늘 아바라는 " + MAX_ABARA + "잔까지예요! 내일 또 챙겨 드릴게요 🧋", 3200); return; }
+  if (n >= MAX_ABARA) { say("오늘 " + MAX_ABARA + "잔이나 마셨어요! 내일 또 주세요 🧋", 3200); return; }
   setDayCount("abara", n + 1);
   say(pickOne(ABARA_LINES), 3400);
   playVoice("../assets/voice_latte_v1.m4a");
