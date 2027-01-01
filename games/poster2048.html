@@ -1,0 +1,712 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#0f0c20">
+<title>🧩 엄태구 포스터 2048</title>
+<style>
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  html,body{margin:0;height:100%;background:#0f0c20;color:#f4efff;overflow:hidden;overscroll-behavior:none;
+    font-family:"Noto Sans KR","Apple SD Gothic Neo","Malgun Gothic",system-ui,sans-serif;
+    -webkit-font-smoothing:antialiased;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
+  body{background:radial-gradient(120% 65% at 50% 0%, #2a1650 0%, #180f32 46%, #0f0c20 100%)}
+  button{touch-action:manipulation}
+  #app{position:fixed;inset:0;display:flex;flex-direction:column;align-items:center;gap:6px;
+    padding:max(8px, env(safe-area-inset-top)) 10px max(8px, env(safe-area-inset-bottom))}
+
+  /* ── 상단: 제목 · 점수 ── */
+  .top{width:min(100%,480px);display:flex;align-items:center;gap:8px;flex:0 0 auto}
+  .ttl{flex:1 1 auto;min-width:0;display:flex;align-items:center;gap:5px;font-size:13.5px;font-weight:700;
+    color:#ffe99a;letter-spacing:-.2px;text-shadow:0 0 10px rgba(255,150,220,.4);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .ttl .ico{font-size:15px;flex:0 0 auto}
+  .ttl b{font-weight:800;overflow:hidden;text-overflow:ellipsis}
+  .scores{display:flex;gap:5px;flex:0 0 auto}
+  .sc{min-width:54px;padding:3px 8px;border-radius:9px;background:linear-gradient(180deg,#2b164a,#1b1036);
+    border:1px solid rgba(255,215,106,.45);text-align:center;line-height:1.12}
+  .sc small{display:block;font-size:8.5px;color:rgba(255,233,154,.78);letter-spacing:.4px}
+  .sc b{font-size:14px;color:#fff3c4;font-variant-numeric:tabular-nums}
+
+  .bestline{width:min(100%,480px);display:flex;justify-content:space-between;align-items:center;gap:8px;
+    font-size:11px;color:rgba(244,239,255,.85);padding:0 2px;min-height:15px;flex:0 0 auto}
+  .bestline #bestWork{color:#ffd76a;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .bestline #hint{opacity:.55;white-space:nowrap;font-size:10px;flex:0 0 auto}
+  @media(max-width:350px){.bestline #hint{display:none}}
+
+  /* ── 보드 ── */
+  .boardwrap{flex:1 1 auto;min-height:0;width:100%;display:flex;align-items:center;justify-content:center}
+  .board{position:relative;flex:0 0 auto;touch-action:none;border-radius:calc(var(--bs,300px)*.05);
+    background:linear-gradient(155deg, rgba(255,215,106,.42), rgba(120,70,210,.42));
+    box-shadow:0 10px 28px rgba(0,0,0,.55), inset 0 0 0 calc(var(--bs,300px)*.006) rgba(255,215,106,.38);
+    --pad:calc(var(--bs,300px)*.028);--gap:calc(var(--bs,300px)*.022)}
+  .cells,.tiles{position:absolute;inset:var(--pad);display:grid;grid-template-columns:repeat(4,1fr);grid-template-rows:repeat(4,1fr);gap:var(--gap)}
+  .cells i{display:block;border-radius:calc(var(--bs,300px)*.03);background:rgba(12,8,30,.62);
+    box-shadow:inset 0 0 0 1px rgba(255,215,106,.09)}
+  .slot{position:relative;min-width:0;min-height:0}
+  .tile{position:absolute;inset:0;border-radius:calc(var(--bs,300px)*.03);overflow:hidden;background:#241a44;
+    box-shadow:inset 0 0 0 calc(var(--bs,300px)*.006) var(--c,#ffd76a), 0 2px 5px rgba(0,0,0,.5);
+    transform-origin:50% 50%;will-change:transform}
+  .tile img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 15%;display:block;pointer-events:none}
+  .tile::after{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;
+    background:linear-gradient(180deg, rgba(10,6,24,.22) 0%, rgba(10,6,24,0) 32%, rgba(10,6,24,.86) 100%)}
+  .tile .num{position:absolute;z-index:2;top:calc(var(--bs,300px)*.02);left:calc(var(--bs,300px)*.02);
+    padding:calc(var(--bs,300px)*.004) calc(var(--bs,300px)*.016);border-radius:calc(var(--bs,300px)*.022);
+    background:rgba(15,12,32,.84);color:var(--c,#ffd76a);font-weight:800;
+    font-size:calc(var(--bs,300px)*.062);line-height:1.16;letter-spacing:-.02em;
+    box-shadow:0 0 0 1px rgba(255,255,255,.16), 0 1px 3px rgba(0,0,0,.55)}
+  .tile .lbl{position:absolute;z-index:2;left:0;right:0;bottom:0;
+    padding:calc(var(--bs,300px)*.012) calc(var(--bs,300px)*.018) calc(var(--bs,300px)*.022);
+    font-size:calc(var(--bs,300px)*.046);font-weight:700;color:#fff;text-align:center;white-space:nowrap;
+    overflow:hidden;text-overflow:ellipsis;text-shadow:0 1px 2px rgba(0,0,0,.95);line-height:1.25}
+  .tile.hi{box-shadow:inset 0 0 0 calc(var(--bs,300px)*.007) var(--c,#ffd76a), 0 0 calc(var(--bs,300px)*.05) var(--c,#ffd76a), 0 2px 6px rgba(0,0,0,.5)}
+  .tile.bonus::before{content:"★";position:absolute;z-index:2;top:calc(var(--bs,300px)*.016);right:calc(var(--bs,300px)*.022);
+    font-size:calc(var(--bs,300px)*.052);color:#fff3c4;text-shadow:0 0 6px var(--c,#ffd76a)}
+  .tile.bonus .lbl{color:#ffe9a8}
+  /* 보너스 4096 — 미공개 신작 커밍순 타이포 카드 (금빛/네이비 그라데이션 · 이미지 없음) */
+  .tile.coming{background:linear-gradient(155deg,#243372 0%,#131b42 36%,#1a1433 58%,#5a3f12 100%);
+    box-shadow:inset 0 0 0 calc(var(--bs,300px)*.007) #ffe07a, 0 0 calc(var(--bs,300px)*.06) rgba(255,215,106,.55), 0 2px 6px rgba(0,0,0,.5)}
+  .tile.coming::after{background:repeating-linear-gradient(115deg, rgba(255,215,106,.12) 0 2px, rgba(255,215,106,0) 2px 11px),
+    radial-gradient(78% 58% at 50% 40%, rgba(255,215,106,.24), rgba(255,215,106,0) 72%)}
+  .ccard{position:absolute;inset:0;z-index:2;display:flex;flex-direction:column;align-items:center;justify-content:center;
+    gap:calc(var(--bs,300px)*.006);padding:calc(var(--bs,300px)*.018) calc(var(--bs,300px)*.024);text-align:center}
+  .cc-year{font-size:calc(var(--bs,300px)*.033);font-weight:800;color:#ffe07a;letter-spacing:.3px;line-height:1.1;white-space:nowrap;
+    text-shadow:0 0 calc(var(--bs,300px)*.025) rgba(255,180,80,.7)}
+  .cc-ttl{font-size:calc(var(--bs,300px)*.042);font-weight:900;color:#fff6d8;line-height:1.14;letter-spacing:-.03em;word-break:normal;
+    text-shadow:0 1px 0 rgba(255,215,106,.35), 0 0 calc(var(--bs,300px)*.03) rgba(255,190,90,.5)}
+  .cc-soon{font-size:calc(var(--bs,300px)*.024);font-weight:800;letter-spacing:.1em;color:#ffd76a;line-height:1.25;white-space:nowrap;
+    border:1px solid rgba(255,215,106,.55);border-radius:999px;padding:calc(var(--bs,300px)*.003) calc(var(--bs,300px)*.018);background:rgba(15,12,32,.5)}
+  @keyframes tPop{0%{transform:scale(.35);opacity:0}70%{transform:scale(1.06);opacity:1}100%{transform:scale(1);opacity:1}}
+  @keyframes tMerge{0%{transform:scale(1);filter:brightness(1)}45%{transform:scale(1.16);filter:brightness(1.35)}100%{transform:scale(1);filter:brightness(1)}}
+  .tile.appear{animation:tPop .18s cubic-bezier(.2,.8,.3,1.2) both}
+  .tile.merged{animation:tMerge .24s ease-out both}
+  @media(prefers-reduced-motion:reduce){.tile.appear,.tile.merged{animation:none}}
+
+  /* ── 오버레이 (2048 달성 · 게임오버) ── */
+  .ovl{position:absolute;inset:0;z-index:6;border-radius:inherit;display:flex;flex-direction:column;align-items:center;justify-content:center;
+    gap:calc(var(--bs,300px)*.022);padding:calc(var(--bs,300px)*.05);text-align:center;
+    background:rgba(10,6,24,.87);-webkit-backdrop-filter:blur(3px);backdrop-filter:blur(3px)}
+  .ovl[hidden]{display:none !important}
+  .ovl .ovThumb{width:calc(var(--bs,300px)*.21);aspect-ratio:2/3;flex:0 0 auto;overflow:hidden;background:#101838;
+    border-radius:calc(var(--bs,300px)*.025);border:2px solid #ffd76a;box-shadow:0 0 calc(var(--bs,300px)*.06) rgba(255,215,106,.55)}
+  .ovl .ovThumb img{width:100%;height:100%;object-fit:cover;object-position:center 15%;display:block}
+  .ovl .ovThumb.coming{display:flex;align-items:center;justify-content:center;background:linear-gradient(155deg,#243372 0%,#131b42 38%,#1a1433 60%,#5a3f12 100%)}
+  .ovl .ovc{width:100%;height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;padding:6px;text-align:center;
+    background:repeating-linear-gradient(115deg, rgba(255,215,106,.12) 0 2px, rgba(255,215,106,0) 2px 12px)}
+  .ovl .ovc span{font-size:calc(var(--bs,300px)*.036);font-weight:800;color:#ffe07a;line-height:1.1}
+  .ovl .ovc b{font-size:calc(var(--bs,300px)*.042);font-weight:900;color:#fff6d8;line-height:1.15;letter-spacing:-.02em}
+  .ovl .ovc small{font-size:calc(var(--bs,300px)*.026);font-weight:800;letter-spacing:.1em;color:#ffd76a;border:1px solid rgba(255,215,106,.55);border-radius:999px;padding:1px 5px;line-height:1.3}
+  .ovl h2{margin:0;font-size:calc(var(--bs,300px)*.082);line-height:1.15;color:#ffe07a;text-shadow:0 0 14px rgba(255,150,220,.65);letter-spacing:-.01em}
+  .ovl p{margin:0;font-size:calc(var(--bs,300px)*.04);line-height:1.45;color:#efe8ff;max-width:96%;word-break:keep-all}
+  .ovl .obtns{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin-top:calc(var(--bs,300px)*.012)}
+  .ovl button{font:inherit;font-weight:700;font-size:calc(var(--bs,300px)*.043);line-height:1.2;cursor:pointer;
+    padding:calc(var(--bs,300px)*.022) calc(var(--bs,300px)*.045);border-radius:999px;
+    border:1.5px solid rgba(255,215,106,.8);background:linear-gradient(180deg,#3a1f66,#241246);color:#fff3c4}
+  .ovl button.primary{background:linear-gradient(180deg,#ffd76a,#ffb347);color:#2a164a;border-color:#fff0b8}
+  .ovl button:active{transform:translateY(1px)}
+
+  /* ── 조작: 한 손 방향 버튼 + 되돌리기/다시하기 ── */
+  .pad{width:min(100%,480px);display:flex;align-items:center;justify-content:center;gap:14px;flex:0 0 auto}
+  .dpad{display:grid;grid-template-columns:repeat(3,31px);grid-template-rows:repeat(3,31px);gap:3px;touch-action:none}
+  .dpad button{display:flex;align-items:center;justify-content:center;padding:0;font-size:15px;line-height:1;cursor:pointer;
+    border-radius:9px;border:1px solid rgba(255,215,106,.48);color:#ffe99a;
+    background:linear-gradient(180deg,#33206a,#211347);box-shadow:0 2px 0 rgba(0,0,0,.4)}
+  .dpad button:active{transform:translateY(1px);background:#4a2f8a;box-shadow:none}
+  .dpad .u{grid-area:1/2}.dpad .l{grid-area:2/1}.dpad .r{grid-area:2/3}.dpad .d{grid-area:3/2}
+  .dpad .mid{grid-area:2/2;display:flex;align-items:center;justify-content:center;font-size:12px;opacity:.45;pointer-events:none}
+  .acts{display:flex;flex-direction:column;gap:6px}
+  .acts button{font:inherit;font-weight:700;font-size:12px;line-height:1.15;white-space:nowrap;cursor:pointer;
+    padding:8px 12px;border-radius:10px;border:1px solid rgba(255,215,106,.48);color:#fff3c4;
+    background:linear-gradient(180deg,#33206a,#211347);box-shadow:0 2px 0 rgba(0,0,0,.4)}
+  .acts button:active{transform:translateY(1px);box-shadow:none}
+  .acts button:disabled{opacity:.36;cursor:default;box-shadow:none;transform:none}
+
+  /* ── 연도순 진화 도감 스트립 ── */
+  .codex{width:min(100%,480px);flex:0 0 auto;display:flex;flex-direction:column;gap:3px}
+  .codex .ct{display:flex;justify-content:space-between;align-items:center;font-size:10px;color:rgba(255,233,154,.82);letter-spacing:.2px}
+  .codex .ct #codexCount{color:rgba(244,239,255,.6);font-variant-numeric:tabular-nums}
+  .codex .strip{display:flex;gap:3px}
+  .cx{flex:1 1 0;min-width:0;height:36px;position:relative;border-radius:4px;overflow:hidden;background:#1a1038;
+    border:1px solid rgba(255,215,106,.2)}
+  .cx img,.cx .cx-coming{width:100%;height:100%;object-fit:cover;object-position:center 15%;display:block;
+    filter:grayscale(1) brightness(.45);opacity:.38;transition:filter .2s, opacity .2s}
+  .cx .cx-coming{display:flex;align-items:center;justify-content:center;font-size:12px;object-fit:fill;
+    background:linear-gradient(155deg,#243372 0%,#131b42 42%,#5a3f12 100%)}
+  .cx span{position:absolute;left:0;right:0;bottom:0;font-size:7px;line-height:1.25;text-align:center;
+    color:rgba(255,233,154,.4);background:rgba(8,5,20,.72);letter-spacing:.1px}
+  .cx.on{border-color:rgba(255,215,106,.78);box-shadow:0 0 6px rgba(255,215,106,.35)}
+  .cx.on img,.cx.on .cx-coming{filter:none;opacity:1}
+  .cx.on span{color:#ffe99a}
+  .cx.now{outline:2px solid #ffe07a;outline-offset:-1px}
+</style>
+</head>
+<body>
+<div id="app">
+  <header class="top">
+    <div class="ttl"><span class="ico">🧩</span><b id="ttlText">엄태구 포스터 2048</b></div>
+    <div class="scores">
+      <div class="sc"><small id="lbScore">점수</small><b id="score">0</b></div>
+      <div class="sc"><small id="lbBest">최고</small><b id="best">0</b></div>
+    </div>
+  </header>
+  <div class="bestline"><span id="bestWork">최고 도달 · —</span><span id="hint">밀어서 합체 · ← ↑ ↓ →</span></div>
+
+  <div class="boardwrap">
+    <div id="board" class="board" aria-label="엄태구 포스터 2048 보드">
+      <div class="cells" id="cells"></div>
+      <div class="tiles" id="tiles"></div>
+      <div class="ovl" id="ovlWin" hidden>
+        <div class="ovThumb" id="winThumb"></div>
+        <h2 id="winTitle">🎉 2048 달성!</h2>
+        <p id="winSub"></p>
+        <div class="obtns">
+          <button type="button" class="primary" id="winKeep">계속하기</button>
+          <button type="button" id="winAgain">다시하기</button>
+        </div>
+      </div>
+      <div class="ovl" id="ovlOver" hidden>
+        <div class="ovThumb" id="overThumb"></div>
+        <h2 id="overTitle">게임오버</h2>
+        <p id="overSub"></p>
+        <div class="obtns">
+          <button type="button" class="primary" id="overAgain">다시하기</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="pad">
+    <div class="dpad" id="dpad">
+      <button type="button" class="u" data-dir="up" aria-label="위로">▲</button>
+      <button type="button" class="l" data-dir="left" aria-label="왼쪽으로">◀</button>
+      <span class="mid">🧩</span>
+      <button type="button" class="r" data-dir="right" aria-label="오른쪽으로">▶</button>
+      <button type="button" class="d" data-dir="down" aria-label="아래로">▼</button>
+    </div>
+    <div class="acts">
+      <button type="button" id="undoBtn">↩ 되돌리기</button>
+      <button type="button" id="restartBtn">🔄 다시하기</button>
+    </div>
+  </div>
+
+  <div class="codex">
+    <div class="ct"><span id="codexTitle">연도순 진화 도감</span><span id="codexCount"></span></div>
+    <div class="strip" id="codexStrip"></div>
+  </div>
+</div>
+
+<script>
+(function () {
+  "use strict";
+
+  /* ══════════════════════════════════════════════════════════════
+     순수 게임 로직 (DOM 없음 — 테스트에서 그대로 추출해 검증)
+     ══════════════════════════════════════════════════════════════ */
+  const SIZE = 4, N = SIZE * SIZE;
+  /* 2027-01-01 사용자 확정 라인업: 연도순 11편 + 보너스 1편(4096 미공개 신작 커밍순 카드) */
+  const LEVELS = [
+    { v: 2,    year: 2010, ko: "유숙자",           en: "Yusukja",              img: "poster_p19.jpg", color: "#8fd8f5" },
+    { v: 4,    year: 2011, ko: "하트바이브레이터",  en: "Heart Vibrator",       img: "poster_p18.jpg", color: "#7ee0b5" },
+    { v: 8,    year: 2012, ko: "숲",               en: "Forest",               img: "poster_p24.jpg", color: "#b8e986" },
+    { v: 16,   year: 2013, ko: "잉투기",            en: "Ingtoogi",             img: "poster_p06.jpg", color: "#ffe27a" },
+    { v: 32,   year: 2016, ko: "밀정",              en: "The Age of Shadows",   img: "poster_p04.jpg", color: "#ffb347" },
+    { v: 64,   year: 2017, ko: "시시콜콜한 이야기",   en: "Small Talk",           img: "poster_p33.jpg", color: "#ff8f5e" },
+    { v: 128,  year: 2018, ko: "어른도감",           en: "Adulthood",            img: "poster_p14.jpg", color: "#ff7a9e" },
+    { v: 256,  year: 2019, ko: "판소리 복서",        en: "My Punch-Drunk Boxer", img: "poster_p13.jpg", color: "#d18cff" },
+    { v: 512,  year: 2020, ko: "낙원의 밤",          en: "Night in Paradise",    img: "poster_p03.jpg", color: "#9d8bff" },
+    { v: 1024, year: 2024, ko: "놀아주는 여자",      en: "My Sweet Mobster",     img: "poster_p02.jpg", color: "#5fe8c8" },
+    { v: 2048, year: 2026, ko: "와일드 씽",          en: "Wild Thing",           img: "poster_p09.jpg", color: "#ffd76a" },
+    /* 보너스 4096 — 미공개 신작 2027 〈내가 죄인이오〉: 포스터 이미지가 없어 img:null → 금빛/네이비 커밍순 타이포 카드 (깨진 img 금지) */
+    { v: 4096, year: 2027, ko: "내가 죄인이오",      en: "Guilty as Charged",    img: null, color: "#ffe07a", bonus: true, coming: true }
+  ];
+  const LEVEL_BY_V = {};
+  for (let i = 0; i < LEVELS.length; i++) LEVEL_BY_V[LEVELS[i].v] = LEVELS[i];
+  /* 8192 이상(4096+4096)은 목록 밖 — 같은 커밍순 카드로 안전하게 표시 */
+  const LEGEND_LEVEL = { v: 8192, year: 2027, ko: "내가 죄인이오", en: "Guilty as Charged", img: null, color: "#fff0b8", bonus: true, coming: true };
+  function levelOf(v) { return LEVEL_BY_V[v] || LEGEND_LEVEL; }
+
+  function idxOf(r, c) { return r * SIZE + c; }
+  function emptyCells(grid) {
+    const out = [];
+    for (let i = 0; i < N; i++) if (!grid[i]) out.push(i);
+    return out;
+  }
+
+  /* 한 줄(4칸)을 왼쪽 방향으로 압축·합체 — 한 타일은 한 번만 합체된다 */
+  function slideLine(vals) {
+    const res = [];
+    let gained = 0;
+    for (let i = 0; i < SIZE; i++) {
+      const v = vals[i];
+      if (!v) continue;
+      const last = res[res.length - 1];
+      if (last && last.v === v && !last.merged) {
+        last.v = v * 2; last.merged = true; gained += v * 2;
+      } else {
+        res.push({ v: v, merged: false });
+      }
+    }
+    const out = [], mergedPos = [];
+    for (let i = 0; i < res.length; i++) {
+      out.push(res[i].v);
+      if (res[i].merged) mergedPos.push(i);
+    }
+    while (out.length < SIZE) out.push(0);
+    return { vals: out, gained: gained, mergedPos: mergedPos };
+  }
+
+  function lineIndices(dir) {
+    const lines = [];
+    if (dir === "left") {
+      for (let r = 0; r < SIZE; r++) lines.push([idxOf(r, 0), idxOf(r, 1), idxOf(r, 2), idxOf(r, 3)]);
+    } else if (dir === "right") {
+      for (let r = 0; r < SIZE; r++) lines.push([idxOf(r, 3), idxOf(r, 2), idxOf(r, 1), idxOf(r, 0)]);
+    } else if (dir === "up") {
+      for (let c = 0; c < SIZE; c++) lines.push([idxOf(0, c), idxOf(1, c), idxOf(2, c), idxOf(3, c)]);
+    } else if (dir === "down") {
+      for (let c = 0; c < SIZE; c++) lines.push([idxOf(3, c), idxOf(2, c), idxOf(1, c), idxOf(0, c)]);
+    }
+    return lines;
+  }
+
+  /* dir: "left" | "right" | "up" | "down" → 새 그리드 · 이동 여부 · 얻은 점수 · 합체된 칸 */
+  function moveGrid(grid, dir) {
+    const lines = lineIndices(dir);
+    if (!lines.length) return { grid: grid.slice(), moved: false, gained: 0, merged: [] };
+    const next = new Array(N).fill(0);
+    const merged = [];
+    let gained = 0;
+    for (let li = 0; li < lines.length; li++) {
+      const line = lines[li];
+      const vals = [grid[line[0]], grid[line[1]], grid[line[2]], grid[line[3]]];
+      const out = slideLine(vals);
+      gained += out.gained;
+      for (let k = 0; k < SIZE; k++) next[line[k]] = out.vals[k];
+      for (let m = 0; m < out.mergedPos.length; m++) merged.push(line[out.mergedPos[m]]);
+    }
+    let moved = false;
+    for (let i = 0; i < N; i++) if (next[i] !== grid[i]) { moved = true; break; }
+    return { grid: next, moved: moved, gained: gained, merged: merged };
+  }
+
+  function spawnTile(grid, rng) {
+    const e = emptyCells(grid);
+    if (!e.length) return -1;
+    const r1 = Math.floor(rng() * e.length);
+    const pos = e[Math.max(0, Math.min(e.length - 1, r1))];
+    grid[pos] = (rng() < 0.9 ? 2 : 4);
+    return pos;
+  }
+
+  function canMove(grid) {
+    for (let i = 0; i < N; i++) {
+      if (!grid[i]) return true;
+      const r = Math.floor(i / SIZE), c = i % SIZE;
+      if (c < SIZE - 1 && grid[i] === grid[i + 1]) return true;
+      if (r < SIZE - 1 && grid[i] === grid[i + SIZE]) return true;
+    }
+    return false;
+  }
+
+  function highestValue(grid) {
+    let h = 0;
+    for (let i = 0; i < N; i++) if (grid[i] > h) h = grid[i];
+    return h;
+  }
+
+  function newGame(rng) {
+    const grid = new Array(N).fill(0);
+    spawnTile(grid, rng);
+    spawnTile(grid, rng);
+    return { grid: grid, score: 0, won: false, over: false, undo: null };
+  }
+
+  /* 한 번 이동 + 새 타일 생성. undo에는 바로 직전 상태 1단계만 저장 */
+  function applyMove(state, dir, rng) {
+    if (!state || state.over) return { state: state, moved: false };
+    const r = moveGrid(state.grid, dir);
+    if (!r.moved) return { state: state, moved: false };
+    const undo = { grid: state.grid.slice(), score: state.score, won: state.won };
+    const grid = r.grid;
+    const newIdx = spawnTile(grid, rng);
+    const score = state.score + r.gained;
+    const newlyWon = !state.won && grid.indexOf(2048) >= 0;
+    const won = state.won || newlyWon;
+    const over = !canMove(grid);
+    const next = { grid: grid, score: score, won: won, over: over, undo: undo };
+    return { state: next, moved: true, gained: r.gained, merged: r.merged, newIdx: newIdx, newlyWon: newlyWon, over: over };
+  }
+
+  function undoMove(state) {
+    if (!state || !state.undo) return { state: state, undone: false };
+    const u = state.undo;
+    return { state: { grid: u.grid.slice(), score: u.score, won: u.won, over: false, undo: null }, undone: true };
+  }
+
+  const API = {
+    SIZE: SIZE, N: N, LEVELS: LEVELS, levelOf: levelOf,
+    slideLine: slideLine, moveGrid: moveGrid, spawnTile: spawnTile, canMove: canMove,
+    highestValue: highestValue, newGame: newGame, applyMove: applyMove, undoMove: undoMove,
+    emptyCells: emptyCells
+  };
+  if (typeof window !== "undefined") window.__poster2048 = API;
+
+  /* ══════════════════════════════════════════════════════════════
+     UI (브라우저에서만 실행)
+     ══════════════════════════════════════════════════════════════ */
+  if (typeof document === "undefined") return;
+
+  const BEST_KEY = "taegoo.poster2048.best";
+  const SEEN_KEY = "taegoo.poster2048.seen.v1";
+  const POSTER_DIR = "../assets/posters/";
+
+  const LANG = (function () {
+    try { return new URLSearchParams(window.location.search).get("lang") === "en" ? "en" : "ko"; } catch (e) { return "ko"; }
+  })();
+
+  const TXT = {
+    ko: {
+      title: "엄태구 포스터 2048", docTitle: "🧩 엄태구 포스터 2048",
+      score: "점수", best: "최고", bestWork: "최고 도달", hint: "밀어서 합체 · ← ↑ ↓ →",
+      undo: "↩ 되돌리기", restart: "🔄 다시하기",
+      codex: "연도순 진화 도감",
+      winTitle: "🎉 2048 달성!", winKeep: "계속하기", winAgain: "다시하기",
+      winSub: function (name) { return name + " 까지 왔어요! 계속하면 보너스 4096 미공개 신작 2027 내가 죄인이오가 기다려요 🔥"; },
+      overTitle: "게임오버", overAgain: "다시하기",
+      overSub: function (score, top) { return "더 이상 합체할 수 없어요 · 점수 " + score + " · 최고 도달 " + top; },
+      locked: "🔒 미해금"
+    },
+    en: {
+      title: "Um Tae-goo Poster 2048", docTitle: "🧩 Um Tae-goo Poster 2048",
+      score: "SCORE", best: "BEST", bestWork: "Top work", hint: "Swipe to merge · ← ↑ ↓ →",
+      undo: "↩ Undo", restart: "🔄 Restart",
+      codex: "Evolution Codex (by year)",
+      winTitle: "🎉 2048 Achieved!", winKeep: "Keep going", winAgain: "Restart",
+      winSub: function (name) { return "You reached " + name + "! Keep going for the bonus 4096 — 2027 Guilty as Charged (Coming Soon) 🔥"; },
+      overTitle: "Game Over", overAgain: "Restart",
+      overSub: function (score, top) { return "No more merges · Score " + score + " · Top work " + top; },
+      locked: "🔒 Locked"
+    }
+  }[LANG];
+
+  function labelOf(lv) { return LANG === "en" ? (lv.year + " " + lv.en) : (lv.year + " · " + lv.ko); }
+
+  let state = null, best = 0, seen = {}, modal = null;
+
+  function $(id) { return document.getElementById(id); }
+  function loadBest() { try { return parseInt(window.localStorage.getItem(BEST_KEY) || "0", 10) || 0; } catch (e) { return 0; } }
+  function saveBest() { try { window.localStorage.setItem(BEST_KEY, String(best)); } catch (e) {} }
+  function loadSeen() {
+    try {
+      const a = JSON.parse(window.localStorage.getItem(SEEN_KEY) || "[]");
+      const o = {};
+      if (Array.isArray(a)) for (let i = 0; i < a.length; i++) if (LEVEL_BY_V[a[i]]) o[a[i]] = true;
+      return o;
+    } catch (e) { return {}; }
+  }
+  function saveSeen() {
+    try {
+      const a = [];
+      for (let i = 0; i < LEVELS.length; i++) if (seen[LEVELS[i].v]) a.push(LEVELS[i].v);
+      window.localStorage.setItem(SEEN_KEY, JSON.stringify(a));
+    } catch (e) {}
+  }
+
+  let elScore, elBest, elBestWork, elBoard, elBoardWrap, elTiles, elUndo, elRestart, elWin, elOver, elCodexCount;
+  const cxEls = [];
+  const IMG = {};
+
+  function buildDom() {
+    elScore = $("score"); elBest = $("best"); elBestWork = $("bestWork");
+    elBoard = $("board"); elBoardWrap = elBoard.parentNode; elTiles = $("tiles");
+    elUndo = $("undoBtn"); elRestart = $("restartBtn");
+    elWin = $("ovlWin"); elOver = $("ovlOver"); elCodexCount = $("codexCount");
+
+    document.documentElement.lang = LANG;
+    document.title = TXT.docTitle;
+    $("ttlText").textContent = TXT.title;
+    $("lbScore").textContent = TXT.score;
+    $("lbBest").textContent = TXT.best;
+    $("hint").textContent = TXT.hint;
+    $("undoBtn").textContent = TXT.undo;
+    $("restartBtn").textContent = TXT.restart;
+    $("codexTitle").textContent = TXT.codex;
+    $("winTitle").textContent = TXT.winTitle;
+    $("winKeep").textContent = TXT.winKeep;
+    $("winAgain").textContent = TXT.winAgain;
+    $("overTitle").textContent = TXT.overTitle;
+    $("overAgain").textContent = TXT.overAgain;
+
+    /* 빈 칸 16개 */
+    const cells = $("cells");
+    for (let i = 0; i < N; i++) cells.appendChild(document.createElement("i"));
+
+    /* 도감 스트립 (연도순 12단계: 포스터 11편 + 커밍순 1편, 처음엔 모두 흐리게) */
+    const strip = $("codexStrip");
+    for (let i = 0; i < LEVELS.length; i++) {
+      (function (lv) {
+        const d = document.createElement("div");
+        d.className = "cx"; d.dataset.v = lv.v;
+        if (lv.img) {
+          const im = document.createElement("img");
+          im.src = POSTER_DIR + lv.img; im.alt = ""; im.draggable = false;
+          d.appendChild(im);
+        } else {
+          const cc = document.createElement("div");
+          cc.className = "cx-coming"; cc.textContent = "🔥";
+          d.appendChild(cc);
+        }
+        const sp = document.createElement("span");
+        sp.textContent = String(lv.year);
+        d.appendChild(sp);
+        strip.appendChild(d);
+        cxEls.push({ el: d, lv: lv });
+      })(LEVELS[i]);
+    }
+
+    /* 포스터 11장 미리 받아 두기 (타일 전환 깜빡임 방지) — 커밍순(img:null)은 제외 */
+    for (let i = 0; i < LEVELS.length; i++) {
+      if (!LEVELS[i].img) continue;
+      const im = new Image();
+      im.src = POSTER_DIR + LEVELS[i].img;
+      IMG[LEVELS[i].v] = im;
+    }
+  }
+
+  function fitBoard() {
+    if (!elBoard || !elBoardWrap) return;
+    const w = elBoardWrap.clientWidth, h = elBoardWrap.clientHeight;
+    if (!w || !h) return;
+    const size = Math.max(120, Math.floor(Math.min(w, h)));
+    elBoard.style.width = size + "px";
+    elBoard.style.height = size + "px";
+    elBoard.style.setProperty("--bs", size + "px");
+  }
+
+  function render(fx) {
+    fx = fx || {};
+    if (state.score > best) { best = state.score; saveBest(); }
+    elScore.textContent = String(state.score);
+    elBest.textContent = String(best);
+
+    const topV = highestValue(state.grid);
+    const topLv = topV ? levelOf(topV) : null;
+    elBestWork.textContent = TXT.bestWork + " · " + (topLv ? labelOf(topLv) : "—");
+
+    let seenChanged = false;
+    elTiles.innerHTML = "";
+    for (let i = 0; i < N; i++) {
+      const slot = document.createElement("div"); slot.className = "slot";
+      const v = state.grid[i];
+      if (v) {
+        const lv = levelOf(v);
+        if (!seen[v]) { seen[v] = true; seenChanged = true; }
+        const t = document.createElement("div");
+        t.className = "tile" + (v >= 1024 ? " hi" : "") + (lv.bonus && !lv.coming ? " bonus" : "") + (lv.coming ? " coming" : "");
+        if (fx.all) t.classList.add("appear");
+        else if (fx.merged && fx.merged.indexOf(i) >= 0) t.classList.add("merged");
+        else if (i === fx.newIdx) t.classList.add("appear");
+        t.style.setProperty("--c", lv.color);
+        t.dataset.v = String(v);
+        if (lv.coming || !lv.img) {
+          /* 커밍순 타이포 카드 — 깨진 <img> 없이 금빛/네이비 그라데이션과 글자로만 그린다 */
+          const cc = document.createElement("div"); cc.className = "ccard";
+          const cy = document.createElement("span"); cy.className = "cc-year"; cy.textContent = "🔥 " + lv.year;
+          const ct = document.createElement("b"); ct.className = "cc-ttl"; ct.textContent = LANG === "en" ? lv.en : lv.ko;
+          const cs = document.createElement("span"); cs.className = "cc-soon"; cs.textContent = "COMING SOON";
+          cc.appendChild(cy); cc.appendChild(ct); cc.appendChild(cs);
+          t.appendChild(cc);
+          t.setAttribute("aria-label", labelOf(lv) + " COMING SOON");
+        } else {
+          const im = document.createElement("img");
+          im.src = POSTER_DIR + lv.img; im.alt = labelOf(lv); im.draggable = false; im.decoding = "async";
+          const num = document.createElement("span"); num.className = "num"; num.textContent = String(v);
+          const lab = document.createElement("span"); lab.className = "lbl"; lab.textContent = labelOf(lv);
+          t.appendChild(im); t.appendChild(num); t.appendChild(lab);
+        }
+        slot.appendChild(t);
+      }
+      elTiles.appendChild(slot);
+    }
+    if (seenChanged) saveSeen();
+    renderCodex(topV);
+    elUndo.disabled = !state.undo || modal === "over";
+  }
+
+  function renderCodex(topV) {
+    let unlocked = 0;
+    for (let i = 0; i < cxEls.length; i++) {
+      const it = cxEls[i], on = !!seen[it.lv.v];
+      if (on) unlocked++;
+      it.el.classList.toggle("on", on);
+      it.el.classList.toggle("now", on && it.lv.v === topV);
+      it.el.title = on ? labelOf(it.lv) : TXT.locked;
+    }
+    elCodexCount.textContent = unlocked + " / " + LEVELS.length;
+  }
+
+  function hideOverlays() {
+    elWin.hidden = true;
+    elOver.hidden = true;
+  }
+
+  /* 오버레이 썸네일 — 포스터가 있으면 img, 커밍순(img:null)이면 금빛/네이비 타이포 카드 */
+  function setThumb(el, lv) {
+    el.innerHTML = "";
+    if (lv.coming || !lv.img) {
+      el.classList.add("coming");
+      const c = document.createElement("div"); c.className = "ovc";
+      const y = document.createElement("span"); y.textContent = "🔥 " + lv.year;
+      const t = document.createElement("b"); t.textContent = LANG === "en" ? lv.en : lv.ko;
+      const s = document.createElement("small"); s.textContent = "COMING SOON";
+      c.appendChild(y); c.appendChild(t); c.appendChild(s);
+      el.appendChild(c);
+    } else {
+      el.classList.remove("coming");
+      const im = document.createElement("img");
+      im.src = POSTER_DIR + lv.img; im.alt = labelOf(lv); im.draggable = false;
+      el.appendChild(im);
+    }
+  }
+
+  function showWin() {
+    const lv = LEVEL_BY_V[2048];
+    setThumb($("winThumb"), lv);
+    $("winSub").textContent = TXT.winSub(labelOf(lv));
+    elWin.hidden = false;
+  }
+
+  function showOver() {
+    const topV = highestValue(state.grid);
+    const topLv = topV ? levelOf(topV) : LEVELS[0];
+    setThumb($("overThumb"), topLv);
+    $("overSub").textContent = TXT.overSub(state.score, labelOf(topLv));
+    elOver.hidden = false;
+  }
+
+  function startGame() {
+    state = newGame(Math.random);
+    modal = null;
+    hideOverlays();
+    render({ all: true });
+  }
+
+  function doMove(dir) {
+    if (!state || modal) return;
+    const res = applyMove(state, dir, Math.random);
+    if (!res.moved) return;
+    state = res.state;
+    render({ merged: res.merged, newIdx: res.newIdx });
+    if (res.newlyWon) {
+      modal = "win";
+      showWin();
+      elUndo.disabled = true;
+    } else if (state.over) {
+      modal = "over";
+      showOver();
+      elUndo.disabled = true;
+    }
+  }
+
+  function doUndo() {
+    if (!state || modal === "over") return;
+    const res = undoMove(state);
+    if (!res.undone) return;
+    state = res.state;
+    if (modal === "win") { modal = null; elWin.hidden = true; }
+    render({});
+  }
+
+  function bindInput() {
+    /* ① 스와이프 (터치) */
+    let st = null;
+    elBoard.addEventListener("touchstart", function (e) {
+      if (modal) { st = null; return; }
+      const t = e.changedTouches[0];
+      st = { x: t.clientX, y: t.clientY };
+    }, { passive: true });
+    elBoard.addEventListener("touchmove", function (e) {
+      if (st) e.preventDefault();
+    }, { passive: false });
+    elBoard.addEventListener("touchend", function (e) {
+      if (!st) return;
+      const t = e.changedTouches[0];
+      const dx = t.clientX - st.x, dy = t.clientY - st.y;
+      st = null;
+      const ax = Math.abs(dx), ay = Math.abs(dy);
+      if (Math.max(ax, ay) < 24) return;
+      if (ax > ay) doMove(dx > 0 ? "right" : "left");
+      else doMove(dy > 0 ? "down" : "up");
+    }, { passive: true });
+    elBoard.addEventListener("touchcancel", function () { st = null; }, { passive: true });
+
+    /* ①-b 데스크톱 마우스 드래그 */
+    let md = null;
+    elBoard.addEventListener("mousedown", function (e) {
+      if (modal) { md = null; return; }
+      md = { x: e.clientX, y: e.clientY };
+      e.preventDefault();
+    });
+    window.addEventListener("mouseup", function (e) {
+      if (!md) return;
+      const dx = e.clientX - md.x, dy = e.clientY - md.y;
+      md = null;
+      const ax = Math.abs(dx), ay = Math.abs(dy);
+      if (Math.max(ax, ay) < 24) return;
+      if (ax > ay) doMove(dx > 0 ? "right" : "left");
+      else doMove(dy > 0 ? "down" : "up");
+    });
+
+    /* ② 키보드 방향키 · WASD */
+    const KEYMAP = { arrowleft: "left", arrowright: "right", arrowup: "up", arrowdown: "down", a: "left", d: "right", w: "up", s: "down" };
+    window.addEventListener("keydown", function (e) {
+      if (e.altKey || e.ctrlKey || e.metaKey) return;
+      const dir = KEYMAP[String(e.key || "").toLowerCase()];
+      if (!dir) return;
+      e.preventDefault();
+      doMove(dir);
+    });
+
+    /* ③ 한 손 방향 버튼 */
+    const dpad = $("dpad");
+    dpad.addEventListener("click", function (e) {
+      const b = e.target && e.target.closest ? e.target.closest("[data-dir]") : null;
+      if (b) doMove(b.getAttribute("data-dir"));
+    });
+
+    /* ④ 되돌리기 · 다시하기 */
+    elUndo.addEventListener("click", doUndo);
+    elRestart.addEventListener("click", startGame);
+
+    /* ⑤ 오버레이 버튼 */
+    $("winKeep").addEventListener("click", function () {
+      if (modal !== "win") return;
+      modal = null; elWin.hidden = true;
+      if (state && state.over) { modal = "over"; showOver(); elUndo.disabled = true; }
+      else elUndo.disabled = !state || !state.undo;
+    });
+    $("winAgain").addEventListener("click", startGame);
+    $("overAgain").addEventListener("click", startGame);
+  }
+
+  function init() {
+    buildDom();
+    best = loadBest();
+    seen = loadSeen();
+    bindInput();
+    startGame();
+    fitBoard();
+    if (typeof ResizeObserver !== "undefined") {
+      try { new ResizeObserver(fitBoard).observe(elBoardWrap); } catch (e) {}
+    }
+    window.addEventListener("resize", fitBoard);
+    window.addEventListener("orientationchange", function () { setTimeout(fitBoard, 120); });
+    try { window.__poster2048Ready = true; } catch (e) {}
+  }
+
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", init);
+  else init();
+})();
+</script>
+</body>
+</html>
