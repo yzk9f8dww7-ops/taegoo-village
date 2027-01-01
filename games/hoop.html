@@ -1,0 +1,1032 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#14264a">
+<title>🏀 HOOP CHALLENGE</title>
+<style>
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  html,body{margin:0;height:100%;background:#0a1226;color:#f4efff;overflow:hidden;overscroll-behavior:none;
+    font-family:"Noto Sans KR","Apple SD Gothic Neo","Malgun Gothic",system-ui,sans-serif;
+    -webkit-font-smoothing:antialiased;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
+  body{background:radial-gradient(120% 65% at 50% 0%, #1d3a78 0%, #122448 46%, #0a1226 100%)}
+  button{font-family:inherit;touch-action:manipulation;cursor:pointer}
+  #app{position:fixed;inset:0;display:flex;flex-direction:column;align-items:center;gap:6px;
+    padding:max(8px, env(safe-area-inset-top)) 10px max(8px, env(safe-area-inset-bottom))}
+
+  /* ── 상단 HUD: 제목 · 점수 · 최고 · 콤보 · 남은 시간 · 일시정지 · 다시하기 · 음소거 ── */
+  .hud{width:min(100%,480px);flex:0 0 auto;display:flex;flex-direction:column;gap:5px}
+  .hudrow{display:flex;align-items:center;gap:6px}
+  .ttl{flex:1 1 auto;min-width:0;display:flex;align-items:center;gap:5px;font-size:13.5px;font-weight:800;
+    color:#ffe99a;letter-spacing:-.2px;text-shadow:0 0 10px rgba(255,215,106,.35);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .ttl .ico{font-size:15px;flex:0 0 auto}
+  .ic{flex:0 0 auto;height:30px;min-width:36px;padding:0 7px;border-radius:9px;border:1px solid rgba(255,215,106,.45);
+    background:linear-gradient(180deg,#27407a,#16244d);color:#fff3c4;font-size:14px;font-weight:700;line-height:1;
+    display:flex;align-items:center;justify-content:center}
+  .ic:active{transform:translateY(1px);filter:brightness(1.15)}
+  .stats{display:flex;align-items:stretch;gap:5px}
+  .stat{flex:1 1 0;min-width:0;padding:4px 4px 3px;border-radius:9px;background:linear-gradient(180deg,#1f3566,#12203f);
+    border:1px solid rgba(255,215,106,.32);text-align:center;line-height:1.1}
+  .stat small{display:block;font-size:8.5px;color:rgba(255,233,154,.82);letter-spacing:.3px;white-space:nowrap}
+  .stat b{display:block;font-size:14.5px;color:#fff3c4;font-variant-numeric:tabular-nums}
+  .stat.time b{color:#8ff5dc}
+  .stat.time.moving b{color:#ffb36a}
+  .stat.time.low b{color:#ff8a9a}
+  .stat.time.low{animation:timepulse .5s ease-in-out infinite alternate}
+  @keyframes timepulse{from{box-shadow:0 0 0 0 rgba(255,120,140,.0)}to{box-shadow:0 0 12px 0 rgba(255,120,140,.55), inset 0 0 0 1px rgba(255,120,140,.5)}}
+
+  /* ── 보드: 농구 코트 캔버스 ── */
+  .boardwrap{position:relative;flex:1 1 auto;min-height:0;width:100%;display:flex;align-items:center;justify-content:center;--bw:320px}
+  .board{position:relative;flex:0 0 auto;border-radius:calc(var(--bw)*.05);overflow:hidden;background:#0e0a24;
+    box-shadow:0 12px 30px rgba(0,0,0,.55), 0 0 0 1px rgba(255,215,106,.38), 0 0 22px rgba(90,140,255,.25)}
+  #cv{position:absolute;inset:0;z-index:1;display:block;width:100%;height:100%;touch-action:none;cursor:crosshair}
+  .board::after{content:"";position:absolute;inset:0;z-index:2;pointer-events:none;border-radius:inherit;
+    box-shadow:inset 0 0 0 1.5px rgba(255,215,106,.34), inset 0 0 22px rgba(4,8,20,.55)}
+
+  .toast{position:absolute;left:50%;top:20%;z-index:4;transform:translate(-50%,-50%) scale(.75);opacity:0;pointer-events:none;
+    padding:calc(var(--bw)*.016) calc(var(--bw)*.055);border-radius:999px;white-space:nowrap;
+    font-size:calc(var(--bw)*.06);font-weight:900;color:#1b1530;letter-spacing:-.01em;
+    background:linear-gradient(90deg,#ffe27a,#ffd0e2);box-shadow:0 4px 16px rgba(0,0,0,.5), 0 0 0 2px rgba(255,255,255,.35);
+    transition:opacity .16s ease, transform .22s cubic-bezier(.2,1.7,.4,1)}
+  .toast.on{opacity:1;transform:translate(-50%,-50%) scale(1)}
+
+  /* ── 시작 · 일시정지 · 시간 종료 오버레이 ── */
+  .ov{position:absolute;inset:0;z-index:10;display:none;align-items:center;justify-content:center;padding:12px;
+    background:radial-gradient(80% 60% at 50% 40%, rgba(16,28,64,.72), rgba(6,10,26,.86))}
+  .ov.on{display:flex;animation:fadeIn .2s ease}
+  @keyframes fadeIn{from{opacity:0}to{opacity:1}}
+  .ovcard{width:min(100%,340px);max-height:100%;overflow:auto;display:flex;flex-direction:column;align-items:center;gap:8px;
+    text-align:center;padding:18px 16px;border-radius:18px;
+    background:linear-gradient(180deg, rgba(31,53,102,.96), rgba(15,26,54,.97));
+    border:1px solid rgba(255,215,106,.45);box-shadow:0 14px 40px rgba(0,0,0,.6), inset 0 0 0 1px rgba(255,255,255,.06)}
+  .ovico{font-size:34px;line-height:1}
+  .ovcard h1{margin:0;font-size:21px;font-weight:900;color:#ffe98f;letter-spacing:-.02em;text-shadow:0 0 14px rgba(255,215,106,.45)}
+  .ovcard h2{margin:0;font-size:19px;font-weight:900;color:#ffe98f}
+  .ovcard p{margin:0;font-size:12.5px;line-height:1.55;color:#e9f1ff;white-space:pre-line}
+  .keys{margin:2px 0 0;padding:8px 10px;border-radius:12px;background:rgba(6,10,26,.5);font-size:10.5px;line-height:1.6;
+    color:#bfe3ff;list-style:none;width:100%}
+  .keys li{margin:0}
+  .big{margin-top:4px;padding:12px 26px;border-radius:999px;border:0;font-size:15px;font-weight:900;color:#182448;
+    background:linear-gradient(180deg,#fff1b0,#ffd76a);box-shadow:0 4px 0 #b98a1e, 0 8px 20px rgba(0,0,0,.45)}
+  .big:active{transform:translateY(2px);box-shadow:0 2px 0 #b98a1e}
+  .ghost{margin-top:2px;padding:9px 20px;border-radius:999px;border:1px solid rgba(255,215,106,.5);background:transparent;
+    color:#ffe99a;font-size:13px;font-weight:700}
+  .ostats{display:flex;gap:6px;width:100%;justify-content:center}
+  .ostat{flex:1 1 0;min-width:0;padding:7px 3px;border-radius:11px;background:rgba(6,10,26,.45);border:1px solid rgba(255,215,106,.22)}
+  .ostat small{display:block;font-size:9px;color:rgba(255,233,154,.8);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .ostat b{display:block;font-size:16px;color:#fff3c4;font-variant-numeric:tabular-nums}
+  /* ── 🏆 랭킹 등록 (시간 종료 · score > 0 · 한 판 1회) ── */
+  .rankform{display:flex;gap:6px;width:100%;margin-top:2px}
+  .rankform input{flex:1 1 auto;min-width:0;height:38px;padding:0 10px;border-radius:10px;border:1px solid rgba(255,215,106,.42);
+    background:rgba(6,10,26,.62);color:#fff6d8;font-size:13px;font-weight:700;outline:none;font-family:inherit;-webkit-user-select:text;user-select:text}
+  .rankform input::placeholder{color:rgba(255,233,154,.55)}
+  .rankbtn{flex:0 0 auto;height:38px;padding:0 13px;border-radius:10px;border:0;font-size:13px;font-weight:900;color:#182448;
+    background:linear-gradient(180deg,#fff1b0,#ffd76a);box-shadow:0 3px 0 #b98a1e;white-space:nowrap}
+  .rankbtn:active{transform:translateY(2px);box-shadow:0 1px 0 #b98a1e}
+  .rankbtn:disabled{opacity:.6;box-shadow:none;transform:none}
+  .rankmsg{margin:0;min-height:15px;font-size:11.5px;font-weight:700;color:#ffe98f}
+  .rankmsg.err{color:#ff9aa8}
+
+  /* ── 하단 보조 슛 버튼 (PC·접근성) ── */
+  .pad{width:min(100%,480px);flex:0 0 auto;display:flex;gap:6px;padding:2px 0 0}
+  .shootbtn{flex:1 1 auto;height:clamp(46px,9vh,62px);border-radius:15px;border:1px solid rgba(255,215,106,.55);
+    background:linear-gradient(180deg,#ff9a4a,#c9541a);color:#fff8e6;font-size:17px;font-weight:900;letter-spacing:-.01em;
+    display:flex;align-items:center;justify-content:center;gap:8px;box-shadow:0 4px 0 #6e2a0c, 0 6px 14px rgba(0,0,0,.4);
+    user-select:none;-webkit-user-select:none;transition:transform .06s ease, filter .06s ease}
+  .shootbtn:active{transform:translateY(3px);box-shadow:0 1px 0 #6e2a0c;filter:brightness(1.15)}
+  .shootbtn:disabled{opacity:.45;filter:grayscale(.4)}
+  .shootbtn small{font-size:10px;font-weight:700;padding:2px 6px;border-radius:6px;background:rgba(0,0,0,.28);color:#ffe9c4}
+</style>
+</head>
+<body>
+<div id="app">
+  <header class="hud">
+    <div class="hudrow">
+      <div class="ttl"><span class="ico">🏀</span><b data-t="title">HOOP CHALLENGE</b></div>
+      <button id="btnPause" class="ic" data-ta="pause" aria-label="일시정지" title="일시정지">⏸</button>
+      <button id="btnRestart" class="ic" data-ta="restart" aria-label="다시하기" title="다시하기">🔄</button>
+      <button id="btnSfx" class="ic" aria-label="효과음 끄기" title="효과음 끄기" aria-pressed="true">🔊</button>
+    </div>
+    <div class="hudrow stats">
+      <div class="stat"><small data-t="score">점수</small><b id="score">0</b></div>
+      <div class="stat"><small data-t="best">최고</small><b id="best">0</b></div>
+      <div class="stat"><small data-t="combo">콤보</small><b id="combo">0</b></div>
+      <div class="stat time" id="timeStat"><small data-t="time">남은 시간</small><b id="time">60</b></div>
+    </div>
+  </header>
+
+  <div class="boardwrap" id="boardWrap">
+    <div class="board" id="board">
+      <canvas id="cv"></canvas>
+      <div class="toast" id="toast"></div>
+    </div>
+
+    <!-- 시작 화면 -->
+    <div class="ov on" id="ovStart">
+      <div class="ovcard">
+        <div class="ovico">🏀</div>
+        <h1 data-t="startTitle">🏀 HOOP CHALLENGE</h1>
+        <p data-t="startDesc">60초 안에 공을 위로 튕겨 골을 넣어요!
+깔끔한 스위시는 3점 ✨ 골대를 맞으면 2점 · 연속 성공은 🔥 콤보 보너스!</p>
+        <ul class="keys">
+          <li data-t="key1">👆 공을 위로 드래그(스와이프)해서 놓으면 슛!</li>
+          <li data-t="key2">키보드: Space / Enter 보조 슛 · P 일시정지</li>
+        </ul>
+        <button id="btnStart" class="big" data-t="startBtn">게임 시작</button>
+      </div>
+    </div>
+
+    <!-- 일시정지 -->
+    <div class="ov" id="ovPause">
+      <div class="ovcard">
+        <div class="ovico">⏸</div>
+        <h2 data-t="pauseTitle">일시정지</h2>
+        <button id="btnResume" class="big" data-t="resumeBtn">계속하기</button>
+        <button id="btnRestart2" class="ghost" data-t="restart">다시하기</button>
+      </div>
+    </div>
+
+    <!-- 시간 종료 -->
+    <div class="ov" id="ovOver">
+      <div class="ovcard">
+        <div class="ovico">⏰</div>
+        <h2 data-t="overTitle">시간 종료!</h2>
+        <div class="ostats">
+          <div class="ostat"><small data-t="oScore">점수</small><b id="oScore">0</b></div>
+          <div class="ostat"><small data-t="oCombo">최대 콤보</small><b id="oCombo">🔥0</b></div>
+          <div class="ostat"><small data-t="oSwish">스위시</small><b id="oSwish">0</b></div>
+        </div>
+        <div class="rankform" id="rankForm" style="display:none">
+          <input id="rankNick" type="text" maxlength="16" autocomplete="off" placeholder="닉네임" aria-label="닉네임">
+          <button id="btnRank" class="rankbtn">🏆 랭킹 등록</button>
+        </div>
+        <p class="rankmsg" id="rankMsg"></p>
+        <button id="btnAgain" class="big" data-t="againBtn">다시하기</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="pad">
+    <button id="btnShoot" class="shootbtn" disabled><span data-t="shootBtn">🏀 슛!</span><small>Space</small></button>
+  </div>
+</div>
+
+<script>
+(function () {
+  "use strict";
+
+  /* ══════════════════════════════════════════════════════════════
+     순수 게임 로직 (DOM 없음 — 테스트에서 그대로 추출해 검증)
+     ══════════════════════════════════════════════════════════════ */
+  /* PURE_START */
+  var GAME_SEC = 60;            // 제한 시간 60초
+  var MOVE_FROM_SEC = 30;       // 남은 시간 30초 이하부터 골대(백보드+림)가 좌우로 부드럽게 이동
+  var SWISH_PTS = 3, NORMAL_PTS = 2;
+  var COMBO_MAX_BONUS = 5;      // 연속 성공 보너스 상한 (콤보 2 → +1 · 3 → +2 … 6 이상 → +5)
+
+  /* 논리 좌표계 (2:3 세로 · 360×540) */
+  var W = 360, H = 540;
+  var FLOOR_Y = 498;
+  var R_BALL = 15;
+  var BALL_X = 70, BALL_Y = FLOOR_Y - R_BALL;      // 슛 대기 자리 (바닥 왼쪽)
+  var RIM_X0 = 262, RIM_Y = 205;                    // 기본 림 중심 (오른쪽)
+  var RIM_HALF = 27, RIM_TUBE = 4, RIM_E = 0.55;    // 림 좌우 끝(원기둥 단면) 반폭 · 굵기 · 반발
+  var BOARD_GAP = 30, BOARD_W = 8, BOARD_UP = 84, BOARD_DOWN = 26;   // 백보드: 림 오른쪽 +30 에서 시작
+  var HOOP_AMP = 46, HOOP_SPEED = 1.45;             // 무빙 골대 좌우 진폭(px) · 각속도(rad/s)
+  var GRAV = 900;                                   // 중력 (px/s²)
+  var DRAG_SCALE = 4.4, DRAG_MIN = 18, DRAG_MAX_SPEED = 1100;   // 드래그 → 발사 속도
+  var KEY_SHOT_T = 1.15, KEY_SHOT_JITTER = 10, KEY_T_JITTER = 0.012;  // Space/Enter 보조 슛 (높은 포물선 T=1.15초 + 약간의 오차 — 대개 득점, 약간의 오차로 스위시/림인 갈림)
+
+  /* 남은 시간 rem(초)에 따른 골대 위치 — 30초 이하부터 sine 곡선으로 좌우 이동 (30초 경계에서 0 → 연속) */
+  function hoopAt(rem) {
+    var t = Math.max(0, MOVE_FROM_SEC - rem);
+    return { x: RIM_X0 + Math.sin(t * HOOP_SPEED) * HOOP_AMP, y: RIM_Y };
+  }
+  function hoopMoving(rem) { return rem <= MOVE_FROM_SEC && rem > 0; }
+
+  /* 드래그(스와이프) 벡터 → 발사 속도. 위로(dy < -DRAG_MIN) 끌었을 때만 슛 */
+  function dragVelocity(dx, dy) {
+    if (!(typeof dx === "number") || !(typeof dy === "number")) return null;
+    if (!(dy < -DRAG_MIN)) return null;
+    var vx = dx * DRAG_SCALE, vy = dy * DRAG_SCALE;
+    var sp = Math.hypot(vx, vy);
+    if (sp > DRAG_MAX_SPEED) { var k = DRAG_MAX_SPEED / sp; vx *= k; vy *= k; }
+    return { vx: vx, vy: vy };
+  }
+  /* Space/Enter 보조 슛 — 현재 골대 중심을 겨냥한 포물선 (rnd 로 약간의 오차) */
+  function keyVelocity(hoop, rnd) {
+    rnd = rnd || Math.random;
+    var tx = hoop.x + (rnd() * 2 - 1) * KEY_SHOT_JITTER;
+    var T = KEY_SHOT_T + (rnd() * 2 - 1) * KEY_T_JITTER;
+    var vx = (tx - BALL_X) / T;
+    var vy = ((hoop.y - BALL_Y) - 0.5 * GRAV * T * T) / T;
+    return { vx: vx, vy: vy };
+  }
+
+  function makeBall() {
+    return { x: BALL_X, y: BALL_Y, px: BALL_X, py: BALL_Y, vx: 0, vy: 0, rot: 0,
+      live: false, done: false, scored: false, hitRim: false, hitBoard: false, landed: false, landT: 0 };
+  }
+  function launchBall(b, vel) {
+    b.vx = vel.vx; b.vy = vel.vy; b.live = true; b.done = false; b.scored = false;
+    b.hitRim = false; b.hitBoard = false; b.landed = false; b.landT = 0;
+    b.px = b.x; b.py = b.y;
+    return b;
+  }
+  /* 콤보·스위시 → 점수: 기본(스위시 3 · 일반 2) + 연속 성공 보너스(콤보 2부터 +1 … +5) */
+  function scoreShot(combo, swish) {
+    var base = swish ? SWISH_PTS : NORMAL_PTS;
+    var bonus = combo >= 2 ? Math.min(combo - 1, COMBO_MAX_BONUS) : 0;
+    return { base: base, bonus: bonus, total: base + bonus };
+  }
+  /* 공 물리 1스텝(서브스텝 dt) — 이벤트 목록을 돌려준다: rim · board · swish · score · miss · land · done */
+  function stepShot(b, dt, hoop) {
+    var ev = [];
+    if (!b.live) return ev;
+    b.vy += GRAV * dt;
+    b.px = b.x; b.py = b.y;
+    b.x += b.vx * dt; b.y += b.vy * dt;
+    b.rot += (b.vx * dt) / R_BALL;
+    /* 좌우 벽 */
+    if (b.x - R_BALL < 0) { b.x = R_BALL; b.vx = Math.abs(b.vx) * 0.5; }
+    if (b.x + R_BALL > W) { b.x = W - R_BALL; b.vx = -Math.abs(b.vx) * 0.5; }
+    /* 백보드 (앞면=왼쪽 면, 뒤에서 오면 오른쪽 면) */
+    var boardL = hoop.x + BOARD_GAP, boardR = boardL + BOARD_W;
+    var bTop = hoop.y - BOARD_UP, bBot = hoop.y + BOARD_DOWN;
+    if (b.y > bTop && b.y < bBot && !b.scored) {
+      if (b.vx > 0 && b.x + R_BALL >= boardL && b.px + R_BALL <= boardL + 4) {
+        b.x = boardL - R_BALL; b.vx = -Math.abs(b.vx) * 0.56;
+        if (!b.hitBoard) ev.push("board");
+        b.hitBoard = true;
+      } else if (b.vx < 0 && b.x - R_BALL <= boardR && b.px - R_BALL >= boardR - 4) {
+        b.x = boardR + R_BALL; b.vx = Math.abs(b.vx) * 0.56;
+        if (!b.hitBoard) ev.push("board");
+        b.hitBoard = true;
+      }
+    }
+    /* 림 좌우 끝(옆에서 본 링 단면 두 점)과의 원-원 충돌 */
+    for (var s = -1; s <= 1; s += 2) {
+      var nx = hoop.x + s * RIM_HALF, ny = hoop.y;
+      var dx = b.x - nx, dy = b.y - ny, d = Math.hypot(dx, dy), minD = R_BALL + RIM_TUBE;
+      if (d < minD) {
+        if (d < 1e-4) { dx = 0; dy = -1; d = 1; }
+        var ux = dx / d, uy = dy / d;
+        b.x = nx + ux * minD; b.y = ny + uy * minD;
+        var vn = b.vx * ux + b.vy * uy;
+        if (vn < 0) { b.vx -= (1 + RIM_E) * vn * ux; b.vy -= (1 + RIM_E) * vn * uy; }
+        if (!b.hitRim) ev.push("rim");
+        b.hitRim = true;
+      }
+    }
+    /* 위에서 아래로 림 평면을 통과하면 득점 — 림·백보드 무접촉이면 스위시(3점), 닿았으면 일반(2점) */
+    if (!b.scored && b.py <= hoop.y && b.y > hoop.y && b.vy > 0 && Math.abs(b.x - hoop.x) < RIM_HALF) {
+      b.scored = true;
+      ev.push((!b.hitRim && !b.hitBoard) ? "swish" : "score");
+    }
+    /* 바닥 */
+    if (b.y + R_BALL >= FLOOR_Y) {
+      b.y = FLOOR_Y - R_BALL;
+      if (!b.landed) {
+        b.landed = true; b.landT = 0;
+        ev.push(b.scored ? "land" : "miss");
+        b.vy = -Math.abs(b.vy) * 0.42; b.vx *= 0.55;
+      } else { b.vy = 0; b.vx = 0; }
+    }
+    if (b.landed) {
+      b.landT += dt;
+      if (b.landT > 0.55 && !b.done) { b.done = true; b.live = false; ev.push("done"); }
+    }
+    return ev;
+  }
+  /* PURE_END */
+
+  /* ══════════════════════════════════════════════════════════════
+     UI (브라우저에서만 실행)
+     ══════════════════════════════════════════════════════════════ */
+  if (typeof document === "undefined") return;
+
+  var BEST_KEY = "taegoo.hoop.best";
+  var FONT = '"Noto Sans KR","Apple SD Gothic Neo","Malgun Gothic",system-ui,sans-serif';
+
+  /* 영문 모드: ?lang=en 우선, 없으면 navigator.language 가 한국어가 아닐 때 영어 */
+  var LANG = (function () {
+    try {
+      var q = new URLSearchParams(window.location.search).get("lang");
+      if (q === "en") return "en";
+      if (q === "ko") return "ko";
+    } catch (e) {}
+    try {
+      var nl = (navigator.language || "").toLowerCase();
+      if (nl) return nl.indexOf("ko") === 0 ? "ko" : "en";
+    } catch (e2) {}
+    return "ko";
+  })();
+
+  var TXT = {
+    ko: {
+      docTitle: "🏀 HOOP CHALLENGE",
+      title: "HOOP CHALLENGE",
+      score: "점수", best: "최고", combo: "콤보", time: "남은 시간",
+      pause: "일시정지", restart: "다시하기",
+      startTitle: "🏀 HOOP CHALLENGE",
+      startDesc: "60초 안에 공을 위로 튕겨 골을 넣어요!\n깔끔한 스위시는 3점 ✨ 골대를 맞으면 2점 · 연속 성공은 🔥 콤보 보너스!",
+      key1: "👆 공을 위로 드래그(스와이프)해서 놓으면 슛!",
+      key2: "키보드: Space / Enter 보조 슛 · P 일시정지",
+      startBtn: "게임 시작",
+      pauseTitle: "일시정지", resumeBtn: "계속하기",
+      overTitle: "시간 종료!", againBtn: "다시하기",
+      oScore: "점수", oCombo: "최대 콤보", oSwish: "스위시",
+      shootBtn: "🏀 슛!",
+      sfxOn: "효과음 끄기", sfxOff: "효과음 켜기",
+      rankBtn: "🏆 랭킹 등록", rankDoneBtn: "등록 완료 ✓", rankNick: "닉네임",
+      rankDone: "랭킹 등록 완료!", rankWait: "등록 중...", rankErr: "등록에 실패했어요. 잠시 후 다시 시도해 주세요.",
+      rankNoScore: "점수가 0이면 등록할 수 없어요.", rankNickNeed: "닉네임을 입력해 주세요.",
+      toastUp: "⬆️ 공을 위로 튕겨서 슛!",
+      moveOn: "🎯 골대가 움직이기 시작!",
+      comboBreak: "콤보 끊김",
+      canvasHint: "↑ 위로 드래그해서 슛!"
+    },
+    en: {
+      docTitle: "🏀 HOOP CHALLENGE",
+      title: "HOOP CHALLENGE",
+      score: "SCORE", best: "BEST", combo: "COMBO", time: "TIME",
+      pause: "Pause", restart: "Restart",
+      startTitle: "🏀 HOOP CHALLENGE",
+      startDesc: "Flick the ball upward to score in 60 seconds!\nA clean swish is 3 pts ✨ · rim-in is 2 · streaks give 🔥 combo bonuses!",
+      key1: "👆 Drag (swipe) the ball upward and release to shoot!",
+      key2: "Keyboard: Space / Enter helper shot · P Pause",
+      startBtn: "Start Game",
+      pauseTitle: "Paused", resumeBtn: "Resume",
+      overTitle: "Time's up!", againBtn: "Play Again",
+      oScore: "Score", oCombo: "Max Combo", oSwish: "Swishes",
+      shootBtn: "🏀 Shoot!",
+      sfxOn: "Mute sound effects", sfxOff: "Unmute sound effects",
+      rankBtn: "🏆 Post to Leaderboard", rankDoneBtn: "Posted ✓", rankNick: "Nickname",
+      rankDone: "Leaderboard entry saved!", rankWait: "Saving...", rankErr: "Couldn't save your score. Please try again.",
+      rankNoScore: "Scores of 0 can't be posted.", rankNickNeed: "Please enter a nickname.",
+      toastUp: "⬆️ Flick the ball upward to shoot!",
+      moveOn: "🎯 The hoop starts moving!",
+      comboBreak: "Combo broken",
+      canvasHint: "↑ Drag upward to shoot!"
+    }
+  }[LANG];
+
+  function $(id) { return document.getElementById(id); }
+  function fmt(n) {
+    try { return Number(n).toLocaleString(LANG === "en" ? "en-US" : "ko-KR"); } catch (e) { return String(n); }
+  }
+
+  /* ── 저장(localStorage): 최고 점수 ── */
+  var best = 0;
+  function loadBest() { try { return parseInt(window.localStorage.getItem(BEST_KEY) || "0", 10) || 0; } catch (e) { return 0; } }
+  function saveBest() { try { window.localStorage.setItem(BEST_KEY, String(best)); } catch (e) {} }
+
+  /* ══════════════════════════════════════════════════════════════
+     🔊 8비트 효과음 — 순수 Web Audio API 신디사이저 (음원 파일 0개)
+     · AudioContext 는 사용자 첫 터치/클릭/키다운 때만 생성·resume (iOS Safari 언락)
+     · HTML audio 태그는 쓰지 않는다 — 부모 3D 태구마을 BGM 오디오 세션과 가볍게 공존
+     ══════════════════════════════════════════════════════════════ */
+  var SFX_KEY = "taegoo.hoop.sfx";
+  var sfxOn = true, ac = null, masterGain = null, noiseBuf = null;
+  function loadSfx() { try { return window.localStorage.getItem(SFX_KEY) !== "off"; } catch (e) { return true; } }
+  function saveSfx() { try { window.localStorage.setItem(SFX_KEY, sfxOn ? "on" : "off"); } catch (e) {} }
+  function ensureAudio() {
+    if (ac) { try { if (ac.state === "suspended") ac.resume(); } catch (e) {} return ac; }
+    try {
+      var AC = window.AudioContext || window.webkitAudioContext;
+      if (!AC) return null;
+      ac = new AC();
+      masterGain = ac.createGain();
+      masterGain.gain.value = 0.9;
+      masterGain.connect(ac.destination);
+      var sr = ac.sampleRate || 44100, len = Math.floor(sr * 0.24);
+      noiseBuf = ac.createBuffer(1, len, sr);
+      var data = noiseBuf.getChannelData(0);
+      for (var i = 0; i < len; i++) data[i] = (Math.random() * 2 - 1) * (1 - i / len);
+      try { if (ac.state === "suspended") ac.resume(); } catch (e2) {}
+    } catch (e) { ac = null; masterGain = null; noiseBuf = null; return null; }
+    return ac;
+  }
+  function unlockAudio() {
+    if (!sfxOn) return;
+    if (!ac) ensureAudio();
+    else { try { if (ac.state === "suspended" && ac.resume) ac.resume(); } catch (e) {} }
+  }
+  function tone(freq, start, dur, type, vol, slideTo) {
+    if (!ac || !masterGain) return;
+    var t0 = ac.currentTime + (start || 0);
+    var o = ac.createOscillator(), g = ac.createGain();
+    o.type = type || "square";
+    try { o.frequency.setValueAtTime(freq, t0); } catch (e) { o.frequency.value = freq; }
+    if (slideTo) { try { o.frequency.exponentialRampToValueAtTime(slideTo, t0 + dur); } catch (e2) {} }
+    g.gain.setValueAtTime(0.0001, t0);
+    g.gain.linearRampToValueAtTime(vol, t0 + 0.008);
+    g.gain.exponentialRampToValueAtTime(0.0001, t0 + dur);
+    o.connect(g); g.connect(masterGain);
+    o.start(t0); o.stop(t0 + dur + 0.03);
+  }
+  function whoosh(start, dur, vol, hpHz, lpHz) {
+    if (!ac || !masterGain || !noiseBuf) return;
+    var t0 = ac.currentTime + (start || 0);
+    var src = ac.createBufferSource(); src.buffer = noiseBuf;
+    var f = ac.createBiquadFilter(); f.type = "bandpass"; f.frequency.setValueAtTime(hpHz || 2400, t0); f.Q.value = 0.8;
+    if (lpHz) { try { f.frequency.exponentialRampToValueAtTime(lpHz, t0 + dur); } catch (e) {} }
+    var g = ac.createGain();
+    g.gain.setValueAtTime(0.0001, t0);
+    g.gain.linearRampToValueAtTime(vol, t0 + 0.02);
+    g.gain.exponentialRampToValueAtTime(0.0001, t0 + dur);
+    src.connect(f); f.connect(g); g.connect(masterGain);
+    src.start(t0); src.stop(t0 + dur + 0.03);
+  }
+  /* 효과음 9종 — 슛 · 림 탱 · 백보드 · 스위시 · 일반 득점 · 콤보 · 카운트다운 · 부저 · 종료 */
+  var SFX = {
+    shoot: function () { whoosh(0, 0.14, 0.08, 900, 3200); tone(280, 0, 0.12, "sine", 0.10, 720); },
+    rim: function () { tone(330, 0, 0.10, "square", 0.12, 180); tone(760, 0, 0.07, "triangle", 0.07, 620); whoosh(0, 0.05, 0.06, 1600); },
+    board: function () { tone(150, 0, 0.10, "triangle", 0.15, 90); whoosh(0, 0.05, 0.07, 700); },
+    swish: function () {
+      whoosh(0, 0.20, 0.11, 3000, 5200);
+      var up = [659.25, 880, 1174.66];
+      for (var i = 0; i < up.length; i++) tone(up[i], 0.04 + i * 0.055, 0.20, "triangle", 0.11);
+      tone(1567.98, 0.20, 0.24, "triangle", 0.08);
+    },
+    score: function () { tone(523.25, 0, 0.10, "square", 0.11); tone(659.25, 0.07, 0.16, "square", 0.10); },
+    combo: function (n) {
+      var base = 520 + Math.min(Math.max(n || 1, 1), 8) * 70;
+      tone(base, 0.12, 0.10, "square", 0.10);
+      tone(base * 1.25, 0.20, 0.11, "square", 0.09);
+      tone(base * 1.5, 0.28, 0.16, "triangle", 0.10);
+    },
+    tick: function () { tone(880, 0, 0.06, "square", 0.09); },
+    buzzer: function () { tone(196, 0, 0.72, "square", 0.14); tone(207.65, 0, 0.72, "sawtooth", 0.045); },
+    gameover: function () { tone(392, 0, 0.16, "square", 0.11); tone(311.13, 0.16, 0.16, "square", 0.11); tone(233.08, 0.32, 0.32, "triangle", 0.13, 170); }
+  };
+  function playSfx(name, arg) {
+    if (!sfxOn || !ac) return;
+    var fn = SFX[name];
+    if (!fn) return;
+    try { fn(arg); } catch (e) {}
+  }
+  var sfxBtn = null;
+  function updateSfxBtn() {
+    if (!sfxBtn) return;
+    sfxBtn.textContent = sfxOn ? "🔊" : "🔇";
+    var label = sfxOn ? TXT.sfxOn : TXT.sfxOff;
+    sfxBtn.setAttribute("aria-label", label);
+    sfxBtn.setAttribute("title", label);
+    sfxBtn.setAttribute("aria-pressed", sfxOn ? "true" : "false");
+  }
+
+  /* ══════════════════════════════════════════════════════════════
+     🏆 2027-01-01: 명예의 전당 랭킹 등록 — Firebase RTDB REST PUT (SDK 없음)
+     · 저장 형식은 기존 dodge/whack/spot/tetris 와 동일: { id, nick, score, ts }
+     · village/arcadeRankings/hoop/{id}.json · 한 판당 1회 · nick 최대 16자
+     ══════════════════════════════════════════════════════════════ */
+  var DB_URL = "https://taegoo-village-default-rtdb.asia-southeast1.firebasedatabase.app";
+  var NICK_KEY = "taegoo.hoop.nick";
+  var rankSubmitted = false, rankBusy = false;
+  function loadNick() {
+    var n = "";
+    try { n = (new URLSearchParams(window.location.search).get("nick") || "").trim(); } catch (e) {}
+    if (!n) { try { n = (window.localStorage.getItem(NICK_KEY) || "").trim(); } catch (e2) {} }
+    if (!n) { try { n = (window.parent.localStorage.getItem("taegu-village.nickname") || "").trim(); } catch (e3) {} }
+    return n.slice(0, 16);
+  }
+  function showRankMsg(t, err) {
+    var m = $("rankMsg");
+    if (!m) return;
+    m.className = "rankmsg" + (err ? " err" : "");
+    m.textContent = t || "";
+  }
+  function refreshRankUI() {
+    var form = $("rankForm"), inp = $("rankNick"), btn = $("btnRank");
+    if (!form || !btn) return;
+    form.style.display = score > 0 ? "" : "none";
+    if (inp) { inp.placeholder = TXT.rankNick; inp.setAttribute("aria-label", TXT.rankNick); }
+    btn.textContent = rankSubmitted ? TXT.rankDoneBtn : TXT.rankBtn;
+    btn.disabled = rankBusy || rankSubmitted;
+  }
+  function registerRank() {
+    if (rankBusy || rankSubmitted) return;
+    if (!(score > 0)) { showRankMsg(TXT.rankNoScore, true); return; }
+    var inp = $("rankNick");
+    var raw = inp ? String(inp.value || "") : "";
+    var nick = raw.replace(/\s+/g, " ").trim().slice(0, 16);
+    if (!nick) { showRankMsg(TXT.rankNickNeed, true); try { inp.focus(); } catch (e) {} return; }
+    rankBusy = true; refreshRankUI();
+    showRankMsg(TXT.rankWait, false);
+    try { window.localStorage.setItem(NICK_KEY, nick); } catch (e2) {}
+    var rec = { id: "r" + Date.now().toString(36) + Math.random().toString(36).slice(2, 6), nick: nick, score: Math.floor(score), ts: Date.now() };
+    fetch(DB_URL + "/village/arcadeRankings/hoop/" + rec.id + ".json", {
+      method: "PUT", headers: { "content-type": "application/json" }, body: JSON.stringify(rec), cache: "no-store"
+    }).then(function (r) {
+      if (!r.ok) throw new Error("HTTP " + r.status);
+      rankBusy = false; rankSubmitted = true;
+      showRankMsg(TXT.rankDone, false); refreshRankUI();
+    }).catch(function () {
+      rankBusy = false; refreshRankUI();
+      showRankMsg(TXT.rankErr, true);
+    });
+  }
+
+  /* ── DOM · 캔버스 상태 ── */
+  var boardWrap, boardEl, cv, ctx, toastEl, scoreEl, bestEl, comboEl, timeEl, timeStatEl,
+      ovStart, ovPause, ovOver, btnShoot, DPR = 1;
+
+  var started = false, paused = false, over = false;
+  var elapsedMs = 0, lastT = 0, wasMoving = false, lastTickSec = -1;
+  var score = 0, combo = 0, maxCombo = 0, swishCount = 0;
+  var ball = null, hoop = { x: RIM_X0, y: RIM_Y };
+  var dragging = false, dragId = -1, dragStart = null, dragCur = null;
+  var fxTexts = [], fxParts = [], flashRim = 0, toastTimer = 0;
+  var hudCache = { score: "", best: "", combo: "", time: "" };
+
+  function canShoot() {
+    return started && !paused && !over && !!ball && !ball.live && !ball.done && !dragging;
+  }
+  function updateHud(rem) {
+    var sc = fmt(score), bs = fmt(best), cb = combo > 0 ? ("🔥" + combo) : "0";
+    var sec = Math.max(0, Math.floor(Math.ceil(rem == null ? (GAME_SEC - elapsedMs / 1000) : rem)));
+    if (hudCache.score !== sc) { scoreEl.textContent = sc; hudCache.score = sc; }
+    if (hudCache.best !== bs) { bestEl.textContent = bs; hudCache.best = bs; }
+    if (hudCache.combo !== cb) { comboEl.textContent = cb; hudCache.combo = cb; }
+    if (hudCache.time !== sec) { timeEl.textContent = String(sec); hudCache.time = sec; }
+    if (timeStatEl) {
+      timeStatEl.classList.toggle("low", sec <= 10);
+      timeStatEl.classList.toggle("moving", rem <= MOVE_FROM_SEC && rem > 0 && sec > 10);
+    }
+    if (btnShoot) btnShoot.disabled = !canShoot();
+  }
+  function showToast(msg) {
+    if (!toastEl || !msg) return;
+    toastEl.textContent = msg;
+    toastEl.classList.remove("on");
+    void toastEl.offsetWidth;
+    toastEl.classList.add("on");
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function () { toastEl.classList.remove("on"); }, 1100);
+  }
+  function addText(x, y, text, color, size) {
+    fxTexts.push({ x: x, y: y, text: text, color: color || "#ffe07a", size: size || 26, t: 0, life: 0.95 });
+  }
+  function burst(x, y, n, colors) {
+    for (var i = 0; i < n; i++) {
+      var a = Math.random() * Math.PI * 2, sp = 60 + Math.random() * 170;
+      fxParts.push({ x: x, y: y, vx: Math.cos(a) * sp, vy: Math.sin(a) * sp - 60,
+        color: colors[i % colors.length], s: 4 + Math.random() * 5, rot: Math.random() * 6, vr: (Math.random() - 0.5) * 12, t: 0, life: 0.6 + Math.random() * 0.3 });
+    }
+  }
+
+  function onScore(swish) {
+    combo++;
+    if (combo > maxCombo) maxCombo = combo;
+    if (swish) swishCount++;
+    var sc = scoreShot(combo, swish);
+    score += sc.total;
+    if (score > best) { best = score; saveBest(); }
+    addText(hoop.x, hoop.y - 44, (swish ? "SWISH! +" : "+") + sc.total, swish ? "#8ff5dc" : "#ffe07a", swish ? 30 : 27);
+    if (sc.bonus > 0) addText(hoop.x - 4, hoop.y - 82, "🔥 x" + combo + " +" + sc.bonus, "#ff9a3c", 22);
+    if (swish) { burst(hoop.x, hoop.y - 6, 18, ["#7cf5dc", "#ffe07a", "#ff8fba", "#ffffff"]); playSfx("swish"); }
+    else { burst(hoop.x, hoop.y - 6, 9, ["#ffe07a", "#ff8a2a", "#fff3c4"]); playSfx("score"); }
+    if (combo >= 2) playSfx("combo", combo);
+    updateHud();
+  }
+  function handleEvents(ev) {
+    for (var i = 0; i < ev.length; i++) {
+      var e = ev[i];
+      if (e === "rim") { flashRim = 0.20; playSfx("rim"); }
+      else if (e === "board") { playSfx("board"); }
+      else if (e === "swish" || e === "score") { onScore(e === "swish"); }
+      else if (e === "miss") { if (combo > 0) addText(ball.x, ball.y - 34, TXT.comboBreak, "#ff9aa8", 20); combo = 0; updateHud(); }
+      else if (e === "done") { ball = makeBall(); updateHud(); }
+    }
+  }
+
+  function fireShot(vel) {
+    if (!vel || !canShoot()) return false;
+    launchBall(ball, vel);
+    playSfx("shoot");
+    updateHud();
+    return true;
+  }
+  function helperShot() {
+    if (!canShoot()) return;
+    fireShot(keyVelocity(hoop, Math.random));
+  }
+
+  function updateBall(dtMs) {
+    if (!ball || !ball.live) return;
+    var remain = dtMs / 1000, step = 1 / 240, guard = 0;
+    while (remain > 1e-6 && guard++ < 24) {
+      var h = Math.min(step, remain);
+      var ev = stepShot(ball, h, hoop);
+      handleEvents(ev);
+      remain -= h;
+      if (!ball || !ball.live) break;
+    }
+  }
+  function updateFx(dtMs) {
+    var d = dtMs / 1000;
+    if (flashRim > 0) flashRim = Math.max(0, flashRim - d);
+    for (var i = fxTexts.length - 1; i >= 0; i--) {
+      fxTexts[i].t += d;
+      if (fxTexts[i].t >= fxTexts[i].life) fxTexts.splice(i, 1);
+    }
+    for (var j = fxParts.length - 1; j >= 0; j--) {
+      var p = fxParts[j];
+      p.t += d; p.vy += 380 * d; p.x += p.vx * d; p.y += p.vy * d; p.rot += p.vr * d;
+      if (p.t >= p.life) fxParts.splice(j, 1);
+    }
+  }
+
+  /* ── 게임 상태 전이 ── */
+  function newGame() {
+    started = true; paused = false; over = false;
+    elapsedMs = 0; lastT = 0; wasMoving = false; lastTickSec = -1;
+    score = 0; combo = 0; maxCombo = 0; swishCount = 0;
+    ball = makeBall(); hoop = { x: RIM_X0, y: RIM_Y };
+    dragging = false; dragId = -1; dragStart = null; dragCur = null;
+    fxTexts = []; fxParts = []; flashRim = 0;
+    rankSubmitted = false; rankBusy = false; showRankMsg("", false);
+    ovStart.classList.remove("on"); ovPause.classList.remove("on"); ovOver.classList.remove("on");
+    toastEl.classList.remove("on");
+    updateHud(); refreshRankUI();
+  }
+  function endGame() {
+    if (over) return;
+    over = true; started = true; paused = false; dragging = false; dragStart = null; dragCur = null;
+    if (score > best) { best = score; saveBest(); }
+    playSfx("buzzer");
+    setTimeout(function () { playSfx("gameover"); }, 430);
+    $("oScore").textContent = fmt(score);
+    $("oCombo").textContent = "🔥" + maxCombo;
+    $("oSwish").textContent = String(swishCount);
+    ovPause.classList.remove("on"); ovOver.classList.add("on");
+    rankSubmitted = false; rankBusy = false;
+    var nInp = $("rankNick");
+    if (nInp) nInp.value = loadNick();
+    showRankMsg("", false);
+    refreshRankUI(); updateHud(0);
+  }
+  function togglePause(force) {
+    if (!started || over) return;
+    var want = (typeof force === "boolean") ? force : !paused;
+    if (want === paused) return;
+    paused = want;
+    ovPause.classList.toggle("on", paused);
+    lastT = 0;
+    updateHud();
+  }
+
+  /* ── 메인 루프 ── */
+  function loop(t) {
+    requestAnimationFrame(loop);
+    if (!t) t = performance.now();
+    if (!lastT) lastT = t;
+    var dt = t - lastT; lastT = t;
+    if (dt > 60) dt = 60;
+    if (started && !paused && !over) {
+      elapsedMs += dt;
+      var rem = Math.max(0, GAME_SEC - elapsedMs / 1000);
+      if (!wasMoving && rem <= MOVE_FROM_SEC) { wasMoving = true; showToast(TXT.moveOn); }
+      if (rem <= 10) {
+        var s = Math.ceil(rem);
+        if (s !== lastTickSec && s > 0) { lastTickSec = s; playSfx("tick"); }
+      }
+      hoop = hoopAt(rem);
+      updateBall(dt);
+      updateFx(dt);
+      if (rem <= 0) endGame();
+      else updateHud(rem);
+    } else {
+      updateFx(dt);
+    }
+    draw();
+  }
+
+  /* ══════════════════════════════════════════════════════════════
+     캔버스 그리기 (순수 2D Canvas · 이미지 0장)
+     ══════════════════════════════════════════════════════════════ */
+  function rr(g, x, y, w, h, r) {
+    r = Math.min(r, w / 2, h / 2);
+    g.beginPath();
+    g.moveTo(x + r, y);
+    g.lineTo(x + w - r, y); g.quadraticCurveTo(x + w, y, x + w, y + r);
+    g.lineTo(x + w, y + h - r); g.quadraticCurveTo(x + w, y + h, x + w - r, y + h);
+    g.lineTo(x + r, y + h); g.quadraticCurveTo(x, y + h, x, y + h - r);
+    g.lineTo(x, y + r); g.quadraticCurveTo(x, y, x + r, y);
+    g.closePath();
+  }
+  function drawCourt() {
+    var bg = ctx.createLinearGradient(0, 0, 0, H);
+    bg.addColorStop(0, "#1c1248"); bg.addColorStop(0.55, "#241a62"); bg.addColorStop(1, "#0f1238");
+    ctx.fillStyle = bg; ctx.fillRect(0, 0, W, H);
+    var rg = ctx.createRadialGradient(hoop.x, hoop.y, 10, hoop.x, hoop.y, 260);
+    rg.addColorStop(0, "rgba(255,150,90,.22)"); rg.addColorStop(1, "rgba(255,150,90,0)");
+    ctx.fillStyle = rg; ctx.fillRect(0, 0, W, FLOOR_Y);
+    for (var i = 0; i < 26; i++) {
+      var lx = (i * 73 + 17) % W, ly = 40 + ((i * 47) % 290);
+      ctx.fillStyle = "rgba(255,215,106," + (0.05 + (i % 5) * 0.03).toFixed(2) + ")";
+      ctx.beginPath(); ctx.arc(lx, ly, 2.2, 0, Math.PI * 2); ctx.fill();
+    }
+    var fg = ctx.createLinearGradient(0, FLOOR_Y, 0, H);
+    fg.addColorStop(0, "#3a2670"); fg.addColorStop(1, "#1b103a");
+    ctx.fillStyle = fg; ctx.fillRect(0, FLOOR_Y, W, H - FLOOR_Y);
+    ctx.fillStyle = "rgba(255,215,106,.8)"; ctx.fillRect(0, FLOOR_Y - 2, W, 3);
+    ctx.strokeStyle = "rgba(124,245,220,.22)"; ctx.lineWidth = 3;
+    ctx.beginPath(); ctx.ellipse(RIM_X0 + 60, FLOOR_Y, 210, 92, 0, Math.PI, Math.PI * 2); ctx.stroke();
+    ctx.beginPath(); ctx.moveTo(0, FLOOR_Y + 18); ctx.lineTo(W, FLOOR_Y + 18); ctx.stroke();
+  }
+  function drawHoopMesh() {
+    var h = hoop;
+    var boardL = h.x + BOARD_GAP, boardR = boardL + BOARD_W;
+    /* 지지대 기둥 */
+    ctx.fillStyle = "#2a1f5e"; ctx.fillRect(boardR + 1, h.y - 34, 10, FLOOR_Y - (h.y - 34));
+    ctx.fillStyle = "#45358c"; rr(ctx, boardR - 6, FLOOR_Y - 12, 30, 12, 3); ctx.fill();
+    /* 백보드 */
+    ctx.save();
+    ctx.shadowColor = "rgba(255,255,255,.45)"; ctx.shadowBlur = 12;
+    ctx.fillStyle = "#f4f2ea"; rr(ctx, boardL, h.y - BOARD_UP, BOARD_W, BOARD_UP + BOARD_DOWN, 4); ctx.fill();
+    ctx.restore();
+    ctx.strokeStyle = "#e2454d"; ctx.lineWidth = 2; rr(ctx, boardL, h.y - BOARD_UP, BOARD_W, BOARD_UP + BOARD_DOWN, 4); ctx.stroke();
+    ctx.fillStyle = "#e2454d"; ctx.fillRect(boardL + 2.5, h.y - 42, 3, 34);
+    /* 림 (옆에서 본 링) */
+    ctx.strokeStyle = "#ff8a2a"; ctx.lineWidth = 7; ctx.lineCap = "round";
+    ctx.beginPath(); ctx.moveTo(h.x - RIM_HALF, h.y); ctx.lineTo(h.x + RIM_HALF, h.y); ctx.stroke();
+    ctx.strokeStyle = "rgba(255,176,80,.9)"; ctx.lineWidth = 2.5;
+    ctx.beginPath(); ctx.ellipse(h.x, h.y, RIM_HALF, 8, 0, 0, Math.PI * 2); ctx.stroke();
+    /* 그물 */
+    ctx.strokeStyle = "rgba(255,255,255,.62)"; ctx.lineWidth = 1.4;
+    ctx.beginPath();
+    for (var i = 0; i <= 6; i++) {
+      var nx0 = h.x - RIM_HALF + (i * (RIM_HALF * 2) / 6);
+      var nx1 = h.x - RIM_HALF * 0.5 + (i * (RIM_HALF * 1.0) / 6);
+      ctx.moveTo(nx0, h.y + 2); ctx.lineTo(nx1, h.y + 36);
+    }
+    ctx.moveTo(h.x - RIM_HALF * 0.5, h.y + 36); ctx.lineTo(h.x + RIM_HALF * 0.5, h.y + 36);
+    ctx.stroke();
+    /* 림 탱 반짝 */
+    if (flashRim > 0) {
+      var a = flashRim / 0.20;
+      ctx.strokeStyle = "rgba(255,215,106," + (0.85 * a).toFixed(3) + ")"; ctx.lineWidth = 3;
+      ctx.beginPath(); ctx.arc(h.x - RIM_HALF, h.y, R_BALL + 12, 0, Math.PI * 2); ctx.stroke();
+      ctx.beginPath(); ctx.arc(h.x + RIM_HALF, h.y, R_BALL + 12, 0, Math.PI * 2); ctx.stroke();
+    }
+    /* 무빙 골대 표시 */
+    if (hoopMoving(GAME_SEC - elapsedMs / 1000) && started && !over) {
+      ctx.fillStyle = "rgba(255,179,106,.9)"; ctx.font = "700 12px " + FONT; ctx.textAlign = "center"; ctx.textBaseline = "middle";
+      ctx.fillText("◀ ▶", h.x, h.y - BOARD_UP - 14);
+    }
+  }
+  function drawAim() {
+    if (!dragging || !dragStart || !dragCur || !ball) return;
+    var dx = dragCur.x - dragStart.x, dy = dragCur.y - dragStart.y;
+    var vel = dragVelocity(dx, dy);
+    ctx.save();
+    ctx.strokeStyle = vel ? "rgba(124,245,220,.8)" : "rgba(255,130,140,.8)";
+    ctx.lineWidth = 3; ctx.setLineDash([6, 6]); ctx.lineCap = "round";
+    ctx.beginPath(); ctx.moveTo(dragStart.x, dragStart.y); ctx.lineTo(dragCur.x, dragCur.y); ctx.stroke();
+    ctx.setLineDash([]);
+    var ang = Math.atan2(dy, dx);
+    ctx.beginPath();
+    ctx.moveTo(dragCur.x, dragCur.y);
+    ctx.lineTo(dragCur.x - Math.cos(ang - 0.45) * 13, dragCur.y - Math.sin(ang - 0.45) * 13);
+    ctx.moveTo(dragCur.x, dragCur.y);
+    ctx.lineTo(dragCur.x - Math.cos(ang + 0.45) * 13, dragCur.y - Math.sin(ang + 0.45) * 13);
+    ctx.stroke();
+    if (vel) {
+      var sx = ball.x, sy = ball.y, vx = vel.vx, vy = vel.vy, st = 0.035;
+      for (var i = 0; i < 34; i++) {
+        vy += GRAV * st; sx += vx * st; sy += vy * st;
+        if (sy > FLOOR_Y - R_BALL || sx < 0 || sx > W) break;
+        ctx.globalAlpha = 0.9 * (1 - i / 36);
+        ctx.fillStyle = "#ffe75a";
+        ctx.beginPath(); ctx.arc(sx, sy, 3.2, 0, Math.PI * 2); ctx.fill();
+      }
+    }
+    ctx.restore();
+  }
+  function drawBall() {
+    var b = ball;
+    if (!b) return;
+    /* 바닥 그림자 */
+    var sh = Math.max(0, 1 - (FLOOR_Y - R_BALL - b.y) / 260);
+    ctx.fillStyle = "rgba(0,0,0," + (0.34 * sh).toFixed(3) + ")";
+    ctx.beginPath(); ctx.ellipse(b.x, FLOOR_Y + 3, R_BALL * (0.7 + 0.5 * sh), 4.5, 0, 0, Math.PI * 2); ctx.fill();
+    /* 공 */
+    ctx.save();
+    if (combo >= 2 && b.live) { ctx.shadowColor = "#ff9a3c"; ctx.shadowBlur = 26; }
+    else { ctx.shadowColor = "rgba(0,0,0,.5)"; ctx.shadowBlur = 8; ctx.shadowOffsetY = 3; }
+    var gr = ctx.createRadialGradient(b.x - R_BALL * 0.35, b.y - R_BALL * 0.4, R_BALL * 0.12, b.x, b.y, R_BALL);
+    gr.addColorStop(0, "#ffd596"); gr.addColorStop(0.5, "#ff8f2e"); gr.addColorStop(1, "#c9541a");
+    ctx.fillStyle = gr; ctx.beginPath(); ctx.arc(b.x, b.y, R_BALL, 0, Math.PI * 2); ctx.fill();
+    ctx.restore();
+    ctx.save();
+    ctx.translate(b.x, b.y); ctx.rotate(b.rot || 0);
+    ctx.strokeStyle = "rgba(90,36,16,.85)"; ctx.lineWidth = 1.8;
+    ctx.beginPath(); ctx.arc(0, 0, R_BALL, 0, Math.PI * 2); ctx.stroke();
+    ctx.beginPath(); ctx.moveTo(-R_BALL, 0); ctx.lineTo(R_BALL, 0); ctx.stroke();
+    ctx.beginPath(); ctx.moveTo(0, -R_BALL); ctx.lineTo(0, R_BALL); ctx.stroke();
+    ctx.beginPath(); ctx.ellipse(0, 0, R_BALL * 0.55, R_BALL, 0, 0, Math.PI * 2); ctx.stroke();
+    ctx.beginPath(); ctx.ellipse(0, 0, R_BALL, R_BALL * 0.55, 0, 0, Math.PI * 2); ctx.stroke();
+    ctx.restore();
+    ctx.fillStyle = "rgba(255,255,255,.45)";
+    ctx.beginPath(); ctx.arc(b.x - R_BALL * 0.35, b.y - R_BALL * 0.4, R_BALL * 0.22, 0, Math.PI * 2); ctx.fill();
+    /* 콤보 불꽃 */
+    if (combo >= 2 && b.live) {
+      ctx.font = "17px sans-serif"; ctx.textAlign = "center"; ctx.textBaseline = "middle";
+      ctx.fillText("🔥", b.x + 15, b.y - 17);
+    }
+  }
+  function drawFx() {
+    for (var i = 0; i < fxParts.length; i++) {
+      var p = fxParts[i];
+      ctx.save();
+      ctx.globalAlpha = Math.max(0, 1 - p.t / p.life);
+      ctx.translate(p.x, p.y); ctx.rotate(p.rot);
+      ctx.fillStyle = p.color; ctx.fillRect(-p.s / 2, -p.s / 2, p.s, p.s * 0.62);
+      ctx.restore();
+    }
+    for (var j = 0; j < fxTexts.length; j++) {
+      var t = fxTexts[j];
+      var k = t.t / t.life;
+      ctx.save();
+      ctx.globalAlpha = Math.max(0, 1 - k * k);
+      ctx.textAlign = "center"; ctx.textBaseline = "middle";
+      ctx.font = "900 " + t.size + "px " + FONT;
+      var yy = t.y - 46 * k;
+      ctx.lineWidth = 5; ctx.strokeStyle = "rgba(10,8,30,.85)"; ctx.strokeText(t.text, t.x, yy);
+      ctx.fillStyle = t.color; ctx.fillText(t.text, t.x, yy);
+      ctx.restore();
+    }
+  }
+  function draw() {
+    if (!ctx || !cv) return;
+    var S = cv.width / W;
+    if (!S) return;
+    ctx.setTransform(S, 0, 0, S, 0, 0);
+    ctx.clearRect(0, 0, W, H);
+    drawCourt();
+    drawHoopMesh();
+    drawAim();
+    drawBall();
+    drawFx();
+    if (started && !over && ball && !ball.live && !dragging) {
+      ctx.save();
+      ctx.textAlign = "center"; ctx.textBaseline = "middle";
+      ctx.font = "800 14px " + FONT;
+      ctx.fillStyle = "rgba(255,255,255,.62)";
+      ctx.fillText(TXT.canvasHint, W / 2, FLOOR_Y + 24);
+      ctx.restore();
+    }
+  }
+
+  /* ── 레이아웃: 화면에 맞춰 보드(2:3) 크기를 정한다 ── */
+  function fitLayout() {
+    if (!boardWrap || !cv) return;
+    var availH = boardWrap.clientHeight, availW = boardWrap.clientWidth;
+    if (availH < 80 || availW < 80) return;
+    var bw = Math.max(140, Math.floor(Math.min(availW, availH * W / H)));
+    var bh = Math.round(bw * H / W);
+    boardWrap.style.setProperty("--bw", bw + "px");
+    boardEl.style.width = bw + "px"; boardEl.style.height = bh + "px";
+    DPR = Math.min(3, window.devicePixelRatio || 1);
+    cv.width = Math.round(bw * DPR); cv.height = Math.round(bh * DPR);
+    cv.style.width = bw + "px"; cv.style.height = bh + "px";
+    draw();
+  }
+
+  /* ── 입력: 드래그(스와이프) 슛 ── */
+  function evtPos(e) {
+    var r = cv.getBoundingClientRect();
+    return { x: (e.clientX - r.left) / Math.max(1, r.width) * W, y: (e.clientY - r.top) / Math.max(1, r.height) * H };
+  }
+  function bindPointer() {
+    cv.addEventListener("pointerdown", function (e) {
+      if (!canShoot()) return;
+      e.preventDefault();
+      try { cv.setPointerCapture(e.pointerId); } catch (err) {}
+      dragging = true; dragId = e.pointerId; dragStart = evtPos(e); dragCur = dragStart;
+    });
+    cv.addEventListener("pointermove", function (e) {
+      if (!dragging || e.pointerId !== dragId) return;
+      e.preventDefault();
+      dragCur = evtPos(e);
+    });
+    function endDrag(e) {
+      if (!dragging || e.pointerId !== dragId) return;
+      dragging = false; dragId = -1;
+      var dx = dragCur.x - dragStart.x, dy = dragCur.y - dragStart.y;
+      dragStart = null; dragCur = null;
+      var vel = dragVelocity(dx, dy);
+      if (!vel) { showToast(TXT.toastUp); return; }
+      fireShot(vel);
+    }
+    cv.addEventListener("pointerup", endDrag);
+    cv.addEventListener("pointercancel", function (e) {
+      /* 취소된 제스처는 슛하지 않는다 */
+      if (!dragging || e.pointerId !== dragId) return;
+      dragging = false; dragId = -1; dragStart = null; dragCur = null; updateHud();
+    });
+    cv.addEventListener("contextmenu", function (e) { e.preventDefault(); });
+    /* PC 마우스 커서 */
+    cv.addEventListener("pointermove", function (e) {
+      if (e.pointerType !== "mouse") return;
+      cv.style.cursor = canShoot() ? "grab" : "default";
+    });
+  }
+
+  /* ── 입력: 키보드 ── */
+  function bindKeys() {
+    window.addEventListener("keydown", function (e) {
+      var k = e.key;
+      var low = (k && typeof k === "string") ? k.toLowerCase() : k;
+      /* 닉네임 입력 중에는 글자·스페이스가 게임 키로 먹히지 않게 — Enter 는 랭킹 등록 */
+      var tag = (e.target && e.target.tagName) ? e.target.tagName : "";
+      if (tag === "INPUT" || tag === "TEXTAREA") {
+        if (k === "Enter") { e.preventDefault(); registerRank(); }
+        return;
+      }
+      if (k === " " || k === "Enter" || k === "Spacebar") e.preventDefault();
+      if (!started) { if (k === "Enter" || k === " ") newGame(); return; }
+      if (over) { if (k === "Enter" || k === " ") newGame(); return; }
+      if (low === "p") { togglePause(); return; }
+      if (paused) { if (k === "Enter" || k === " ") togglePause(false); return; }
+      if (k === " " || k === "Enter" || k === "Spacebar") helperShot();
+    });
+  }
+
+  function applyTexts() {
+    document.documentElement.lang = LANG;
+    document.title = TXT.docTitle;
+    var ts = document.querySelectorAll("[data-t]");
+    for (var i = 0; i < ts.length; i++) {
+      var key = ts[i].getAttribute("data-t");
+      if (TXT[key] != null) ts[i].textContent = TXT[key];
+    }
+    var tas = document.querySelectorAll("[data-ta]");
+    for (var j = 0; j < tas.length; j++) {
+      var val = TXT[tas[j].getAttribute("data-ta")];
+      if (val) { tas[j].setAttribute("aria-label", val); tas[j].setAttribute("title", val); }
+    }
+    updateSfxBtn(); refreshRankUI();
+  }
+
+  function init() {
+    boardWrap = $("boardWrap"); boardEl = $("board"); cv = $("cv"); ctx = cv.getContext("2d");
+    toastEl = $("toast"); scoreEl = $("score"); bestEl = $("best"); comboEl = $("combo"); timeEl = $("time"); timeStatEl = $("timeStat");
+    ovStart = $("ovStart"); ovPause = $("ovPause"); ovOver = $("ovOver"); btnShoot = $("btnShoot");
+
+    sfxOn = loadSfx(); sfxBtn = $("btnSfx");
+    applyTexts();
+    best = loadBest();
+    ball = makeBall(); hoop = { x: RIM_X0, y: RIM_Y };
+    updateHud(); refreshRankUI();
+
+    $("btnStart").addEventListener("click", function () { newGame(); });
+    $("btnPause").addEventListener("click", function () { togglePause(); });
+    $("btnRestart").addEventListener("click", function () { newGame(); });
+    $("btnRestart2").addEventListener("click", function () { newGame(); });
+    $("btnResume").addEventListener("click", function () { togglePause(false); });
+    $("btnAgain").addEventListener("click", function () { newGame(); });
+    btnShoot.addEventListener("click", function () { helperShot(); try { btnShoot.blur(); } catch (e) {} });
+    /* 🔊/🔇 음소거 토글 — taegoo.hoop.sfx 에 on/off 저장 (기본 켜짐) */
+    sfxBtn.addEventListener("click", function () {
+      sfxOn = !sfxOn; saveSfx(); updateSfxBtn();
+      if (sfxOn) { ensureAudio(); playSfx("rim"); }
+    });
+    /* iOS Safari 언락: 사용자 첫 터치/클릭/키다운에서만 AudioContext 생성·resume */
+    window.addEventListener("pointerdown", unlockAudio, true);
+    window.addEventListener("touchstart", unlockAudio, true);
+    window.addEventListener("keydown", unlockAudio, true);
+    /* 🏆 랭킹 등록 버튼 */
+    $("btnRank").addEventListener("click", function () { registerRank(); });
+
+    bindPointer(); bindKeys();
+
+    fitLayout();
+    window.addEventListener("resize", fitLayout);
+    window.addEventListener("load", fitLayout);
+    window.addEventListener("orientationchange", function () { setTimeout(fitLayout, 120); });
+    if (typeof ResizeObserver !== "undefined") { try { new ResizeObserver(fitLayout).observe(boardWrap); } catch (e) {} }
+    document.addEventListener("visibilitychange", function () { if (document.hidden) togglePause(true); });
+
+    requestAnimationFrame(loop);
+    /* 부모(태구마을 iframe 로더)가 준비를 확인하는 플래그 · 상태 열람용 디버그 훅 */
+    try {
+      window.__hoopReady = true;
+      window.__hoopDebug = {
+        state: function () { return { started: started, paused: paused, over: over, score: score, combo: combo, maxCombo: maxCombo, swish: swishCount, elapsedMs: elapsedMs, hoop: { x: hoop.x, y: hoop.y }, ball: ball }; },
+        sfx: function () { return { on: sfxOn, ctx: !!ac }; },
+        rank: function () { return { submitted: rankSubmitted, busy: rankBusy }; }
+      };
+    } catch (e) {}
+  }
+
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", init);
+  else init();
+})();
+</script>
+</body>
+</html>

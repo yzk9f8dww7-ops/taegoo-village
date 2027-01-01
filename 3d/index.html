@@ -1209,7 +1209,9 @@ const EN_TEXT = {
   "🎁 선물상자 열기": "🎁 Open the Gift Box",
   "🪑 벤치에 앉기": "🪑 Sit on the Bench",
   "🪑 의자에 앉기": "🪑 Take a Seat",
-  "🏀 HOOP CHALLENGE 구경": "🏀 Watch HOOP CHALLENGE",
+  "🏀 HOOP CHALLENGE 플레이": "🏀 Play HOOP CHALLENGE",
+  "🏀 농구": "🏀 Basketball",
+  "🏀 HOOP CHALLENGE": "🏀 HOOP CHALLENGE",
   "🏆 명예의 전당 보기": "🏆 View Hall of Fame",
   "🧋 아바라 받기": "🧋 Catch Abara",
   "🃏 카드 짝 맞추기 4×4": "🃏 Card Match 4×4",
@@ -1452,7 +1454,6 @@ const EN_TEXT = {
   "🪑 의자에 앉았어요": "🪑 Took a seat",
   "🪑 벤치에 앉았어요": "🪑 Sat on the bench",
   "🐶 멍멍! 꼬리를 살랑살랑 흔들어요": "🐶 Woof woof! Tail wagging happily",
-  "🏀 HOOP CHALLENGE — 오늘은 구경만! 슛 신은 좋아요": "🏀 HOOP CHALLENGE — just watching today! I like the shot spirit",
   "🕹 이 오락기는 지금 점검 중이에요 — 다른 오락기를 골라 보세요": "🕹 This cabinet is under repair right now — try another one",
   "🎬 태구극장 입구로 걸어갑니다 — 다가가서 문을 누르거나 ‘들어가기’를 누르세요": "🎬 Walking to the theater entrance — go closer and tap the door or “Enter”",
   "🕹 태구 오락실 입구로 걸어갑니다 — 다가가서 문을 누르거나 ‘들어가기’를 누르세요": "🕹 Walking to the arcade entrance — go closer and tap the door or “Enter”",
@@ -5262,19 +5263,21 @@ const ARCADE_RANK_MODES = [
   { mode: "card_4x8", icon: "🃏", label: "짝 5×6" },
   { mode: "spot", icon: "🔍", label: "틀린 그림" },
   /* 2027-01-01: 🧱 테트리스 — games/tetris.html 이 village/arcadeRankings/tetris 에 기록을 올린다 */
-  { mode: "tetris", icon: "🧱", label: "테트리스" }
+  { mode: "tetris", icon: "🧱", label: "테트리스" },
+  /* 2027-01-01: 🏀 농구(HOOP CHALLENGE · 60초) — games/hoop.html 이 village/arcadeRankings/hoop 에 기록을 올린다 */
+  { mode: "hoop", icon: "🏀", label: "농구" }
 ];
-const arcadeRanks = { loading: false, loaded: false, error: false, rows: { dodge: [], whack: [], card_4x4: [], card_4x8: [], spot: [], tetris: [] } };
+const arcadeRanks = { loading: false, loaded: false, error: false, rows: { dodge: [], whack: [], card_4x4: [], card_4x8: [], spot: [], tetris: [], hoop: [] } };
 function arcadeFmtMs(ms) { const s = Math.max(0, Math.floor(ms / 1000)); const m = Math.floor(s / 60); return m + ":" + (s % 60 < 10 ? "0" : "") + (s % 60); }
 function arcadeRankVal(mode, r) {
-  return (mode === "dodge" || mode === "whack" || mode === "spot" || mode === "tetris") ? (Number(r.score).toLocaleString("ko-KR") + "점") : (arcadeFmtMs(r.time) + " · " + r.tries + "번");
+  return (mode === "dodge" || mode === "whack" || mode === "spot" || mode === "tetris" || mode === "hoop") ? (Number(r.score).toLocaleString("ko-KR") + "점") : (arcadeFmtMs(r.time) + " · " + r.tries + "번");
 }
 async function loadArcadeRanks() {
   if (arcadeRanks.loading) return;
   arcadeRanks.loading = true;
   try {
     const v = await dbGetOnce("village/arcadeRankings", 9000);
-    const out = { dodge: [], whack: [], card_4x4: [], card_4x8: [], spot: [], tetris: [] };
+    const out = { dodge: [], whack: [], card_4x4: [], card_4x8: [], spot: [], tetris: [], hoop: [] };
     if (v && typeof v === "object") {
       for (const mode in out) {
         const rows = v[mode];
@@ -5284,7 +5287,7 @@ async function loadArcadeRanks() {
           if (!r || typeof r !== "object") continue;
           const nick = (typeof r.nick === "string" && r.nick.trim()) ? r.nick.trim().slice(0, 16) : "엄공";
           const ts = Number(r.ts) || 0;
-          if (mode === "dodge" || mode === "whack" || mode === "spot" || mode === "tetris") {
+          if (mode === "dodge" || mode === "whack" || mode === "spot" || mode === "tetris" || mode === "hoop") {
             const score = Math.floor(Number(r.score));
             if (!isFinite(score) || score <= 0) continue;
             out[mode].push({ id: r.id || k, nick, score, ts });
@@ -5297,7 +5300,7 @@ async function loadArcadeRanks() {
       }
     }
     for (const mode in out) {
-      if (mode === "dodge" || mode === "whack" || mode === "spot" || mode === "tetris") out[mode].sort((a, b) => (b.score - a.score) || ((b.ts || 0) - (a.ts || 0)));
+      if (mode === "dodge" || mode === "whack" || mode === "spot" || mode === "tetris" || mode === "hoop") out[mode].sort((a, b) => (b.score - a.score) || ((b.ts || 0) - (a.ts || 0)));
       else out[mode].sort((a, b) => (a.time - b.time) || (a.tries - b.tries) || ((a.ts || 0) - (b.ts || 0)));
     }
     arcadeRanks.rows = out;
@@ -8855,8 +8858,8 @@ function playStageVideo(i) {
    - 극장 내부와 같은 구조: 바깥 산책 중엔 그리지 않고(arcadeScene 미사용),
      입장하면 바깥 씬·말풍선을 숨기고 arcadeScene 을 렌더한다 · ← 마을로 나가기
    - 네온(코랄·민트·골드 — MeshBasic 발광, 실시간 PointLight 는 2개만) · 체크 바닥
-   - 옛날 오락기 6대 (6대 모두 플레이 가능 — 5대는 2D 태구마을 오락실 게임 + racer는 독립 게임 페이지 🧱 엄태구 테트리스와 iframe 연결)
-   - 오락기 옆 농구게임 패널(HOOP CHALLENGE) 조형물 · 명예의 전당 게시판(village/arcadeRankings 읽기 전용)
+   - 옛날 오락기 6대 (6대 모두 플레이 가능 — 5대는 2D 태구마을 오락실 게임 + racer·hoop는 독립 게임 페이지 🧱 태구 테트리스 · 🏀 HOOP CHALLENGE 와 iframe 연결)
+   - 2027-01-01 3면 배치 — 뒷벽(TAEGOO ARCADE 네온 + 오락기 3대: 뿅뿅·틀린 그림·테트리스) · 오른쪽 벽(🏆 명예의 전당 7칸 게시판) · 왼쪽 벽(HOOP CHALLENGE 패널·3D 골대 + 오락기 3대: 아바라·카드 4×4·5×6 + 태구 오락실·INSERT LOVE 네온)
    ══════════════════════════════════════════════════════════════ */
 const arcadeInt = {
   on: false, busy: false,
@@ -8878,7 +8881,9 @@ const ARCADE_GAMES_2D = {
   spot: { icon: "🔍", title: "엄태구 틀린 그림 찾기", frameBtn: "game-spot", viewId: "arcadeSpot" },
   /* 2027-01-01: 점검 중 장식 오락기(racer) 자리에 독립 게임 페이지(🧱 엄태구 테트리스 — 줄 지울 때마다 전광판 사진 공개) 연결
      directUrl은 현재 페이지 경로(/3d/ ↔ 루트) 기준으로 openArcadeGame에서 계산한다 */
-  racer: { icon: "🧱", title: "엄태구 테트리스", directUrl: "games/tetris.html" }
+  racer: { icon: "🧱", title: "엄태구 테트리스", directUrl: "games/tetris.html" },
+  /* 2027-01-01: 🏀 HOOP CHALLENGE — 독립 게임 페이지(games/hoop.html) · 60초 드래그 슛 (스위시 3점 · 일반 2점 · 🔥 콤보 보너스 · 30초 이하 무빙 골대) */
+  hoop: { icon: "🏀", title: "HOOP CHALLENGE", directUrl: "games/hoop.html" }
 };
 const arcadePlay = { open: false, cabId: null, frame: null, ready: false, cleanup: null };
 
@@ -9083,16 +9088,17 @@ function cabDrawHoop(g, W, H) {
     put(arcadeScene, box(4.6, 0.07, 0.12), m, 0, H - 0.42, z);
   });
 
-  /* 벽면 네온 사인 — TAEGOO ARCADE · 태구 오락실 · INSERT COIN */
+  /* 벽면 네온 사인 — TAEGOO ARCADE(뒷벽) · 태구 오락실 / INSERT LOVE(왼쪽 벽 오락기 3대 위) */
   {
     const sg1 = neonPlane("TAEGOO ARCADE", 7.0, 0.95, { color: "#FF8A6A", glow: "#ff4d6a", gal: true });
     sg1.position.set(0, 4.42, ZN + 0.22); arcadeScene.add(sg1);
+    /* 2027-01-01: 태구 오락실 · INSERT LOVE — 오른쪽 벽 → 왼쪽 벽(서쪽 x=-HW) 오락기 3대 위로 이동 (방 안쪽=동쪽을 향해 rotation.y = +π/2) */
     const sg2 = neonPlane("태구 오락실", 3.6, 0.95, { color: "#7CF5DC", glow: "#1fd0b0" });
-    sg2.position.set(HW - 0.22, 3.6, -6.1); sg2.rotation.y = -Math.PI / 2; arcadeScene.add(sg2);
-    const sg3 = neonPlane("INSERT COIN", 2.2, 0.5, { color: "#FFD76A", glow: "#ffb347", gal: true });
-    sg3.position.set(HW - 0.22, 3.0, -6.1); sg3.rotation.y = -Math.PI / 2; arcadeScene.add(sg3);
+    sg2.position.set(-HW + 0.22, 3.9, 0.0); sg2.rotation.y = Math.PI / 2; arcadeScene.add(sg2);
+    const sg3 = neonPlane("INSERT LOVE", 2.2, 0.5, { color: "#FFD76A", glow: "#ffb347", gal: true });
+    sg3.position.set(-HW + 0.22, 3.15, 0.0); sg3.rotation.y = Math.PI / 2; arcadeScene.add(sg3);
     staticGlow(0xff6a8a, 9, 0.32, 0, 4.4, ZN + 0.5);
-    staticGlow(0x5fe8c8, 6, 0.28, HW - 0.5, 3.4, -6.1);
+    staticGlow(0x5fe8c8, 6, 0.28, -HW + 0.5, 3.5, 0.0);
   }
 
   /* ── 옛날 오락기 캐비닛 빌더 ── */
@@ -9136,14 +9142,18 @@ function cabDrawHoop(g, W, H) {
     return g2;
   }
   const CAB_X = 4.42;                        // 벽 안쪽면(4.8)에서 0.38m 앞 · 좌우 벽을 좁힌 폭에 맞춰짐
-  /* 2026-12-31 배치: 왼쪽(앞→안쪽) 아바라 받기 · 카드 4×4 · 카드 5×6 / 오른쪽(앞→안쪽) 뿅뿅 이장님 · 틀린 그림 · 태구 테트리스(2027-01-01 연결) */
+  const CAB_Z_BACK = arcadeInt.ZN + 0.55;    // 2027-01-01: 뒷벽(z=ZN)에서 0.55m 앞 — 오락기 뒷면(-0.4)이 벽을 뚫지 않는다
+  /* 2027-01-01 3면 재배치:
+     · 왼쪽 벽(서쪽, x=-CAB_X) — 아바라 받기 · 카드 4×4 · 카드 5×6 (북쪽 z=-6.1 에 HOOP CHALLENGE 패널)
+     · 뒷벽(북쪽, z=CAB_Z_BACK) — 뿅뿅 이장님 · 틀린 그림 · 태구 테트리스 (남쪽 출구를 향해 rot: 0)
+     · 오른쪽 벽(동쪽) — 오락기 0대 · 🏆 명예의 전당 게시판 */
   const CAB_DEFS = [
     { id: "abara", label: "🧋 아바라 받기", body: 0xc9884a, accent: 0xf2c58c, marquee: "#3a2414", screen: cabDrawAbara, x: -CAB_X, z: 2.9, rot: Math.PI / 2 },
     { id: "card4", label: "🃏 카드 짝 맞추기 4×4", body: 0xe86a9a, accent: 0xffb7d2, marquee: "#4a1a3a", screen: (g, W, H) => cabDrawCardGrid(g, W, H, 4, 4), x: -CAB_X, z: 0.0, rot: Math.PI / 2 },
     { id: "card6", label: "🃏 카드 짝 맞추기 5×6", body: 0x9b6ad0, accent: 0xd3b6ff, marquee: "#2f1a52", screen: (g, W, H) => cabDrawCardGrid(g, W, H, 5, 6), x: -CAB_X, z: -2.9, rot: Math.PI / 2 },
-    { id: "whack", label: "🔨 뿅뿅 이장님", body: 0x3fa35a, accent: 0x86d69a, marquee: "#143a22", screen: cabDrawWhack, x: CAB_X, z: 2.9, rot: -Math.PI / 2 },
-    { id: "spot", label: "🔍 틀린 그림 찾기", body: 0x2f8f9a, accent: 0x86d3da, marquee: "#12333a", screen: cabDrawSpot, x: CAB_X, z: 0.0, rot: -Math.PI / 2 },
-    { id: "racer", label: "🧱 태구 테트리스", body: 0x3b6cb8, accent: 0xffd76a, marquee: "#14264a", mqInk: "#ffe99a", screen: cabDrawTetris, x: CAB_X, z: -2.9, rot: -Math.PI / 2 }
+    { id: "whack", label: "🔨 뿅뿅 이장님", body: 0x3fa35a, accent: 0x86d69a, marquee: "#143a22", screen: cabDrawWhack, x: -2.2, z: CAB_Z_BACK, rot: 0 },
+    { id: "spot", label: "🔍 틀린 그림 찾기", body: 0x2f8f9a, accent: 0x86d3da, marquee: "#12333a", screen: cabDrawSpot, x: 0.0, z: CAB_Z_BACK, rot: 0 },
+    { id: "racer", label: "🧱 태구 테트리스", body: 0x3b6cb8, accent: 0xffd76a, marquee: "#14264a", mqInk: "#ffe99a", screen: cabDrawTetris, x: 2.2, z: CAB_Z_BACK, rot: 0 }
   ];
   CAB_DEFS.forEach((d) => {
     const cab = makeCabinet(d);
@@ -9153,11 +9163,14 @@ function cabDrawHoop(g, W, H) {
     arcadeScene.add(cab);
     arcadeInt.clickables.push({ root: cab, act: "arcadeCab" });
     arcadeInt.cabs.push({ id: d.id, label: d.label, playable: !!ARCADE_GAMES_2D[d.id], x: d.x, z: d.z });
-    arcadeInt.cols.push({ x: d.x, z: d.z, hw: 0.42, hd: 0.55 });
-    arcadeInt.nearSpots.push({ act: "arcadeCab", kind: "b", x: d.x, z: d.z, hw: 0.42, hd: 0.55, reach: 0.85, cabId: d.id, label: (ARCADE_GAMES_2D[d.id] ? "🕹 " + d.label + " 플레이" : "🕹 " + d.label + " (점검 중)") });
+    /* 2027-01-01: 회전에 맞춘 충돌 박스 — 정면(rot 0/π)은 좌우(hw) 0.52·앞뒤(hd) 0.42, 좌우 벽(±π/2)은 좌우(hw) 0.42·앞뒤(hd) 0.52 */
+    const sideWays = Math.abs(Math.sin(d.rot)) > 0.5;
+    const chw = sideWays ? 0.42 : 0.52, chd = sideWays ? 0.52 : 0.42;
+    arcadeInt.cols.push({ x: d.x, z: d.z, hw: chw, hd: chd });
+    arcadeInt.nearSpots.push({ act: "arcadeCab", kind: "b", x: d.x, z: d.z, hw: chw, hd: chd, reach: 0.85, cabId: d.id, label: (ARCADE_GAMES_2D[d.id] ? "🕹 " + d.label + " 플레이" : "🕹 " + d.label + " (점검 중)") });
   });
 
-  /* ── 오락기 옆 농구게임 패널 (HOOP CHALLENGE) — 왼쪽 벽 북쪽 + 3D 골대·공 조형물 ── */
+  /* ── 농구게임 패널 (HOOP CHALLENGE) — 왼쪽 벽 북쪽 + 3D 골대·공 조형물 · 2027-01-01부터 클릭/근접 시 games/hoop.html 플레이 ── */
   {
     put(arcadeScene, box(0.12, 2.92, 4.42), lam(0x2a1448), -HW + 0.1, 2.35, -6.1);
     const hc = document.createElement("canvas"); hc.width = 1024; hc.height = 660;
@@ -9181,18 +9194,19 @@ function cabDrawHoop(g, W, H) {
     const ball = solid(put(arcadeScene, sph(0.17, 16, 12), lam(0xf2792a), -HW + 0.72, 2.62, -5.82));
     const seam = put(arcadeScene, new THREE.TorusGeometry(0.171, 0.012, 6, 20), lam(0x5a2410), -HW + 0.72, 2.62, -5.82);
     seam.rotation.y = Math.PI / 4;
-    arcadeInt.nearSpots.push({ act: "arcadeHoop", kind: "b", x: -HW + 0.45, z: -6.1, hw: 0.6, hd: 2.0, reach: 0.95, label: "🏀 HOOP CHALLENGE 구경" });
+    arcadeInt.nearSpots.push({ act: "arcadeHoop", kind: "b", x: -HW + 0.45, z: -6.1, hw: 0.6, hd: 2.0, reach: 0.95, label: "🏀 HOOP CHALLENGE 플레이" });
   }
 
-  /* ── 🏆 명예의 전당 게시판 (뒷벽 중앙) — village/arcadeRankings 읽기 전용 ── */
+  /* ── 🏆 명예의 전당 게시판 (오른쪽 벽 중앙 · 서쪽을 향해) — 7칸 1680×600 캔버스 · village/arcadeRankings 읽기 전용 ── */
+  const HALL_Z = 0.0, HALL_W = 7.2;          // 2027-01-01: 뒷벽 → 오른쪽 벽(x=HW) 중앙 · 보드 가로 7.2m (벽 깊이 17m)
   {
-    put(arcadeScene, box(6.1, 3.0, 0.14), lam(0x2a1650), 0, 2.35, ZN + 0.07);
-    put(arcadeScene, box(6.26, 0.1, 0.18), neonGold, 0, 3.86, ZN + 0.08);
-    put(arcadeScene, box(6.26, 0.1, 0.18), neonGold, 0, 0.84, ZN + 0.08);
-    arcadeHallCanvas = document.createElement("canvas"); arcadeHallCanvas.width = 1300; arcadeHallCanvas.height = 600;
+    put(arcadeScene, box(0.14, 3.0, HALL_W + 0.3), lam(0x2a1650), HW - 0.07, 2.35, HALL_Z);
+    put(arcadeScene, box(0.18, 0.1, HALL_W + 0.46), neonGold, HW - 0.08, 3.86, HALL_Z);
+    put(arcadeScene, box(0.18, 0.1, HALL_W + 0.46), neonGold, HW - 0.08, 0.84, HALL_Z);
+    arcadeHallCanvas = document.createElement("canvas"); arcadeHallCanvas.width = 1680; arcadeHallCanvas.height = 600;
     arcadeHallTex = new THREE.CanvasTexture(arcadeHallCanvas); arcadeHallTex.colorSpace = THREE.SRGBColorSpace; arcadeHallTex.anisotropy = 8;
-    const board = new THREE.Mesh(new THREE.PlaneGeometry(5.8, 5.8 * 600 / 1300), new THREE.MeshBasicMaterial({ map: arcadeHallTex, toneMapped: false }));
-    board.position.set(0, 2.35, ZN + 0.16); board.userData.act = "hallOfFame";
+    const board = new THREE.Mesh(new THREE.PlaneGeometry(HALL_W, HALL_W * 600 / 1680), new THREE.MeshBasicMaterial({ map: arcadeHallTex, toneMapped: false }));
+    board.position.set(HW - 0.16, 2.35, HALL_Z); board.rotation.y = -Math.PI / 2; board.userData.act = "hallOfFame";
     arcadeScene.add(board);
     arcadeInt.clickables.push({ root: board, act: "hallOfFame" });
     drawHallBoard();
@@ -9223,7 +9237,7 @@ function cabDrawHoop(g, W, H) {
 
   /* 내부 근접 안내 버튼 */
   arcadeInt.nearSpots.push({ act: "arcadeExit", kind: "b", x: 0, z: ZS, hw: 1.5, hd: 0.3, reach: 2.2, label: "🚪 마을로 나가기" });
-  arcadeInt.nearSpots.push({ act: "hallOfFame", kind: "b", x: 0, z: ZN + 0.25, hw: 2.9, hd: 0.3, reach: 1.4, label: "🏆 명예의 전당 보기" });
+  arcadeInt.nearSpots.push({ act: "hallOfFame", kind: "b", x: HW - 0.35, z: HALL_Z, hw: 0.35, hd: HALL_W / 2, reach: 1.4, label: "🏆 명예의 전당 보기" });
 }
 
 /* 🏆 명예의 전당 게시판 캔버스 그리기 (arcadeHallCanvas · arcadeRanks 를 사용) */
@@ -9410,7 +9424,7 @@ function openArcadeGame(cabId) {
     /* load 이벤트를 놓쳤을 때를 대비한 안전망 — 게임 페이지가 준비 플래그를 세우면 표시 */
     const fb = setInterval(() => {
       if (settled) { clearInterval(fb); return; }
-      try { if (fr.contentWindow && fr.contentWindow.__tetrisReady) { clearInterval(fb); show(); } } catch (e) {}
+      try { const cw = fr.contentWindow; if (cw && (cw.__tetrisReady || cw.__hoopReady)) { clearInterval(fb); show(); } } catch (e) {}
     }, 600);
     arcadePlay.cleanup = () => { settled = true; clearInterval(fb); };
     fr.src = baseDir + gm.directUrl + langQ;
@@ -10235,7 +10249,7 @@ function interact(act, spot) {
     return;
   }
   if (act === "hallOfFame") { openModal("hallOfFame"); return; }
-  if (act === "arcadeHoop") { toast("🏀 HOOP CHALLENGE — 오늘은 구경만! 슛 신은 좋아요"); return; }
+  if (act === "arcadeHoop") { openArcadeGame("hoop"); return; }   // 2027-01-01: 농구 패널·3D 골대 → games/hoop.html 플레이
   if (act === "theaterList") { openModal("theaterList"); return; }
   if (act === "galleryPoster") { openPosterGallery(lastPick && typeof lastPick.posterIdx === "number" ? lastPick.posterIdx : 0); return; }
   if (act === "sitBench") {

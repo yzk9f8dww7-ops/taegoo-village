@@ -29,7 +29,7 @@
   - `village/board/{id}` — 글 + `comments/{commentId}` (댓글·대댓글)
   - `village/letters/{id}` — 편지
   - `village/presence/{sessionId}` — 접속 중인 주민 위치 + 꾸미기 `{x, y, face, walking, nick, ts, hat, hand, pet}` (창을 닫으면 onDisconnect 로 삭제, 30초 넘게 조용하면 화면에서 숨김)
-  - `village/arcadeRankings/{dodge|whack|card_4x4|card_4x8}/{id}` — 오락실 랭킹 `{id, nick, score}`(아바라 받기·뿅뿅 이장님) / `{id, nick, time, tries}`(짝 맞추기 ms·시도) + `ts`. 앱에서는 TOP 10만 표시
+  - `village/arcadeRankings/{dodge|whack|spot|tetris|hoop|card_4x4|card_4x8}/{id}` — 오락실 랭킹 `{id, nick, score}`(아바라 받기·뿅뿅 이장님·틀린 그림·🧱 테트리스·🏀 HOOP CHALLENGE) / `{id, nick, time, tries}`(짝 맞추기 ms·시도) + `ts`. 앱에서는 TOP 10만 표시
   - `village/wishTree/{id}` — 응원 불빛 `{id, nick, text, icon, ts, pw}` (icon: ⭐·💖·🧋·🎄, pw: 4자리 해시 또는 null)
 - 연결이 안 되거나 피클 미니앱(외부 네트워크 차단)에서는 같은 기능이 이 기기의 localStorage로 대체됩니다 — 랭킹 `taegu-village.arcade.rankings.v1.{dodge|whack|card_4x4|card_4x8}`, 응원 트리 `taegu-village.wishTree.v1` + `taegu-village.wishTree.item.v1.{id}`.
 - 아바라 하루 5잔 제한과 하트 하루 10번 제한은 각자 브라우저(localStorage) 기준, 누적 수만 마을 전체 합산입니다. 하트 일별 카운터는 한국 시간(Asia/Seoul) 날짜로 `taegu-village.heart.day`(YYYY-MM-DD) · `taegu-village.heart.dayCount`(0~10)에 저장되며, 10번을 다 보내면 `💖 오늘 하트 10번을 모두 보냈어요! 내일 다시 보낼 수 있어요` 안내가 뜨고 누적 하트가 올라가지 않습니다.
