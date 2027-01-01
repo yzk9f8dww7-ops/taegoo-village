@@ -63,7 +63,7 @@
   .tile.bonus::before{content:"★";position:absolute;z-index:2;top:calc(var(--bs,300px)*.016);right:calc(var(--bs,300px)*.022);
     font-size:calc(var(--bs,300px)*.052);color:#fff3c4;text-shadow:0 0 6px var(--c,#ffd76a)}
   .tile.bonus .lbl{color:#ffe9a8}
-  /* 보너스 4096 — 미공개 신작 커밍순 타이포 카드 (금빛/네이비 그라데이션 · 이미지 없음) */
+  /* 커밍순 타이포 카드 — 이미지가 없는 단계(img:null, 8192 이상)용 금빛/네이비 그라데이션 카드 */
   .tile.coming{background:linear-gradient(155deg,#243372 0%,#131b42 36%,#1a1433 58%,#5a3f12 100%);
     box-shadow:inset 0 0 0 calc(var(--bs,300px)*.007) #ffe07a, 0 0 calc(var(--bs,300px)*.06) rgba(255,215,106,.55), 0 2px 6px rgba(0,0,0,.5)}
   .tile.coming::after{background:repeating-linear-gradient(115deg, rgba(255,215,106,.12) 0 2px, rgba(255,215,106,0) 2px 11px),
@@ -216,12 +216,12 @@
     { v: 512,  year: 2020, ko: "낙원의 밤",          en: "Night in Paradise",    img: "poster_p03.jpg", color: "#9d8bff" },
     { v: 1024, year: 2024, ko: "놀아주는 여자",      en: "My Sweet Mobster",     img: "poster_p02.jpg", color: "#5fe8c8" },
     { v: 2048, year: 2026, ko: "와일드 씽",          en: "Wild Thing",           img: "poster_p09.jpg", color: "#ffd76a" },
-    /* 보너스 4096 — 미공개 신작 2027 〈내가 죄인이오〉: 포스터 이미지가 없어 img:null → 금빛/네이비 커밍순 타이포 카드 (깨진 img 금지) */
-    { v: 4096, year: 2027, ko: "내가 죄인이오",      en: "Guilty as Charged",    img: null, color: "#ffe07a", bonus: true, coming: true }
+    /* 보너스 4096 — 2027 〈내가 죄인이오〉: 호랑이 자켓 쌩닭 사진 poster_p81.jpg (원본 상단 글자 자투리 3% 크롭 · 600px 최적화) */
+    { v: 4096, year: 2027, ko: "내가 죄인이오",      en: "Guilty as Charged",    img: "poster_p81.jpg", color: "#ffe07a", bonus: true }
   ];
   const LEVEL_BY_V = {};
   for (let i = 0; i < LEVELS.length; i++) LEVEL_BY_V[LEVELS[i].v] = LEVELS[i];
-  /* 8192 이상(4096+4096)은 목록 밖 — 같은 커밍순 카드로 안전하게 표시 */
+  /* 8192 이상(4096+4096)은 목록 밖 — 포스터가 없으니 커밍순 타이포 카드로 안전하게 표시 (깨진 img 금지) */
   const LEGEND_LEVEL = { v: 8192, year: 2027, ko: "내가 죄인이오", en: "Guilty as Charged", img: null, color: "#fff0b8", bonus: true, coming: true };
   function levelOf(v) { return LEVEL_BY_V[v] || LEGEND_LEVEL; }
 
@@ -371,7 +371,7 @@
       undo: "↩ 되돌리기", restart: "🔄 다시하기",
       codex: "연도순 진화 도감",
       winTitle: "🎉 2048 달성!", winKeep: "계속하기", winAgain: "다시하기",
-      winSub: function (name) { return name + " 까지 왔어요! 계속하면 보너스 4096 미공개 신작 2027 내가 죄인이오가 기다려요 🔥"; },
+      winSub: function (name) { return name + " 까지 왔어요! 계속하면 보너스 4096 2027 내가 죄인이오가 기다려요 🔥"; },
       overTitle: "게임오버", overAgain: "다시하기",
       overSub: function (score, top) { return "더 이상 합체할 수 없어요 · 점수 " + score + " · 최고 도달 " + top; },
       locked: "🔒 미해금"
@@ -382,7 +382,7 @@
       undo: "↩ Undo", restart: "🔄 Restart",
       codex: "Evolution Codex (by year)",
       winTitle: "🎉 2048 Achieved!", winKeep: "Keep going", winAgain: "Restart",
-      winSub: function (name) { return "You reached " + name + "! Keep going for the bonus 4096 — 2027 Guilty as Charged (Coming Soon) 🔥"; },
+      winSub: function (name) { return "You reached " + name + "! Keep going for the bonus 4096 — 2027 Guilty as Charged 🔥"; },
       overTitle: "Game Over", overAgain: "Restart",
       overSub: function (score, top) { return "No more merges · Score " + score + " · Top work " + top; },
       locked: "🔒 Locked"
