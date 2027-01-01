@@ -1375,6 +1375,9 @@ const EN_TEXT = {
   "뿅뿅 이장님 찾기": "Whack-a-Ijang",
   "🧩 포스터 2048": "🧩 Poster 2048",
   "엄태구 포스터 2048": "Um Tae-goo Poster 2048",
+  "🧱 태구 테트리스": "🧱 Taegoo Tetris",
+  "엄태구 테트리스": "Um Tae-goo Tetris",
+  "청춘 - 18세의 바다 [해외 엄공 전용 · ENG]": "Youth - 18 (Global Fans Only · ENG)",
   "정식 전환 시 기존 오락실 게임·랭킹과 이어질 예정이에요. 지금은 마을 홈에서 즐길 수 있어요!": "In the full version it will connect to the arcade games and rankings. For now, enjoy them from the village home!",
   "선물상자에 담긴 마을 선물들이에요 🎁": "Village gifts inside the gift box 🎁",
   /* 🎁 선물상자 모달 (2D 선물상자와 같은 실제 카드 3종) */
@@ -7922,7 +7925,7 @@ const THEATER_SHORTS = [
   { id: "KFs28EMWR9o", title: "[드라마스페셜] 완벽한 스파이 4화", sub: "KBS 같이삽시다 · 1:07:12 · 4부작" },
   /* 2027-01-01: KBS 드라마스페셜 습지생태보고서(한국어) · 18세(ENG, 주연 종범) */
   { id: "nxMZPQ6W11E", title: "[드라마스페셜] 습지 생태 보고서", sub: "KBS 같이삽시다 · 1:07:19 · 대학 선배 역" },
-  { id: "_cJ4_PTtOSY", title: "청춘 - 18세의 바다 (18세 · ENG)", sub: "KBS WORLD TV · 1:07:45 · 주연 종범 역" },
+  { id: "_cJ4_PTtOSY", title: "청춘 - 18세의 바다 [해외 엄공 전용 · ENG]", sub: "KBS WORLD TV · 1:07:45 · 주연 종범 역 · 한국 외 지역 시청 가능" },
     /* 2027-01-01: 제1회 29초영화제 본선 7회 공식 상영관 */
     { id: "CRoQrZUKaH8", title: "그만하자 (조용익 감독) · 19초 등장", sub: "29sfilm official · 제1회 29초영화제 본선 7회" },
 ];
@@ -8851,7 +8854,7 @@ function playStageVideo(i) {
    - 극장 내부와 같은 구조: 바깥 산책 중엔 그리지 않고(arcadeScene 미사용),
      입장하면 바깥 씬·말풍선을 숨기고 arcadeScene 을 렌더한다 · ← 마을로 나가기
    - 네온(코랄·민트·골드 — MeshBasic 발광, 실시간 PointLight 는 2개만) · 체크 바닥
-   - 옛날 오락기 6대 (6대 모두 플레이 가능 — 5대는 2D 태구마을 오락실 게임 + racer는 독립 게임 페이지 포스터 2048과 iframe 연결)
+   - 옛날 오락기 6대 (6대 모두 플레이 가능 — 5대는 2D 태구마을 오락실 게임 + racer는 독립 게임 페이지 🧱 엄태구 테트리스와 iframe 연결)
    - 오락기 옆 농구게임 패널(HOOP CHALLENGE) 조형물 · 명예의 전당 게시판(village/arcadeRankings 읽기 전용)
    ══════════════════════════════════════════════════════════════ */
 const arcadeInt = {
@@ -8872,9 +8875,9 @@ const ARCADE_GAMES_2D = {
   abara: { icon: "🧋", title: "민철이의 아바라 받기", frameBtn: "game-abara", viewId: "arcadeDodge" },
   whack: { icon: "🔨", title: "뿅뿅 이장님 찾기", frameBtn: "game-whack", viewId: "arcadeWhack" },
   spot: { icon: "🔍", title: "엄태구 틀린 그림 찾기", frameBtn: "game-spot", viewId: "arcadeSpot" },
-  /* 2027-01-01: 점검 중 장식 오락기(racer) 자리에 독립 게임 페이지(포스터 2048) 연결
+  /* 2027-01-01: 점검 중 장식 오락기(racer) 자리에 독립 게임 페이지(🧱 엄태구 테트리스 — 줄 지울 때마다 전광판 사진 공개) 연결
      directUrl은 현재 페이지 경로(/3d/ ↔ 루트) 기준으로 openArcadeGame에서 계산한다 */
-  racer: { icon: "🧩", title: "엄태구 포스터 2048", directUrl: "games/poster2048.html" }
+  racer: { icon: "🧱", title: "엄태구 테트리스", directUrl: "games/tetris.html" }
 };
 const arcadePlay = { open: false, cabId: null, frame: null, ready: false, cleanup: null };
 
@@ -8955,36 +8958,45 @@ function cabDrawSpace(g, W, H) {
   g.fillStyle = "#5fe8c8"; g.beginPath(); g.moveTo(128, 64); g.lineTo(140, 104); g.lineTo(128, 96); g.lineTo(116, 104); g.closePath(); g.fill();
   g.fillStyle = "#ffd76a"; g.font = "18px " + FONT_GAL; g.textAlign = "center"; g.textBaseline = "middle"; g.fillText("SPACE TAEGOO", W / 2, 166);
 }
-function cabDrawPoster2048(g, W, H) {
+function cabDrawTetris(g, W, H) {
+  /* 🧱 태구 테트리스 오락기 미니 화면 (256×192) — 파스텔 테트로미노가 떨어지는 미니 웰 */
   const bg = g.createLinearGradient(0, 0, 0, H);
-  bg.addColorStop(0, "#2b164a"); bg.addColorStop(1, "#0f0c20");
+  bg.addColorStop(0, "#16305e"); bg.addColorStop(1, "#081228");
   g.fillStyle = bg; g.fillRect(0, 0, W, H);
+  for (let i = 0; i < 18; i++) { g.fillStyle = "rgba(255,233,154," + (0.18 + (i % 3) * 0.14) + ")"; g.fillRect((i * 47 + 13) % W, (i * 29 + 7) % H, 2, 2); }
   g.fillStyle = "#ffe99a"; g.font = "15px " + FONT_GAL; g.textAlign = "center"; g.textBaseline = "middle";
-  g.fillText("POSTER 2048", W / 2, 15);
-  /* 귀여운 4×4 미니 2048 격자 — 숫자 2·4·8·2048 컬러 블록 */
-  const cols2 = ["#8fd8f5", "#7ee0b5", "#b8e986", "#ffe27a", "#ffb347", "#ff8f5e", "#ff7a9e", "#d18cff", "#5fe8c8", "#ffd76a"];
-  const mini = [
-    ["2", 0], ["4", 1], ["", -1], ["", -1],
-    ["8", 2], ["16", 3], ["32", 4], ["", -1],
-    ["", -1], ["64", 5], ["128", 6], ["256", 7],
-    ["", -1], ["", -1], ["2048", 9], ["", -1]
+  g.fillText("TAEGOO TETRIS", W / 2, 15);
+  const cs = 12, cols = 10, rows = 13, gx = Math.round((W - cs * cols) / 2), gy = 27;
+  g.fillStyle = "rgba(4,9,24,.60)"; roundRect(g, gx - 5, gy - 5, cs * cols + 10, cs * rows + 10, 7); g.fill();
+  g.strokeStyle = "rgba(255,215,106,.5)"; g.lineWidth = 2; roundRect(g, gx - 5, gy - 5, cs * cols + 10, cs * rows + 10, 7); g.stroke();
+  /* 파스텔 네온 7색 (1=I · 2=O · 3=T · 4=S · 5=Z · 6=J · 7=L) */
+  const pal = ["#7fe3f0", "#ffe27a", "#c9a2ff", "#8ef0b0", "#ff94a8", "#8fb4ff", "#ffc27a"];
+  /* 웰 아래 9줄에 쌓인 블록 더미 */
+  const well = [
+    [0, 0, 0, 0, 0, 3, 0, 0, 0, 0],
+    [0, 0, 0, 0, 0, 3, 3, 0, 0, 0],
+    [6, 6, 0, 0, 0, 3, 3, 0, 0, 0],
+    [6, 7, 7, 0, 5, 5, 0, 0, 0, 0],
+    [2, 2, 7, 1, 1, 5, 5, 0, 0, 0],
+    [2, 4, 4, 1, 1, 7, 7, 1, 0, 0],
+    [2, 2, 4, 4, 3, 3, 1, 1, 4, 4],
+    [6, 6, 6, 3, 3, 5, 5, 2, 2, 2],
+    [6, 7, 3, 3, 1, 5, 5, 5, 4, 4]
   ];
-  const cell = 33, gap = 4, gx = Math.round((W - (cell * 4 + gap * 3)) / 2), gy = 30;
-  for (let i = 0; i < 16; i++) {
-    const r = Math.floor(i / 4), c = i % 4;
-    const x0 = gx + c * (cell + gap), y0 = gy + r * (cell + gap);
-    const it = mini[i];
-    g.fillStyle = it[1] >= 0 ? cols2[it[1]] : "rgba(255,255,255,.07)";
-    roundRect(g, x0, y0, cell, cell, 6); g.fill();
-    if (it[1] >= 0) {
-      g.strokeStyle = "rgba(15,12,32,.35)"; g.lineWidth = 1.5; roundRect(g, x0, y0, cell, cell, 6); g.stroke();
-      g.fillStyle = "#1a1036"; g.font = (it[0].length > 3 ? 10 : 13) + "px " + FONT_GAL;
-      g.textAlign = "center"; g.textBaseline = "middle";
-      g.fillText(it[0], x0 + cell / 2, y0 + cell / 2 + 1);
-    }
+  function blk(c, r, col) {
+    const x0 = gx + c * cs, y0 = gy + r * cs;
+    g.fillStyle = col; roundRect(g, x0 + 1, y0 + 1, cs - 2, cs - 2, 3); g.fill();
+    g.fillStyle = "rgba(255,255,255,.38)"; g.fillRect(x0 + 2.5, y0 + 2.5, cs - 5, 2.5);
+    g.fillStyle = "rgba(8,12,36,.28)"; g.fillRect(x0 + 2.5, y0 + cs - 4.5, cs - 5, 2);
+    g.strokeStyle = "rgba(8,12,36,.45)"; g.lineWidth = 1; roundRect(g, x0 + 1, y0 + 1, cs - 2, cs - 2, 3); g.stroke();
   }
-  g.fillStyle = "rgba(255,233,154,.78)"; g.font = "10px " + FONT_GAL; g.textAlign = "center"; g.textBaseline = "middle";
-  g.fillText("2 → 4 → 8 → ... → 2048", W / 2, 184);
+  const top = rows - well.length;
+  for (let r = 0; r < well.length; r++) for (let c = 0; c < cols; c++) {
+    const v = well[r][c];
+    if (v) blk(c, top + r, pal[(v - 1) % pal.length]);
+  }
+  /* 위에서 떨어지는 T 조각 */
+  [[0, 5], [1, 4], [1, 5], [1, 6]].forEach(([r, c]) => blk(c, r, pal[2]));
 }
 function cabDrawHoop(g, W, H) {
   const bg = g.createLinearGradient(0, 0, W, H);
@@ -9123,14 +9135,14 @@ function cabDrawHoop(g, W, H) {
     return g2;
   }
   const CAB_X = 4.42;                        // 벽 안쪽면(4.8)에서 0.38m 앞 · 좌우 벽을 좁힌 폭에 맞춰짐
-  /* 2026-12-31 배치: 왼쪽(앞→안쪽) 아바라 받기 · 카드 4×4 · 카드 5×6 / 오른쪽(앞→안쪽) 뿅뿅 이장님 · 틀린 그림 · 포스터 2048(2027-01-01 연결) */
+  /* 2026-12-31 배치: 왼쪽(앞→안쪽) 아바라 받기 · 카드 4×4 · 카드 5×6 / 오른쪽(앞→안쪽) 뿅뿅 이장님 · 틀린 그림 · 태구 테트리스(2027-01-01 연결) */
   const CAB_DEFS = [
     { id: "abara", label: "🧋 아바라 받기", body: 0xc9884a, accent: 0xf2c58c, marquee: "#3a2414", screen: cabDrawAbara, x: -CAB_X, z: 2.9, rot: Math.PI / 2 },
     { id: "card4", label: "🃏 카드 짝 맞추기 4×4", body: 0xe86a9a, accent: 0xffb7d2, marquee: "#4a1a3a", screen: (g, W, H) => cabDrawCardGrid(g, W, H, 4, 4), x: -CAB_X, z: 0.0, rot: Math.PI / 2 },
     { id: "card6", label: "🃏 카드 짝 맞추기 5×6", body: 0x9b6ad0, accent: 0xd3b6ff, marquee: "#2f1a52", screen: (g, W, H) => cabDrawCardGrid(g, W, H, 5, 6), x: -CAB_X, z: -2.9, rot: Math.PI / 2 },
     { id: "whack", label: "🔨 뿅뿅 이장님", body: 0x3fa35a, accent: 0x86d69a, marquee: "#143a22", screen: cabDrawWhack, x: CAB_X, z: 2.9, rot: -Math.PI / 2 },
     { id: "spot", label: "🔍 틀린 그림 찾기", body: 0x2f8f9a, accent: 0x86d3da, marquee: "#12333a", screen: cabDrawSpot, x: CAB_X, z: 0.0, rot: -Math.PI / 2 },
-    { id: "racer", label: "🧩 포스터 2048", body: 0x6b4aa8, accent: 0xffd76a, marquee: "#2b164a", mqInk: "#ffe99a", screen: cabDrawPoster2048, x: CAB_X, z: -2.9, rot: -Math.PI / 2 }
+    { id: "racer", label: "🧱 태구 테트리스", body: 0x3b6cb8, accent: 0xffd76a, marquee: "#14264a", mqInk: "#ffe99a", screen: cabDrawTetris, x: CAB_X, z: -2.9, rot: -Math.PI / 2 }
   ];
   CAB_DEFS.forEach((d) => {
     const cab = makeCabinet(d);
@@ -9375,7 +9387,7 @@ function openArcadeGame(cabId) {
   arcadePlay.open = true; arcadePlay.cabId = cabId; arcadePlay.frame = fr; arcadePlay.ready = false;
   ov.classList.add("on");
 
-  /* 2027-01-01: 독립 게임 페이지(gm.directUrl) — 포스터 2048은 2D 엔진(engine.html)을 거치지 않고 바로 iframe에 띄운다.
+  /* 2027-01-01: 독립 게임 페이지(gm.directUrl) — 태구 테트리스는 2D 엔진(engine.html)을 거치지 않고 바로 iframe에 띄운다.
      현재 페이지가 /3d/ 아래면 ../games/…, 루트면 games/… · 영문 모드면 ?lang=en 부착 · load 이벤트에서 #arcadeSlot.ready */
   if (gm.directUrl) {
     const baseDir = (location.pathname.indexOf("/3d/") >= 0) ? "../" : "./";
@@ -9391,7 +9403,7 @@ function openArcadeGame(cabId) {
     /* load 이벤트를 놓쳤을 때를 대비한 안전망 — 게임 페이지가 준비 플래그를 세우면 표시 */
     const fb = setInterval(() => {
       if (settled) { clearInterval(fb); return; }
-      try { if (fr.contentWindow && fr.contentWindow.__poster2048Ready) { clearInterval(fb); show(); } } catch (e) {}
+      try { if (fr.contentWindow && fr.contentWindow.__tetrisReady) { clearInterval(fb); show(); } } catch (e) {}
     }, 600);
     arcadePlay.cleanup = () => { settled = true; clearInterval(fb); };
     fr.src = baseDir + gm.directUrl + langQ;
