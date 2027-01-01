@@ -9880,9 +9880,13 @@ function newyearWatch() {
   }, 250);
 }
 
-/* ── 2026-12-31: 🎆 새해 밤하늘 미니 불꽃놀이 — 광장 밤(저녁 분위기)에만 6~10초 간격으로 1발씩 ──────────
-   · 발동 기간은 새해 인사(NEWYEAR_WINDOWS)와 같다(지금~2027-01-03 23:59:59 · 설 2027-02-06~02-09 · KST). ?testny=1 이면 낮에도 미리보기.
-   · 광장(!interior.on && !arcadeInt.on)의 밤/저녁 분위기(nightCur > 0.45)일 때만 하늘 위(x -16~16 · y 12~19 · z -22~-10)에 1발.
+/* ── 2026-12-31: 🎆 밤하늘 미니 불꽃놀이 — 광장 밤(저녁 분위기)에만 6~10초 간격으로 1발씩 ──────────
+   · 2027-01-01: 발동 기간 제한(newyearWindow)을 뺐다 → 🎉 20주년 현수막 축하용으로 연중 매일 밤 광장에서 터진다.
+     (새해 인사 newyearWindow 자체는 그대로 — 불꽃놀이만 기간 제한 없음. ?testny=1 이면 낮에도 미리보기.)
+   · 터지는 자리: 📋 마을 게시판 20주년 현수막(월드 중심 -13.52, 4.21, -7.73 · 상단 y 4.70 · 게시판 정면 (0.868, 0, 0.496))의
+     뒤쪽(광장 반대) 1.6~3.2m · 바로 위 하늘. 현수막 가로 폭(±2.3m) 안팎으로 좌우로 퍼지고 높이는 y 7.4~11.4.
+     게시판 앞(광장 중심 쪽)에서 보면 현수막 위·좌우 하늘에 팡팡 터진다.
+   · 광장(!interior.on && !arcadeInt.on)의 밤/저녁 분위기(nightCur > 0.45)일 때만 1발.
    · 파티클 18~24개 · 파스텔 5색(샴페인 골드·연분홍·민트·하늘·라벤더) · 1.6~2.2초 동안 퍼졌다가 서서히 사라진다.
    · 지오메트리·재질·텍스처는 풀 4발분만 처음 한 번 만들고 재사용한다(반복 생성·메모리 누수 0). */
 const FW_COLORS = [0xffe2a0, 0xffc2d4, 0xb9efd8, 0xbfe3ff, 0xd5c4ff];
@@ -9914,7 +9918,16 @@ function fireworksSpawn() {
   for (let i = 0; i < fireworks.pool.length; i++) { const q = fireworks.pool[(fireworks.order + i) % fireworks.pool.length]; if (!q.active) { b = q; fireworks.order = (fireworks.order + i + 1) % fireworks.pool.length; break; } }
   if (!b) return false;
   const n = 18 + Math.floor(Math.random() * 7);   // 파티클 18~24개
-  const ox = (Math.random() * 2 - 1) * 16, oy = 12 + Math.random() * 7, oz = -22 + Math.random() * 12;
+  /* 2027-01-01: 📋 마을 게시판 20주년 현수막 바로 뒤·위 하늘에서 터진다.
+     게시판(boardGroup) 로컬 → 월드: 정면 법선 f = (sinθ, 0, cosθ) = 광장 중심 방향(0.868, 0, 0.496), 가로 r = (cosθ, 0, -sinθ).
+     현수막 월드 중심 = boardGroup.position + f * 0.55 (BNR.y 4.21 · 현수막 상단 4.70). */
+  const bth = boardGroup.rotation.y, bfx = Math.sin(bth), bfz = Math.cos(bth);
+  const bcx = boardGroup.position.x + bfx * 0.55, bcz = boardGroup.position.z + bfz * 0.55;   // ≈ (-13.52, -7.73)
+  const bLat = (Math.random() * 2 - 1) * 2.9;      // 현수막 가로(±2.3m) 안팎 — 좌우로 골고루
+  const bBack = 1.6 + Math.random() * 1.6;         // 현수막 뒤쪽(광장 반대) 1.6~3.2m
+  const ox = bcx + Math.cos(bth) * bLat - bfx * bBack;   // ≈ -13.5 ± 4 안팎
+  const oz = bcz - Math.sin(bth) * bLat - bfz * bBack;   // ≈ -8.5 ± 3 안팎
+  const oy = 7.4 + Math.random() * 4.0;            // 현수막 상단(4.70) 위 2.7~6.7m 하늘
   const col = new THREE.Color(FW_COLORS[Math.floor(Math.random() * FW_COLORS.length)]);
   if (Math.random() < 0.1) col.setHex(FW_COLORS[0]);   // 가끔 따뜻한 샴페인 골드 한 발
   const R = 1.9 + Math.random() * 1.4;
@@ -9948,7 +9961,7 @@ function fireworksTick(dt, ns) {
     return;
   }
   if (fireworks.test === null) { try { fireworks.test = new URLSearchParams(location.search).get("testny") === "1"; } catch (e) { fireworks.test = false; } }
-  const allowed = !!newyearWindow() && (fireworks.test || nightCur > 0.45);
+  const allowed = fireworks.test || nightCur > 0.45;   /* 2027-01-01: 새해 기간 제한(newyearWindow) 해제 — 20주년 현수막 축하 불꽃놀이, 연중 매일 밤 */
   if (!allowed) { fireworks.nextAt = 0; }
   else {
     if (!fireworks.nextAt) fireworks.nextAt = ns + 3.5 + Math.random() * 2.0;
