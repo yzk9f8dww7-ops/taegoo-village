@@ -2310,6 +2310,97 @@ const boardGroup = new THREE.Group();
   solid(put(g, box(4.9, 0.08, 0.12), lam(PAL.yellow), 0, 3.24, 0.9));
 
   /* 2026-12-31: 게시판 위 중복으로 떠 있던 이름표 삭제 (게시판 자체 간판만 남긴다) */
+
+  /* ── 2027-01-01: 🎉 배우 엄태구 데뷔 20주년 축하 현수막 ─────────────────────────
+     지붕(4.9×0.22×1.6 · rotation.x 0.16 → 최상단 y 3.656) 위에 가느다란 나무 기둥 2개로
+     슬림 가로 현수막(4.608×0.64 = 지붕 폭 × 0.94, 높이 0.64m)을 받치고, 상단 테두리를 따라
+     작은 노란 전구 9개 + 가느다란 전구선. 텍스처 = CanvasTexture 1440×200 (비율 7.2:1 = 현수막 비율)
+     MeshBasicMaterial toneMapped:false → 밤에도 또렷. KR/EN 전환 시 drawBanner() 재드로잉. */
+  {
+    const BNR = { w: 4.608, h: 0.64, y: 4.04, z: 0.55, cw: 1440, ch: 200 };
+    const bcv = document.createElement("canvas"); bcv.width = BNR.cw; bcv.height = BNR.ch;
+    const bx = bcv.getContext("2d");
+    const CUT_SRC = "../assets/banner_20th_cutout.png";
+    const cutImg = new Image(); let cutReady = false;
+    const FONT_STACK = '"Noto Sans KR","Apple SD Gothic Neo","Malgun Gothic","Noto Sans CJK KR",sans-serif';
+    const star4 = function (cx, cy, r, col) {
+      bx.fillStyle = col; bx.beginPath();
+      bx.moveTo(cx, cy - r);
+      bx.quadraticCurveTo(cx + r * 0.2, cy - r * 0.2, cx + r, cy);
+      bx.quadraticCurveTo(cx + r * 0.2, cy + r * 0.2, cx, cy + r);
+      bx.quadraticCurveTo(cx - r * 0.2, cy + r * 0.2, cx - r, cy);
+      bx.quadraticCurveTo(cx - r * 0.2, cy - r * 0.2, cx, cy - r);
+      bx.fill();
+    };
+    function drawBanner() {
+      const en = I18N.lang === "en";
+      const mainTxt = en ? "Happy 20th Debut Anniversary, Um Tae-goo!" : "배우 엄태구 데뷔 20주년 축하합니다!";
+      const subTxt = "2007 – 2027";
+      bx.clearRect(0, 0, BNR.cw, BNR.ch);
+      /* 배경: 따뜻한 크림 아이보리 미세 그라데이션 */
+      const bg = bx.createLinearGradient(0, 0, 0, BNR.ch);
+      bg.addColorStop(0, "#FFF6E2"); bg.addColorStop(1, "#F4E4C4");
+      bx.fillStyle = bg; bx.fillRect(0, 0, BNR.cw, BNR.ch);
+      /* 누끼 사진 — 액자 없이 왼쪽 · 하단 컷을 안쪽 금테에 딱 맞춤 (로드 전엔 문구만 먼저 표시) */
+      if (cutReady) {
+        const ch = 165, cw = ch * (cutImg.naturalWidth / cutImg.naturalHeight);
+        bx.imageSmoothingEnabled = true; bx.imageSmoothingQuality = "high";
+        bx.drawImage(cutImg, 16.5, 183.5 - ch, cw, ch);
+      }
+      /* 얇은 딥골드 이중 테두리 */
+      bx.lineWidth = 4; bx.strokeStyle = "#B5852B"; roundRect(bx, 9, 9, BNR.cw - 18, BNR.ch - 18, 10); bx.stroke();
+      bx.lineWidth = 1.6; bx.strokeStyle = "#D2AB5C"; roundRect(bx, 16.5, 16.5, BNR.cw - 33, BNR.ch - 33, 5); bx.stroke();
+      /* 메인 문구 — 실제 폰트 폭을 재서 글자 영역을 넘지 않게 자동 맞춤 */
+      const tx0 = 148.5, tx1 = BNR.cw - 16.5, tcx = (tx0 + tx1) / 2, maxW = (tx1 - tx0) - 48;
+      let fs = en ? 54 : 76;
+      bx.font = "700 " + fs + "px " + FONT_STACK;
+      while (bx.measureText(mainTxt).width > maxW && fs > 30) { fs -= 1; bx.font = "700 " + fs + "px " + FONT_STACK; }
+      bx.textAlign = "center"; bx.textBaseline = "middle";
+      bx.fillStyle = "rgba(122,78,40,0.24)"; bx.fillText(mainTxt, tcx + 2, 88);
+      bx.fillStyle = "#4A2412"; bx.fillText(mainTxt, tcx, 86);
+      /* 서브 문구 + 양옆 금선 · 작은 금빛 4각 별 (이모티콘 없음) */
+      bx.font = "700 30px " + FONT_STACK;
+      const sw = bx.measureText(subTxt).width;
+      bx.fillStyle = "#96621A"; bx.fillText(subTxt, tcx, 150);
+      bx.fillStyle = "rgba(176,130,50,0.8)";
+      const ly = 150, lw = 96, lh = 2.4;
+      roundRect(bx, tcx - sw / 2 - 22 - lw, ly - lh / 2, lw, lh, 1.2); bx.fill();
+      roundRect(bx, tcx + sw / 2 + 22, ly - lh / 2, lw, lh, 1.2); bx.fill();
+      star4(tcx - sw / 2 - 22 - lw - 16, ly, 7, "rgba(197,148,58,0.6)");
+      star4(tcx + sw / 2 + 22 + lw + 16, ly, 7, "rgba(197,148,58,0.6)");
+      btex.needsUpdate = true;
+    }
+    const btex = new THREE.CanvasTexture(bcv); btex.colorSpace = THREE.SRGBColorSpace; btex.anisotropy = 8;
+    drawBanner();
+    boardGroup.userData.bannerDraw = drawBanner;
+    cutImg.onload = function () { cutReady = cutImg.naturalWidth > 0; drawBanner(); };
+    cutImg.src = CUT_SRC;
+    try { if (document.fonts && document.fonts.load) document.fonts.load('700 76px "Noto Sans KR"').then(function () { drawBanner(); }).catch(function () {}); } catch (e) {}
+    /* 현수막 판 + 뒤판 */
+    const bannerGrp = new THREE.Group(); bannerGrp.position.set(0, BNR.y, BNR.z); g.add(bannerGrp);
+    solid(put(bannerGrp, box(BNR.w + 0.03, BNR.h + 0.03, 0.05), lam(0xE4D6B8), 0, 0, -0.03), true);
+    put(bannerGrp, new THREE.PlaneGeometry(BNR.w, BNR.h), new THREE.MeshBasicMaterial({ map: btex, toneMapped: false }), 0, 0, 0.002);
+    /* 지지대: 지붕 양끝 쪽 가느다란 짙은 나무 기둥 2개 — 기운 지붕 윗면에 발을 딛고 현수막 위까지 */
+    const roofYat = function (zl) { const t = (zl - 0.1 - 0.11 * Math.sin(0.16)) / Math.cos(0.16); return 3.42 + 0.11 * Math.cos(0.16) - t * Math.sin(0.16); };
+    const postTop = BNR.y + BNR.h / 2 + 0.08, postZ = BNR.z - 0.05, postBot = roofYat(postZ) - 0.03;
+    const postMat = lam(0x4a3320);
+    [-2.12, 2.12].forEach(function (px) {
+      solid(put(g, box(0.075, postTop - postBot, 0.075), postMat, px, (postTop + postBot) / 2, postZ), true);
+      solid(put(g, sph(0.055, 10, 8), postMat, px, postTop + 0.03, postZ));
+    });
+    /* 상단 테두리 전구선 + 작고 따뜻한 노란 전구 9개 (PointLight 추가 없음) */
+    const wireY = BNR.y + BNR.h / 2 + 0.065;
+    const wire = put(g, cyl(0.009, 0.009, 4.52, 6), bas(0x5b452e), 0, wireY, BNR.z + 0.05);
+    wire.rotation.z = Math.PI / 2;
+    const bulbMat = new THREE.MeshBasicMaterial({ color: 0xFFE08A, toneMapped: false });
+    const capMatB = bas(0x4a3826);
+    for (let i = 0; i < 9; i++) {
+      const px = -2.0 + i * 0.5, py = BNR.y + BNR.h / 2 + 0.03, pz = BNR.z + 0.06;
+      put(g, sph(0.034, 10, 8), bulbMat, px, py, pz);
+      put(g, cyl(0.014, 0.018, 0.03, 8), capMatB, px, py + 0.04, pz);
+      const gl = glowSprite(0xffd884, 0.36, 0.55); gl.position.set(px, py, pz + 0.02); g.add(gl);
+    }
+  }
 }
 boardGroup.position.set(-14, 0, -8);
 boardGroup.rotation.y = Math.atan2(14, 8);
@@ -11506,6 +11597,7 @@ function setLang(lang) {
   try { relabelSprite(mayor.label, T("이장 엄태구")); } catch (e) {}
   try { if (manager.label) relabelSprite(manager.label, T("관리인 소년태구")); } catch (e) {}
   try { if (treeGroup.userData.plaqueDraw) treeGroup.userData.plaqueDraw(); } catch (e) {}
+  try { if (boardGroup.userData.bannerDraw) boardGroup.userData.bannerDraw(); } catch (e) {}
   /* JS가 직접 쓰는 버튼·카운트·근접 안내를 새 언어로 다시 그린다 */
   try { refreshNightTarget(); } catch (e) {}
   try { updateCounts(); } catch (e) {}
