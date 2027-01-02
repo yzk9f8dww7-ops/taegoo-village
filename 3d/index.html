@@ -2049,14 +2049,14 @@ const FORTUNE_POS = { x: 17.4, z: 4.4, ry: -2.35 };   // 2026-12-30: 태구 오�
 /* 2027-01-02: 🎰 추천작 자판기 ↔ 📸 이상형 월드컵 인생네컷 포토부스 좌우 교체
    - 자판기는 태구극장 오른쪽, 포토부스는 왼쪽 — 2027-01-02(2차): 둘 다 극장 정면과 나란히(ry: 0) 세워
      입구 계단 기단(석재 크림색 · world x ±6.8, z -15.7~-14.1, 높이 0.22)의 양옆 면에 옆면을 빈틈없이 붙임
-   - 포토부스(scale 1.25): 받침 반폭 0.61×1.25=0.7625 → 중심 x = -6.8 - 0.7625 = -7.56 (받침 옆면 -6.7975 · 2.5mm 여유)
-     · 받침 반깊이 0.38×1.25=0.475 → 앞면을 계단 앞면(z=-14.1)과 5mm 안쪽으로 나란히: z = -14.1 - 0.475 - 0.005 = -14.58
-     · 차양(최대 반폭 0.63×1.25=0.7875 · y≈2.5)만 계단 위로 2.75cm 살짝 걸치지만 계단 높이 0.22 위 허공이라 겹침 없음
+   - 포토부스(가로만 1.4배 · 높이·깊이는 1.0배): 받침 반폭 0.61×1.4=0.854 → 중심 x = -6.8 - 0.854 - 0.005 = -7.659 → -7.66 (받침 옆면 -6.806 · 6mm 여유)
+     · 받침 반깊이 0.38×1.0=0.38 → 앞면을 계단 앞면(z=-14.1)과 5mm 안쪽으로 나란히: z = -14.1 - 0.38 - 0.005 = -14.485
+     · 높이는 원래 크기 그대로(간판 꼭대기 y=2.52) · 차양(최대 반폭 0.63×1.4=0.882 · y≈2.1)만 계단 위로 2.2cm 살짝 걸치지만 계단 높이 0.22 위 허공이라 겹침 없음
    - 자판기(1.0배): 받침 반폭 0.61 → 중심 x = 6.8 + 0.61 + 0.005 = 7.415 (왼쪽 면 6.805)
      · 받침 반깊이 0.42 → 앞면을 계단 앞면과 5mm 안쪽으로: z = -14.1 - 0.42 - 0.005 = -14.525 */
 const VENDING_POS = { x: 7.415, z: -14.525, ry: 0 };
-const WORLDCUP_POS = { x: -7.56, z: -14.58, ry: 0 };
-const WORLDCUP_SCALE = 1.25;           // 2027-01-02: 사진 부스 1.25배 확대 (사용자 "사진 부스 조금만 크게하자")
+const WORLDCUP_POS = { x: -7.66, z: -14.485, ry: 0 };
+const WORLDCUP_SX = 1.4;               // 2027-01-02: 가로(X)만 1.4배 — 높이·깊이는 원래 크기(1.0배) 그대로 (사용자 "아까 사이즈에서 옆으로만 크게")
 /* 2026-12-31: 🐻 빅이슈 매대 — 별자리 운세 부스 곁(21,8)에서 광장 남동쪽 빈 잔디(두 겨울 소나무 사이 열린 마당)로 이동 · 광장 중앙을 정면으로 바라보게 */
 const BIGISSUE_POS = { x: 16.0, z: 15.8, ry: -2.35 };
 const BIGISSUE_BEAR_LOCAL = { x: -1.62, z: 0.10, ry: 0.35, scale: 0.84 };   // 매대 오른쪽 옆에 서 있는 고정 빅곰(매대 로컬 좌표)
@@ -4394,7 +4394,7 @@ const worldcupGroup = new THREE.Group();
 }
 worldcupGroup.position.set(WORLDCUP_POS.x, 0, WORLDCUP_POS.z);
 worldcupGroup.rotation.y = WORLDCUP_POS.ry;
-worldcupGroup.scale.setScalar(WORLDCUP_SCALE);   /* 2027-01-02: 1.25배 확대 — 발끝(y=0)은 그대로 바닥에 */
+worldcupGroup.scale.set(WORLDCUP_SX, 1, 1);   /* 2027-01-02: 가로(X)만 1.4배 · 높이(Y)·깊이(Z)는 1.0배 — 발끝(y=0)은 그대로 바닥에 */
 scene.add(worldcupGroup);
 regClick(worldcupGroup, "worldcup");
 {
@@ -5366,8 +5366,8 @@ const colliders = [
   { t: "c", x: BIGISSUE_POS.x, z: BIGISSUE_POS.z, r: 1.6 },
   { t: "c", x: BIGISSUE_BEAR.x, z: BIGISSUE_BEAR.z, r: 0.62 },
   { t: "c", x: VENDING_POS.x, z: VENDING_POS.z, r: 0.85 },
-  /* 2027-01-02: 📸 이상형 월드컵 인생네컷 포토부스 (1.25배 확대 → 충돌 반경 0.9 → 1.12) */
-  { t: "c", x: WORLDCUP_POS.x, z: WORLDCUP_POS.z, r: 1.12 },
+  /* 2027-01-02: 📸 이상형 월드컵 인생네컷 포토부스 (가로 1.4배 확대 → 받침 반폭 0.854 · 대각 0.935 → 충돌 반경 1.05) */
+  { t: "c", x: WORLDCUP_POS.x, z: WORLDCUP_POS.z, r: 1.05 },
   /* 숲속 빈터로 물러난 INFP 충전소로 가는 오솔길 양옆 큰 나무 기둥(숲 바깥 링1의 둥근나무 2그루) */
   { t: "c", x: -24.34, z: -19.21, r: 0.85 },
   { t: "c", x: -16.36, z: -24.45, r: 0.85 }
@@ -10814,7 +10814,7 @@ const NEAR_SPOTS = [
   { act: "fortune", kind: "c", x: FORTUNE_POS.x, z: FORTUNE_POS.z, r: 1.6, reach: 2.2, label: "🔮 운세 보기" },
   { act: "bigissue", kind: "c", x: BIGISSUE_POS.x, z: BIGISSUE_POS.z, r: 1.6, reach: 2.2, label: "🐻 빅이슈 안내 보기" },
   { act: "vending", kind: "c", x: VENDING_POS.x, z: VENDING_POS.z, r: 0.85, reach: 2.0, label: "🎰 추천작 뽑기" },
-  { act: "worldcup", kind: "c", x: WORLDCUP_POS.x, z: WORLDCUP_POS.z, r: 1.12, reach: 2.0, label: "📸 이상형 월드컵 들어가기" },
+  { act: "worldcup", kind: "c", x: WORLDCUP_POS.x, z: WORLDCUP_POS.z, r: 1.05, reach: 2.0, label: "📸 이상형 월드컵 들어가기" },
   { act: "tree", kind: "c", x: TREE_X, z: TREE_Z, r: 2.75, reach: 2.2, label: "💌 편지나무 보기" },
   { act: "board", kind: "c", x: -14, z: -8, r: 2.55, reach: 2.5, label: "📋 게시판 보기" },
   { act: "gift", kind: "c", x: GIFT_POS.x, z: GIFT_POS.z, r: GIFT_COLLIDER_R, reach: 2.2, label: "🎁 선물상자 열기" },
