@@ -1450,10 +1450,10 @@ const EN_TEXT = {
   "📕 빅이슈 매대": "📕 The Big Issue Stand",
   "🐻 빅이슈 안내 보기": "🐻 Big Issue Info",
   "🐻 빅이슈 매대 앞으로 걸어갑니다 — 다가가서 ‘빅이슈 안내 보기’를 누르세요": "🐻 Walking to the Big Issue Stand — go closer and tap ‘Big Issue Info’",
-  /* 2027-01-02: 📸 태구네컷 월드컵 인생네컷 포토부스 (태구극장 왼쪽 벽 옆 · 자판기는 오른쪽으로 대칭 이동) */
-  "월드컵 부스": "World Cup Booth",
-  "📸 월드컵 부스 들어가기": "📸 Enter World Cup Booth",
-  "📸 월드컵 부스 앞으로 걸어갑니다 — 다가가서 ‘월드컵 부스 들어가기’를 누르세요": "📸 Walking to the World Cup Booth — go closer and tap ‘Enter World Cup Booth’",
+  /* 2027-01-02: 📸 이상형 월드컵 인생네컷 포토부스 (태구극장 왼쪽 계단 기단 옆 · 자판기는 오른쪽으로 대칭 이동) */
+  "이상형 월드컵": "Ideal Type World Cup",
+  "📸 이상형 월드컵 들어가기": "📸 Enter Ideal Type World Cup",
+  "📸 이상형 월드컵 앞으로 걸어갑니다 — 다가가서 ‘이상형 월드컵 들어가기’를 누르세요": "📸 Walking to the Ideal Type World Cup — go closer and tap ‘Enter Ideal Type World Cup’",
   "잡지가 멈추면 자립도 멈춥니다.": "When the magazine stops, independence stops too.",
   "빅이슈 매대 현수막 — 배우 엄태구가 홈리스의 자립을 응원합니다!": "Big Issue stand banner — Actor Um Tae-goo supports homeless people's independence!",
   "빅이슈는 홈리스 판매원이 직접 잡지를 팔아 스스로의 자립을 돕는 거리 잡지예요.": "The Big Issue is a street magazine that helps homeless vendors stand on their own feet by selling it.",
@@ -2046,11 +2046,17 @@ const SIGN = { x: 2.3, z: 8.9 };   // 입구 길목 오른쪽, 돌 광장 가장
 const INFP_POS = { x: -22.3, z: -25.0, ry: 0.73 };     // 2026-12-30: 숲속 빈터로 더 물러남(둥근나무 두 그루 사이 · 소나무 뒤편 빈 공간)
 const INFP_TRAIL = { x: INFP_POS.x * 0.62, z: INFP_POS.z * 0.62, r: 4.0 };   // 광장에서 INFP 빈터로 이어지는 숲속 오솔길(캡슐 모양 통행 구역)
 const FORTUNE_POS = { x: 17.4, z: 4.4, ry: -2.35 };   // 2026-12-30: 태구 오락실 오른쪽 — 동서 돌길 남쪽 가장자리·가로등 곁
-/* 2027-01-02: 🎰 추천작 자판기 ↔ 📸 인생네컷 월드컵 부스 좌우 대칭 교체
-   - 자판기는 태구극장 오른쪽 벽 옆(매표소·도꾸 포스터 바깥)으로 이동
-   - 왼쪽 벽 옆(자판기가 있던 자리)에는 태구네컷 월드컵 인생네컷 포토부스 */
-const VENDING_POS = { x: 7.55, z: -14.55, ry: -0.3 };
-const WORLDCUP_POS = { x: -7.55, z: -14.55, ry: 0.3 };
+/* 2027-01-02: 🎰 추천작 자판기 ↔ 📸 이상형 월드컵 인생네컷 포토부스 좌우 교체
+   - 자판기는 태구극장 오른쪽, 포토부스는 왼쪽 — 2027-01-02(2차): 둘 다 극장 정면과 나란히(ry: 0) 세워
+     입구 계단 기단(석재 크림색 · world x ±6.8, z -15.7~-14.1, 높이 0.22)의 양옆 면에 옆면을 빈틈없이 붙임
+   - 포토부스(scale 1.25): 받침 반폭 0.61×1.25=0.7625 → 중심 x = -6.8 - 0.7625 = -7.56 (받침 옆면 -6.7975 · 2.5mm 여유)
+     · 받침 반깊이 0.38×1.25=0.475 → 앞면을 계단 앞면(z=-14.1)과 5mm 안쪽으로 나란히: z = -14.1 - 0.475 - 0.005 = -14.58
+     · 차양(최대 반폭 0.63×1.25=0.7875 · y≈2.5)만 계단 위로 2.75cm 살짝 걸치지만 계단 높이 0.22 위 허공이라 겹침 없음
+   - 자판기(1.0배): 받침 반폭 0.61 → 중심 x = 6.8 + 0.61 + 0.005 = 7.415 (왼쪽 면 6.805)
+     · 받침 반깊이 0.42 → 앞면을 계단 앞면과 5mm 안쪽으로: z = -14.1 - 0.42 - 0.005 = -14.525 */
+const VENDING_POS = { x: 7.415, z: -14.525, ry: 0 };
+const WORLDCUP_POS = { x: -7.56, z: -14.58, ry: 0 };
+const WORLDCUP_SCALE = 1.25;           // 2027-01-02: 사진 부스 1.25배 확대 (사용자 "사진 부스 조금만 크게하자")
 /* 2026-12-31: 🐻 빅이슈 매대 — 별자리 운세 부스 곁(21,8)에서 광장 남동쪽 빈 잔디(두 겨울 소나무 사이 열린 마당)로 이동 · 광장 중앙을 정면으로 바라보게 */
 const BIGISSUE_POS = { x: 16.0, z: 15.8, ry: -2.35 };
 const BIGISSUE_BEAR_LOCAL = { x: -1.62, z: 0.10, ry: 0.35, scale: 0.84 };   // 매대 오른쪽 옆에 서 있는 고정 빅곰(매대 로컬 좌표)
@@ -4196,9 +4202,9 @@ regClick(vendingGroup, "vending");
   addPointLight(VENDING_POS.x + fwd.x * 1.1, 1.9, VENDING_POS.z + fwd.z * 1.1, 0xffd28a, 10, 7);
 }
 
-/* ── 16-e-2. 📸 태구네컷 월드컵 — 인생네컷 포토부스 (2027-01-02 · 태구극장 왼쪽 벽 옆 · 추천작 자판기와 좌우 대칭) ──
+/* ── 16-e-2. 📸 이상형 월드컵 — 인생네컷 포토부스 (2027-01-02 · 태구극장 왼쪽 계단 기단 옆 · 추천작 자판기와 좌우 대칭) ──
    크림(#f6eee0) + 버건디(#7b1e32) + 골드(#e9c77a) 레트로 포토부스:
-   줄무늬 차양 · 네온 간판(TAEGOO 4-CUT · 월드컵) · 젖혀진 커튼 사이 링라이트·터치스크린 · 4컷 포토스트립 */
+   줄무늬 차양 · 네온 간판(엄태구 배역 · 📸 이상형 월드컵) · 젖혀진 커튼 사이 링라이트·터치스크린 · 4컷 포토스트립 */
 const worldcupGroup = new THREE.Group();
 {
   const g = worldcupGroup;
@@ -4216,7 +4222,7 @@ const worldcupGroup = new THREE.Group();
     solid(put(g, box(0.09, 0.09, 0.09), gold, sx * (W / 2 - 0.015), BASE + H - 0.02, FZ - 0.015));
     solid(put(g, box(0.09, 0.09, 0.09), gold, sx * (W / 2 - 0.015), BASE + 0.19, FZ - 0.015));
   });
-  /* 상단 간판 박스(버건디) + 네온 간판 (TAEGOO 4-CUT · 📸 월드컵) — toneMapped:false 로 밤에도 발광 */
+  /* 상단 간판 박스(버건디) + 네온 간판 (엄태구 배역 · 📸 이상형 월드컵) — toneMapped:false 로 밤에도 발광 */
   const signY = BASE + H + 0.20;
   solid(put(g, box(W + 0.04, 0.40, D + 0.04), burgD, 0, signY, 0), true);
   solid(put(g, box(W + 0.09, 0.05, D + 0.09), gold, 0, signY + 0.225, 0));
@@ -4227,11 +4233,11 @@ const worldcupGroup = new THREE.Group();
     x.strokeStyle = "#e9c77a"; x.lineWidth = 6; roundRect(x, 8, 8, 752, 144, 18); x.stroke();
     x.textAlign = "center"; x.textBaseline = "middle";
     x.shadowColor = "#ffcf7a"; x.shadowBlur = 18;
-    x.fillStyle = "#ffe3a1"; x.font = "700 60px Georgia, 'Times New Roman', serif";
-    x.fillText("TAEGOO 4-CUT", 384, 54);
+    x.fillStyle = "#ffe3a1"; x.font = "400 62px " + FONT_JUA;
+    x.fillText("엄태구 배역", 384, 52);
     x.shadowBlur = 10;
-    x.fillStyle = "#fff6e2"; x.font = "400 44px " + FONT_JUA;
-    x.fillText("📸 월드컵", 384, 114);
+    x.fillStyle = "#fff6e2"; x.font = "400 46px " + FONT_JUA;
+    x.fillText("📸 이상형 월드컵", 384, 114);
     x.shadowBlur = 0;
     const t = stageCanvasTex(cs);
     const m = new THREE.Mesh(new THREE.PlaneGeometry(1.04, 0.30), new THREE.MeshBasicMaterial({ map: t, toneMapped: false }));
@@ -4388,11 +4394,13 @@ const worldcupGroup = new THREE.Group();
 }
 worldcupGroup.position.set(WORLDCUP_POS.x, 0, WORLDCUP_POS.z);
 worldcupGroup.rotation.y = WORLDCUP_POS.ry;
+worldcupGroup.scale.setScalar(WORLDCUP_SCALE);   /* 2027-01-02: 1.25배 확대 — 발끝(y=0)은 그대로 바닥에 */
 scene.add(worldcupGroup);
 regClick(worldcupGroup, "worldcup");
 {
+  /* 앞쪽 조명도 1.25배에 맞춰 앞으로·위로 (기존 1.4m·y2.0 → 1.75m·y2.45) */
   const fwd = { x: Math.sin(WORLDCUP_POS.ry), z: Math.cos(WORLDCUP_POS.ry) };
-  addPointLight(WORLDCUP_POS.x + fwd.x * 1.4, 2.0, WORLDCUP_POS.z + fwd.z * 1.4, 0xffcf9a, 13, 8.5);
+  addPointLight(WORLDCUP_POS.x + fwd.x * 1.75, 2.45, WORLDCUP_POS.z + fwd.z * 1.75, 0xffcf9a, 13, 8.5);
 }
 
 /* ── 16-f. 🎪 야외공연장 (동쪽 돌길 끝 · 중앙 LED 스크린 + 좌우 윙 + 트러스 스포트라이트) ── 2026-12-31
@@ -5358,8 +5366,8 @@ const colliders = [
   { t: "c", x: BIGISSUE_POS.x, z: BIGISSUE_POS.z, r: 1.6 },
   { t: "c", x: BIGISSUE_BEAR.x, z: BIGISSUE_BEAR.z, r: 0.62 },
   { t: "c", x: VENDING_POS.x, z: VENDING_POS.z, r: 0.85 },
-  /* 2027-01-02: 📸 태구네컷 월드컵 인생네컷 포토부스 */
-  { t: "c", x: WORLDCUP_POS.x, z: WORLDCUP_POS.z, r: 0.9 },
+  /* 2027-01-02: 📸 이상형 월드컵 인생네컷 포토부스 (1.25배 확대 → 충돌 반경 0.9 → 1.12) */
+  { t: "c", x: WORLDCUP_POS.x, z: WORLDCUP_POS.z, r: 1.12 },
   /* 숲속 빈터로 물러난 INFP 충전소로 가는 오솔길 양옆 큰 나무 기둥(숲 바깥 링1의 둥근나무 2그루) */
   { t: "c", x: -24.34, z: -19.21, r: 0.85 },
   { t: "c", x: -16.36, z: -24.45, r: 0.85 }
@@ -8238,7 +8246,7 @@ function buildMapSvg() {
   p.push('<circle cx="' + BIGISSUE_POS.x + '" cy="' + BIGISSUE_POS.z + '" r="1.85" fill="#f3c9c4" fill-opacity="0.9" stroke="#8c2b33" stroke-width="0.3"/>');
   p.push(mapMark(BIGISSUE_POS.x, BIGISSUE_POS.z - 0.1, "📕", T("빅이슈 매대"), { isz: 1.7, ly: 3.05, fs: 1.35 }));
   p.push(mapMark(VENDING_POS.x, VENDING_POS.z, "🎰", "추천작 자판기", { isz: 1.7, ly: 2.5, fs: 1.2 }));
-  p.push(mapMark(WORLDCUP_POS.x, WORLDCUP_POS.z, "📸", T("월드컵 부스"), { isz: 1.7, ly: 2.5, fs: 1.2 }));
+  p.push(mapMark(WORLDCUP_POS.x, WORLDCUP_POS.z, "📸", T("이상형 월드컵"), { isz: 1.7, ly: 2.5, fs: 1.2 }));
   p.push(mapMark(BOARD_MAP_POS.x, BOARD_MAP_POS.z, "📋", "마을 게시판", { isz: 1.85, ly: 2.85, fs: 1.5 }));
   /* 편지나무 · INFP 충전소 */
   p.push('<circle cx="' + TREE_X + '" cy="' + TREE_Z + '" r="2.65" fill="#bfe0b0" fill-opacity="0.9" stroke="#3f7a4a" stroke-width="0.3"/>');
@@ -9336,8 +9344,8 @@ const ARCADE_GAMES_2D = {
   racer: { icon: "🧱", title: "엄태구 테트리스", directUrl: "games/tetris.html" },
   /* 2027-01-01: 🏀 HOOP CHALLENGE — 독립 게임 페이지(games/hoop.html) · 60초 드래그 슛 (스위시 3점 · 일반 2점 · 🔥 콤보 보너스 · 30초 이하 무빙 골대) */
   hoop: { icon: "🏀", title: "HOOP CHALLENGE", directUrl: "games/hoop.html" },
-  /* 2027-01-02: 📸 태구네컷 월드컵 — 태구극장 왼쪽 인생네컷 포토부스에서 여는 독립 페이지(16강/32강 토너먼트 · 실시간 팬 순위) */
-  worldcup: { icon: "📸", title: "태구네컷 월드컵", directUrl: "games/worldcup.html" }
+  /* 2027-01-02: 📸 이상형 월드컵 — 태구극장 왼쪽 인생네컷 포토부스에서 여는 독립 페이지(16강/32강 토너먼트 · 실시간 팬 순위) */
+  worldcup: { icon: "📸", title: "이상형 월드컵", directUrl: "games/worldcup.html" }
 };
 const arcadePlay = { open: false, cabId: null, frame: null, ready: false, cleanup: null };
 
@@ -10727,7 +10735,7 @@ function interact(act, spot) {
   }
   if (act === "hallOfFame") { openModal("hallOfFame"); return; }
   if (act === "arcadeHoop") { openArcadeGame("hoop"); return; }   // 2027-01-01: 농구 패널·3D 골대 → games/hoop.html 플레이
-  /* 2027-01-02: 📸 태구네컷 월드컵 인생네컷 포토부스 — 가까이서 누르면 부스(게임)를 열고, 멀리서 누르면 부스 앞으로 걸어간다 */
+  /* 2027-01-02: 📸 이상형 월드컵 인생네컷 포토부스 — 가까이서 누르면 부스(게임)를 열고, 멀리서 누르면 부스 앞으로 걸어간다 */
   if (act === "worldcup") {
     if (spot || nearSpotAct("worldcup")) openArcadeGame("worldcup");
     else walkToSpot("worldcup");
@@ -10761,7 +10769,7 @@ function interact(act, spot) {
 }
 /* ── 26-a. 거리 제한 헬퍼 — 가까운 앞자리 계산과 '앞으로 걸어가기' 안내 ── */
 const PROX_ACTS = { gift: 1, tree: 1, board: 1, infp: 1, fortune: 1, vending: 1, sitBench: 1, bigissue: 1, worldcup: 1 };
-const APPROACH_OFFSET = { gift: GIFT_COLLIDER_R + 1.1, tree: TREE_PLANTER_R + 1.1, board: 3.5, infp: 3.4, fortune: 2.6, vending: 1.9, bigissue: 2.6, worldcup: 2.0 };
+const APPROACH_OFFSET = { gift: GIFT_COLLIDER_R + 1.1, tree: TREE_PLANTER_R + 1.1, board: 3.5, infp: 3.4, fortune: 2.6, vending: 1.9, bigissue: 2.6, worldcup: 2.25 };
 const WALK_TO_MSG = {
   gift: "🎁 선물상자 앞으로 걸어갑니다 — 다가가서 ‘선물상자 열기’를 누르세요",
   tree: "💌 편지나무 앞으로 걸어갑니다 — 다가가서 ‘편지나무 보기’를 누르세요",
@@ -10771,7 +10779,7 @@ const WALK_TO_MSG = {
   vending: "🎰 추천작 자판기 앞으로 걸어갑니다 — 다가가서 ‘추천작 뽑기’를 누르세요",
   sitBench: "🪑 벤치 앞으로 걸어갑니다 — 다가가서 ‘벤치에 앉기’를 누르세요",
   bigissue: "🐻 빅이슈 매대 앞으로 걸어갑니다 — 다가가서 ‘빅이슈 안내 보기’를 누르세요",
-  worldcup: "📸 월드컵 부스 앞으로 걸어갑니다 — 다가가서 ‘월드컵 부스 들어가기’를 누르세요"
+  worldcup: "📸 이상형 월드컵 앞으로 걸어갑니다 — 다가가서 ‘이상형 월드컵 들어가기’를 누르세요"
 };
 function approachPoint(act, row, point) {
   if (act === "sitBench") {
@@ -10806,7 +10814,7 @@ const NEAR_SPOTS = [
   { act: "fortune", kind: "c", x: FORTUNE_POS.x, z: FORTUNE_POS.z, r: 1.6, reach: 2.2, label: "🔮 운세 보기" },
   { act: "bigissue", kind: "c", x: BIGISSUE_POS.x, z: BIGISSUE_POS.z, r: 1.6, reach: 2.2, label: "🐻 빅이슈 안내 보기" },
   { act: "vending", kind: "c", x: VENDING_POS.x, z: VENDING_POS.z, r: 0.85, reach: 2.0, label: "🎰 추천작 뽑기" },
-  { act: "worldcup", kind: "c", x: WORLDCUP_POS.x, z: WORLDCUP_POS.z, r: 0.9, reach: 2.0, label: "📸 월드컵 부스 들어가기" },
+  { act: "worldcup", kind: "c", x: WORLDCUP_POS.x, z: WORLDCUP_POS.z, r: 1.12, reach: 2.0, label: "📸 이상형 월드컵 들어가기" },
   { act: "tree", kind: "c", x: TREE_X, z: TREE_Z, r: 2.75, reach: 2.2, label: "💌 편지나무 보기" },
   { act: "board", kind: "c", x: -14, z: -8, r: 2.55, reach: 2.5, label: "📋 게시판 보기" },
   { act: "gift", kind: "c", x: GIFT_POS.x, z: GIFT_POS.z, r: GIFT_COLLIDER_R, reach: 2.2, label: "🎁 선물상자 열기" },
@@ -12042,7 +12050,7 @@ updateLangBtn();
 if (I18N.lang === "en") setLang("en");
 /* 2026-12-31: 🌐 동시 접속 시작 · 최초 방문이면 닉네임 환영 창 (로딩이 걷힌 뒤) */
 try { presenceInit(); } catch (e) {}
-/* 2027-01-02: 공유 링크 ?worldcup=1 로 들어오면 월드컵 부스 게임을 바로 연다 — 첫 방문 닉네임 환영 창은 건너뛴다 */
+/* 2027-01-02: 공유 링크 ?worldcup=1 로 들어오면 이상형 월드컵 게임을 바로 연다 — 첫 방문 닉네임 환영 창은 건너뛴다 */
 try {
   if (new URLSearchParams(location.search).get("worldcup") === "1") {
     window.__worldcupParam = true;
