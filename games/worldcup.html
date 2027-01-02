@@ -174,6 +174,22 @@
   .share-fallback{width:min(100%,420px);min-height:62px;margin:0;padding:8px 10px;border-radius:10px;border:1.5px solid rgba(123,30,50,.3);
     background:#fffaf0;color:#3a2a25;font-family:inherit;font-size:12px;line-height:1.5;-webkit-user-select:text;user-select:text}
 
+  /* ── 2027-01-02: 🔧 점검 중 화면 (MAINTENANCE = true 일 때만 보인다) ── */
+  #scrMaint{display:none;flex:1 1 auto;min-height:0;width:100%;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:10px 2px 18px}
+  #scrMaint.on{display:flex;animation:screenIn .22s ease}
+  .maint-card{position:relative;width:min(100%,340px);display:flex;flex-direction:column;align-items:center;gap:12px;padding:32px 20px 30px;border-radius:22px;
+    background:linear-gradient(180deg,var(--paper),var(--cream2));border:2px solid var(--burg);
+    box-shadow:0 8px 0 #d8bd90,0 16px 34px rgba(90,19,35,.22),inset 0 0 0 3px rgba(233,199,122,.55)}
+  .maint-card::before,.maint-card::after{content:"";position:absolute;left:16px;right:16px;height:8px;
+    background:radial-gradient(circle,rgba(123,30,50,.32) 0 2px,transparent 2.7px) 0 0/12px 8px repeat-x}
+  .maint-card::before{top:10px} .maint-card::after{bottom:10px}
+  .maint-ico{width:66px;height:66px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:30px;line-height:1;
+    background:radial-gradient(circle at 35% 30%,#fff3cf,#e9c77a 55%,#c99b4c);box-shadow:0 0 0 3px var(--burg),0 4px 0 rgba(90,19,35,.35),0 0 18px rgba(233,199,122,.85)}
+  .maint-title{margin:0;font-family:Jua,"Apple SD Gothic Neo",sans-serif;font-weight:400;font-size:clamp(26px,7.2vw,34px);line-height:1.15;color:var(--burgD);letter-spacing:-.01em;
+    text-shadow:0 2px 0 #fff6e2,0 4px 0 rgba(90,19,35,.16)}
+  .maint-msg{margin:0;font-size:15px;font-weight:700;line-height:1.55;color:#5a1323;word-break:keep-all}
+  .maint-brand{margin:0;padding-top:8px;border-top:1.5px dashed rgba(123,30,50,.28);width:100%;font-size:11.5px;font-weight:600;color:#8a7166}
+
   /* ── 토스트 ── */
   #toast{position:fixed;left:50%;bottom:calc(var(--sb) + 22px);transform:translate(-50%,10px);max-width:min(88vw,420px);padding:10px 16px;border-radius:16px;
     background:rgba(35,26,29,.94);color:#fff4dc;font-size:13px;font-weight:600;text-align:center;opacity:0;pointer-events:none;
@@ -188,8 +204,18 @@
     <button id="btnSfx" class="ic-btn" type="button" aria-label="효과음 끄기" title="효과음" aria-pressed="true">🔊</button>
   </header>
 
+  <!-- 2027-01-02: 🔧 점검 중 화면 — MAINTENANCE = true 이면 시작·게임 화면 대신 이것만 보인다 -->
+  <section id="scrMaint" class="on" aria-label="점검 중">
+    <div class="maint-card">
+      <div class="maint-ico" aria-hidden="true">🛠️</div>
+      <h1 class="maint-title" id="maintTitle">🔧 점검 중</h1>
+      <p class="maint-msg" id="maintMsg">배역 사진 준비 중이에요. 곧 다시 만나요!</p>
+      <p class="maint-brand" id="maintBrand">📸 엄태구 배역 이상형 월드컵</p>
+    </div>
+  </section>
+
   <!-- ① 시작 -->
-  <section id="scrStart" class="screen on" aria-label="시작">
+  <section id="scrStart" class="screen" aria-label="시작">
     <div class="hero">
       <h1 class="hero-title" id="tTitle"><span class="ht-cam">📸</span> 엄태구 배역 <em>이상형 월드컵</em></h1>
     </div>
@@ -261,6 +287,11 @@
 <script>
 (function () {
   "use strict";
+
+  /* 2027-01-02: 🔧 이상형 월드컵 점검 모드 — true 면 시작 화면·게임 대신 '점검 중' 화면만 보여 준다.
+     게임 코드·후보 32개 배역·Firebase 투표는 그대로 두었으니, 다시 열 때는 여기와 3d/index.html·index.html 의
+     WORLDCUP_MAINTENANCE 를 함께 false 로 바꾸면 바로 되살아난다. */
+  const MAINTENANCE = true;
 
   /* ══════════════════════════════════════════════════════════════
      🎭 엄태구 배역 이상형 월드컵 — 후보 32개 배역 (필모그래피 32편)
@@ -418,6 +449,20 @@
     }
     updateSfxBtn();
   }
+  /* ── 2027-01-02: 🔧 점검 중 화면 ─────────────────────────── */
+  function showMaintenance() {
+    document.documentElement.lang = LANG === "en" ? "en" : "ko";
+    document.title = L("🔧 점검 중 · 엄태구 배역 이상형 월드컵", "🔧 Under Maintenance · Um Tae-goo Role Ideal Type World Cup");
+    $("scrStart").classList.remove("on");
+    $("scrMatch").classList.remove("on");
+    $("scrResult").classList.remove("on");
+    $("scrMaint").classList.add("on");
+    $("scrMaint").setAttribute("aria-label", L("점검 중", "Under Maintenance"));
+    $("maintTitle").textContent = L("🔧 점검 중", "🔧 Under Maintenance");
+    $("maintMsg").textContent = L("배역 사진 준비 중이에요. 곧 다시 만나요!", "Preparing role photos. Back soon!");
+    $("maintBrand").textContent = L("📸 엄태구 배역 이상형 월드컵", "📸 Um Tae-goo Role Ideal Type World Cup");
+    const sb = $("btnSfx"); if (sb) sb.style.display = "none";
+  }
   function setRound(n) {
     state.selected = n === 32 ? 32 : 16;
     $("r16").classList.toggle("on", state.selected === 16);
@@ -451,6 +496,7 @@
     state.matchIdx = 0;
   }
   function startGame() {
+    if (MAINTENANCE) return;   /* 2027-01-02: 점검 중에는 게임을 시작하지 않는다 */
     unlockAudio();
     state.total = state.selected;
     const pool = shuffle(CANDIDATES.slice()).slice(0, state.total).map(function (c) { return c.id; });
@@ -530,6 +576,7 @@
     preloadUpcoming();
   }
   function pick(side) {
+    if (MAINTENANCE) return;   /* 2027-01-02: 점검 중에는 선택 진행 안 함 */
     if (state.locked || state.screen !== "match") return;
     const pair = state.pairs[state.matchIdx];
     if (!pair) return;
@@ -788,14 +835,22 @@
   })();
 
   /* ── 시작 ────────────────────────────────────────────── */
-  applyStaticText();
-  setRound(16);
-  renderTop3();
-  refreshRanking().then(function () { if (state.screen === "start") renderTop3(); });
+  if (MAINTENANCE) {
+    /* 2027-01-02: 🔧 점검 중 — 게임 초기화·Firebase 읽기는 건너뛰고 점검 화면만 보여 준다 */
+    showMaintenance();
+  } else {
+    $("scrMaint").classList.remove("on");
+    showScreen("start");
+    applyStaticText();
+    setRound(16);
+    renderTop3();
+    refreshRanking().then(function () { if (state.screen === "start") renderTop3(); });
+  }
 
   /* 준비 플래그 · 점검용 (테스트에서 상태를 읽을 때) */
   window.__worldcupReady = true;
   window.__worldcupDebug = {
+    maintenance: MAINTENANCE,
     candidates: CANDIDATES.length,
     list: function () { return CANDIDATES.slice(); },
     votesPath: VOTES_PATH,

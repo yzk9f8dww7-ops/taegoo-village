@@ -1457,6 +1457,9 @@ const EN_TEXT = {
   "이상형 월드컵": "Ideal Type World Cup",
   "📸 이상형 월드컵 들어가기": "📸 Enter Ideal Type World Cup",
   "📸 이상형 월드컵 앞으로 걸어갑니다 — 다가가서 ‘이상형 월드컵 들어가기’를 누르세요": "📸 Walking to the Ideal Type World Cup — go closer and tap ‘Enter Ideal Type World Cup’",
+  /* 2027-01-02: 🔧 이상형 월드컵 점검 중 안내 */
+  "🔧 점검 중 · 이상형 월드컵": "🔧 Maintenance · Role World Cup",
+  "🔧 이상형 월드컵은 점검 중이에요! 배역 사진 준비 후 곧 오픈할게요": "🔧 Role World Cup is under maintenance! Opening soon",
   "잡지가 멈추면 자립도 멈춥니다.": "When the magazine stops, independence stops too.",
   "빅이슈 매대 현수막 — 배우 엄태구가 홈리스의 자립을 응원합니다!": "Big Issue stand banner — Actor Um Tae-goo supports homeless people's independence!",
   "빅이슈는 홈리스 판매원이 직접 잡지를 팔아 스스로의 자립을 돕는 거리 잡지예요.": "The Big Issue is a street magazine that helps homeless vendors stand on their own feet by selling it.",
@@ -2060,6 +2063,9 @@ const FORTUNE_POS = { x: 17.4, z: 4.4, ry: -2.35 };   // 2026-12-30: 태구 오�
 const VENDING_POS = { x: 7.415, z: -14.525, ry: 0 };
 const WORLDCUP_POS = { x: -7.66, z: -14.485, ry: 0 };
 const WORLDCUP_SX = 1.4;               // 2027-01-02: 가로(X)만 1.4배 — 높이·깊이는 원래 크기(1.0배) 그대로 (사용자 "아까 사이즈에서 옆으로만 크게")
+/* 2027-01-02: 🔧 이상형 월드컵 점검 모드 — true 면 부스는 그대로 서 있고, 가까이서 눌러도 게임 창(iframe)은 열지 않고 안내 토스트만 띄운다.
+   다시 열 때는 이 값과 games/worldcup.html 의 MAINTENANCE 를 함께 false 로. */
+const WORLDCUP_MAINTENANCE = true;
 /* 2026-12-31: 🐻 빅이슈 매대 — 별자리 운세 부스 곁(21,8)에서 광장 남동쪽 빈 잔디(두 겨울 소나무 사이 열린 마당)로 이동 · 광장 중앙을 정면으로 바라보게 */
 const BIGISSUE_POS = { x: 16.0, z: 15.8, ry: -2.35 };
 const BIGISSUE_BEAR_LOCAL = { x: -1.62, z: 0.10, ry: 0.35, scale: 0.84 };   // 매대 오른쪽 옆에 서 있는 고정 빅곰(매대 로컬 좌표)
@@ -9852,6 +9858,11 @@ const ARCADE_FRAME_BG_CSS = [
   "#arcadeModal .arcade-sheet{box-shadow:0 0 0 2px rgba(95,232,200,.45), 0 18px 50px rgba(0,0,0,.6) !important;}"
 ].join("\n");
 function openArcadeGame(cabId) {
+  /* 2027-01-02: 🔧 이상형 월드컵 점검 중 — 게임 창을 열지 않고 마을 토스트로 안내 (부스는 그대로 서 있음 · ?worldcup=1 딥링크도 여기를 거친다) */
+  if (cabId === "worldcup" && WORLDCUP_MAINTENANCE) {
+    toast("🔧 이상형 월드컵은 점검 중이에요! 배역 사진 준비 후 곧 오픈할게요", 3200);
+    return;
+  }
   const gm = ARCADE_GAMES_2D[cabId];
   if (!gm) { toast("🕹 이 오락기는 지금 점검 중이에요 — 다른 오락기를 골라 보세요"); return; }
   const ov = $("arcadePlay"), slot = $("arcadeSlot");
@@ -10745,6 +10756,8 @@ function interact(act, spot) {
   if (act === "arcadeHoop") { openArcadeGame("hoop"); return; }   // 2027-01-01: 농구 패널·3D 골대 → games/hoop.html 플레이
   /* 2027-01-02: 📸 이상형 월드컵 인생네컷 포토부스 — 가까이서 누르면 부스(게임)를 열고, 멀리서 누르면 부스 앞으로 걸어간다 */
   if (act === "worldcup") {
+    /* 2027-01-02: 🔧 점검 중에는 멀리서 눌러도 걸어가지 않고 바로 점검 안내 토스트 */
+    if (WORLDCUP_MAINTENANCE) { openArcadeGame("worldcup"); return; }
     if (spot || nearSpotAct("worldcup")) openArcadeGame("worldcup");
     else walkToSpot("worldcup");
     return;
@@ -10822,7 +10835,7 @@ const NEAR_SPOTS = [
   { act: "fortune", kind: "c", x: FORTUNE_POS.x, z: FORTUNE_POS.z, r: 1.6, reach: 2.2, label: "🔮 운세 보기" },
   { act: "bigissue", kind: "c", x: BIGISSUE_POS.x, z: BIGISSUE_POS.z, r: 1.6, reach: 2.2, label: "🐻 빅이슈 안내 보기" },
   { act: "vending", kind: "c", x: VENDING_POS.x, z: VENDING_POS.z, r: 0.85, reach: 2.0, label: "🎰 추천작 뽑기" },
-  { act: "worldcup", kind: "c", x: WORLDCUP_POS.x, z: WORLDCUP_POS.z, r: 1.05, reach: 2.0, label: "📸 이상형 월드컵 들어가기" },
+  { act: "worldcup", kind: "c", x: WORLDCUP_POS.x, z: WORLDCUP_POS.z, r: 1.05, reach: 2.0, label: WORLDCUP_MAINTENANCE ? "🔧 점검 중 · 이상형 월드컵" : "📸 이상형 월드컵 들어가기" },
   { act: "tree", kind: "c", x: TREE_X, z: TREE_Z, r: 2.75, reach: 2.2, label: "💌 편지나무 보기" },
   { act: "board", kind: "c", x: -14, z: -8, r: 2.55, reach: 2.5, label: "📋 게시판 보기" },
   { act: "gift", kind: "c", x: GIFT_POS.x, z: GIFT_POS.z, r: GIFT_COLLIDER_R, reach: 2.2, label: "🎁 선물상자 열기" },
