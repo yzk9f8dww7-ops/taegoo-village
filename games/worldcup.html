@@ -44,9 +44,6 @@
     font-size:16px;font-weight:900;display:flex;align-items:center;justify-content:center;line-height:1;
     box-shadow:0 2px 0 rgba(90,19,35,.35);transition:transform .07s ease,box-shadow .07s ease}
   .ic-btn:active{transform:translateY(2px);box-shadow:none}
-  .brand{display:flex;flex-direction:column;align-items:center;line-height:1.05;text-align:center;min-width:0}
-  .brand-main{font-family:Jua,"Noto Sans KR",sans-serif;font-weight:400;letter-spacing:.06em;font-size:16px;color:var(--burgD);white-space:nowrap}
-  .brand-sub{font-family:"Galmuri11",Jua,sans-serif;font-size:8.5px;letter-spacing:.1em;color:var(--goldD);margin-top:3px;white-space:nowrap}
 
   /* ── 화면 전환 ── */
   .screen{display:none;flex:1 1 auto;min-height:0;flex-direction:column;align-items:center;gap:10px;width:100%;
@@ -54,25 +51,19 @@
   .screen.on{display:flex;animation:screenIn .22s ease}
   @keyframes screenIn{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
 
-  /* ── 시작 화면 ── */
+  /* ── 시작 화면 (심플: 제목 · 라운드 · 시작 · TOP 3) ── */
+  #scrStart > .hero{margin-top:auto}
+  #scrStart > .panel{margin-bottom:auto}
   .hero{flex:0 0 auto;display:flex;flex-direction:column;align-items:center;text-align:center;gap:6px;padding-top:2px}
-  .hero-strip{display:flex;align-items:center;gap:5px;padding:5px 8px;border-radius:9px;background:#231a1d;border:2px solid var(--gold);
-    box-shadow:0 3px 0 rgba(35,26,29,.35),inset 0 0 0 1px rgba(233,199,122,.35)}
-  .hs-cell,.hs-crown{width:34px;height:26px;border-radius:4px;display:flex;align-items:center;justify-content:center;font-size:15px}
-  .hs-cell{background:linear-gradient(135deg,#f6e7c8,#d8a25e)}
-  .hs-crown{background:linear-gradient(135deg,#7b1e32,#5a1323)}
-  .hs-vs{font-family:Georgia,"Times New Roman",serif;font-weight:700;font-style:italic;font-size:13px;color:var(--gold)}
   .hero-title{margin:2px 0 0;font-family:Jua,"Apple SD Gothic Neo",sans-serif;font-weight:400;font-size:clamp(24px,6.6vw,40px);
     color:var(--burgD);letter-spacing:-.02em;text-shadow:0 2px 0 #fff6e2,0 4px 0 rgba(90,19,35,.16);line-height:1.14}
   .hero-title em{font-style:normal;color:#a86f1f}
   .hero-title .ht-cam{font-size:.84em}
-  .hero-sub{margin:0;font-size:13px;line-height:1.45;color:#6d5347;font-weight:500;max-width:330px}
   .round-row{flex:0 0 auto;display:flex;gap:6px;background:rgba(123,30,50,.08);padding:5px;border-radius:999px;border:1.5px solid rgba(123,30,50,.22)}
   .round-btn{min-width:92px;height:40px;padding:0 16px;border-radius:999px;border:0;background:transparent;color:var(--burg);
     font-family:Jua,sans-serif;font-size:17px;transition:background .15s ease,color .15s ease,box-shadow .15s ease}
   .round-btn.on{background:linear-gradient(180deg,#8f2540,#6b182c);color:#fff4dc;box-shadow:0 2px 0 #3f0d1b,0 4px 12px rgba(90,19,35,.3)}
-  .round-note{margin:0;font-size:12px;color:var(--mute);text-align:center;min-height:16px}
-  .big-btn{width:min(100%,360px);min-height:56px;padding:12px 18px;border:0;border-radius:16px;font-family:Jua,sans-serif;font-size:19px;letter-spacing:-.01em;
+  .big-btn{width:min(100%,360px);min-height:56px;padding:12px 18px;border:0;border-radius:16px;font-family:Jua,sans-serif;font-size:22px;letter-spacing:.08em;text-indent:.08em;
     color:#fff6e2;background:linear-gradient(180deg,#93283f 0%,#7b1e32 55%,#5a1323 100%);
     box-shadow:0 5px 0 #3a0c18,0 10px 22px rgba(90,19,35,.32),inset 0 1px 0 rgba(255,255,255,.22),inset 0 0 0 2px rgba(233,199,122,.55);
     transition:transform .08s ease,box-shadow .08s ease}
@@ -135,7 +126,6 @@
   .m-hint{margin:0;flex:0 0 auto;font-size:11.5px;color:#80695e;text-align:center}
   /* 가로로 눕힌 짧은 화면(높이 480px 미만) — 카드 틀을 납작하게 줄여 스크롤 없이 한 판 */
   @media(max-height:480px) and (max-aspect-ratio:1/1){
-    .hero-strip,.hero-sub{display:none}
     .m-hint{display:none}
     .pc-body{padding:4px 6px 5px}
     .pc-sub{display:none}
@@ -196,27 +186,21 @@
 <div id="app">
   <header class="top">
     <button id="btnExit" class="ic-btn" type="button" aria-label="부스 나가기" title="부스 나가기">✕</button>
-    <div class="brand"><span class="brand-main" id="brandMain">이상형 월드컵</span><span class="brand-sub" id="brandSub">엄태구 배역 · 32 ROLES</span></div>
     <button id="btnSfx" class="ic-btn" type="button" aria-label="효과음 끄기" title="효과음" aria-pressed="true">🔊</button>
   </header>
 
   <!-- ① 시작 -->
   <section id="scrStart" class="screen on" aria-label="시작">
     <div class="hero">
-      <div class="hero-strip" aria-hidden="true">
-        <span class="hs-cell">🎭</span><span class="hs-vs">VS</span><span class="hs-cell">📸</span><span class="hs-crown">👑</span>
-      </div>
       <h1 class="hero-title" id="tTitle"><span class="ht-cam">📸</span> 엄태구 배역 <em>이상형 월드컵</em></h1>
-      <p class="hero-sub" id="tSub">엄태구가 살아낸 32개 배역 중 최애를 골라 주세요</p>
     </div>
     <div class="round-row" role="group" aria-label="라운드 선택">
       <button id="r16" class="round-btn on" type="button" data-round="16" aria-pressed="true">16강</button>
       <button id="r32" class="round-btn" type="button" data-round="32" aria-pressed="false">32강</button>
     </div>
-    <p class="round-note" id="tRoundNote">32개 배역 중 16개가 랜덤으로 올라와요 · 4번 고르면 우승!</p>
-    <button id="btnStart" class="big-btn" type="button">📸 촬영 시작 · 최애 배역 뽑기</button>
+    <button id="btnStart" class="big-btn" type="button">시작</button>
     <div class="panel top3">
-      <div class="sec-head"><b id="tTop3">📊 실시간 인기 배역 TOP 3</b><small id="top3Total"></small></div>
+      <div class="sec-head"><b id="tTop3">📊 TOP 3</b><small id="top3Total"></small></div>
       <ol id="top3List" class="rank-list"></ol>
     </div>
   </section>
@@ -420,15 +404,11 @@
   function applyStaticText() {
     document.documentElement.lang = LANG === "en" ? "en" : "ko";
     document.title = L("📸 엄태구 배역 이상형 월드컵", "📸 Um Tae-goo Role Ideal Type World Cup");
-    $("brandMain").textContent = L("이상형 월드컵", "IDEAL TYPE CUP");
-    $("brandSub").textContent = L("엄태구 배역 · 32 ROLES", "EOM TAEGOO · 32 ROLES");
     if (LANG === "en") {
       $("tTitle").innerHTML = "<span class=\"ht-cam\">📸</span> Um Tae-goo Roles <em>Ideal Type World Cup</em>";
-      $("tSub").textContent = "Pick your favorite from 32 roles he has played";
-      $("tTop3").textContent = "📊 Live Top 3 Roles";
       $("tHint").textContent = "Tap the role you like on the left or right — on to the next match!";
       $("tRank").textContent = "📊 Live Favorite Role TOP 5";
-      $("btnStart").textContent = "📸 Start shooting · Pick your favorite role";
+      $("btnStart").textContent = "Start";
       $("btnUndo").textContent = "◀ Undo";
       $("btnShare").textContent = "📋 Copy share text";
       $("btnAgain").textContent = "🔄 Play again";
@@ -437,13 +417,7 @@
       $("r16").textContent = "16"; $("r32").textContent = "32";
       $("wBadge").textContent = "";
     }
-    updateRoundNote();
     updateSfxBtn();
-  }
-  function updateRoundNote() {
-    $("tRoundNote").textContent = state.selected === 32
-      ? L("32개 배역 전부가 올라와요 · 5번 고르면 우승!", "All 32 roles are in · 5 taps to the champion!")
-      : L("32개 배역 중 16개가 랜덤으로 올라와요 · 4번 고르면 우승!", "16 of 32 roles enter at random · 4 taps to the champion!");
   }
   function setRound(n) {
     state.selected = n === 32 ? 32 : 16;
@@ -451,7 +425,6 @@
     $("r32").classList.toggle("on", state.selected === 32);
     $("r16").setAttribute("aria-pressed", state.selected === 16 ? "true" : "false");
     $("r32").setAttribute("aria-pressed", state.selected === 32 ? "true" : "false");
-    updateRoundNote();
   }
   function showScreen(name) {
     state.screen = name;
