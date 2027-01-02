@@ -1450,6 +1450,10 @@ const EN_TEXT = {
   "📕 빅이슈 매대": "📕 The Big Issue Stand",
   "🐻 빅이슈 안내 보기": "🐻 Big Issue Info",
   "🐻 빅이슈 매대 앞으로 걸어갑니다 — 다가가서 ‘빅이슈 안내 보기’를 누르세요": "🐻 Walking to the Big Issue Stand — go closer and tap ‘Big Issue Info’",
+  /* 2027-01-02: 📸 태구네컷 월드컵 인생네컷 포토부스 (태구극장 왼쪽 벽 옆 · 자판기는 오른쪽으로 대칭 이동) */
+  "월드컵 부스": "World Cup Booth",
+  "📸 월드컵 부스 들어가기": "📸 Enter World Cup Booth",
+  "📸 월드컵 부스 앞으로 걸어갑니다 — 다가가서 ‘월드컵 부스 들어가기’를 누르세요": "📸 Walking to the World Cup Booth — go closer and tap ‘Enter World Cup Booth’",
   "잡지가 멈추면 자립도 멈춥니다.": "When the magazine stops, independence stops too.",
   "빅이슈 매대 현수막 — 배우 엄태구가 홈리스의 자립을 응원합니다!": "Big Issue stand banner — Actor Um Tae-goo supports homeless people's independence!",
   "빅이슈는 홈리스 판매원이 직접 잡지를 팔아 스스로의 자립을 돕는 거리 잡지예요.": "The Big Issue is a street magazine that helps homeless vendors stand on their own feet by selling it.",
@@ -2042,7 +2046,11 @@ const SIGN = { x: 2.3, z: 8.9 };   // 입구 길목 오른쪽, 돌 광장 가장
 const INFP_POS = { x: -22.3, z: -25.0, ry: 0.73 };     // 2026-12-30: 숲속 빈터로 더 물러남(둥근나무 두 그루 사이 · 소나무 뒤편 빈 공간)
 const INFP_TRAIL = { x: INFP_POS.x * 0.62, z: INFP_POS.z * 0.62, r: 4.0 };   // 광장에서 INFP 빈터로 이어지는 숲속 오솔길(캡슐 모양 통행 구역)
 const FORTUNE_POS = { x: 17.4, z: 4.4, ry: -2.35 };   // 2026-12-30: 태구 오락실 오른쪽 — 동서 돌길 남쪽 가장자리·가로등 곁
-const VENDING_POS = { x: -7.55, z: -14.55, ry: 0.3 };  // 태구극장 왼쪽 벽 바로 옆(매표소 반대편)
+/* 2027-01-02: 🎰 추천작 자판기 ↔ 📸 인생네컷 월드컵 부스 좌우 대칭 교체
+   - 자판기는 태구극장 오른쪽 벽 옆(매표소·도꾸 포스터 바깥)으로 이동
+   - 왼쪽 벽 옆(자판기가 있던 자리)에는 태구네컷 월드컵 인생네컷 포토부스 */
+const VENDING_POS = { x: 7.55, z: -14.55, ry: -0.3 };
+const WORLDCUP_POS = { x: -7.55, z: -14.55, ry: 0.3 };
 /* 2026-12-31: 🐻 빅이슈 매대 — 별자리 운세 부스 곁(21,8)에서 광장 남동쪽 빈 잔디(두 겨울 소나무 사이 열린 마당)로 이동 · 광장 중앙을 정면으로 바라보게 */
 const BIGISSUE_POS = { x: 16.0, z: 15.8, ry: -2.35 };
 const BIGISSUE_BEAR_LOCAL = { x: -1.62, z: 0.10, ry: 0.35, scale: 0.84 };   // 매대 오른쪽 옆에 서 있는 고정 빅곰(매대 로컬 좌표)
@@ -3386,7 +3394,7 @@ let stringHaloMat = null;
   const blocked = (x, z) => {
     if (Math.abs(x) < 2.05 || Math.abs(z) < 2.05) return true;            // 돌길
     if (Math.hypot(x, z) < 9.4) return true;                             // 광장
-    const cs = [[15, -8, 5.4], [-14, -8, 3.2], [GIFT_POS.x, GIFT_POS.z, GIFT_DECK_R + 0.8], [4.3, 6, 1.2], [SIGN.x, SIGN.z, 1.5], [TREE_X, TREE_Z, 4.6], [INFP_POS.x, INFP_POS.z, 2.9], [FORTUNE_POS.x, FORTUNE_POS.z, 2.6], [VENDING_POS.x, VENDING_POS.z, 1.4], [BIGISSUE_POS.x, BIGISSUE_POS.z, 4.4], [BIGISSUE_BEAR.x, BIGISSUE_BEAR.z, 1.5]];
+    const cs = [[15, -8, 5.4], [-14, -8, 3.2], [GIFT_POS.x, GIFT_POS.z, GIFT_DECK_R + 0.8], [4.3, 6, 1.2], [SIGN.x, SIGN.z, 1.5], [TREE_X, TREE_Z, 4.6], [INFP_POS.x, INFP_POS.z, 2.9], [FORTUNE_POS.x, FORTUNE_POS.z, 2.6], [VENDING_POS.x, VENDING_POS.z, 1.4], [WORLDCUP_POS.x, WORLDCUP_POS.z, 1.5], [BIGISSUE_POS.x, BIGISSUE_POS.z, 4.4], [BIGISSUE_BEAR.x, BIGISSUE_BEAR.z, 1.5]];
     if (x > -7.8 && x < 7.8 && z > -25.9 && z < -13.8) return true;      // 2층 태구극장
     if (x > 16.4 && x < STAGE_POS.x + 5.5 && Math.abs(z) < 10.8) return true;   // 2026-12-31: 동쪽 잔디 공연 마당 (돌길 끝 너머 벤치·여백·무대 자리 — 꽃·수풀 두지 않음)
     for (const c of cs) if (Math.hypot(x - c[0], z - c[1]) < c[2]) return true;
@@ -4186,6 +4194,205 @@ regClick(vendingGroup, "vending");
 {
   const fwd = { x: Math.sin(VENDING_POS.ry), z: Math.cos(VENDING_POS.ry) };
   addPointLight(VENDING_POS.x + fwd.x * 1.1, 1.9, VENDING_POS.z + fwd.z * 1.1, 0xffd28a, 10, 7);
+}
+
+/* ── 16-e-2. 📸 태구네컷 월드컵 — 인생네컷 포토부스 (2027-01-02 · 태구극장 왼쪽 벽 옆 · 추천작 자판기와 좌우 대칭) ──
+   크림(#f6eee0) + 버건디(#7b1e32) + 골드(#e9c77a) 레트로 포토부스:
+   줄무늬 차양 · 네온 간판(TAEGOO 4-CUT · 월드컵) · 젖혀진 커튼 사이 링라이트·터치스크린 · 4컷 포토스트립 */
+const worldcupGroup = new THREE.Group();
+{
+  const g = worldcupGroup;
+  const creamB = lam(0xf6eee0), burg = lam(0x7b1e32), burgD = lam(0x5a1323), gold = lam(0xe9c77a), charD = lam(0x231a1d);
+  const W = 1.12, H = 1.95, D = 0.66, BASE = 0.12;      /* 몸통 폭 1.12m — 오른쪽으로 옮긴 자판기와 같은 자리(건물 모서리)에 딱 맞는 크기 */
+  const bodyY = BASE + H / 2;
+  const FZ = D / 2;                                      /* 앞면 z = 0.33 */
+  /* 받침 · 몸통(크림) · 버건디 하단/상단 띠 · 골드 모서리 장식 */
+  solid(put(g, box(W + 0.1, BASE, D + 0.1), charD, 0, BASE / 2, 0), true);
+  solid(put(g, box(W, H, D), creamB, 0, bodyY, 0), true);
+  solid(put(g, box(W + 0.03, 0.15, D + 0.03), burg, 0, BASE + 0.075, 0), true);
+  solid(put(g, box(W + 0.03, 0.13, D + 0.03), burg, 0, BASE + H - 0.065, 0), true);
+  [-1, 1].forEach((sx) => {
+    solid(put(g, box(0.065, H, 0.065), burg, sx * (W / 2 - 0.02), bodyY, FZ - 0.02));
+    solid(put(g, box(0.09, 0.09, 0.09), gold, sx * (W / 2 - 0.015), BASE + H - 0.02, FZ - 0.015));
+    solid(put(g, box(0.09, 0.09, 0.09), gold, sx * (W / 2 - 0.015), BASE + 0.19, FZ - 0.015));
+  });
+  /* 상단 간판 박스(버건디) + 네온 간판 (TAEGOO 4-CUT · 📸 월드컵) — toneMapped:false 로 밤에도 발광 */
+  const signY = BASE + H + 0.20;
+  solid(put(g, box(W + 0.04, 0.40, D + 0.04), burgD, 0, signY, 0), true);
+  solid(put(g, box(W + 0.09, 0.05, D + 0.09), gold, 0, signY + 0.225, 0));
+  {
+    const cs = document.createElement("canvas"); cs.width = 768; cs.height = 160;
+    const x = cs.getContext("2d");
+    x.fillStyle = "#3a0c1a"; roundRect(x, 0, 0, 768, 160, 24); x.fill();
+    x.strokeStyle = "#e9c77a"; x.lineWidth = 6; roundRect(x, 8, 8, 752, 144, 18); x.stroke();
+    x.textAlign = "center"; x.textBaseline = "middle";
+    x.shadowColor = "#ffcf7a"; x.shadowBlur = 18;
+    x.fillStyle = "#ffe3a1"; x.font = "700 60px Georgia, 'Times New Roman', serif";
+    x.fillText("TAEGOO 4-CUT", 384, 54);
+    x.shadowBlur = 10;
+    x.fillStyle = "#fff6e2"; x.font = "400 44px " + FONT_JUA;
+    x.fillText("📸 월드컵", 384, 114);
+    x.shadowBlur = 0;
+    const t = stageCanvasTex(cs);
+    const m = new THREE.Mesh(new THREE.PlaneGeometry(1.04, 0.30), new THREE.MeshBasicMaterial({ map: t, toneMapped: false }));
+    m.position.set(0, signY - 0.01, FZ + 0.03); g.add(m);
+    const gl = glowSprite(0xffd28a, 2.5, 0.55); gl.position.set(0, signY, FZ + 0.12); g.add(gl);
+  }
+  /* 줄무늬 차양 막 + 스캘럽 앞자락(전구 점) */
+  {
+    const cs = document.createElement("canvas"); cs.width = 256; cs.height = 64;
+    const x = cs.getContext("2d");
+    for (let i = 0; i < 8; i++) { x.fillStyle = i % 2 ? "#f6eee0" : "#7b1e32"; x.fillRect(i * 32, 0, 32, 64); }
+    const t = stageCanvasTex(cs);
+    const aw = solid(put(g, box(W + 0.14, 0.05, 0.48), lam(0xffffff, { map: t }), 0, 2.075, 0.52), true);
+    aw.rotation.x = 0.28;
+    const vc = document.createElement("canvas"); vc.width = 640; vc.height = 100;
+    const v = vc.getContext("2d");
+    for (let i = 0; i < 8; i++) {
+      const sw = 80, x0 = i * sw;
+      v.fillStyle = i % 2 ? "#f6eee0" : "#7b1e32";
+      v.beginPath();
+      v.moveTo(x0, 0); v.lineTo(x0 + sw, 0); v.lineTo(x0 + sw, 56);
+      v.arc(x0 + sw / 2, 56, sw / 2, 0, Math.PI, false);
+      v.closePath(); v.fill();
+      v.fillStyle = "#ffe8a8"; v.beginPath(); v.arc(x0 + sw / 2, 78, 6, 0, Math.PI * 2); v.fill();
+    }
+    const vt = stageCanvasTex(vc);
+    const vm = new THREE.Mesh(new THREE.PlaneGeometry(W + 0.14, 0.20), new THREE.MeshLambertMaterial({ map: vt, transparent: true, alphaTest: 0.05, side: THREE.DoubleSide }));
+    vm.position.set(0, 1.905, 0.752); g.add(vm);
+  }
+  /* 출입구(왼쪽 3분의 2) — 따뜻한 실내 · 링라이트 · 터치스크린 캔버스 */
+  const OPX = -0.19, OPW = 0.60, OPY = 1.09, OPH = 1.54;
+  {
+    const cs = document.createElement("canvas"); cs.width = 384; cs.height = 640;
+    const x = cs.getContext("2d");
+    const bg = x.createRadialGradient(192, 240, 20, 192, 250, 400);
+    bg.addColorStop(0, "#fff6dd"); bg.addColorStop(0.55, "#f3cf90"); bg.addColorStop(1, "#b9743f");
+    x.fillStyle = bg; x.fillRect(0, 0, 384, 640);
+    /* 뒤쪽 양옆 커튼 주름 */
+    for (let i = 0; i < 3; i++) {
+      x.fillStyle = i % 2 ? "rgba(123,30,50,.75)" : "rgba(90,19,35,.85)";
+      x.fillRect(i * 16, 0, 14, 640); x.fillRect(384 - 16 - i * 16, 0, 14, 640);
+    }
+    /* 링라이트 */
+    x.save();
+    x.shadowColor = "#fff4cf"; x.shadowBlur = 32;
+    x.strokeStyle = "#fffdf4"; x.lineWidth = 20;
+    x.beginPath(); x.arc(192, 232, 104, 0, Math.PI * 2); x.stroke();
+    x.restore();
+    x.strokeStyle = "#ffe8ae"; x.lineWidth = 5;
+    x.beginPath(); x.arc(192, 232, 104, 0, Math.PI * 2); x.stroke();
+    x.fillStyle = "rgba(255,250,232,.34)"; x.beginPath(); x.arc(192, 232, 94, 0, Math.PI * 2); x.fill();
+    /* 삼각대 */
+    x.strokeStyle = "#5a1323"; x.lineWidth = 7; x.lineCap = "round";
+    x.beginPath(); x.moveTo(192, 338); x.lineTo(192, 430); x.moveTo(192, 404); x.lineTo(150, 462); x.moveTo(192, 404); x.lineTo(234, 462); x.stroke();
+    /* 터치스크린(4컷 미리보기) */
+    x.fillStyle = "#231a1d"; roundRect(x, 74, 470, 236, 148, 16); x.fill();
+    x.strokeStyle = "#e9c77a"; x.lineWidth = 5; roundRect(x, 78, 474, 228, 140, 13); x.stroke();
+    ["🎬", "🎤", "📸", "👑"].forEach((em, i) => {
+      const mx = 94 + (i % 2) * 102, my = 486 + ((i / 2) | 0) * 58;
+      x.fillStyle = i % 2 ? "#ffe0a8" : "#f6e7c8"; roundRect(x, mx, my, 92, 46, 7); x.fill();
+      x.font = "24px " + FONT_JUA; x.textAlign = "center"; x.textBaseline = "middle";
+      x.fillStyle = "#5a1323"; x.fillText(em, mx + 46, my + 24);
+    });
+    x.fillStyle = "#e9c77a"; x.beginPath(); x.arc(192, 534, 16, 0, Math.PI * 2); x.fill();
+    x.fillStyle = "#5a1323"; x.font = "italic 700 16px Georgia, 'Times New Roman', serif"; x.textAlign = "center"; x.textBaseline = "middle";
+    x.fillText("VS", 192, 535);
+    const t = stageCanvasTex(cs);
+    const m = new THREE.Mesh(new THREE.PlaneGeometry(OPW, OPH), new THREE.MeshBasicMaterial({ map: t, toneMapped: false }));
+    m.position.set(OPX, OPY, FZ + 0.006); g.add(m);
+  }
+  /* 젖혀진 버건디 커튼 (양쪽으로 살짝 걷힌 알파 캔버스) */
+  {
+    const cs = document.createElement("canvas"); cs.width = 320; cs.height = 512;
+    const x = cs.getContext("2d");
+    x.clearRect(0, 0, 320, 512);
+    const drape = (right) => {
+      x.save();
+      if (right) { x.translate(320, 0); x.scale(-1, 1); }
+      x.beginPath();
+      x.moveTo(0, 0); x.lineTo(98, 0);
+      x.bezierCurveTo(90, 92, 62, 168, 84, 246);
+      x.bezierCurveTo(102, 316, 106, 428, 76, 512);
+      x.lineTo(0, 512); x.closePath();
+      const cg = x.createLinearGradient(0, 0, 120, 0);
+      cg.addColorStop(0, "#4d0f1e"); cg.addColorStop(0.45, "#8d2a40"); cg.addColorStop(0.72, "#6d1a2c"); cg.addColorStop(1, "#9a3148");
+      x.fillStyle = cg; x.fill();
+      x.strokeStyle = "rgba(233,199,122,.9)"; x.lineWidth = 4; x.stroke();
+      x.lineWidth = 3; x.strokeStyle = "rgba(40,6,16,.38)";
+      for (let i = 1; i <= 4; i++) {
+        x.beginPath();
+        x.moveTo(i * 19, 8);
+        x.bezierCurveTo(i * 18, 110, i * 15, 190, i * 18, 246);
+        x.bezierCurveTo(i * 20, 330, i * 20, 420, i * 16, 506);
+        x.stroke();
+      }
+      /* 금색 커튼 끈 (묶은 부분) */
+      x.fillStyle = "#e9c77a"; roundRect(x, 0, 236, 94, 18, 9); x.fill();
+      x.fillStyle = "rgba(90,19,35,.45)"; roundRect(x, 0, 242, 94, 5, 3); x.fill();
+      x.restore();
+    };
+    drape(false); drape(true);
+    const t = stageCanvasTex(cs);
+    const m = new THREE.Mesh(new THREE.PlaneGeometry(0.64, 1.58), new THREE.MeshLambertMaterial({ map: t, transparent: true, alphaTest: 0.05, side: THREE.DoubleSide, emissive: 0x3a0c18, emissiveIntensity: 0.35 }));
+    m.position.set(OPX, OPY, FZ + 0.012); g.add(m);
+  }
+  /* 출입구 금색 테두리 */
+  solid(put(g, box(0.04, OPH + 0.06, 0.05), gold, OPX - OPW / 2 - 0.02, OPY, FZ + 0.015));
+  solid(put(g, box(0.04, OPH + 0.06, 0.05), gold, OPX + OPW / 2 + 0.02, OPY, FZ + 0.015));
+  solid(put(g, box(OPW + 0.12, 0.04, 0.05), gold, OPX, OPY + OPH / 2 + 0.02, FZ + 0.015));
+  solid(put(g, box(OPW + 0.12, 0.05, 0.07), gold, OPX, OPY - OPH / 2 - 0.025, FZ + 0.025));
+  /* 오른쪽 패널 — 4컷 포토스트립 + VS 미리보기 */
+  solid(put(g, box(0.40, 1.42, 0.035), burgD, 0.40, 1.12, FZ + 0.006));
+  {
+    const cs = document.createElement("canvas"); cs.width = 192; cs.height = 384;
+    const x = cs.getContext("2d");
+    x.fillStyle = "#f6eee0"; roundRect(x, 0, 0, 192, 384, 10); x.fill();
+    x.strokeStyle = "#7b1e32"; x.lineWidth = 6; roundRect(x, 4, 4, 184, 376, 8); x.stroke();
+    ["🎬", "🎤", "📸", "👑"].forEach((em, i) => {
+      const cy = 22 + i * 88;
+      const gd = x.createLinearGradient(0, cy, 0, cy + 74);
+      gd.addColorStop(0, "#4a2530"); gd.addColorStop(1, "#231a1d");
+      x.fillStyle = gd; roundRect(x, 20, cy, 152, 74, 8); x.fill();
+      x.strokeStyle = "rgba(233,199,122,.8)"; x.lineWidth = 3; roundRect(x, 20, cy, 152, 74, 8); x.stroke();
+      x.font = "38px " + FONT_JUA; x.textAlign = "center"; x.textBaseline = "middle";
+      x.fillStyle = "#fff2cf"; x.fillText(em, 96, cy + 38);
+    });
+    /* 가운데 VS 배지 (2컷과 3컷 사이) */
+    x.fillStyle = "#e9c77a"; x.beginPath(); x.arc(96, 192, 24, 0, Math.PI * 2); x.fill();
+    x.strokeStyle = "#5a1323"; x.lineWidth = 3; x.beginPath(); x.arc(96, 192, 24, 0, Math.PI * 2); x.stroke();
+    x.fillStyle = "#5a1323"; x.font = "italic 700 22px Georgia, 'Times New Roman', serif"; x.textAlign = "center"; x.textBaseline = "middle"; x.fillText("VS", 96, 194);
+    const t = stageCanvasTex(cs);
+    const m = new THREE.Mesh(new THREE.PlaneGeometry(0.36, 1.38), new THREE.MeshBasicMaterial({ map: t, toneMapped: false }));
+    m.position.set(0.40, 1.12, FZ + 0.026); g.add(m);
+  }
+  /* 옆면 필름 스트립 장식 (양쪽) */
+  {
+    const cs = document.createElement("canvas"); cs.width = 256; cs.height = 192;
+    const x = cs.getContext("2d");
+    x.fillStyle = "#231a1d"; x.fillRect(0, 0, 256, 192);
+    for (let i = 0; i < 8; i++) { x.fillStyle = "#f6e7c8"; roundRect(x, 10 + i * 30, 8, 16, 12, 3); x.fill(); roundRect(x, 10 + i * 30, 172, 16, 12, 3); x.fill(); }
+    for (let i = 0; i < 3; i++) {
+      const gd = x.createLinearGradient(0, 34, 0, 158); gd.addColorStop(0, "#f6e7c8"); gd.addColorStop(1, "#d8a25e");
+      x.fillStyle = gd; roundRect(x, 14 + i * 80, 36, 68, 120, 6); x.fill();
+      x.fillStyle = "#7b1e32"; x.font = "400 26px " + FONT_JUA; x.textAlign = "center"; x.textBaseline = "middle";
+      x.fillText(["4", "CUT", "📸"][i], 48 + i * 80, 96);
+    }
+    const t = stageCanvasTex(cs);
+    const mat = new THREE.MeshBasicMaterial({ map: t, toneMapped: false });
+    const l = new THREE.Mesh(new THREE.PlaneGeometry(0.44, 0.40), mat);
+    l.position.set(-W / 2 - 0.006, 1.28, 0); l.rotation.y = -Math.PI / 2; g.add(l);
+    const r = new THREE.Mesh(new THREE.PlaneGeometry(0.44, 0.40), mat);
+    r.position.set(W / 2 + 0.006, 1.28, 0); r.rotation.y = Math.PI / 2; g.add(r);
+  }
+}
+worldcupGroup.position.set(WORLDCUP_POS.x, 0, WORLDCUP_POS.z);
+worldcupGroup.rotation.y = WORLDCUP_POS.ry;
+scene.add(worldcupGroup);
+regClick(worldcupGroup, "worldcup");
+{
+  const fwd = { x: Math.sin(WORLDCUP_POS.ry), z: Math.cos(WORLDCUP_POS.ry) };
+  addPointLight(WORLDCUP_POS.x + fwd.x * 1.4, 2.0, WORLDCUP_POS.z + fwd.z * 1.4, 0xffcf9a, 13, 8.5);
 }
 
 /* ── 16-f. 🎪 야외공연장 (동쪽 돌길 끝 · 중앙 LED 스크린 + 좌우 윙 + 트러스 스포트라이트) ── 2026-12-31
@@ -5151,6 +5358,8 @@ const colliders = [
   { t: "c", x: BIGISSUE_POS.x, z: BIGISSUE_POS.z, r: 1.6 },
   { t: "c", x: BIGISSUE_BEAR.x, z: BIGISSUE_BEAR.z, r: 0.62 },
   { t: "c", x: VENDING_POS.x, z: VENDING_POS.z, r: 0.85 },
+  /* 2027-01-02: 📸 태구네컷 월드컵 인생네컷 포토부스 */
+  { t: "c", x: WORLDCUP_POS.x, z: WORLDCUP_POS.z, r: 0.9 },
   /* 숲속 빈터로 물러난 INFP 충전소로 가는 오솔길 양옆 큰 나무 기둥(숲 바깥 링1의 둥근나무 2그루) */
   { t: "c", x: -24.34, z: -19.21, r: 0.85 },
   { t: "c", x: -16.36, z: -24.45, r: 0.85 }
@@ -8029,6 +8238,7 @@ function buildMapSvg() {
   p.push('<circle cx="' + BIGISSUE_POS.x + '" cy="' + BIGISSUE_POS.z + '" r="1.85" fill="#f3c9c4" fill-opacity="0.9" stroke="#8c2b33" stroke-width="0.3"/>');
   p.push(mapMark(BIGISSUE_POS.x, BIGISSUE_POS.z - 0.1, "📕", T("빅이슈 매대"), { isz: 1.7, ly: 3.05, fs: 1.35 }));
   p.push(mapMark(VENDING_POS.x, VENDING_POS.z, "🎰", "추천작 자판기", { isz: 1.7, ly: 2.5, fs: 1.2 }));
+  p.push(mapMark(WORLDCUP_POS.x, WORLDCUP_POS.z, "📸", T("월드컵 부스"), { isz: 1.7, ly: 2.5, fs: 1.2 }));
   p.push(mapMark(BOARD_MAP_POS.x, BOARD_MAP_POS.z, "📋", "마을 게시판", { isz: 1.85, ly: 2.85, fs: 1.5 }));
   /* 편지나무 · INFP 충전소 */
   p.push('<circle cx="' + TREE_X + '" cy="' + TREE_Z + '" r="2.65" fill="#bfe0b0" fill-opacity="0.9" stroke="#3f7a4a" stroke-width="0.3"/>');
@@ -9125,7 +9335,9 @@ const ARCADE_GAMES_2D = {
      directUrl은 현재 페이지 경로(/3d/ ↔ 루트) 기준으로 openArcadeGame에서 계산한다 */
   racer: { icon: "🧱", title: "엄태구 테트리스", directUrl: "games/tetris.html" },
   /* 2027-01-01: 🏀 HOOP CHALLENGE — 독립 게임 페이지(games/hoop.html) · 60초 드래그 슛 (스위시 3점 · 일반 2점 · 🔥 콤보 보너스 · 30초 이하 무빙 골대) */
-  hoop: { icon: "🏀", title: "HOOP CHALLENGE", directUrl: "games/hoop.html" }
+  hoop: { icon: "🏀", title: "HOOP CHALLENGE", directUrl: "games/hoop.html" },
+  /* 2027-01-02: 📸 태구네컷 월드컵 — 태구극장 왼쪽 인생네컷 포토부스에서 여는 독립 페이지(16강/32강 토너먼트 · 실시간 팬 순위) */
+  worldcup: { icon: "📸", title: "태구네컷 월드컵", directUrl: "games/worldcup.html" }
 };
 const arcadePlay = { open: false, cabId: null, frame: null, ready: false, cleanup: null };
 
@@ -9666,7 +9878,7 @@ function openArcadeGame(cabId) {
     /* load 이벤트를 놓쳤을 때를 대비한 안전망 — 게임 페이지가 준비 플래그를 세우면 표시 */
     const fb = setInterval(() => {
       if (settled) { clearInterval(fb); return; }
-      try { const cw = fr.contentWindow; if (cw && (cw.__tetrisReady || cw.__hoopReady)) { clearInterval(fb); show(); } } catch (e) {}
+      try { const cw = fr.contentWindow; if (cw && (cw.__tetrisReady || cw.__hoopReady || cw.__worldcupReady)) { clearInterval(fb); show(); } } catch (e) {}
     }, 600);
     arcadePlay.cleanup = () => { settled = true; clearInterval(fb); };
     fr.src = baseDir + gm.directUrl + langQ;
@@ -10515,6 +10727,12 @@ function interact(act, spot) {
   }
   if (act === "hallOfFame") { openModal("hallOfFame"); return; }
   if (act === "arcadeHoop") { openArcadeGame("hoop"); return; }   // 2027-01-01: 농구 패널·3D 골대 → games/hoop.html 플레이
+  /* 2027-01-02: 📸 태구네컷 월드컵 인생네컷 포토부스 — 가까이서 누르면 부스(게임)를 열고, 멀리서 누르면 부스 앞으로 걸어간다 */
+  if (act === "worldcup") {
+    if (spot || nearSpotAct("worldcup")) openArcadeGame("worldcup");
+    else walkToSpot("worldcup");
+    return;
+  }
   if (act === "theaterList") { openModal("theaterList"); return; }
   if (act === "galleryPoster") { openPosterGallery(lastPick && typeof lastPick.posterIdx === "number" ? lastPick.posterIdx : 0); return; }
   if (act === "sitBench") {
@@ -10542,8 +10760,8 @@ function interact(act, spot) {
   openModal(act);
 }
 /* ── 26-a. 거리 제한 헬퍼 — 가까운 앞자리 계산과 '앞으로 걸어가기' 안내 ── */
-const PROX_ACTS = { gift: 1, tree: 1, board: 1, infp: 1, fortune: 1, vending: 1, sitBench: 1, bigissue: 1 };
-const APPROACH_OFFSET = { gift: GIFT_COLLIDER_R + 1.1, tree: TREE_PLANTER_R + 1.1, board: 3.5, infp: 3.4, fortune: 2.6, vending: 1.9, bigissue: 2.6 };
+const PROX_ACTS = { gift: 1, tree: 1, board: 1, infp: 1, fortune: 1, vending: 1, sitBench: 1, bigissue: 1, worldcup: 1 };
+const APPROACH_OFFSET = { gift: GIFT_COLLIDER_R + 1.1, tree: TREE_PLANTER_R + 1.1, board: 3.5, infp: 3.4, fortune: 2.6, vending: 1.9, bigissue: 2.6, worldcup: 2.0 };
 const WALK_TO_MSG = {
   gift: "🎁 선물상자 앞으로 걸어갑니다 — 다가가서 ‘선물상자 열기’를 누르세요",
   tree: "💌 편지나무 앞으로 걸어갑니다 — 다가가서 ‘편지나무 보기’를 누르세요",
@@ -10552,7 +10770,8 @@ const WALK_TO_MSG = {
   fortune: "🔮 별자리 운세 앞으로 걸어갑니다 — 다가가서 ‘운세 보기’를 누르세요",
   vending: "🎰 추천작 자판기 앞으로 걸어갑니다 — 다가가서 ‘추천작 뽑기’를 누르세요",
   sitBench: "🪑 벤치 앞으로 걸어갑니다 — 다가가서 ‘벤치에 앉기’를 누르세요",
-  bigissue: "🐻 빅이슈 매대 앞으로 걸어갑니다 — 다가가서 ‘빅이슈 안내 보기’를 누르세요"
+  bigissue: "🐻 빅이슈 매대 앞으로 걸어갑니다 — 다가가서 ‘빅이슈 안내 보기’를 누르세요",
+  worldcup: "📸 월드컵 부스 앞으로 걸어갑니다 — 다가가서 ‘월드컵 부스 들어가기’를 누르세요"
 };
 function approachPoint(act, row, point) {
   if (act === "sitBench") {
@@ -10563,7 +10782,7 @@ function approachPoint(act, row, point) {
     else side = player.z < 0 ? -1 : 1;
     return { x: bx - 1.2, z: side * STAGE_BENCH_Z };
   }
-  const centers = { tree: [TREE_X, TREE_Z], board: [BOARD_MAP_POS.x, BOARD_MAP_POS.z], gift: [GIFT_POS.x, GIFT_POS.z], infp: [INFP_POS.x, INFP_POS.z], fortune: [FORTUNE_POS.x, FORTUNE_POS.z], vending: [VENDING_POS.x, VENDING_POS.z], bigissue: [BIGISSUE_POS.x, BIGISSUE_POS.z] };
+  const centers = { tree: [TREE_X, TREE_Z], board: [BOARD_MAP_POS.x, BOARD_MAP_POS.z], gift: [GIFT_POS.x, GIFT_POS.z], infp: [INFP_POS.x, INFP_POS.z], fortune: [FORTUNE_POS.x, FORTUNE_POS.z], vending: [VENDING_POS.x, VENDING_POS.z], bigissue: [BIGISSUE_POS.x, BIGISSUE_POS.z], worldcup: [WORLDCUP_POS.x, WORLDCUP_POS.z] };
   const c = centers[act]; if (!c) return null;
   const off = APPROACH_OFFSET[act] || 3;
   const len = Math.hypot(c[0], c[1]) || 1;
@@ -10587,6 +10806,7 @@ const NEAR_SPOTS = [
   { act: "fortune", kind: "c", x: FORTUNE_POS.x, z: FORTUNE_POS.z, r: 1.6, reach: 2.2, label: "🔮 운세 보기" },
   { act: "bigissue", kind: "c", x: BIGISSUE_POS.x, z: BIGISSUE_POS.z, r: 1.6, reach: 2.2, label: "🐻 빅이슈 안내 보기" },
   { act: "vending", kind: "c", x: VENDING_POS.x, z: VENDING_POS.z, r: 0.85, reach: 2.0, label: "🎰 추천작 뽑기" },
+  { act: "worldcup", kind: "c", x: WORLDCUP_POS.x, z: WORLDCUP_POS.z, r: 0.9, reach: 2.0, label: "📸 월드컵 부스 들어가기" },
   { act: "tree", kind: "c", x: TREE_X, z: TREE_Z, r: 2.75, reach: 2.2, label: "💌 편지나무 보기" },
   { act: "board", kind: "c", x: -14, z: -8, r: 2.55, reach: 2.5, label: "📋 게시판 보기" },
   { act: "gift", kind: "c", x: GIFT_POS.x, z: GIFT_POS.z, r: GIFT_COLLIDER_R, reach: 2.2, label: "🎁 선물상자 열기" },
@@ -11822,7 +12042,14 @@ updateLangBtn();
 if (I18N.lang === "en") setLang("en");
 /* 2026-12-31: 🌐 동시 접속 시작 · 최초 방문이면 닉네임 환영 창 (로딩이 걷힌 뒤) */
 try { presenceInit(); } catch (e) {}
-try { setTimeout(function () { try { maybeShowNickGate(); } catch (e) {} }, 760); } catch (e) {}
+/* 2027-01-02: 공유 링크 ?worldcup=1 로 들어오면 월드컵 부스 게임을 바로 연다 — 첫 방문 닉네임 환영 창은 건너뛴다 */
+try {
+  if (new URLSearchParams(location.search).get("worldcup") === "1") {
+    window.__worldcupParam = true;
+    setTimeout(function () { try { openArcadeGame("worldcup"); } catch (e) {} }, 480);
+  }
+} catch (e) {}
+try { setTimeout(function () { try { if (!window.__worldcupParam) maybeShowNickGate(); } catch (e) {} }, 760); } catch (e) {}
 /* 2026-12-31: 🎉 새해 기간(1/1~1/3 · 2/6~2/9 KST)이면 광장 입장 2초 뒤 새해 인사 1회 */
 try { newyearWatch(); } catch (e) {}
 </script>
